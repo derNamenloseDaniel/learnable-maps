@@ -9,7 +9,7 @@
   const LIVE = "a,button,input,select,label,summary,img,video";
   const cost = (x, y) => { // what a bubble would cover at this point: 0 = nothing, 1 = text or something to click
     const e = document.elementFromPoint(x, y); if (!e) return 1; if (el?.contains(e)) return 2; const m = e.closest("svg"); if (m && !m.closest(LIVE)) return e.closest("text,.pin") ? .3 : 0;
-    if (e.closest(LIVE + ",header")) return 1; return [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) ? 1 : 0;
+    if (e.closest(LIVE + ",header")) return 1; return [...e.childNodes].some(n => { if (n.nodeType !== 3 || !n.data.trim()) return false; const l = document.createRange(); l.selectNodeContents(n); return [...l.getClientRects()].some(b => x > b.left - 4 && x < b.right + 4 && y > b.top - 1 && y < b.bottom + 1); }) ? 1 : 0; // only the letters, a heading has free space behind them
   };
   function place(r = el.getBoundingClientRect()) {
     const w = tip.offsetWidth, h = tip.offsetHeight, W = document.documentElement.clientWidth, H = innerHeight, cx = r.left + r.width / 2 - w / 2, cy = r.top + r.height / 2 - h / 2;
@@ -19,7 +19,7 @@
     let best = null; const top = el?.closest("header") ? null : document.querySelector("header")?.getBoundingClientRect(); // a dimmed header is not free space either
     for (const [a, b] of at) {
       const x = to(a, W - w), y = to(b, H - h); if (x < r.right && x + w > r.left && y < r.bottom && y + h > r.top) continue;
-      let c = Math.hypot(x + w / 2 - r.left - r.width / 2, y + h / 2 - r.top - r.height / 2) / 900; if (top && y < top.bottom && y + h > top.top && x < top.right && x + w > top.left) c += 9; const nx = Math.ceil(w / 14), ny = Math.ceil(h / 9); for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) c += cost(x + w * i / nx, y + h * j / ny) / 2;
+      let c = Math.hypot(x + w / 2 - r.left - r.width / 2, y + h / 2 - r.top - r.height / 2) / 900; if (top && y < top.bottom && y + h > top.top && x < top.right && x + w > top.left) c += 9; if (Math.max(r.top - y - h, y - r.bottom) > 70) c += 40; /* free, but too far above or below: nobody sees what it belongs to */ const nx = Math.ceil(w / 14), ny = Math.ceil(h / 9); for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) c += cost(x + w * i / nx, y + h * j / ny) / 2;
       if (!best || c < best[0]) best = [c, x, y];
     }
     if (best) { tip.style.left = best[1] + "px"; tip.style.top = best[2] + "px"; } return !!best;
