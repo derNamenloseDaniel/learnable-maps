@@ -11,7 +11,7 @@ window.Duel = (() => {
   const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), WORTH = {ok:3, hint:2, hint2:1}, good = l => l[2] in WORTH, points = log => log.reduce((a, l) => a + (WORTH[l[2]] || 0), 0), fmt = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
   const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }, from = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.chance = Math.random; let timer = 0, waiting = null, d = null;
-  const free = () => { window.Live?.aside(); if (cur && !cur.over) cur.rival.quit?.(); cur = null; clearInterval(timer); timer = 0; window.chance = Math.random; }, seed = () => Math.random() * 1e9 | 0, take = () => { const r = waiting; waiting = null; return r; };
+  const free = () => { window.Round?.forget(); window.Live?.aside(); if (cur && !cur.over) cur.rival.quit?.(); cur = null; clearInterval(timer); timer = 0; window.chance = Math.random; }, seed = () => Math.random() * 1e9 | 0, take = () => { const r = waiting; waiting = null; return r; };
   function deal(Q, id) { const n = (Q.dealt ||= {})[id] = (Q.dealt?.[id] || 0) + 1; window.chance = from(hash(`${Q.seed} ${id} ${n}`)); Q.rival?.see?.(id); }
 
   /* ---- a round as text: 1 (or 2: five kinds of answers instead of four).<check>.<seed>.<ms>.<name>.<questions>, five letters for each question: three for which one and how it went, two for its time in tenths of a second ---- */
@@ -90,6 +90,8 @@ window.Duel = (() => {
     const c = /^#duel=(\d{6})([wp]?)$/.exec(location.hash); if (c) { history.replaceState(null, "", location.pathname + location.search); Live.join(c[1], c[2]); return true; }
     const s = /^#vs=(.+)$/.exec(location.hash); if (!s) return false; history.replaceState(null, "", location.pathname + location.search); const r = unpack(s[1], o.all()); if (!r) return false;
     if (r === "old") { window.Friends?.began(s[1]); const e = box(`<h2>${SWORDS}<span>Diese Herausforderung ist zu alt</span></h2><p>Die Karte hat sich seitdem geändert. Du kannst sie trotzdem allein spielen.</p><div class="row"><button class="btn main">OK</button></div>`); e.querySelector("button").onclick = () => e.close(); e.addEventListener("close", o.other); return true; }
+    let took = ""; try { took = JSON.parse(sessionStorage.getItem("learn.vs"))?.v; } catch {}
+    if (took === s[1]) { const tell = () => window.Friends?.began(took); if (document.readyState === "loading") addEventListener("DOMContentLoaded", tell); else tell(); against(r); o.start(); return true; } // accepted in the profile: it starts at once
     const e = box(`<button class="x" data-d="no" aria-label="Schließen">×</button><h2>${SWORDS}<span>${r.name ? `${esc(r.name)} fordert dich heraus` : "Du wirst herausgefordert"}</span></h2>${Chips.html(Chips.read(quizOf(o.link(), o.tags())), o.title)}${score(r)}<p>Gleiche Fragen, gleiche Reihenfolge. Mehr Punkte gewinnen, dann die schnellere Zeit.</p><div class="row"><button class="btn main nudge" data-d="go">Starten</button></div>`);
     e.querySelector("[data-d=no]").onclick = () => e.close(); e.querySelector("[data-d=go]").onclick = () => { e.close(); window.Friends?.began(s[1]); against(r); o.start(); }; e.querySelector("[data-d=go]").focus(); return true;
   }
