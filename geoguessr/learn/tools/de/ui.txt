@@ -1643,6 +1643,10 @@ Total score
 = Punkte gesamt
 Points
 = Punkte
+Point
+= Punkt
+Ranking this week
+= Rangliste dieser Woche
 Perfect
 = Perfekt
 Days
@@ -3961,6 +3965,32 @@ New look for all maps. On phones, buttons and windows no longer cover each other
 = Neues Aussehen für alle Karten. Auf dem Handy verdecken sich Knöpfe und Fenster nicht mehr.
 Sound and music go on when you move from page to page.
 = Töne und Musik laufen weiter, wenn du von Seite zu Seite wechselst.
+Suggestion of {0} taken: {1}
+= Vorschlag von {0} angenommen: {1}
+Suggestion of {0} declined: {1}
+= Vorschlag von {0} abgelehnt: {1}
+{0} takes the suggestion back: {1}
+= {0} nimmt den Vorschlag zurück: {1}
+The host
+= Der Host
+Suggestion sent
+= Vorschlag gesendet
+Suggests a quiz
+= Schlägt ein Quiz vor
+Taken back
+= Zurückgezogen
+{0} takes your suggestion
+= {0} nimmt deinen Vorschlag an
+Suggestion taken
+= Vorschlag angenommen
+You suggest: {0}
+= Du schlägst vor: {0}
+Your suggestion was taken: {0}
+= Dein Vorschlag wurde angenommen: {0}
+Your suggestion was declined: {0}
+= Dein Vorschlag wurde abgelehnt: {0}
+You take the suggestion back: {0}
+= Du nimmst den Vorschlag zurück: {0}
 Choose how many questions you play: all, a few, or a number of your own.
 = Wähle, wie viele Fragen du spielst: alle, ein paar oder eine eigene Zahl.
 In another tab, the page title counts what is new in your duel.
@@ -4035,3 +4065,13 @@ The sound button no longer covers a part of the map, and the last button of a re
 = Der Ton-Knopf verdeckt keinen Teil der Karte mehr, und am Handy ist der letzte Knopf im Ergebnis erreichbar.
 Low windows: nothing moves when an answer has a long text.
 = Niedrige Fenster: Bei langen Antworttexten verrutscht nichts mehr.
+Live duel: everybody sees whether the host takes or declines a suggestion.
+= Live-Duell: Alle sehen, ob der Host einen Vorschlag annimmt oder ablehnt.
+Short texts float up where something happens.
+= Kurze Texte steigen dort auf, wo gerade etwas passiert.
+Reactions appear at random places, side by side, and you can send them much faster.
+= Reaktionen erscheinen verteilt nebeneinander, und du kannst sie viel schneller schicken.
+Profile: the number of what is waiting sits at the top right of the “+” card, too.
+= Profil: Die rote Zahl sitzt auch bei der Karte mit dem „+“ oben rechts.
+Friends: the list is called a ranking now, that is why you are in it.
+= Freunde: Die Liste heißt jetzt Rangliste, darum stehst du mit darin, und „1 Punkt“ ist richtig übersetzt.
