@@ -68,7 +68,9 @@ Nothing in the interface lasts longer than half a second. Only a reward may, and
 
 ### What happens, what moves
 
-"Floats" is a short text that rises from the place it is about and fades, made by `Float.say()` in `float.js`. It is the only helper for that.
+"Floats" is a short text that rises from the place it is about and fades, made by `Float.say()` in `float.js`. It is the only helper for that. The pages do not call it themselves but `NAV.say(where, text, kind)` in `nav.js`, or `NAV.sayAll([[where, text, kind], …])` when several things happen at once: then one comes after the other. Without `float.js` on the page nothing happens. Kinds: `points`, `streak`, `perfect`, `best`, `badge`, `copied`, `saved`. The text is always also somewhere else on the page: a float is never the only place that says it.
+
+To let something move once: `NAV.move(element or list, class)`. The class goes away by itself, so drawing the same thing again is calm.
 
 | What happens | What moves | Class or variable | Sound |
 | --- | --- | --- | --- |
@@ -86,6 +88,7 @@ Nothing in the interface lasts longer than half a second. Only a reward may, and
 | Badge, title or frame | turns in, one at a time | `.m-gain`, float | `milestone` |
 | **Friends** | | | |
 | Message or invitation | the red number jumps in | `.m-gain` | `chat`, `invite` |
+| Friends open (start page, from 1500 px) | the list comes from the right edge, its rows one after another | `.m-side`, `.m-list` | none |
 | Friend comes online | the green dot jumps in once. The list does not jump | `.m-gain` | none |
 | Waiting for somebody | three dots, slowly | `.m-wait` | none |
 | **Everywhere** | | | |

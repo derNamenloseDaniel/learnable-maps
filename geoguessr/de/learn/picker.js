@@ -90,6 +90,8 @@ document.body.classList.toggle("still", !lively());
 const atRest = () => !lively() || matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* several right answers one after the other: a flame from the third one on, larger at 5, 10 and 20 */
 window.flame = n => n < 3 ? "" : `<span class="flame f${n < 5 ? 1 : n < 10 ? 2 : n < 20 ? 3 : 4}${[3, 5, 10, 20].includes(n) ? " up" : ""}" role="img" title="${n} in Folge" aria-label="${n} in Folge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.500 1.500c.6 4.300 6.500 6.300 6.500 13a7 7 0 0 1-14 0c0-3.300 2-4.800 2.700-7.500 1 .8 1.600 1.700 1.900 3 1.700-2.300 2.700-5 2.900-8.500z"/><path class="in" d="M12.300 12c.4 2 2.700 2.800 2.700 5.300a3 3 0 0 1-6 0c0-1.500.9-2.200 1.300-3.300.5.400.7.700.9 1.200.6-.9 1-1.900 1.100-3.200z"/></svg><b>${n}</b></span>`;
+/* every fifth right answer in a row is said once, beside the score */
+window.streakUp = Q => { const n = Q.streak; if (n === Q.cheered) return; Q.cheered = n; if (n && n % 5 === 0) NAV.say("#score", `${n} in Folge`, "streak"); };
 /* a wrong click: a short line leads from there to the right place. at: places on the map, the nearest one counts. Nothing when the map has to move first */
 let tapAt = null; addEventListener("pointerup", e => { tapAt = e.target.closest?.("#map") ? [e.clientX, e.clientY, performance.now()] : null; }, true);
 window.leadTo = at => {
@@ -121,7 +123,7 @@ window.quizPicker = api => {
   const p = {
     on:false, keys:null, line:false, // keys: what the map shows in color, line: draw the way from one to the next
     open() { Duel.free();
-      if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); window.NAV?.move(box.querySelector(".pbody"), "m-list"); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
+      if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); NAV.move(box.querySelector(".pbody"), "m-list"); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
     },
     close(starts) { // starts: a quiz follows, the map does not have to be put back
       if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; if (opts) home.before(opts); box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed(); if (Live.pick) Live.picked(false);

@@ -4103,3 +4103,7 @@ See who is online, write to each other and play duels.
 = Seht, wer online ist, schreibt euch und spielt Duelle.
 Nobody with this name.
 = Niemand mit diesem Namen.
+Saved
+= Gespeichert
+Best time
+= Bestzeit

@@ -85,6 +85,8 @@ window.NAV = (() => {
   /* movement: on or off for the whole site, the same switch as "Animations" in the options of a quiz (picker.js) */
   const moves = () => { try { return localStorage.getItem("learn.lively") !== "0"; } catch { return true; } }, still = () => document.body.classList.toggle("still", !moves());
   const move = (list, c, ms = 900) => { for (const e of !list ? [] : list.nodeType ? [list] : list) { if (e.classList.contains(c)) { e.classList.remove(c); void e.offsetWidth; } e.classList.add(c); clearTimeout(e.moved); e.moved = setTimeout(() => e.classList.remove(c), ms); } }; // once: the class goes away again, so drawing the same thing later is calm
+  /* a short text that floats up from a place: drawn by float.js, nothing where that is not loaded. where: an element, kind: points, streak, perfect, best, badge, copied or saved. A list of them comes one after another, only as long as the place is still there */
+  const say = (where, text, kind) => { const e = typeof where === "string" ? $e(where) : where; if (e?.isConnected && text && window.Float?.say) Float.say(e, text, kind); }, sayAll = l => l.filter(x => x && x[0]).forEach((x, i) => setTimeout(say, 450 + i * 650, ...x));
   const DO = {
     maps:here(() => { setView("list", true); scrollTo(0, 0); }), next:here(() => { const x = onward(); if (x) location.assign(x.url); }), due:here(() => Profile.open()), me:here(() => Profile.open()), collection:here(() => Collection.open()), devices:here(() => Connect.show()),
     friends:here(() => { Profile.open(); $e("#profile .friends")?.scrollIntoView({block:"start"}); }),
@@ -177,5 +179,5 @@ window.NAV = (() => {
     if (top) { h.classList.add("hasbar"); makeBar($e("h1", h)); } const look = () => { b.disabled = resting(); }; look(); new MutationObserver(look).observe(document.body, {attributes:true, attributeFilter:["class"]});
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
-  return {button, move, start, open, shut, words, groups:GROUPS, pic};
+  return {button, move, say, sayAll, start, open, shut, words, groups:GROUPS, pic};
 })();
