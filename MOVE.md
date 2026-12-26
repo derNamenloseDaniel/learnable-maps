@@ -137,7 +137,7 @@ Good to know while both are online:
 4. Discord, profiles, posts: change the links.
 5. From now on all work goes on in the new repository only. `sync/` is deployed from there, name and address of the worker stay.
 
-**Done on 2026-12-27.** Beside the forwarding pages the old address keeps a few data files (`DATA` in `tools/move/old-site.js`), another site of the owner reads them.
+**Done on 2026-12-27.** Beside the forwarding pages the old address keeps every file the old pages load (`FILES` in `tools/move/old-site.js`): tabs that were open at the switch go on, and another site of the owner reads the data files. Without them a running quiz lost its pictures.
 
 ### 5. Later: the forwarding is switched off
 The forwarding is temporary, the owner decides when it ends. It costs nothing and needs no care, so the recommendation is a year or longer. There are two ways:
