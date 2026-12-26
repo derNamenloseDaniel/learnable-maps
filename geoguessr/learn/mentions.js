@@ -70,7 +70,8 @@
   function clear() { if (!on) return; on.e.classList.remove("on"); on = null; g?.remove(); g = null; for (const e of off) e.style.visibility = ""; off = []; $("#stage").classList.remove("spot"); }
   function leave() { if (!on) return; clear(); clearTimeout(back); if (home) back = setTimeout(() => { const h = home; home = null; if (h) go(h); }, 160); }
   const at = e => e.target.closest?.("[data-ref]");
-  document.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const r = at(e); if (r) point(r); else leave(); }, true);
+  let tapped = -1e4; document.addEventListener("pointerdown", e => { tapped = e.pointerType === "touch" ? performance.now() : -1e4; }, true); // a tap can scroll the map into view. Some browsers then tell of a mouse where the finger was, it is no leaving either (as in refs.js)
+  document.addEventListener("pointerover", e => { if (e.pointerType === "touch" || performance.now() - tapped < 1200) return; const r = at(e); if (r) point(r); else leave(); }, true);
   document.addEventListener("click", e => { if (e.pointerType !== "touch") return; const r = at(e); if (r?.matches(".ref") && on?.e !== r) point(r); else leave(); }, true);
   document.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") leave(); }); // a lifted finger is no leaving
 

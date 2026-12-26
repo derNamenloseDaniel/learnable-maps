@@ -4029,3 +4029,9 @@ Two clues together: point at each clue in the answer to see its areas on the map
 = Zwei Hinweise zusammen: Zeig in der Antwort auf einen Hinweis, um seine Gebiete auf der Karte zu sehen.
 Hints no longer give the answer away, on about 20 maps.
 = Tipps verraten die Antwort nicht mehr, auf rund 20 Karten.
+Phones: a place you tap in a text stays lit while the page scrolls to the map.
+= Handy: Ein angetippter Ort im Text bleibt markiert, während die Seite zur Karte scrollt.
+The sound button no longer covers a part of the map, and the last button of a result can be reached on phones.
+= Der Ton-Knopf verdeckt keinen Teil der Karte mehr, und am Handy ist der letzte Knopf im Ergebnis erreichbar.
+Low windows: nothing moves when an answer has a long text.
+= Niedrige Fenster: Bei langen Antworttexten verrutscht nichts mehr.
