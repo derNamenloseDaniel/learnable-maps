@@ -68,7 +68,9 @@ Nothing in the interface lasts longer than half a second. Only a reward may, and
 
 ### What happens, what moves
 
-"Floats" is a short text that rises from the place it is about and fades, made by `Float.say()` in `float.js`. It is the only helper for that. The pages do not call it themselves but `NAV.say(where, text, kind)` in `nav.js`, or `NAV.sayAll([[where, text, kind], …])` when several things happen at once: then one comes after the other. Without `float.js` on the page nothing happens. Kinds: `points`, `streak`, `perfect`, `best`, `badge`, `copied`, `saved`. The text is always also somewhere else on the page: a float is never the only place that says it.
+"Floats" is a short text that rises from the place it is about and fades, made by `Float.say()` in `float.js`. It is the only helper for that. The pages do not call it themselves but `NAV.say(where, text, kind)` in `nav.js`, or `NAV.sayAll([[where, text, kind], …])` when several things happen at once: then one comes after the other. Without `float.js` on the page nothing happens. Kinds: `good` (green, something went well), `no` (red), `info`, `points` (gold). A fourth value `true` means that the page says it anyway, then it is not read aloud a second time. Several at one place take turns, and they keep away from the question, the answers, the clock and buttons as far as there is room. The text is always also somewhere else on the page: a float is never the only place that says it.
+
+After a round everything rises from the wheel, above its number, one after the other: there is no text to cover.
 
 To let something move once: `NAV.move(element or list, class)`. The class goes away by itself, so drawing the same thing again is calm.
 
