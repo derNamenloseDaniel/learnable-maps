@@ -3,7 +3,7 @@
      node tools/move/old-site.js <folder>          run on the last state of the old repository, by its publish workflow (tools/move/publish-old.yml)
    The folder is what gets published. It is never committed. Nothing in the browser of a visitor is deleted, see leave.js */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), ROOT = path.join(__dirname, "../.."), G = path.join(ROOT, "geoguessr"), site = require("../../geoguessr/learn/tools/site.js");
-const DATA = ["learn/catalog.js", "learn/version.js", "learn/atlas-data.js", "learn/data/world.js", "de/learn/catalog.js", "de/learn/version.js"]; // read by another site of the owner (numbers of the maps), so they stay
+const FILES = ["learn", "de/learn"]; // everything the old pages load stays: tabs that were open at the switch go on with pictures, scripts and styles, and another site of the owner reads the data files
 const SKIP = /^(learn\/|notes\/|move\.html$)/; // no pages for visitors
 
 function build(out, addresses = {}, only = false) { // addresses: other ones for a test, only: just the page that hands the progress over
@@ -25,7 +25,7 @@ function build(out, addresses = {}, only = false) { // addresses: other ones for
   const pages = only ? [] : walk(""), sub = base.replace(/^\//, "").split("/").slice(1).join("/"); // the repository is the first part of the address, the rest are folders in it
   for (const f of pages) { const html = read(f), lang = /<html lang="(\w+)"/.exec(html)?.[1] === "de" ? "de" : "en"; put(sub + f, page(f === "index.html" ? "learnable-overview.html" : f, lang, { title: /<title>(.*?)<\/title>/.exec(html)?.[1], head: keep(html) })); }
   put(sub + "moved.html", german(page("", "en", { hub: 1, head: '<meta name="robots" content="noindex">\n' })));
-  if (!only) put("404.html", german(page("learnable-overview.html", "en", { lost: 1 }))); put(sub + "leave.js", js); if (!only) for (const f of DATA) put(sub + f, read(f)); put(".nojekyll", ""); return pages;
+  if (!only) put("404.html", german(page("learnable-overview.html", "en", { lost: 1 }))); put(sub + "leave.js", js); if (!only) for (const d of FILES) fs.cpSync(path.join(G, d), path.join(out, sub + d), { recursive: true, filter: p => !/[\\/]learn[\\/]tools$|\.md$/.test(p) }); put(".nojekyll", ""); return pages;
 }
 module.exports = { build };
 if (require.main === module) { const a = process.argv.slice(2), page = a.includes("--page"), out = a.find(x => !x.startsWith("--")); if (!out) { console.error("node tools/move/old-site.js <folder>"); process.exit(2); } const n = build(path.resolve(out), {}, page).length; console.log(page ? `moved.html hands the progress over to ${site.read().next}` : `${n} pages lead to ${site.read().next}`); }
