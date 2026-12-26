@@ -273,3 +273,4 @@ body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
 .c4 [data-ref]{cursor:pointer} .c4 .at{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
 .d4 .four4,.t4 .four4{margin-top:10px} body.road.teach .four4{visibility:hidden}
 @media (max-width:345px){h1{font-size:16.5px}}
+#gd[open]+.row{margin-top:18px} /* border tour: a finger on the last line does not meet the buttons below */

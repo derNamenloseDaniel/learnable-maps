@@ -9,6 +9,16 @@ const AWAY = /^(learn\/tools|notes|README\.md|.*\.md)$/, HIDDEN = /^(move|vietna
 const original = (f, read) => { const h = read(f), dir = path.posix.dirname(f), page = /<html[^>]* data-page="([^"]+)" data-view=/.exec(h)?.[1], to = /^go\//.test(f) && /location\.replace\("([^"]+)"/.exec(h)?.[1]; return page ? path.posix.join(dir, page) : to ? original(path.posix.join(dir, to), read) : SAME[f] || f; };
 const OWNER = { "[NAME]": "OWNER_NAME", "[STREET AND NUMBER]": "OWNER_STREET", "[POSTAL CODE AND CITY]": "OWNER_CITY", "[EMAIL]": "OWNER_EMAIL" };
 
+const lost = (at, esc) => `<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Page not found · Learnable maps</title>
+<link rel="icon" href="${esc(at)}learn/icon.svg" type="image/svg+xml">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a1333;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center}main{padding:24px}h1{margin:0 0 20px;font-size:30px;font-style:italic;line-height:1.2}a{display:inline-block;padding:12px 26px;border-radius:99px;background:#6cb928;color:#10240a;font-weight:800;text-decoration:none}a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}</style>
+</head><body><main><h1>This page does not exist</h1><p><a href="${esc(at)}learnable-overview.html">All maps</a></p></main>
+<script>try { if (/^\\/de\\//.test(location.pathname) || /^de/.test(localStorage.getItem("learn.lang") || navigator.language)) { document.documentElement.lang = "de"; document.title = "Seite nicht gefunden · Learnable maps"; document.querySelector("h1").textContent = "Diese Seite gibt es nicht"; const a = document.querySelector("a"); a.textContent = "Alle Karten"; a.href = "${esc(at)}de/learnable-overview.html"; } } catch {}</script>
+</body></html>
+`;
 function build(out, { at, old, draft, files = {}, env = process.env } = {}) { // for a test: at, old: other addresses, files: {path: text} instead of what is in geoguessr/
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"), rel = p => path.relative(G, p).split(path.sep).join("/");
   fs.cpSync(G, out, { recursive: true, filter: p => !AWAY.test(rel(p)) }); if (at || old) site.write(out, { ...(at ? { at } : {}), ...(old ? { old } : {}) });
@@ -28,6 +38,7 @@ function build(out, { at, old, draft, files = {}, env = process.env } = {}) { //
   const listed = pages.filter(f => !HIDDEN.test(f) && counts[f] === f).sort();
   fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${listed.map(f => `<url><loc>${esc(S.at + f)}</loc>${others(f).map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
   fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${S.at}sitemap.xml\n`); fs.writeFileSync(path.join(out, ".nojekyll"), "");
+  fs.writeFileSync(path.join(out, "404.html"), lost(S.at, esc)); // a wrong address
   if (bad.length && !draft) throw Error(bad.join("\n")); return { pages, listed, bad };
 }
 module.exports = { build };
