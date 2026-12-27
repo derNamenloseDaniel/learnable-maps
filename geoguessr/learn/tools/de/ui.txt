@@ -5399,3 +5399,7 @@ The side panel in a clearer order: progress and bookmark at the top, both play b
 = Die Seitenleiste ist klarer geordnet: Fortschritt und Lesezeichen oben, beide Spielen-Knöpfe beieinander, und das Nützlichste zum Aufklappen steht zuerst.
 Party: the X closes a player’s card again.
 = Party: Das X schließt das Spielerprofil wieder.
+, retouched
+= , retuschiert
+Photos: {0}{1}
+= Fotos: {0}{1}

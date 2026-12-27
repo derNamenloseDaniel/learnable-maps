@@ -2,8 +2,8 @@
   MAPSHAPER=.../mapshaper python -X utf8 australia_clues.py <folder with adm1.geojson and ne_10m_admin_0_countries.geojson> <empty work folder> <learn dir>       needs shapely, fonttools, brotli
 Shapes: Natural Earth 1:10m, public domain. Letters on the signs: Nunito (learn/fonts, OFL). After it: natural_earth_towns.py and state_roads.py for the road map.
 
-Two layers. "plate": the ordinary plate of every state, blurred like in the game. "sign": which kinds of road numbers a state has, as clues (see "Clue pages" in QUIZ.md).
-All drawings are our own. Every fact has two sources, checked in December 2026:
+Two layers. "plate": the ordinary plate of every state, blurred like in the game: real ones, made by australia_plates.py. The drawings below are only for the link previews, where there is no room for an author. "sign": which kinds of road numbers a state has, as clues (see "Clue pages" in QUIZ.md).
+The drawings are our own. Every fact has two sources, checked in December 2026:
   plates   https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia (table of colors) and one photo of each plate on Wikimedia Commons, named there in the gallery "Current standard series"
   letters  https://en.wikipedia.org/wiki/Highways_in_Australia and the list of road routes of each state. Second source:
            NSW https://opendata.transport.nsw.gov.au/dataset/alpha-numeric-route-numbers (M, A, B)   QLD https://www.qld.gov.au/transport/safety/signs/route (M and A, white, blue and green markers)
@@ -103,7 +103,7 @@ if __name__ == "__main__":
     json.dump({"type": "FeatureCollection", "features": fs}, open(f"{WORK}/au.json", "w")); gj = q.simplify(f"{WORK}/au.json", "9%", WORK, "id"); G = {f["properties"]["id"]: make_valid(q.shape(f["geometry"])) for f in gj["features"]}; assert sorted(G) == sorted(STATES), list(G)
     base = [dict(key=k, n=n, a=k, g=g, geom=G[k], city=c) for k, (n, g, c) in sorted(STATES.items(), key=lambda s: s[1][0])]
     view = box(100, -47, 172, 0); nb = [make_valid(q.shape(f["geometry"])).intersection(view) for f in q.rd(f"{SRC}/ne_10m_admin_0_countries.geojson")["features"] if f["properties"]["ADM0_A3"] not in ("AUS", "ATC", "CSI", "IOA") and q.shape(f["geometry"]).intersects(view)]
-    D = q.write(KEY, LEARN, P, {"plate": [{**b, "img": f"img/{KEY}/{b['key']}.svg"} for b in base],
+    D = q.write(KEY, LEARN, P, {"plate": [{**b, "img": f"img/{KEY}/photo/{b['key']}.webp", "draw": f"img/{KEY}/{b['key']}.svg"} for b in base],
                                 "sign": [dict(key=k, n=n, g=g, img=pics[k][0], on=on.split(), also=al.split(), hint=h, but=but, src=src) for k, g, n, on, al, h, but, src in CLUES] + [{**b, "g": "land", "skip": 1} for b in base]},
                 base=dict(land=unary_union(nb).simplify(.03), names=[("Indonesia", 116.2, -8.6), ("Papua New Guinea", 143.6, -7.2)]), minarea=.8)
     for k, v in D["layers"]["sign"]["items"].items():

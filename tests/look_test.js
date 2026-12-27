@@ -32,7 +32,26 @@ const G = path.join(__dirname, "../geoguessr"), all = fs.readdirSync(G).filter(f
         ok(await p.evaluate(n => { const d = document.querySelector("#look"); return !!d && !d.innerText.includes(n) && !d.querySelector(".lk>i, .hook, a, [data-cmp]"); }, name), t + "without rings, name and link"); await p.keyboard.press("Escape"); ok(await gone("#look") && await p.evaluate(() => !!Q && !Q.over), t + "the quiz goes on");
       }
     }
+    for (const l of await p.evaluate(() => C.layers.filter(l => Object.values(window.LEARN_PHOTOS?.[l.id] || {}).some(a => a[0].q)).map(l => l.id))) await two(p, l, t + l + ": ");
     await c.close();
+  }
+  // A photo in two versions: with the name of the area only where the area is no secret (panel, viewer, lesson, introduction), without it on the map and in every question
+  async function two(p, l, t) {
+    const shown = (name, where, not = "#none", least = 1) => p.evaluate((l, name, where, not) => {
+      const set = new Set(Object.values(LEARN_PHOTOS[l]).map(a => a[0][name ? "f" : "q"])), us = [...document.querySelectorAll(where)].filter(e => /^(img|image)$/i.test(e.tagName) && !e.closest(not)).map(e => (e.getAttribute("src") || e.getAttribute("href") || "").replace(/^.*?(?=img\/)/, "")).filter(u => /\/photo\//.test(u));
+      return {n:us.length, bad:us.filter(u => !set.has(u))}; }, l, name, where, not).then(r => [r.n >= least && !r.bad.length, `${r.n} ${r.bad.slice(0, 3)}`]), say = (r, m) => ok(r[0], `${t}${m} (${r[1]})`), OPEN = "#read,#info,#look,.trow";
+    await p.evaluate(l => { stop(); setLayer(l); show(null); for (const d of document.querySelectorAll("#panel details")) d.open = true; }, l); await z(500); const n = await p.evaluate(l => Object.keys(LEARN_PHOTOS[l]).length, l);
+    say(await shown(false, "#map image", "#none", 3), "the map shows them without the name"); say(await shown(true, "#read .gal img", "#none", n), "the introduction shows all with the name"); say(await shown(false, "img,image", OPEN), "nothing else has the name on it");
+    ok(await p.evaluate(() => [...document.querySelectorAll("#read .gal figure")].every(e => e.querySelector("strong")?.textContent.trim() === I[e.dataset.cmp].n && e.querySelector("img").getAttribute("src").endsWith(LEARN_PHOTOS[mode][e.dataset.cmp][0].f)) && document.querySelectorAll("#read .gal ~ p a").length >= 2), t + "each with its own name, author and license below");
+    for (const k of await p.evaluate(l => Object.keys(LEARN_PHOTOS[l]), l)) { await p.evaluate(k => show(k), k); const r = await shown(true, "#info img"), c = await p.$eval("#info figcaption", e => e.querySelectorAll("a").length === 2 && /, (cropped|zugeschnitten)$/.test(e.textContent)).catch(() => false); if (!r[0] || !c) say([false, r[1]], `the panel of ${k}: with the name, author, license and what was changed`); }
+    say(await shown(true, "#info img"), "the panel shows it with the name"); await p.evaluate(() => { const e = document.querySelector("#info .pic img"); e.scrollIntoView({block:"center"}); e.click(); }); await z(200); say(await shown(true, "#look img", "#none", 2), "the viewer, too"); await p.keyboard.press("Escape"); await z(100);
+    for (const type of await p.evaluate(() => typesOf(L))) { // every question of every kind of quiz, and after a wrong answer
+      await p.evaluate(type => { show(null); setType(type); fillSets("all"); begin(); }, type); await z(250); let r = [true, ""], m = 0, w = [true, ""];
+      ok(await p.evaluate(() => { const e = document.querySelector("#read"); return !e.querySelector(".gal") || !e.getClientRects().length; }), `${t}${type}: the introduction with the answers is gone`);
+      for (let i = 0; i < n; i++) { const a = await shown(false, "img,image", "#read,#info", 0); if (!a[0]) r = a; m += +a[1].split(" ")[0]; await p.evaluate(() => { const k = Q.key; answer(KS.find(q => q !== k && LEARN_PHOTOS[mode][q])); }); const b = await shown(false, "img,image", "#read,#info", 0); if (!b[0]) w = b; await p.evaluate(() => { if (Q && !Q.over) answer(Q.key); }); await z(30); }
+      say([r[0] && m >= n, m + " " + r[1]], `${type}: no question shows a name`); say(w, `${type}: nor does a wrong answer`); await p.evaluate(() => { stop(); });
+    }
+    await p.evaluate(() => document.querySelector("#learn").click()); await z(300); for (let i = 0; i < 9 && await p.$("#tb:not(:disabled)"); i++) { await p.click("#tb"); await z(100); } for (let i = 0; i < 9 && !await p.$(".trow img"); i++) { if (await p.$(".gal img:not(#read *)")) say(await shown(true, ".gal img:not(#read *)"), "the first step of the lesson: with the name"); await p.click("#tn"); await z(150); } say(await shown(true, ".trow img", "#none", 1), "the lesson shows it with the name"); await p.click("#tx").catch(() => {});
   }
   await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) { const j = jobs.shift(); try { await run(j); } catch (e) { ok(false, j.join(" ") + " stopped: " + e.message.split("\n")[0]); } } }));
   await b.close(); console.log(`${bad ? bad + " FAILED" : "ALL PASSED"} ${n} checks`); process.exit(bad ? 1 : 0);

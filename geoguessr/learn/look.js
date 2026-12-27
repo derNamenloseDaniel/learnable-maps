@@ -15,13 +15,13 @@ const Look = (() => {
   const nth = (k, u) => Math.max(0, picsOf(k).findIndex(p => src(p) === u)), drawing = (k, u = pic(k), alt = "") => framed(u, alt, marksOf(k, nth(k, u)));
 
   /* ---- what is under the pointer ---- */
-  const PICS = ".trow img,.clue img,#info .pic img,#num img,.shots img,.lkcmp img";
+  const PICS = ".gal img,.trow img,.clue img,#info .pic img,#num img,.shots img,.lkcmp img";
   const small = (k, u = pic(k)) => u.includes("/thumb/") && u === pic(k) && photosOf(k).length > 0; // only a small copy of the first photo
   function about(e) { // {src, k, m, plain, photo}
     if (e.dataset.seen) return {src:e.dataset.seen, k:null, plain:true, m:[], cap:e.textContent}; // the picture of the question before, without the others of its group: they are still asked
-    const u = e.getAttribute("src"), row = e.closest("[data-row]")?.dataset.row, k = row?.startsWith("i:") ? row.slice(2) : e.closest("[data-clue]")?.dataset.clue || e.closest("[data-cmp]")?.dataset.cmp || (e.closest("#info") ? shown || pinned : null);
-    const plain = !!e.closest("#num"), q = plain ? null : k && I[k] ? k : null, p = q && (photosOf(q).find(p => "learn/" + p.f === u) || small(q, u) && photosOf(q)[0]);
-    return {src:p ? "learn/" + p.f : u, k:q, plain, p, m:p ? p.m || [] : q && picsOf(q).some(p => src(p) === u) ? marksOf(q, nth(q, u)) : [], cap:e.closest(".shots figure")?.querySelector("figcaption")?.textContent || ""};
+    const u = e.getAttribute("src"), row = e.closest("[data-row]")?.dataset.row, k = row?.startsWith("i:") ? row.slice(2) : e.closest("[data-clue]")?.dataset.clue || (c => c && (!e.closest(".gal") || openPic(c) === u) ? c : null)(e.closest("[data-cmp]")?.dataset.cmp) /* a gallery can belong to another layer */ || (e.closest("#info") ? shown || pinned : null);
+    const plain = !!e.closest("#num"), q = plain ? null : k && I[k] ? k : null, p = q && (named(q) || photosOf(q).find(p => "learn/" + p.f === u) || small(q, u) && photosOf(q)[0]);
+    return {src:p ? "learn/" + p.f : u, k:q, plain, p, m:p ? p.q ? marksOf(q) : p.m || [] : q && picsOf(q).some(p => src(p) === u) ? marksOf(q, nth(q, u)) : [], cap:e.closest(".shots figure,.gal figure")?.querySelector("figcaption strong,figcaption")?.textContent || ""};
   }
 
   /* the box of a picture gets exactly its shape (--r in look.css), so the rings lie where they belong on wide ones too */
@@ -51,14 +51,14 @@ const Look = (() => {
   function open(a) {
     hide(); document.querySelector("#look")?.close(); const d = document.createElement("dialog"), from = document.activeElement; d.id = "look"; d.setAttribute("aria-label", "Picture from close up");
     document.body.append(d); let k = a.k, at = 0, pics = [];
-    const list = () => { pics = k ? [...(small(k) ? [] : picsOf(k)).map((u, n) => ({src:src(u), m:marksOf(k, n)})), ...photosOf(k).map(p => ({src:"learn/" + p.f, m:p.m || [], p}))] : [{src:a.src, m:a.m, cap:a.cap}]; };
+    const list = () => { pics = k && named(k) ? [{src:openPic(k), m:marksOf(k), p:named(k)}] : k ? [...(small(k) ? [] : picsOf(k)).map((u, n) => ({src:src(u), m:marksOf(k, n)})), ...photosOf(k).map(p => ({src:"learn/" + p.f, m:p.m || [], p}))] : [{src:a.src, m:a.m, cap:a.cap}]; };
     function draw(first) {
       const x = pics[at], v = k && I[k], g = k ? groupOf(k) : [], alone = !(x.m?.length || x.p || pics.length > 1 || g.length > 1 || v && hintOf(k) && !(L.clues && !v.on)); // alone: nothing to say beside the picture, it gets the whole width
       d.innerHTML = `<header><h2>${v ? nameHTML(k) : esc(x.cap || "Picture from close up")}</h2><button class="x" data-look="x" aria-label="Close" title="Close (Esc)">×</button></header>
         <div class="lkmain${alone ? " alone" : ""}"><div class="lkstage" tabindex="0" aria-label="Picture. A click zooms in, a right click out">${framed(x.src, v ? v.n : x.cap || Cap(THING()), x.m)}<div class="lkzoom"><button data-look="in" aria-label="Zoom in" title="Zoom in">+</button><button data-look="out" aria-label="Zoom out" title="Zoom out">−</button></div></div>
-        <div class="lkside">${legend(x.m)}${v && hintOf(k) && !(L.clues && !v.on) ? `<p class="hook">${refs.text(hintOf(k), full(k))}</p>` : ""}${x.p?.d ? `<p>${refs.text(x.p.d)}</p>` : ""}${x.p ? `<p class="small soft">Photo: <a href="${esc(x.p.url)}" target="_blank" rel="noopener">${esc(x.p.by)}</a>, <a href="${esc(x.p.lu)}" target="_blank" rel="noopener">${esc(x.p.lic)}</a></p>` : ""}
+        <div class="lkside">${legend(x.m)}${v && hintOf(k) && !(L.clues && !v.on) ? `<p class="hook">${refs.text(hintOf(k), full(k))}</p>` : ""}${x.p?.d ? `<p>${refs.text(x.p.d)}</p>` : ""}${x.p ? `<p class="small soft">Photo: <a href="${esc(x.p.url)}" target="_blank" rel="noopener">${esc(x.p.by)}</a>, <a href="${esc(x.p.lu)}" target="_blank" rel="noopener">${esc(x.p.lic)}</a>${changed(x.p, true)}</p>` : ""}
         ${pics.length > 1 ? `<h3>${pics.every(p => p.p) ? "Real photos" : pics.some(p => p.p) ? "Drawing and real photos" : "More pictures"}</h3><div class="lkpics">${pics.map((p, n) => `<button data-pic="${n}" aria-pressed="${n === at}" aria-label="Picture ${n + 1} of ${pics.length}"><img src="${esc(p.src)}" alt=""></button>`).join("")}</div>` : ""}
-        ${g.length > 1 ? `<h3>Compare</h3><div class="lkcmp">${g.map(q => `<button data-cmp="${esc(q)}" aria-pressed="${q === k}"><img src="${esc(pic(q))}" alt=""><span>${esc(I[q].n)}</span></button>`).join("")}</div>` : ""}</div></div>`;
+        ${g.length > 1 ? `<h3>Compare</h3><div class="lkcmp">${g.map(q => `<button data-cmp="${esc(q)}" aria-pressed="${q === k}"><img src="${esc(openPic(q))}" alt=""><span>${esc(I[q].n)}</span></button>`).join("")}</div>` : ""}</div></div>`;
       shaped(d.querySelector(".lkstage img")); zoomable(d.querySelector(".lkstage")); if (first) d.querySelector(".x").focus();
       for (const li of d.querySelectorAll(".lklist li")) { const n = [...li.parentNode.children].indexOf(li), r = d.querySelectorAll(".lkstage i")[n]; li.onpointerenter = () => r.classList.add("on"); li.onpointerleave = () => r.classList.remove("on"); }
     }
@@ -83,6 +83,6 @@ const Look = (() => {
   }
 
   /* a picture in a row, in the panel, in a question or in an introduction opens the viewer. In a list of clues a click opens the clue itself */
-  document.addEventListener("click", e => { const t = e.target.closest?.(".lk")?.querySelector("img") || e.target; if (!t.matches?.(".trow img,#info .pic img,#num img,.shots img") || t.closest("a,#look")) return; e.stopPropagation(); e.preventDefault(); open(about(t)); }, true);
+  document.addEventListener("click", e => { const t = e.target.closest?.(".lk")?.querySelector("img") || e.target; if (!t.matches?.(".gal img,.trow img,#info .pic img,#num img,.shots img") || t.closest("a,#look")) return; e.stopPropagation(); e.preventDefault(); open(about(t)); }, true);
   return {framed, drawing, legend, marksOf, open, hide};
 })();

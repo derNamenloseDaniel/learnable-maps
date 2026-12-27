@@ -20,10 +20,14 @@ for (const { f, t } of pages) {
   if (!!pt !== t.includes(`learn/data/${k}-photos.js`)) fail(k, "photos: page and data do not fit together");
   if (pt && run(pt, "photos")) for (const [l, o] of Object.entries(box.window.LEARN_PHOTOS)) for (const [q, a] of Object.entries(o)) {
     if (!D.layers[l]?.items[q] || D.layers[l].items[q].skip) fail(k, `photo of an unknown item: ${l}/${q}`); if (!a.length) fail(k, `no photo in ${l}/${q}`);
-    for (const p of a) { const f = path.join(L, p.f), size = fs.existsSync(f) && fs.statSync(f).size; files.delete(path.basename(p.f)); if (!size || size > 130000 || fs.readFileSync(f).readUInt16BE(0) !== 0xffd8) fail(k, `photo ${p.f}: missing, no JPG or too big`);
+    for (const p of a) { const size = {}; for (const u of [p.f, p.q]) if (u) { const f = path.join(L, u), b = fs.existsSync(f) ? fs.readFileSync(f) : Buffer.alloc(12); size[u] = b.length; files.delete(path.basename(u)); if (b.length > 130000 || b.readUInt16BE(0) !== 0xffd8 && b.toString("latin1", 8, 12) !== "WEBP") fail(k, `photo ${u}: missing, no JPG or WebP or too big`); }
+      if (p.q) { // two versions: f with the name of the area on it, q without, for all that asks. The files tell which is which: "-name", and blurred is smaller
+        if (a.length !== 1) fail(k, `${l}/${q}: a photo in two versions stands alone`); if (D.layers[l].items[q]?.img !== p.q) fail(k, `${l}/${q}: the picture for the map and the quiz is not the retouched one`);
+        if (!/-name\.\w+$/.test(p.f) || /-name\./.test(p.q) || !(size[p.q] < size[p.f] * .8)) fail(k, `${l}/${q}: original and retouched picture are mixed up`); }
       if (!p.by || !/^(CC BY(-SA)? \d|CC0|Public domain)/.test(p.lic) || !/^https?:\/\//.test(p.lu) || !/^https:\/\//.test(p.url)) fail(k, `photo ${p.f}: author, license or link`); }
   }
   if (files.size) fail(k, "photos that nothing shows: " + [...files].join(" "));
+  if (/photo\/[\w-]*-name\./.test(dt)) fail(k, "a picture with the name of the area on it is in the data, map and quiz would show it");
   for (const l of C.layers) {
     const S = D.layers[l.id]; if (!S) { fail(k, "no data for layer " + l.id); continue; } const ks = Object.keys(S.items), names = new Set(); n += ks.length;
     if (!/^(name|image|number|shield)$/.test(l.ask)) fail(k, "ask: " + l.ask); if (!/^(abbr|name|key|image|shield)$/.test(l.show)) fail(k, "show: " + l.show); if (l.unit?.length !== 2) fail(k, "unit");
