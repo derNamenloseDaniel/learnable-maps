@@ -1507,8 +1507,6 @@ All {0} territories
 = Alle {0} Gebiete
 That was {0}. It belongs to {1}, so it is a correct answer.
 = Das war {0}. Es gehört zu {1}, also ist die Antwort richtig.
-Animate right answers
-= Richtige Antworten animieren
 World: which side they drive on
 = Welt: Auf welcher Seite man fährt
 World: only countries in Street View
@@ -3999,6 +3997,70 @@ New look for all maps. On phones, buttons and windows no longer cover each other
 = Neues Aussehen für alle Karten. Auf dem Handy verdecken sich Knöpfe und Fenster nicht mehr.
 Sound and music go on when you move from page to page.
 = Töne und Musik laufen weiter, wenn du von Seite zu Seite wechselst.
+https://discord.gg/FCsgAk5pZg
+= https://discord.gg/FCsgAk5pZg
+All countries on one map
+= Alle Länder auf einer Karte
+By topic and country
+= Nach Thema und Land
+Where you stopped
+= Da, wo du aufgehört hast
+First map
+= Erste Karte
+A good one to start with
+= Gut für den Anfang
+Repeat
+= Wiederholen
+What fades is asked again
+= Was verblasst, kommt wieder
+Weak spots
+= Schwachstellen
+The 20 countries you know least
+= Deine 20 unsichersten Länder
+5 seconds per question
+= 5 Sekunden pro Frage
+In GeoGuessr?
+= In GeoGuessr?
+Which countries come up
+= Welche Länder vorkommen
+A guided lesson
+= Eine Lektion, Schritt für Schritt
+Chevrons
+= Pfeiltafeln
+Internet endings
+= Internet-Endungen
+Duels
+= Duelle
+New duel
+= Neues Duell
+Choose a quiz, press “Duel”
+= Quiz wählen, auf „Duell“ drücken
+Enter a code
+= Code eingeben
+Join the duel of a friend
+= Beim Duell eines Freundes mitmachen
+See who is playing, watch, chat
+= Sehen, wer spielt, zuschauen, chatten
+Create a party
+= Party erstellen
+One link for all your friends
+= Ein Link für alle deine Freunde
+Enter a code
+= Code eingeben
+Join a party
+= Bei einer Party mitmachen
+Menu
+= Menü
+Menu
+= Menü
+Menu
+= Menü
+Menu
+= Menü
+Groups
+= Gruppen
+Solo
+= Solo
 Suggestion of {0} taken: {1}
 = Vorschlag von {0} angenommen: {1}
 Suggestion of {0} declined: {1}
@@ -4079,6 +4141,34 @@ Pictures of clues have a title. After a right answer, point at the name to see t
 = Bilder von Hinweisen haben einen Titel. Zeig nach einer richtigen Antwort auf den Namen, um das Bild noch einmal zu sehen.
 Duel: a suggested quiz was announced in English on the German page.
 = Duell: Ein vorgeschlagenes Quiz wurde auf der deutschen Seite auf Englisch angekündigt.
+Animations: on
+= Animationen: an
+Animations: off
+= Animationen: aus
+Animations: on
+= Animationen: an
+Animations: off
+= Animationen: aus
+Animations
+= Animationen
+Friends, {0} online
+= Freunde, {0} online
+Keep open
+= Offen lassen
+Keep open
+= Offen lassen
+Search
+= Suchen
+Search your friends
+= Deine Freunde durchsuchen
+See who is online, write to each other and play duels.
+= Seht, wer online ist, schreibt euch und spielt Duelle.
+Nobody with this name.
+= Niemand mit diesem Namen.
+Saved
+= Gespeichert
+Best time
+= Bestzeit
 H. Costs 1 point
 = H. Kostet 1 Punkt
 3 for a right answer, 1 less for each hint. {0} at most
@@ -4119,3 +4209,9 @@ Sharing after a duel: picture and text say whether you won, lost or drew, with b
 = Teilen nach einem Duell: Bild und Text sagen, ob du gewonnen, verloren oder unentschieden gespielt hast, mit beiden Ergebnissen.
 A friend request that is shared as a link says so in its preview.
 = Eine Freundesanfrage als Link zeigt das jetzt auch in der Vorschau.
+A menu with everything the site can do: play, learn, clues, friends and more. In the bar at the top, elsewhere as one button.
+= Ein Menü mit allem, was die Seite kann: spielen, lernen, Hinweise, Freunde und mehr. Oben in der Leiste, sonst als ein Knopf.
+More movement: windows, lists, results and buttons react. Off if your device asks for less movement.
+= Mehr Bewegung: Fenster, Listen, Ergebnisse und Knöpfe reagieren. Aus, wenn dein Gerät weniger Bewegung wünscht.
+Wide screens: your friends stand at the right of the start page. Who is online, chat and invitations with one click.
+= Breite Bildschirme: Deine Freunde stehen rechts auf der Startseite. Wer online ist, Chat und Einladung mit einem Klick.

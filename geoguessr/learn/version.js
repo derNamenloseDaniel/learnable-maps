@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.79", at:"2026-12-27T01:15+01:00", list:[["new", "A menu with everything the site can do: play, learn, clues, friends and more. In the bar at the top, elsewhere as one button."], ["new", "Wide screens: your friends stand at the right of the start page. Who is online, chat and invitations with one click."], ["better", "More movement: windows, lists, results and buttons react. Off if your device asks for less movement."]]},
     {v:"1.78", at:"2026-12-27T01:10+01:00", list:[["better", "A friend request that is shared as a link says so in its preview."]]},
     {v:"1.77", at:"2026-12-27T01:00+01:00", list:[["better", "Sharing after a duel: picture and text say whether you won, lost or drew, with both scores."]]},
     {v:"1.76", at:"2026-12-27T00:54+01:00", list:[["new", "A quiz goes on where it was when the page is loaded again. In a live duel you are back in the round at once."], ["better", "Friends: challenges have their own place in the profile, “Accept” starts at once."], ["fixed", "Tooltips appear beside what they belong to."]]},
