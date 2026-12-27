@@ -16,7 +16,7 @@ window.Daily = (() => {
   const all = () => { const o = load(KEY, {}); return {...o, d:o.d || {}}; }, of = d => all().d[d], points = m => [...m || ""].reduce((s, c) => s + +c, 0), MEDALS = [[30, "platinum", "Platinum"], [27, "gold", "Gold"], [21, "silver", "Silver"], [12, "bronze", "Bronze"]], medal = p => MEDALS.find(m => p >= m[0]) || [0, "none", "No medal"];
   const missed = r => [...r.m].flatMap((c, i) => c === "0" ? [i] : []);
   function settle(d, r) { // the first attempt counts, whatever comes later
-    const o = all(); if (!o.d[d]) { o.d[d] = r; for (const k in o.d) if (k < d - KEEP) { delete o.d[k].a; delete o.d[k].s; } save(KEY, o); window.Sync?.touch?.(true); } if (load(RUN, null)?.d === d) try { localStorage.removeItem(RUN); } catch {} send(); return all().d[d];
+    const o = all(); if (!o.d[d]) { o.d[d] = r; for (const k in o.d) if (k < d - KEEP) { delete o.d[k].a; delete o.d[k].s; } save(KEY, o); window.Sync?.touch?.(true); } if (load(RUN, null)?.d === d) try { localStorage.removeItem(RUN); } catch {} send(true); return all().d[d];
   }
   /* the attempt that is open. It can be finished until the end of the next day. After that it is closed as it is: who has answered something has played */
   function open() {
@@ -33,11 +33,11 @@ window.Daily = (() => {
 
   /* ---- the store remembers the first attempt of who has a number, and counts the points itself. A store that does not know this yet answers "bad", and it is asked again another day. Nobody gets a number for this ----
      Here is room for step 2: its answer can bring the results of friends along */
-  let busy = false; async function send() {
-    if (busy || !window.Sync?.call || !window.User?.id?.() || navigator.webdriver && !window.SYNC_API) return; busy = true;
+  const WAIT = "learn.dailywait"; let busy = false; async function send(now) { // now: something was just finished. Else not again and again when the store could not take it
+    if (busy || !window.Sync?.call || !window.User?.id?.() || navigator.webdriver && !window.SYNC_API || !now && load(WAIT, 0) > Date.now()) return; busy = true;
     try { for (const [d, r] of Object.entries(all().d)) if (!r.k && r.a && d >= today() - 7) {
-      const got = await Sync.call("POST", "/u/" + User.id(), load("learn.user", [])[1], {t:"daily", d:+d, a:r.a, m:r.m, s:r.s}); if (got.error || !got.daily) break; const o = all(); if (!o.d[d]) continue;
-      const first = got.daily, same = first.m === r.m; o.d[d] = {...r, ...first, k:1}; save(KEY, o); Sync.touch(true); if (!same) dispatchEvent(new Event("daily")); // another device was earlier
+      let got; try { got = await Sync.call("POST", "/u/" + User.id(), load("learn.user", [])[1], {t:"daily", d:+d, a:r.a, m:r.m, s:r.s}); } catch { got = {error:"net"}; } if (!got.daily) { save(WAIT, Date.now() + (got.error === "bad" ? 6 : .2) * H); break; } const o = all(); if (!o.d[d]) continue;
+      const same = got.daily.m === r.m; o.d[d] = {...r, ...got.daily, k:1}; save(KEY, o); Sync.touch(true); if (!same) dispatchEvent(new Event("daily")); // another device was earlier
     } } catch {} busy = false;
   }
   const forget = () => { try { localStorage.removeItem(RUN); } catch {} save(KEY, {d:{}, x:Date.now()}); };

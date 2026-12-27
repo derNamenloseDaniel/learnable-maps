@@ -24,6 +24,15 @@ const LOOK = { f: "ring1 ring2 ring3 pencil contour stars crown compass globe ci
   b: "perfect school areas stars quizzes pro hard written lands world cities bollards poles plates lines roads phone writing pairs memory proofs evergreen days run rush duel wins team friend tough close trip slow africa asia europe northam southam oceania".split(" ") }, LAND = /^l-[A-Z]{2}$/;
 /* Titles that only one person has. Who: the secret HONORS, "<number>=founder,<number>=chief" (npx wrangler secret put HONORS). It is not in here, because this repository is public */
 const HONOR = "founder chief".split(" "), honorOf = (env, no) => { const t = no && String(env.HONORS || "").split(",").map(s => s.trim().split("=")).find(([n]) => n === no)?.[1]; return HONOR.includes(t) ? t : ""; };
+/* Quiz of the day (geoguessr/learn/daily.js): the right answers come from the file of the day on the site itself, so the store needs no list of its own. SITE: for tests, an address on this computer */
+const SITES = ["https://learnablemaps.com/", "https://dernamenlosedaniel.github.io/random/geoguessr/"], DAYS = new Map(), today = () => Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()) + "T00:00Z") / 864e5;
+async function answersOf(d, env) { // ten lists of countries. null: this day is not there, or not reachable now
+  if (!DAYS.has(d)) for (const site of env.SITE ? [env.SITE] : env.LOCAL ? [] : SITES) try {
+    const r = await fetch(`${site}learn/daily/${new Date(d * 864e5).toISOString().slice(0, 10)}.js`, { signal: AbortSignal.timeout(5000) }), t = r.ok ? await r.text() : "", at = t.indexOf(`[${d}] = {`); if (at < 0) continue;
+    const l = JSON.parse(t.slice(t.indexOf("{", at), t.lastIndexOf("}") + 1)).q.map(q => q.on); if (l.length !== 10) continue; DAYS.set(d, l); if (DAYS.size > 9) DAYS.delete(DAYS.keys().next().value); break;
+  } catch {}
+  return DAYS.get(d) || null;
+}
 function lookOf(k, pic, honor) {
   if (!k || typeof k !== "object") return; const o = {}; if (pic && typeof k.p === "string" && /^[a-z-]{1,20}$/.test(k.p)) o.p = k.p; for (const x of ["f", "t", "n"]) if (typeof k[x] === "string" && (LOOK[x].includes(k[x]) || x === "t" && (LAND.test(k.t) || honor && k.t === honor))) o[x] = k[x];
   const b = (Array.isArray(k.b) ? k.b.slice(0, 9) : []).filter((v, i, a) => { const [id, g, more] = typeof v === "string" ? v.split(".") : []; return more === undefined && /^[123]$/.test(g) && (LOOK.b.includes(id) || LAND.test(id)) && a.indexOf(v) === i; }).slice(0, 3); if (b.length) o.b = b; return Object.keys(o).length ? o : undefined;
@@ -94,6 +103,7 @@ export class Store extends DurableObject {
     if (t === "get" || t === "card") return this.all();
     if (t === "bests") return { b: Object.fromEntries(this.friends().map(n => [n, Object.fromEntries(Object.entries(this.kv.get("c:" + n)?.b || {}).filter(([k]) => k.split("|")[0] === b.s))]).filter(([, v]) => Object.keys(v).length)) }; // how good my friends are on one map
     if (t === "link") { let l = this.kv.get("link"); if (!card) return { error: "bad" }; if (b.fresh || !l || l.until - Date.now() < WEEK / 7) this.kv.put("link", l = { k: Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, "0")).join(""), until: Date.now() + WEEK }); return { link: l }; }
+    if (t === "daily") return this.daily(b);
     if (t === "erase") { const l = Object.keys(this.pals()); await Promise.allSettled(l.map(n => this.other(n).parted(no, true))); for (const ws of this.ctx.getWebSockets()) try { ws.close(4004, "erased"); } catch {} await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); return {}; }
     if (t === "read") { const v = text(b.id, 20) && this.kv.get("v:" + b.id); return v ? { v } : { error: "gone" }; }
     if (t === "reply" || t === "done") { // s: "yes" coming, "later" after this round, "no". done: a challenge was begun or put away
@@ -122,6 +132,13 @@ export class Store extends DurableObject {
     }
     if (t === "free") { const off = this.kv.get("off") || {}; delete off[to]; this.kv.put("off", off); return this.done(); }
     return { error: "bad" };
+  }
+  /* the quiz of the day. The first attempt that arrives stays, and every later one gets it back. daily: {day: {m: points of each question, t: when, s: ms, a: the clicked countries, two weeks}}, the last 400 days.
+     The points are counted here: a wrong country is worth nothing, whatever the page says. Only how many hints it took is the word of the page. Step 2, the results of friends, can go along with the answer */
+  daily({ d, a, m, s, right }) {
+    const all = this.kv.get("daily") || {}, now = today(); if (!num(d, 1e5) || d < now - 7) return { error: "bad" }; if (all[d]) return { daily: all[d] }; if (d > now) return { error: "later" };
+    if (!Array.isArray(a) || a.length !== 10 || !a.every(c => c === "" || typeof c === "string" && /^[A-Z]{2}$/.test(c)) || typeof m !== "string" || !/^[0-3]{10}$/.test(m)) return { error: "bad" }; if (!right) return { error: "later" };
+    all[d] = { m: a.map((c, i) => right[i].includes(c) ? Math.max(1, +m[i]) : 0).join(""), t: Date.now(), s: num(s, 1e8) ? s : 0, a }; for (const k in all) { if (k < d - 14) delete all[k].a; if (k < d - 400) delete all[k]; } this.kv.put("daily", all); return { daily: all[d] };
   }
   /* what the objects of other users say. from: their number, it was checked over there */
   async wished(from, card, at, k) { // wants to be a friend
@@ -419,7 +436,7 @@ export default {
           return me.fetch("https://user/", { headers: { Upgrade: "websocket", "X-No": id, "X-Auth": await hash(pass) } });
         }
         if (m === "POST" && what === "link") { if (await guard.tries() >= 10) return say({ error: "wait" }, 429); const r = await me.known(body.k); await counts(r); return out(r); }
-        if (m === "POST" && !what) { const asks = body.t === "add"; if (asks && await guard.tries() >= 10) return say({ error: "wait" }, 429); const r = await me.mine(id, auth, body); if (asks) await counts(r); return out(r); }
+        if (m === "POST" && !what) { const asks = body.t === "add"; if (asks && await guard.tries() >= 10) return say({ error: "wait" }, 429); if (body.t === "daily") body.right = num(body.d, 1e5) && body.d >= today() - 7 && body.d <= today() ? await answersOf(body.d, env) : null; const r = await me.mine(id, auth, body); if (asks) await counts(r); return out(r); }
       }
       if (kind === "d") {
         const duel = n => { const e = env.LOCAL ? env.MATCH : env.MATCH.jurisdiction("eu"); return e.get(e.idFromName("d:" + n)); }, me = q.get("id") || "";
