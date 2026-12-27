@@ -3660,8 +3660,8 @@ Yellow with four digits, the letters are the province.
 = Gelb mit vier Ziffern, die Buchstaben sind die Provinz.
 Andalucía: A and four digits
 = Andalucía: A und vier Ziffern
-The first digit is the province, in the order of the alphabet.
-= Die erste Ziffer ist die Provinz, in der Reihenfolge des Alphabets.
+The first digit is the province, in the order of the alphabet. Google Maps still shows an old number on some roads: trust the sign.
+= Die erste Ziffer ist die Provinz, in der Reihenfolge des Alphabets. Google Maps zeigt bei manchen Straßen noch eine alte Nummer: Es gilt das Schild.
 Valencia: CV and three digits
 = Valencia: CV und drei Ziffern
 1 and 2 in the north, 3 to 6 in the middle, 7 to 9 in the south.
@@ -4082,8 +4082,6 @@ Only Ho Chi Minh City (Saigon). 8 digits follow.
 = Nur Ho Chi Minh City (Saigon). Danach folgen 8 Ziffern.
 Full code
 = Ganze Vorwahl
-Last digit
-= Letzte Ziffer
 20 to 23 are the west. 29 belongs here too.
 = 20 bis 23 sind der Westen. Auch 29 gehört dazu.
 The far west, top to bottom.
@@ -13646,8 +13644,6 @@ From the Pyrenees to the islands in the Mediterranean.
 = Von den Pyrenäen bis zu den Inseln im Mittelmeer.
 Galicia, Asturias and the land south of them.
 = Galicia, Asturias und das Land südlich davon.
-3rd digit
-= 3. Ziffer
 Capital
 = Hauptstadt
 920, 921 and 925 touch Madrid. 922 and 928 are the Canarias, far out in the Atlantic.

@@ -20,7 +20,7 @@ window.linksHTML = links => (links || []).map(([u, t, d]) => { const out = /^htt
     return null;
   };
   window.seatNext = (key, mode, full) => {
-    const x = nextMap(key, mode, full), old = document.querySelector("#nextq"); if (!x) return old?.remove(); const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), a = old || document.createElement("a"); a.id = "nextq"; a.href = x.href; a.title = x.say || ""; a.innerHTML = `<span><small>${esc(x.why)}</small><b>${esc(x.name)}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`; if (!old) document.querySelector("#do").prepend(a);
+    const x = nextMap(key, mode, full), old = document.querySelector("#nextq"); if (!x) return old?.remove(); const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), a = old || document.createElement("a"); a.id = "nextq"; a.href = x.href; a.title = x.say || ""; a.innerHTML = `<span><small>${esc(x.why)}</small><b>${esc(x.name)}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`; if (!old) document.querySelector("#do").append(a) /* below, so the button to GeoGuessr stays where it is */;
   };
 }
 window.relatedHTML = key => {

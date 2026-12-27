@@ -18,7 +18,7 @@ window.Later = (() => {
     if (!of(view)) return false; const all = load(), on = !all[view]?.[1]; all[view] = [Math.max(Date.now(), ...Object.values(all).map(e => (e?.[0] || 0) + 1)), on ? 1 : 0]; // later than all before, also if the clock of the other device is ahead
     try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {} told(); window.Sync?.touch(true); return has(view);
   }
-  const seat = (e, view) => { if (e && e.dataset.v !== view) { e.dataset.v = view; e.innerHTML = button(view, true); } }; // the button of a map page: another one only when the view changes
+  const seat = (e, view) => { if (e && e.dataset.v !== view) { e.dataset.v = view; e.innerHTML = button(view); } }; // the button of a map page: another one only when the view changes
   document.addEventListener("click", e => { const b = e.target.closest?.("[data-later]"); if (b && toggle(b.dataset.later)) window.NAV?.move(b, "pop"); });
   const look = () => { if (localStorage.getItem(KEY) !== was) told(); }; for (const n of ["synced", "storage", "pageshow"]) addEventListener(n, look);
   return {has, toggle, list, button, seat, of, MARK};

@@ -40,15 +40,16 @@ document.body.innerHTML = `
     <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show the whole map" title="Show the whole map (0)">⤢</button></div>
   </div>
   <aside id="panel">
+    <section id="prog"><div class="prow"><span id="plater"></span><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div></section>
     <section id="lookup">${C.filter ? `<label for="find">Filter roads</label>` : ""}<div id="fbox"><input id="find" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" ${C.filter ? `aria-describedby="fhelp"` : `aria-label="Look up a place"`} placeholder="${esc(C.placeholder)}">${C.filter ? `<button id="fx" aria-label="Clear the filter" title="Clear (Esc)" hidden>×</button>` : ""}</div>${C.filter ? filterHelp() : ""}<ul id="hits" role="listbox" aria-label="Matches" hidden></ul><p class="small soft" id="found" aria-live="polite"></p></section>
     ${C.layers.some(l => l.scope) ? `<div id="svsw" role="group" aria-label="Countries on the map"><button type="button" data-sv="">All countries</button><button type="button" data-sv="1">Only in GeoGuessr</button></div>` : ""}
     <p id="say"></p><div id="gobox"></div>
-    <section id="info" aria-live="polite"></section>
-    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="pline"><div class="bar"><i id="pbar"></i></div><span id="plater"></span></div><div id="scale" hidden></div></section>
     <section id="do">${playBtn}</section>
+    <section id="info" aria-live="polite"></section>
     ${C.layers.some(l => l.mapFilter) ? `<section id="mfil"><details><summary><span>Map filter<em></em></span></summary><div></div></details></section>` : ""}
-    <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft" id="cnote"></p></details>${window.relatedHTML?.(C.key) || ""}
+    <section id="more">${/* what helps most comes first: how to read it, then the list, then more of the country */ ""}
       ${C.intro ? `<details name="more" id="read"><summary>${esc(C.introTitle || "Good to know")}</summary>${C.intro}</details>` : ""}
+      <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft" id="cnote"></p><p class="small soft" id="shade" hidden>The darker the color, the lower the last digit. 0 is the lightest.</p></details>${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="opts"${C.openOptions ? " open" : ""}><summary><span>Map options</span></summary>
         <div id="barerow">${focusBtn}</div>
         ${C.altStyle ? `<label class="ck" id="altrow"><input type="checkbox" id="alt"> Highlight ${C.stateWord || "state"} borders</label>` : ""}
@@ -983,10 +984,10 @@ picker = quizPicker({
 const tall = () => document.body.style.setProperty("--tall", Math.max(...C.layers.map(l => D.layers[l.id].fit || D.fit).map(v => (v[3] - v[1]) / (v[2] - v[0]))).toFixed(3)); // phones: the map is as high as the tallest view needs, so the button below stays where it is
 let wanted = url.get("type") || (url.has("set") ? "find" : store.get("type", "find")); // the type that was picked last. A layer without it uses its first one
 function setLayer(m) {
-  if (m === mode) return; const on = live(), row = Q?.row; if (Q) stop(); mode = m; store.set("mode", m); HIST.headed(m); $("#say").textContent = pitchOf(m); least = null; L = C.layers.find(l => l.id === m); const was = VIEW; VIEW = D.layers[m].fit || D.fit; tall(); shown = pinned = null; type = wanted; showTypes(); use(m); choosable();
+  if (m === mode) return; const on = live(), row = Q?.row; if (Q) stop(); mode = m; store.set("mode", m); HIST.headed(m); pitchAt(m); least = null; L = C.layers.find(l => l.id === m); const was = VIEW; VIEW = D.layers[m].fit || D.fit; tall(); shown = pinned = null; type = wanted; showTypes(); use(m); choosable();
   $$("[data-layer]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.layer === m); b.classList.toggle("due", !!HIST.again(C.id, b.dataset.layer).length); }); $("#ph").textContent = Cap(L.unit[1]); $("#cnote").textContent = `${Cap(an(L.unit[0]))} counts as learned once you got it right, in any kind of quiz.`; $("#namesrow").hidden = L.ask !== "image"; helpers(); { const a = idsOf(m).map(keyOf), n = a.filter(k => window.LEARN_PHOTOS?.[m]?.[k]).length; $("#photorow").hidden = !n || !!L.clues; $("#photorow span").textContent = `Ask with real photos${n < a.length ? ` (${n} of ${a.length} ${L.unit[1]} have one)` : ""}`; } $("#blindrow span").textContent = `Show ${L.ask === "number" ? "phone code areas" : AREA()[1]}`; $("#namesrow span").textContent = `Show ${AREA()[0]} names on the map`;
   $("#barerow").title = `Only the ${AREA()[1]} and their labels`; $("#tip").textContent = matchMedia("(hover:hover)").matches ? `Point at ${an(AREA()[0])} to see ${L.clues ? `its ${L.thing || "clue"}s` : "more"}. Click to keep it open.` : `Tap ${an(AREA()[0])} to see ${L.clues ? `its ${L.thing || "clue"}s` : "more"}.`;
-  loadPictures(); scale(); showSv(); fillSets(); show(null); progress(); if (was !== VIEW) fit(undefined, true); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
+  loadPictures(); $("#shade").hidden = L.shade !== "digit"; showSv(); fillSets(); show(null); progress(); if (was !== VIEW) fit(undefined, true); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
 }
 $$("[data-layer]").forEach(b => b.onclick = () => { if (!live()) clearFind(); setLayer(b.dataset.layer); dispatchEvent(new CustomEvent("level", {detail:b.dataset.layer})); }); // the user chose it: the lesson follows
 /* all countries, or only those in GeoGuessr: the same choice in the panel and among the quizzes */
@@ -1022,10 +1023,7 @@ if (GEO) {
 function setAlt(v) { alt = v; store.set("borders", v); $("#alt").checked = v; if (L) { restyle(); frame(); } } // only the real borders are drawn, the areas are told apart by color
 if (LAND) $("#land select").onchange = e => { const q = new URLSearchParams({set:e.target.value, mode, type}); if (picking()) q.set("quiz", ""); const to = `${LEARN_PAGE}?${q}`.replace(/=(?=&|$)/g, ""); if (Live.pick) Live.map(to); else location.assign(to); }; // another country is another map: the page opens again with it
 if (C.altStyle) { $("#alt").onclick = () => setAlt(!alt); setAlt(alt); }
-function scale() { // legend of the shades
-  const n = Math.max(...KS.map(k => codeOf(k).length)); $("#scale").hidden = L.shade !== "digit"; $("#scale").innerHTML = `<span>${L.shadeLabel || ["1st", "2nd", "3rd"][n - 1] + " digit"}</span>` + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${byDigit(d).toFixed(1)}%)${byDigit(d) > 57 ? "" : ";color:#fff"}">${d}</i>`).join("");
-}
-dark.addEventListener("change", () => { scale(); restyle(); hl.d = null; lens.key = ""; frame(); });
+dark.addEventListener("change", () => { restyle(); hl.d = null; lens.key = ""; frame(); });
 for (const [b, k] of [["oKeep", "keep"], ["oNames", "names"], ["oPhotos", "photos"], ["oCities", "cities"], ["oStates", "states"], ["oOne", "one"], ["oTerr", "terr"]]) { $("#" + b).checked = opt[k]; $("#" + b).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); helpers(); if (k === "one" || k === "terr") { least = null; fillSets(setId); progress(); picker?.refresh(); HIST.follow(); } restyle(); frame(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.id === "find" || e.target.id === "wr" && e.key !== "Escape" || e.target.tagName === "SELECT") return; const k = e.key.toLowerCase(); if (C.daily && !(live() && /^[hs0]$/.test(k))) return; if (lesson) return lesson.key(e, k); if (picking() && k !== "r" && k !== "0") { if (k === "enter" && e.target === document.body) $("#pgo").click(); return; }

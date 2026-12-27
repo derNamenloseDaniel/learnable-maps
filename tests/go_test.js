@@ -16,7 +16,7 @@ const [, , lib, from] = process.argv, pp = require(lib), z = ms => new Promise(r
   const one = async (f, w, h) => {
     const n = `${f} ${w}`, p = await open(f, w, h), side = w > 820 || h < 500, a = await at(p), still = b => a.beside.every((r, i) => { const s = b.beside[i]; return !r === !s && (!r || r.every((v, k) => Math.abs(v - s[k]) <= 2)); });
     ok(a.in === "panel" && a.text === "Play a quiz" && !a.wide, `${n}: large in the panel ${JSON.stringify([a.in, a.text])}`); ok(a.go[3] >= (w < 900 ? 1.15 : 1.5) * a.gg[3] /* with a finger both need 44 px */ && a.go[1] < a.gg[1], `${n}: above GeoGuessr and larger ${a.go} | ${a.gg}`); ok(!a.codes || a.codes[1] > a.gg[1], n + ": what opens comes last");
-    ok(a.go[1] < a.prog[1], n + ": above the legend and the progress, which differ from view to view"); if (h > 600) ok(a.go[1] + a.go[3] <= h, n + ": seen without scrolling");
+    ok(a.go[1] > a.prog[1], n + ": below the progress"); if (h > 600) ok(a.go[1] + a.go[3] <= h, n + ": seen without scrolling");
     await p.$eval("#go", e => { e.focus(); e.click(); }); await z(250); let b = await at(p); ok(!b.go && still(b) && !b.wide, `${n}: away while choosing, nothing beside it moves ${still(b) ? "" : JSON.stringify([a.beside, b.beside])}`);
     await p.keyboard.press("Escape"); await z(250); b = await at(p); ok(b.in === "panel" && await p.evaluate(() => document.activeElement.id === "go"), n + ": back in the panel, still with the focus");
     await p.evaluate(() => { document.querySelector("#go").click(); document.querySelector("#pgo").click(); }); await z(500); b = await at(p); ok(b.in === "header" && b.text === "Stop" && (still(b) || w < 345), `${n}: "Stop" in the header ${still(b) ? b.text : JSON.stringify([a.beside, b.beside])}`);

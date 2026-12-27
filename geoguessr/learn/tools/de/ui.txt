@@ -878,8 +878,6 @@ Hint: {0}.
 = : {0}. Klick auf die {1}, um weiterzumachen.
 {0} phone codes
 = Vorwahlen: {0}
-{0}-digit codes
-= {0}-stellige Vorwahlen
 Official capital
 = Offizieller Hauptort
 
@@ -1062,8 +1060,6 @@ open country
 = offenes Land
 is {0}{1}{2}
 = ist {0}{1}{2}
-3rd digit
-= 3. Ziffer
 all {0}
 = alle {0}
 longest memory
@@ -4428,6 +4424,8 @@ More quizzes
 = Weitere Quizze
 All countries and topics
 = Alle Länder und Themen
+The darker the color, the lower the last digit. 0 is the lightest.
+= Je dunkler die Farbe, desto kleiner die letzte Ziffer. 0 ist am hellsten.
 Goes on with: {0}
 = Weiter mit: {0}
 All done.
@@ -5397,3 +5395,5 @@ Not sent
 = Nicht gesendet
 Send a result, the quiz of the day or any quiz to a friend with one tap. It arrives in the chat, ready to play.
 = Schick ein Ergebnis, das Quiz des Tages oder jedes andere Quiz mit einem Tipp an einen Freund. Es kommt im Chat an und lässt sich dort sofort spielen.
+The side panel in a clearer order: progress and bookmark at the top, both play buttons together, and the most useful part to open comes first.
+= Die Seitenleiste ist klarer geordnet: Fortschritt und Lesezeichen oben, beide Spielen-Knöpfe beieinander, und das Nützlichste zum Aufklappen steht zuerst.
