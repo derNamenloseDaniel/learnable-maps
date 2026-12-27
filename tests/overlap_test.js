@@ -9,6 +9,7 @@ const MAY = [
   ["#alabels button", "#acard", "the maps of a country open like a menu over its neighbors, a click beside it closes it"],
   ["#lang", "#ver", "the owner wants the patch notes in the corner of the page: a quarter circle, its round side stays off the flag"],
   [".lang", "#ver", "the same"], ["#navb", "#ver", "the same: on phones the menu stands at the place of the flag"],
+  [".amain", ".use", "how useful a map is stands in its row and explains itself, the rest of the row opens the map. use_test.js looks that no text lies below it"],
   ["#bubble", "*", "a hint for the mouse goes away with it"],
   [".cpop", "*", "new badges are shown for a moment after a round, above the way back to the lobby"],
   [".emofly", "*", "an emote is there for two seconds, a click goes through it. Where it may not be is looked at first"],

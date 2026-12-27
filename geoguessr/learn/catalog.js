@@ -153,7 +153,7 @@ window.LEARN_CATALOG = {
       colours:{m:[28, 80], d:[62, 58], n:[214, 72], c:[322, 60], s:[150, 48]}, note:"The 34 provinces since 2025, and the 63 old ones that are still on the signs.", modes:[{id:"province", lv:2, label:"Since 2025", first:"all"}, {id:"old", lv:3, label:"Before 2025", first:"all"}]}
   ],
   continents:["africa", "asia", "europe", "northam", "southam", "oceania"], // parts:"continents" or "lands" in a mode: each of these parts has a page and a link preview of its own, see "The address of a view" in QUIZ.md
-  start:["usa-states", "usa-signs", "argentina-phone"], // offered to new visitors
+  start:["world/side"], // offered to new visitors, use.js has the real list
   references:[] // pages without a quiz: {title, country, page, text}
 };
 /* one sentence for every view: first what you gain, named exactly, then a question with a real example. At most 100 letters, also in German. Shown above "Play a quiz", when choosing a quiz and on the start page */

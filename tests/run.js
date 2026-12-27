@@ -30,6 +30,7 @@ const SUITES = { // name: file, extra argument
   many: ["many_test.js"], points: ["points_test.js"], resume: ["resume_test.js"], boast: ["boast_test.js"], hints: ["hints_test.js"],
   emoji: ["emoji_test.js"], // in the chat of a live duel
   float: ["float_test.js"], // floating texts, and what becomes of a suggestion in a live duel
+  use: ["use_test.js"], // how useful each quiz is for GeoGuessr
   next: ["next_test.js"], // the button to the next map when everything is learned
   go: ["go_test.js"], // the button that starts a quiz, and "Only in GeoGuessr"
   party: ["party_test.js"], party_2: ["party_test.js", "waiting"], // the party: without a quiz, by code and link, up to six people. And the card, settings and snowballs
