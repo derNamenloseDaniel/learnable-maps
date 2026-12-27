@@ -1,0 +1,12 @@
+/* made by learn/tools/daily.js, do not edit */
+(window.LEARN_DAILY ||= {})[20859] = {"q":[
+{"id":"pairs/asia/krjpArlWR2","k":"pairs","n":"Red arrows on white, long","on":["JP"],"vs":["KR","JP"],"img":"img/world-chevrons/lWR2.svg","hint":"The arrow signs in sharp curves.","de":{"n":"Rote Pfeile auf Weiß, lang","hint":"Die Pfeiltafeln in scharfen Kurven."}},
+{"id":"chevrons/easy/uaframe","k":"chevrons","n":"Red board in a bright frame","on":["UA"],"also":["RU"],"img":"img/world-chevrons/lRWf.svg","hint":"The frame is bright yellow-green.","de":{"n":"Rote Tafel in leuchtendem Rahmen","hint":"Der Rahmen leuchtet gelbgrün."}},
+{"id":"pairs/america/aunzPonz","k":"pairs","n":"Long groove and a silver band","on":["NZ"],"vs":["AU","NZ"],"img":"img/world-poles/nz.svg","hint":"The band keeps possums from climbing up.","de":{"n":"Lange Rille und ein silbernes Band","hint":"Das Band hält Possums vom Klettern ab."}},
+{"id":"codes/call/c421","k":"codes","n":"+421","on":["SK"],"img":"img/world-codes/c421.svg","hint":"+42 was Czechoslovakia, now it is +420 and +421.","de":{"hint":"+42 war die Tschechoslowakei, heute sind es +420 und +421."}},
+{"id":"pairs/america/clarPldot","k":"pairs","n":"White with a black dot in the middle","on":["AR"],"vs":["CL","AR"],"img":"img/world-plates/plate-dot.svg","hint":"A black plate with a white edge. The blur leaves only the dot.","de":{"n":"Weiß mit schwarzem Punkt in der Mitte","hint":"Ein schwarzes Kennzeichen mit weißem Rand. Unscharf bleibt nur der Punkt."}},
+{"id":"codes/call/c970","k":"codes","n":"+970","on":["PS"],"img":"img/world-codes/c970.svg","hint":"Next to +972, on the map and by number.","de":{"hint":"Neben +972, auf der Karte und nach der Zahl."}},
+{"id":"writing/letter/is","k":"writing","n":"þ ð æ ö","on":["IS"],"also":["FO"],"img":"img/world-writing/letter-is.svg","hint":"Only Iceland has the þ. The Faroe Islands have the ð, but no þ.","de":{"hint":"Nur Island hat das þ. Die Färöer haben das ð, aber kein þ."}},
+{"id":"codes/end/ly","k":"codes","n":".ly","on":["LY"],"img":"img/world-codes/ly.svg","hint":""},
+{"id":"plates/both/bt","k":"plates","n":"Red + Dzongkha","on":["BT"],"img":"img/world-plates/both-bt.svg","hint":"Letters with long tails below.","de":{"n":"Rot + Dzongkha","hint":"Buchstaben mit langen Strichen nach unten."}},
+{"id":"codes/end/bz","k":"codes","n":".bz","on":["BZ"],"img":"img/world-codes/bz.svg","hint":""}]};

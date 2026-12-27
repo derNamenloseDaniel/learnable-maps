@@ -1,0 +1,12 @@
+/* made by learn/tools/daily.js, do not edit */
+(window.LEARN_DAILY ||= {})[20881] = {"q":[
+{"id":"writing/script/tamil","k":"writing","n":"Tamil","on":["IN","LK"],"also":["SG","MY"],"img":"img/world-writing/script-tamil.svg","hint":"Curves, straight lines and right angles.","de":{"n":"Tamilisch","hint":"Bögen, gerade Linien und rechte Winkel."}},
+{"id":"codes/end/ke","k":"codes","n":".ke","on":["KE"],"img":"img/world-codes/ke.svg","hint":"Often .co.ke.","de":{"hint":"Oft .co.ke."}},
+{"id":"pairs/europe/sefiBofi","k":"pairs","n":"Tall and slim, tall white reflector","on":["FI"],"vs":["SE","FI"],"img":"img/world-bollards/fi.svg","hint":"The black band is slanted. Round or bent, two dots at the back.","de":{"n":"Hoch und schlank, hoher weißer Reflektor","hint":"Das schwarze Band ist schräg. Rund oder gebogen, hinten zwei Punkte."}},
+{"id":"bollards/middle/pt","k":"bollards","n":"Round, wide orange reflector","on":["PT"],"img":"img/world-bollards/pt.svg","hint":"The black band is slanted, the back is plain.","but":"Near Spain also the Spanish one.","de":{"n":"Rund, breiter oranger Reflektor","hint":"Das schwarze Band ist schräg, hinten ist kein Reflektor.","but":"Nahe Spanien auch der spanische."}},
+{"id":"pairs/asia/thkhPothla","k":"pairs","n":"Square, tiny holes all the way","on":["TH"],"vs":["TH","KH"],"img":"img/world-poles/thla.svg","hint":"One row from the bottom to the top.","de":{"n":"Eckig, durchgehend winzige Löcher","hint":"Eine Reihe von unten bis oben."}},
+{"id":"codes/call/c387","k":"codes","n":"+387","on":["BA"],"img":"img/world-codes/c387.svg","hint":"+381 to +389 were all Yugoslavia once.","de":{"hint":"+381 bis +389 waren früher alle Jugoslawien."}},
+{"id":"plates/plate/turqbar","k":"plates","n":"Turquoise bar on top, none in front","on":["PA"],"img":"img/world-plates/plate-turqbar.svg","hint":"Short, and only at the back of the car.","but":"Rarely the bar has another color.","de":{"n":"Türkiser Balken oben, vorne keines","hint":"Kurz und nur hinten am Auto.","but":"Selten hat der Balken eine andere Farbe."}},
+{"id":"codes/call/c27","k":"codes","n":"+27","on":["ZA"],"img":"img/world-codes/c27.svg","hint":"Two digits. Nearly all of Africa has three.","de":{"hint":"Zwei Ziffern. Fast ganz Afrika hat drei."}},
+{"id":"chevrons/pairs/nodkDKsWR","k":"chevrons","n":"Red arrow on white","on":["DK"],"vs":["NO","DK"],"img":"img/world-chevrons/sWR.svg","hint":"","de":{"n":"Roter Pfeil auf Weiß"}},
+{"id":"codes/call/c670","k":"codes","n":"+670","on":["TL"],"img":"img/world-codes/c670.svg","hint":""}]};

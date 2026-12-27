@@ -1,6 +1,6 @@
 // A hint never holds the answer: every hint of every question of every quiz, in both languages. node hints_test.js <puppeteer> <base url> <outdir> [names of pages, or a part such as 1/3]
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), base = process.argv[3], only = process.argv[5] || "";
-const every = fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-/.test(f) && fs.readFileSync(path.join(__dirname, "..", "geoguessr", f), "utf8").includes("learn/quiz.js")).map(f => f.slice(10, -5)), [nr, of] = /^\d+\/\d+$/.test(only) ? only.split("/").map(Number) : [];
+const every = fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!daily)/.test(f) && fs.readFileSync(path.join(__dirname, "..", "geoguessr", f), "utf8").includes("learn/quiz.js")).map(f => f.slice(10, -5)), [nr, of] = /^\d+\/\d+$/.test(only) ? only.split("/").map(Number) : [];
 const jobs = (of ? every.filter((_, i) => i % of === nr - 1) : only ? only.split(",") : every).flatMap(p => [[p, ""], [p, "de/"]]); let next = 0, fails = 0, all = 0;
 (async () => {
   const br = await pp.launch(require("./browser.js"));

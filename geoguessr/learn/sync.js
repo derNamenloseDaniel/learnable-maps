@@ -10,7 +10,7 @@ window.Sync = (() => {
   const isMap = v => v && typeof v === "object" && !Array.isArray(v), eq = (a, b) => a === b || JSON.stringify(sorted(a)) === JSON.stringify(sorted(b)), sorted = v => Array.isArray(v) ? v.map(sorted) : isMap(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
 
   /* ---- what counts as progress. How the map looks (road map, focus mode, options) stays with each device ---- */
-  const OWN = /^learn\.(sets|rounds|likes|marks|log|week|last|avatar|user|nick)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
+  const OWN = /^learn\.(sets|rounds|likes|marks|log|week|last|avatar|user|nick|daily)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
   const mine = k => OWN.test(k) || MAP.test(k) && stores.has(MAP.exec(k)[1]);
   const collect = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) { const v = load(k, undefined); if (v !== undefined) o[k] = v; } } return o; };
   function store(o) { const old = collect(); for (const k in old) if (!(k in o)) localStorage.removeItem(k); for (const k in o) if (mine(k) && !eq(o[k], old[k]) && !save(k, o[k])) throw Error("full"); }
@@ -33,7 +33,12 @@ window.Sync = (() => {
     if (top === "learn.avatar") return a && a !== "none" ? a : b;
     return typeof a === "number" && typeof b === "number" ? Math.max(a, b) : a ?? b;
   }
+  /* the quiz of the day (daily.js): every day that one of both has, and of the same day the attempt that was finished first. What was deleted (x: when) stays deleted */
+  function days(a, b) {
+    const x = Math.max(a?.x || 0, b?.x || 0), o = {}; for (const s of [a, b]) for (const [d, r] of Object.entries(s?.d || {})) if (r.t > x) o[d] = !o[d] || r.t < o[d].t || r.t === o[d].t && r.k ? r : o[d]; return {d:o, ...x && {x}};
+  }
   function merge(o, a, b, path = []) {
+    if (path[0] === "learn.daily") return days(a, b);
     if (eq(a, b)) return a; if (path.length) { if (eq(a, o)) return b; if (eq(b, o)) return a; }
     if ((isMap(a) || a === undefined) && (isMap(b) || b === undefined) && (isMap(a) || isMap(b))) {
       const r = {}, p = isMap(o) ? o : {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) { const v = merge(p[k], a?.[k], b?.[k], [...path, k]); if (v !== undefined) r[k] = v; } return r;

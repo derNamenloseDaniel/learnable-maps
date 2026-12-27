@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "../.."), out = {};
 const NOROW = /^(Postal codes?|Postal code|Phone codes?|Since 2017|Plates|Other plates|Phone)$/; // numbers and letters, no places
 for (const f of fs.readdirSync(dir).filter(f => /^learnable-/.test(f))) {
-  const h = fs.readFileSync(path.join(dir, f), "utf8"); if (!h.includes("learn/quiz.js")) continue; const w = {};
+  const h = fs.readFileSync(path.join(dir, f), "utf8"); if (!h.includes("learn/quiz.js") || h.includes("learn/daily-page.js")) continue; const w = {};
   for (const m of h.matchAll(/<script(?: src="([^"?]+)[^"]*")?>([\s\S]*?)<\/script>/g)) { if (m[1] ? !/learn\/data\//.test(m[1]) : !m[2].includes("LEARN")) continue; new Function("window", `with (window) {${m[1] ? fs.readFileSync(path.join(dir, m[1]), "utf8") : m[2]}}`)(w); }
   const C = w.LEARN, D = w.LEARN_DATA, o = out[C.key] = [], add = (l, k, r, t) => { if (t) o.push([l, k, r, String(t).replace(/<p class="photo"[\s\S]*?<\/p>|<small>Photo: [\s\S]*?<\/small>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, "\u0001").replace(/&nbsp;/g, " ")]); };
   for (const l of C.layers) {
