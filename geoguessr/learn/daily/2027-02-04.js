@@ -1,12 +1,12 @@
 /* made by learn/tools/daily.js, do not edit */
 (window.LEARN_DAILY ||= {})[20853] = {"q":[
-{"id":"codes/end/fi","k":"codes","n":".fi","on":["FI"],"img":"img/world-codes/fi.svg","hint":""},
-{"id":"pairs/europe/uaruWrvul","k":"pairs","n":"вул. (вулиця)","on":["UA"],"vs":["UA","RU"],"img":"img/world-writing/street-vul.svg","hint":"Starts with a в. Russia and Bulgaria write улица.","de":{"hint":"Beginnt mit einem в. Russland und Bulgarien schreiben улица."}},
-{"id":"codes/end/my","k":"codes","n":".my","on":["MY"],"img":"img/world-codes/my.svg","hint":"Often .com.my.","de":{"hint":"Oft .com.my."}},
-{"id":"pairs/america/coecPlorange","k":"pairs","n":"Orange on taxis, buses and trucks","on":["EC"],"vs":["EC","CO"],"img":"img/world-plates/plate-orange.svg","hint":"Normal cars are white.","de":{"n":"Orange an Taxis, Bussen und Lkw","hint":"Normale Autos haben Weiß."}},
-{"id":"poles/middle/cl","k":"poles","n":"One or two long steps","on":["CL"],"img":"img/world-poles/cl.svg","hint":"A groove on both sides, tiny holes near the top.","de":{"n":"Eine oder zwei lange Stufen","hint":"Eine Rille auf beiden Seiten, weit oben winzige Löcher."}},
-{"id":"pairs/asia/kgmnPlredstrip","k":"pairs","n":"Red strip on the left","on":["KG"],"vs":["KG","MN"],"img":"img/world-plates/plate-redstrip.svg","hint":"White otherwise.","de":{"n":"Roter Streifen links","hint":"Sonst weiß."}},
-{"id":"chevrons/easy/ltred","k":"chevrons","n":"Red arrow with a thin red border","on":["LV","LT"],"img":"img/world-chevrons/sWRr.svg","hint":"Other countries have a black border or none.","de":{"n":"Roter Pfeil mit dünnem rotem Rand","hint":"Andere Länder haben einen schwarzen Rand oder gar keinen."}},
-{"id":"codes/call/c33","k":"codes","n":"+33","on":["FR"],"img":"img/world-codes/c33.svg","hint":""},
-{"id":"writing/letter/tm","k":"writing","n":"ä ň ý ž","on":["TM"],"img":"img/world-writing/letter-tm.svg","hint":"All four together.","de":{"hint":"Alle vier zusammen."}},
-{"id":"codes/call/c967","k":"codes","n":"+967","on":["YE"],"img":"img/world-codes/c967.svg","hint":""}]};
+{"id":"poles/easy/pl","k":"poles","n":"Holes stop above the ground","on":["PL"],"img":"img/world-poles/pl.svg","hint":"Thin concrete. The lowest part is solid.","de":{"n":"Löcher enden über dem Boden","hint":"Dünner Beton. Der unterste Teil ist massiv."}},
+{"id":"bollards/easy/ec","k":"bollards","n":"Round, two red rings","on":["EC"],"img":"img/world-bollards/ec.svg","hint":"Very common there.","but":"Often only one ring.","de":{"n":"Rund, zwei rote Ringe","hint":"Dort sehr häufig.","but":"Oft nur ein Ring."}},
+{"id":"pairs/europe/grcyArlWR","k":"pairs","n":"Red arrows on white, long","on":["CY"],"vs":["GR","CY"],"img":"img/world-chevrons/lWR.svg","hint":"The arrow signs in sharp curves.","de":{"n":"Rote Pfeile auf Weiß, lang","hint":"Die Pfeiltafeln in scharfen Kurven."}},
+{"id":"codes/end/mp","k":"codes","n":".mp","on":["MP"],"img":"img/world-codes/mp.svg","hint":""},
+{"id":"pairs/asia/krjpOwleft","k":"pairs","n":"They drive on the left","on":["JP"],"vs":["KR","JP"],"img":"img/world-pairs/left.svg","hint":"Look at the other cars and at the parked ones.","de":{"n":"Man fährt links","hint":"Achte auf die anderen Autos und auf die geparkten."}},
+{"id":"lines/special/twowhite","k":"lines","n":"Two white lines","on":["PL","GR","DK","MY"],"img":"img/world-lines/twowhite.svg","hint":"Very common here, rare in most other countries. White lines at the edges.","de":{"n":"Zwei weiße Linien","hint":"Hier sehr häufig, in den meisten anderen Ländern selten. Weiße Linien am Rand."}},
+{"id":"pairs/asia/myidPlblocks3","k":"pairs","n":"Black with three white blocks","on":["ID"],"vs":["MY","ID"],"img":"img/world-plates/plate-blocks3.svg","hint":"Motorcycles have one in front as well.","de":{"n":"Schwarz mit drei weißen Blöcken","hint":"Auch Motorräder haben vorne eines."}},
+{"id":"writing/street/tee","k":"writing","n":"tänav, tn, tee","on":["EE"],"img":"img/world-writing/street-tee.svg","hint":"tänav is a street, tee a road. Finland writes tie.","de":{"hint":"tänav ist eine Straße im Ort, tee eine Landstraße. Finnland schreibt tie."}},
+{"id":"codes/end/pr","k":"codes","n":".pr","on":["PR"],"img":"img/world-codes/pr.svg","hint":""},
+{"id":"writing/letter/mt","k":"writing","n":"ħ ġ ċ ż","on":["MT"],"img":"img/world-writing/letter-mt.svg","hint":"Only Malta has the ħ.","de":{"hint":"Nur Malta hat das ħ."}}]};

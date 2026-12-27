@@ -164,12 +164,12 @@
     foot(p); return cv;
   }
 
-  /* the quiz of the day: medal and points, nothing about the questions. o: {no, p: points, m: "3210…", medal: [least, id, name], row: days in a row} */
+  /* the quiz of the day: medal and points, nothing about the questions. o: {no, p: points, m: "3210…", medal: [least, id, name], row: days in a row, dare: the challenge} */
   function dailyCard(o) {
     const [cv, p] = sheet(), HUE = {platinum:"#bfe6ff", gold:C.gold, silver:"#cfd4e2", bronze:"#e0975a", none:C.plain}[o.medal[1]], g = p.g; p.box(36, 36, 488, H - 72, 26, C.card);
     g.save(); g.translate(280, 285); g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(Math.sin(i * Math.PI / 3) * 170, -Math.cos(i * Math.PI / 3) * 180); g.closePath(); g.fillStyle = HUE; g.fill(); g.restore(); p.star(280, 290, 96, C.bg); p.text(o.medal[2], 280, 534, 44, HUE === C.plain ? C.soft : HUE, {w:800, align:"center", max:440});
     p.text("Quiz des Tages", 560, 112, 54, C.ink, {w:800, max:592}); p.text(`Nr. ${o.no}`, 560, 156, 27, C.soft); const w = p.text(String(o.p), 560, 300, 130, C.good, {w:800}); p.text("von 30 Punkten", 560 + w + 22, 300, 34, C.soft);
-    [...o.m].forEach((c, i) => p.box(560 + i * 59, 350, 48, 48, 11, c === "3" ? C.good : c === "0" ? C.bad : C.gold)); if (o.row > 1) p.text(`${o.row} Tage am Stück`, 560, 462, 32, C.gold, {w:700}); p.text("Schaffst du mehr?", 560, 518, 27, C.ink, {w:600}); foot(p); return cv;
+    [...o.m].forEach((c, i) => p.box(560 + i * 59, 350, 48, 48, 11, c === "3" ? C.good : c === "0" ? C.bad : C.gold)); if (o.row > 1) p.text(`${o.row} Tage am Stück`, 560, 462, 32, C.gold, {w:700}); p.text(o.dare, 560, 518, 30, C.ink, {w:700, max:592}); foot(p); return cv;
   }
 
   /* what somebody knows, on a map of the world. o: {map, stats, face} */
@@ -191,7 +191,7 @@
   const EXACT = !!document.documentElement.dataset.view, asked = () => { const q = new URLSearchParams(location.search); if (EXACT) for (const [k, v] of [["mode", document.documentElement.dataset.view], ["set", document.documentElement.dataset.set || "all"], ["view", "code"]]) if (!q.has(k)) q.set(k, v); return q; };
   const short = q => { const s = String(q).replace(/=(?=&|$)/g, "").replace(/%2C/g, ","); return s && "?" + s; };
   function address(link) {
-    const [page, rest] = link.split("?"), q = new URLSearchParams(rest), mode = q.get("mode"), m = window.LEARN_CATALOG?.maps.find(m => m.page === page), i = m ? m.modes.findIndex(o => String(o.id) === mode) : -1, lang = document.documentElement.lang, at = lang === "en" ? "" : lang + "/"; if (i < 0) return at + link;
+    const [page, rest] = link.split("?"), q = new URLSearchParams(rest), mode = q.get("mode"), m = window.LEARN_CATALOG?.maps.find(m => m.page === page), i = m ? m.modes.findIndex(o => String(o.id) === mode) : -1, lang = document.documentElement.lang, at = lang === "en" ? "" : lang + "/"; if (i < 0) return at + link.replace(/^learnable-overview\.html/, ""); /* the start page is the address itself */
     q.delete("mode"); for (const [k, v] of [["set", ["all"]], ["type", ["find", "two"]], ["view", ["code"]]]) if (v.includes(q.get(k))) q.delete(k); // two: such a view has no other kind of quiz
     const own = m.modes[i].parts, parts = own === "lands" ? m.lands.split(" ") : LEARN_CATALOG[own] || [], land = page === LEARN_PAGE && window.LEARN_DATA?.land; let part = ""; // parts that have a page of their own, too
     if (land && q.get("set") !== land) { if (parts.includes(land)) part = land; else q.set("land", land); } else if (parts.includes(q.get("set"))) { part = q.get("set"); q.delete("set"); } // one map for many countries: with "the 20 you know least" the country has to be said, too

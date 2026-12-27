@@ -1,12 +1,12 @@
 /* made by learn/tools/daily.js, do not edit */
 (window.LEARN_DAILY ||= {})[20821] = {"q":[
-{"id":"writing/script/sinhala","k":"writing","n":"Sinhala","on":["LK"],"img":"img/world-writing/script-sinhala.svg","hint":"Very round, like bubbles. Often together with Tamil and English.","de":{"n":"Singhalesisch","hint":"Sehr rund, wie Blasen. Oft zusammen mit Tamilisch und Englisch."}},
-{"id":"pairs/america/mxgtBomx","k":"pairs","n":"Short and round, black foot","on":["MX"],"vs":["MX","GT"],"img":"img/world-bollards/mx.svg","hint":"White, often with a light ring near the top.","de":{"n":"Kurz und rund, unten schwarz","hint":"Weiß, oft mit hellem Ring nahe der Spitze."}},
-{"id":"codes/end/kg","k":"codes","n":".kg","on":["KG"],"img":"img/world-codes/kg.svg","hint":""},
-{"id":"pairs/europe/gbieArlKY","k":"pairs","n":"Yellow arrows on black, long","on":["IE"],"vs":["IE","GB"],"img":"img/world-chevrons/lKY.svg","hint":"The arrow signs in sharp curves.","de":{"n":"Gelbe Pfeile auf Schwarz, lang","hint":"Die Pfeiltafeln in scharfen Kurven."}},
-{"id":"writing/letter/mt","k":"writing","n":"ħ ġ ċ ż","on":["MT"],"img":"img/world-writing/letter-mt.svg","hint":"Only Malta has the ħ.","de":{"hint":"Nur Malta hat das ħ."}},
-{"id":"codes/call/c357","k":"codes","n":"+357","on":["CY"],"img":"img/world-codes/c357.svg","hint":""},
-{"id":"pairs/asia/kgmnPomn","k":"pairs","n":"Wood on a block of concrete","on":["MN"],"vs":["KG","MN"],"img":"img/world-poles/mn.svg","hint":"Alone on the open steppe.","de":{"n":"Holz an einem Betonblock","hint":"Allein in der offenen Steppe."}},
-{"id":"codes/end/gd","k":"codes","n":".gd","on":["GD"],"img":"img/world-codes/gd.svg","hint":""},
-{"id":"chevrons/pairs/chdeDEsWRk","k":"chevrons","n":"Red arrow on white","on":["DE"],"vs":["CH","DE"],"img":"img/world-chevrons/sWRk.svg","hint":"","de":{"n":"Roter Pfeil auf Weiß"}},
-{"id":"codes/call/c375","k":"codes","n":"+375","on":["BY"],"img":"img/world-codes/c375.svg","hint":""}]};
+{"id":"codes/end/ca","k":"codes","n":".ca","on":["CA"],"img":"img/world-codes/ca.svg","hint":""},
+{"id":"bollards/easy/is","k":"bollards","n":"Yellow, slanted white reflector","on":["IS"],"also":["FO"],"img":"img/world-bollards/is.svg","hint":"On nearly every road in the country.","but":"On the Faroe Islands the one in front is orange.","de":{"n":"Gelb, schräger weißer Reflektor","hint":"An fast jeder Straße im Land.","but":"Auf den Färöern ist der vordere orange."}},
+{"id":"codes/end/ro","k":"codes","n":".ro","on":["RO"],"img":"img/world-codes/ro.svg","hint":"Southeastern Europe. Serbia is .rs, Russia .ru.","de":{"hint":"Südosteuropa. Serbien ist .rs, Russland .ru."}},
+{"id":"pairs/europe/chatBoch","k":"pairs","n":"Round with a dome, straight band","on":["CH"],"vs":["CH","AT"],"img":"img/world-bollards/ch.svg","hint":"A light reflector, two dots at the back.","de":{"n":"Rund mit Kuppe, gerades Band","hint":"Ein heller Reflektor, hinten zwei Punkte."}},
+{"id":"poles/middle/lb","k":"poles","n":"Lattice in bright yellow","on":["LB"],"img":"img/world-poles/lb.svg","hint":"Metal, open on all sides.","de":{"n":"Gitter in leuchtendem Gelb","hint":"Metall, auf allen Seiten offen."}},
+{"id":"pairs/asia/inbdPlturquoise","k":"pairs","n":"Turquoise","on":["BD"],"vs":["IN","BD"],"img":"img/world-plates/plate-turquoise.svg","hint":"Often together with white and black ones.","de":{"n":"Türkis","hint":"Oft zusammen mit weißen und schwarzen."}},
+{"id":"plates/plate/yellowright","k":"plates","n":"Yellow strip on the right","on":["PT"],"img":"img/world-plates/plate-yellowright.svg","hint":"Blue on the left, yellow on the right.","but":"New ones since 2020 have no yellow.","de":{"n":"Gelber Streifen rechts","hint":"Links blau, rechts gelb.","but":"Neue haben seit 2020 kein Gelb mehr."}},
+{"id":"writing/street/odos","k":"writing","n":"οδός","on":["GR","CY"],"img":"img/world-writing/street-odos.svg","hint":"Often in Latin letters below: Odos.","de":{"hint":"Darunter oft in lateinischen Buchstaben: Odos."}},
+{"id":"pairs/america/clarArtWRk","k":"pairs","n":"Tall, red arrow on white, black border","on":["AR"],"vs":["CL","AR"],"img":"img/world-chevrons/tWRk.svg","hint":"The arrow signs in sharp curves.","de":{"n":"Hoch, roter Pfeil auf Weiß, schwarzer Rand","hint":"Die Pfeiltafeln in scharfen Kurven."}},
+{"id":"writing/letter/pl","k":"writing","n":"ł ż ź ą ę","on":["PL"],"img":"img/world-writing/letter-pl.svg","hint":"The line through the ł is enough.","de":{"hint":"Der Strich durch das ł reicht schon."}}]};
