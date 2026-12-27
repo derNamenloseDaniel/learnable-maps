@@ -4426,6 +4426,14 @@ Quiz of the day #{0}
 = Quiz des Tages #{0}
 10 clues from all over the world, the same for everybody. Click the country on the map.
 = 10 Hinweise aus aller Welt, für alle dieselben. Klick auf der Karte auf das Land.
+More quizzes
+= Weitere Quizze
+All countries and topics
+= Alle Länder und Themen
+You are here
+= Du bist hier
+Playing now
+= Läuft gerade
 Perfect! 30 of 30 in the quiz of the day, not one mistake.
 = Perfekt! 30 von 30 im Quiz des Tages, kein einziger Fehler.
 Can you match that?
@@ -4522,8 +4530,6 @@ Question {0} of 10 is waiting.
 = {0}Teilen
 Practice mistakes
 = Fehler üben
-See the answers
-= Antworten ansehen
 Play
 = Spielen
 Quiz of the day

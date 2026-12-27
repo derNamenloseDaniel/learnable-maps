@@ -14,23 +14,14 @@
 #atlas
 #azoom
 2x #wquiz
-bollard
-chevron
-city
-code
 color-mix(in oklab,var(--full) {0}%,var(--some))
 data-gain="{0}"
 2x done
 fresh
-lines
 new
-pairs
 part
-plate
 pointercancel
 pointerup
-pole
-script
 some
 touch
 tried

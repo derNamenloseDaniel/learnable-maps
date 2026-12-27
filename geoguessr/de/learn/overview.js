@@ -146,7 +146,9 @@ function setView(v, kept) {
   view = v; document.body.classList.toggle("list", v === "list"); for (const b of document.querySelectorAll("#views button")) b.setAttribute("aria-pressed", b.dataset.v === v);
   $("#atlas").hidden = v === "list"; $("main").hidden = v !== "list"; if (kept) try { localStorage.setItem("learn.view", JSON.stringify(v)); } catch {}
 }
-$("#views").onclick = e => { const b = e.target.closest("button"); if (b) { if (b.dataset.v !== view) NAV.move(b.dataset.v === "list" ? [...document.querySelectorAll("#cont,.cards")].slice(0, 2) : $("#atlas"), b.dataset.v === "list" ? "m-list" : "m-rise"); setView(b.dataset.v, true); scrollTo(0, 0); } };
+function goTo(b, kept) { if (b.dataset.v !== view) NAV.move(b.dataset.v === "list" ? [...document.querySelectorAll("#cont,.cards")].slice(0, 2) : $("#atlas"), b.dataset.v === "list" ? "m-list" : "m-rise"); setView(b.dataset.v, kept); scrollTo(0, 0); }
+$("#views").onclick = e => { const b = e.target.closest("button"); if (b) goTo(b, true); };
+addEventListener("click", e => { const b = e.target.closest("#wall"); if (b) { goTo(b); $("#views").lastElementChild.focus({preventScroll:true}); } }); // "More quizzes" on the map: the list, only for now, the next visit starts with the map again
 /* one suggestion: the lesson that was open last, what is due at the first visit of a day, else the quiz that was played last. New here: a good first map */
 function onward() {
   const path = load("learn.path", null), m = path && mapOf(path.map), last = HIST.rounds().at(-1), n = Profile.notes(), today = !!load("learn.log", {})[day(new Date())];
