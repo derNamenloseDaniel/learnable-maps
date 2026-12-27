@@ -138,8 +138,8 @@ window.quizPicker = api => {
       const retry = q.set === "retry", from = retry ? q.from : q.set, all = api.sets(), of = id => all.find(s => s.id === id), src = of(from), whole = of("all"), name = s => Round.part(s.n) ? Round.many(Round.part(s.n)) : s.id === "all" || !s.group ? s.label : `${s.label} (${s.n})`, l = [], add = (id, t, go) => l.push({id, t, go}), set = (s, row) => () => { api.setSet(s.id); begin(undefined, row); };
       if (q.rival) add("rematch", q.rival.team ? "Nochmal zusammen" : "Revanche", () => { if (q.rival.live) return Live.rematch(); Duel.against(q.rival); begin(undefined, q.row); });
       const key = window.LEARN.key, at = Duel.kit.at().split(",")[0], hard = miss.length > 2 && !retry && !q.rival && q.set !== "due"; // more than two mistakes: first learn it, unless the lesson of this view is done, or try it all again
-      if (hard) { const o = window.LEARN_CATALOG.maps.find(m => m.key === key)?.modes.find(o => String(o.id) === at); if (o && window.Lesson?.left(o.id)) add("teachthis", `Lernen: ${o.label}`, () => Lesson.start(o.id)); add("next", "Noch mal versuchen", () => begin(undefined, q.row)); }
-      if (miss.length) add("again", "Fehler wiederholen", () => begin(miss, q.row, from));
+      if (hard) { const o = window.LEARN_CATALOG.maps.find(m => m.key === key)?.modes.find(o => String(o.id) === at); if (o && window.Lesson?.left(o.id)) add("teachthis", `Lernen: ${o.label}`, () => Lesson.start(o.id)); add("next", "Neuer Versuch", () => begin(undefined, q.row)); }
+      if (miss.length) add("again", "Fehler üben", () => begin(miss, q.row, from));
       if (q.set === "due") l.push({id:"maps", t:"Alle Karten", href:"learnable-overview.html"});
       else {
         const open = src?.group && all.slice(all.indexOf(src) + 1).concat(all).find(s => s.group && s !== src && s.done < s.n);
@@ -234,7 +234,7 @@ window.seatGo = () => {
     const won = o.sum ? HIST.earn(HIST.learned(C.id, typeof REG === "undefined" ? "lesson" : "steps", o.sum)) : 0; lessonEnd.close(); const k = o.miss.length, d = document.createElement("dialog"), l = [], s = o.stars; d.id = "lend"; d.setAttribute("aria-labelledby", "lt");
     const next = o.next && {id:"tgo", t:o.next.t, why:o.next.why || "", b:o.next.b || "Weiter", go:o.next.go};
     if (o.left) l.push({id:"tre", t:"Weiter so!", why:k ? `In der nächsten Runde noch mal: ${listOf(o.miss)}` : "", b:"Nächste Runde", go:o.again});
-    else if (k) l.push({id:"tre", t:k === 1 ? "Nur 1 fehlt zu 100 %" : `${k} fehlen zu 100 %`, why:listOf(o.miss), b:"Noch mal versuchen", go:o.again});
+    else if (k) l.push({id:"tre", t:k === 1 ? "Nur 1 fehlt zu 100 %" : `${k} fehlen zu 100 %`, why:listOf(o.miss), b:"Neuer Versuch", go:o.again});
     if (next) l.push(next); if (!o.left && !k) l.push({id:"tre", t:"Noch einmal", why:"Wiederholen festigt es.", b:"Noch mal", go:o.again});
     if (!o.left && o.part !== 1 && o.href) l.push({t:o.play ? `Super, ${o.play}!` : "Bereit fürs echte Spiel?", why:o.play ? "Probier es in einer echten Runde." : "", html:o.play ? o.playBtn : `<a class="btn" href="${o.href}" target="_blank" rel="noopener">GeoGuessr</a>`});
     d.innerHTML = `<button class="x" aria-label="Zurück zur Lektion" title="Zurück zur Lektion (Esc)">×</button><div class="lhead">${s ? starRow(...s) : ""}<h2 id="lt">${won ? "Lektion geschafft!" : o.left ? "Gute Runde!" : !k ? o.part === 1 ? "Der Reihe nach geschafft!" : "Perfekt!" : s?.[0] === 2 ? "Fast perfekt!" : "Guter Anfang!"}</h2><p>${o.found ? `${o.found} gefunden` : `<b>${o.n - k}</b> von ${o.n} richtig`}</p>${won ? `<p class="gain">+${HIST.pts(won)}</p>` : ""}</div>${HIST.markLine()}

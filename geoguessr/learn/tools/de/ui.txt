@@ -392,7 +392,7 @@ Best time: {0}.
 Look at these again:
 = Schau dir diese noch mal an:
 Retry missed
-= Fehler wiederholen
+= Fehler üben
 All maps
 = Alle Karten
 Again
@@ -556,7 +556,7 @@ Part {0} of 2
 ✓ {0} of {1}
 = ✓ {0} von {1}
 Try again
-= Noch mal versuchen
+= Neuer Versuch
 New
 = Neu
 Growing
@@ -1301,8 +1301,6 @@ Difficulty {0} of 10 {1}
 = Schwierigkeit {0} von 10 {1}
 Quiz buttons in lessons: the border shows what is done
 = Quiz-Knöpfe beim Lernen: Der Rahmen zeigt, was geschafft ist
-({0} digits)
-= ({0} Ziffern)
 Part {0}
 = Teil {0}
 Confetti for a perfect round
@@ -4538,7 +4536,7 @@ Yesterday’s quiz is still open.
 Question {0} of 10 is waiting.
 = Frage {0} von 10 wartet.
 10 clues, the same for everybody.
-= 10 Hinweise, für alle dieselben.
+= 10 Hinweise, für alle gleich.
 {0}Share
 = {0}Teilen
 Practice mistakes
