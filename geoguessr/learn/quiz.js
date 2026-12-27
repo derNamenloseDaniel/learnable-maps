@@ -44,7 +44,7 @@ document.body.innerHTML = `
     ${C.layers.some(l => l.scope) ? `<div id="svsw" role="group" aria-label="Countries on the map"><button type="button" data-sv="">All countries</button><button type="button" data-sv="1">Only in GeoGuessr</button></div>` : ""}
     <p id="say"></p><div id="gobox"></div>
     <section id="info" aria-live="polite"></section>
-    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div></section>
+    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="pline"><div class="bar"><i id="pbar"></i></div><span id="plater"></span></div><div id="scale" hidden></div></section>
     <section id="do">${playBtn}</section>
     ${C.layers.some(l => l.mapFilter) ? `<section id="mfil"><details><summary><span>Map filter<em></em></span></summary><div></div></details></section>` : ""}
     <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft" id="cnote"></p></details>${window.relatedHTML?.(C.key) || ""}
@@ -738,7 +738,7 @@ addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Syn
 const mixed = fs => { const ks = fs.map(keyOf); return ks.some(k => /^0\d/.test(k)) && ks.some(k => /^[1-9]\d*$/.test(k)); }; // an object lists keys like 10 before keys like 02, whatever the file says
 function progress(missed = []) {
   const ov = overall(LV, RIGHT), lv = f => ov[f] || 0, fs = all(), done = fs => fs.filter(f => lv(f) >= 3).length, row = fs => fs.map(f => `<button data-c="${f}" class="${missed.includes(f) ? "miss" : ""}" style="--lv:${Math.min(3, lv(f))}" aria-label="${esc(itemOf(f).n)}, ${Math.min(3, lv(f))} of 3">${chip(f)}</button>`).join("");
-  $("#ptext").textContent = `${done(fs)} of ${fs.length} learned`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; if (!C.daily) seatNext(C.key, mode, done(fs) >= fs.length && !LAND); $("#csum").textContent = allText();
+  $("#ptext").textContent = `${done(fs)} of ${fs.length} learned`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; if (!C.daily) Later.seat($("#plater"), C.key + "/" + mode), seatNext(C.key, mode, done(fs) >= fs.length && !LAND); $("#csum").textContent = allText();
   $("#chips").innerHTML = row(mixed(idsOf(mode)) ? inOrder(idsOf(mode)) : idsOf(mode));
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; open(b.dataset.c); reach(pinned); toMapTop(); });
@@ -939,7 +939,7 @@ function finish() {
   // a result is often shared as a picture: it says which quiz it was
   const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
   const ways = picker.ways(over, miss, begin); const card = {rec:rec && !!old, Q, ms, times, miss:miss.length, tags:`<b>${esc(C.views[mode].title)}</b><div class="qrow">${chipsNow()}</div>${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(f => `<button class="btn${plain ? "" : " hue"}" data-m="${f}"${refs.group([f])}${plain ? "" : ` style="--c:${paper(keyOf(f))};--i:${inkOn(keyOf(f)) || "#141a22"}"`}>${name(f)}</button>`).join("")}</div>` : "",
-    buttons:ways.html, after:`${h ? HIST.button("hshare") + Duel.button(Q) : ""}${playBtn}`, name:f => itemOf(f).n, ref:f => refs.group([f]), like:HIST.rate(C.id, mode, Q.type)};
+    buttons:ways.html, after:`${h ? HIST.button("hshare") + Duel.button(Q) : ""}${playBtn}`, name:f => itemOf(f).n, ref:f => refs.group([f]), like:Later.button(C.key + "/" + mode) + HIST.rate(C.id, mode, Q.type)};
   $("#hud").innerHTML = Round.result(card); Round.wire(card);
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0); if ($("#dare")) $("#dare").onclick = () => Duel.send({Q:over, ms, all:everything(), title:Duel.kit.title, what:tagsOf({...over, label:name0}), link:linkTo(over), live() { setId = over.set; Live.host(); }});
   $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); }); ways.wire(); $("#close").onclick = stop;

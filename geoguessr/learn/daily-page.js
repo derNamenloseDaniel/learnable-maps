@@ -38,7 +38,7 @@ Daily.page = (() => {
   const need = view => mapOf(view) ? Promise.resolve() : LOADS[view] ||= new Promise((ok, no) => { const e = document.createElement("script"), bad = () => { clearTimeout(t); delete LOADS[view]; e.remove(); no(); }, t = setTimeout(bad, 15000); e.onload = () => { clearTimeout(t); mapOf(view) ? ok() : bad(); }; e.onerror = bad; e.src = "learn/" + "daily-maps/" + view.replace("/", "-") + ".js"; document.head.append(e); });
   const early = i => { for (const q of [ten()[i]]) if (q) need(inside(q)).catch(() => {}); };
   /* before a question: is its map there? true: not yet, `go` is called when it is. The place that was just clicked stays green for a moment, then the map changes. The time stands still while it loads */
-  const from = i => { const e = $d("#which"), o = origin(ten()[i]); if (e && o) e.textContent = e.title = o.name; }; // which quiz it is, above the clock
+  const from = i => { const e = $d("#which"), o = origin(ten()[i]); if (e && o) { e.innerHTML = `<span>${esc(o.name)}</span>${window.Later?.button(viewOf(ten()[i])) || ""}`; e.firstChild.title = o.name; } }; // which quiz it is, above the clock, with the button of the watch list
   function hold(r, go) {
     const at = i => +r.queue[i]?.slice(5), view = inside(ten()[at(0)]); if (view === shown) { from(at(0)); early(at(1)); return false; }
     const change = () => { from(at(0)); shown = view; swapMap(mapOf(view)); early(at(1)); }; if (!r.begun && mapOf(view)) { change(); return false; }

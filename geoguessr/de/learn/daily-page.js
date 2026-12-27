@@ -39,12 +39,12 @@ Daily.page = (() => {
   const need = view => mapOf(view) ? Promise.resolve() : LOADS[view] ||= new Promise((ok, no) => { const e = document.createElement("script"), bad = () => { clearTimeout(t); delete LOADS[view]; e.remove(); no(); }, t = setTimeout(bad, 15000); e.onload = () => { clearTimeout(t); mapOf(view) ? ok() : bad(); }; e.onerror = bad; e.src = "../learn/" + "daily-maps/" + view.replace("/", "-") + ".js"; document.head.append(e); });
   const early = i => { for (const q of [ten()[i]]) if (q) need(inside(q)).catch(() => {}); };
   /* before a question: is its map there? true: not yet, `go` is called when it is. The place that was just clicked stays green for a moment, then the map changes. The time stands still while it loads */
-  const from = i => { const e = $d("#which"), o = origin(ten()[i]); if (e && o) e.textContent = e.title = o.name; }; // which quiz it is, above the clock
+  const from = i => { const e = $d("#which"), o = origin(ten()[i]); if (e && o) { e.innerHTML = `<span>${esc(o.name)}</span>${window.Later?.button(viewOf(ten()[i])) || ""}`; e.firstChild.title = o.name; } }; // which quiz it is, above the clock, with the button of the watch list
   function hold(r, go) {
     const at = i => +r.queue[i]?.slice(5), view = inside(ten()[at(0)]); if (view === shown) { from(at(0)); early(at(1)); return false; }
     const change = () => { from(at(0)); shown = view; swapMap(mapOf(view)); early(at(1)); }; if (!r.begun && mapOf(view)) { change(); return false; }
     r.hold = true; r.hinted = 0; r.reveal = false; hooks.keep(r); let since = 0; const mine = () => Q === r && live(), done = () => { $d("#dload")?.remove(); if (!mine()) return; if (since) r.t0 += performance.now() - since; r.hold = false; change(); go(); };
-    const box = html => { $d("#dload")?.remove(); const e = document.createElement("div"); e.id = "dload"; e.setAttribute("role", "alert"); e.innerHTML = html; $d("#stage").append(e); return e; }, load = () => { const slow = setTimeout(() => mine() && box("<p>Die Karte lädt …</p>"), 500); need(view).then(() => { clearTimeout(slow); done(); }, () => { clearTimeout(slow); if (!mine()) return; box('<p>Die Karte wurde nicht geladen. Deine Antworten sind gespeichert.</p><button type="button" class="btn main">Noch mal versuchen</button>').querySelector("button").onclick = e => { e.currentTarget.disabled = true; load(); }; }); };
+    const box = html => { $d("#dload")?.remove(); const e = document.createElement("div"); e.id = "dload"; e.setAttribute("role", "alert"); e.innerHTML = html; $d("#stage").append(e); return e; }, load = () => { const slow = setTimeout(() => mine() && box("<p>Die Karte lädt …</p>"), 500); need(view).then(() => { clearTimeout(slow); done(); }, () => { clearTimeout(slow); if (!mine()) return; box('<p>Die Karte wurde nicht geladen. Deine Antworten sind gespeichert.</p><button type="button" class="btn main">Neuer Versuch</button>').querySelector("button").onclick = e => { e.currentTarget.disabled = true; load(); }; }); };
     setTimeout(() => { if (!mine()) return; if (mapOf(view)) return done(); since = performance.now(); load(); }, 650); return true;
   }
 
@@ -75,7 +75,7 @@ Daily.page = (() => {
   const show = on => { document.body.classList.toggle("dlook", on); $d("#dpage").hidden = !on; }; // the page over the map, or the map
   function play(ks, r) { // ks: the numbers of the questions
     const first = inside(ten()[ks[r?.log.length || 0]]); if (!mapOf(first)) { // the first map has to be there before the clock runs
-      const say = (h, t) => { show(true); $d("#dpage").innerHTML = `<div class="dbox">${D.CAL}<h2>${h}</h2>${t}</div>`; }; say("Die Karte lädt …", ""); return need(first).then(() => play(ks, r), () => { say("Die Karte wurde nicht geladen.", '<p>Prüf deine Verbindung und versuch es noch einmal. Deine Antworten sind gespeichert.</p><div class="dbtns"><button class="btn main" id="dagain">Noch mal versuchen</button></div>'); $d("#dagain").onclick = () => play(ks, r); });
+      const say = (h, t) => { show(true); $d("#dpage").innerHTML = `<div class="dbox">${D.CAL}<h2>${h}</h2>${t}</div>`; }; say("Die Karte lädt …", ""); return need(first).then(() => play(ks, r), () => { say("Die Karte wurde nicht geladen.", '<p>Prüf deine Verbindung und versuch es noch einmal. Deine Antworten sind gespeichert.</p><div class="dbtns"><button class="btn main" id="dagain">Neuer Versuch</button></div>'); $d("#dagain").onclick = () => play(ks, r); });
     }
     trial = r === undefined ? ks : null; show(false); const h = $d("#hud"); h.hidden = false; begin(ks.map(i => "day/q" + i), undefined, undefined, r || undefined); document.activeElement?.blur?.();
   }

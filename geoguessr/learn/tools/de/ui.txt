@@ -12,6 +12,9 @@ to
 ## map-quiz.js
 parts
 = Teile
+## later.js
+Saved
+= Gemerkt
 ## teach.js
 is
 = ist
@@ -390,7 +393,7 @@ Best time: {0}.
 Look at these again:
 = Schau dir diese noch mal an:
 Retry missed
-= Fehler wiederholen
+= Fehler üben
 All maps
 = Alle Karten
 Again
@@ -554,7 +557,7 @@ Part {0} of 2
 ✓ {0} of {1}
 = ✓ {0} von {1}
 Try again
-= Noch mal versuchen
+= Neuer Versuch
 New
 = Neu
 Growing
@@ -1299,8 +1302,6 @@ Difficulty {0} of 10 {1}
 = Schwierigkeit {0} von 10 {1}
 Quiz buttons in lessons: the border shows what is done
 = Quiz-Knöpfe beim Lernen: Der Rahmen zeigt, was geschafft ist
-({0} digits)
-= ({0} Ziffern)
 Part {0}
 = Teil {0}
 Confetti for a perfect round
@@ -2363,8 +2364,6 @@ All countries
 = Alle Länder
 Also those that never come up.
 = Auch die, die nie vorkommen.
-{0} of {1} right
-= {0} von {1} richtig
 Here you always click: the name is the question.
 = Hier klickst du immer: Der Name ist die Frage.
 Quiz settings fit on one screen: less text, every button explains itself
@@ -4425,6 +4424,26 @@ Check your connection and try again.
 = Prüf deine Verbindung und versuch es noch einmal.
 Quiz of the day #{0}
 = Quiz des Tages #{0}
+More quizzes
+= Weitere Quizze
+All countries and topics
+= Alle Länder und Themen
+Goes on with: {0}
+= Weiter mit: {0}
+All done.
+= Alles geschafft.
+You have done everything in this combination. Now try the others.
+= In dieser Kombination hast du alles geschafft. Probier auch die anderen aus.
+{0} of {1} done.
+= {0} von {1} geschafft.
+Not started yet.
+= Noch nicht begonnen.
+Learn: {0}
+= Lernen: {0}
+You are here
+= Du bist hier
+Playing now
+= Läuft gerade
 Perfect! 30 of 30 in the quiz of the day, not one mistake.
 = Perfekt! 30 von 30 im Quiz des Tages, kein einziger Fehler.
 Can you match that?
@@ -4516,13 +4535,11 @@ Yesterday’s quiz is still open.
 Question {0} of 10 is waiting.
 = Frage {0} von 10 wartet.
 10 clues, the same for everybody.
-= 10 Hinweise, für alle dieselben.
+= 10 Hinweise, für alle gleich.
 {0}Share
 = {0}Teilen
 Practice mistakes
 = Fehler üben
-See the answers
-= Antworten ansehen
 Play
 = Spielen
 Quiz of the day
@@ -5322,3 +5339,21 @@ Where is this plate on the poles?
 = Wo hängt dieses Schild an den Masten?
 Where is it? Click it on the map.
 = Wo liegt das? Klick es auf der Karte an.
+Save for later
+= Merken
+Watch list
+= Merkliste
+Remove from the watch list
+= Von der Merkliste nehmen
+Remove from the watch list: {0}
+= Von der Merkliste nehmen: {0}
+Quizzes to learn later
+= Quizze für später
+Nothing here yet. The bookmark on a quiz page puts a quiz on this list.
+= Noch leer. Mit „Merken“ auf der Seite eines Quiz kommt es auf diese Liste.
+✓ Learned
+= ✓ Gelernt
+1 quiz
+= 1 Quiz
+{0} quizzes
+= {0} Quizze
