@@ -57,7 +57,7 @@ window.NAV = (() => {
   const party = () => typeof window.Live?.party === "function";
   const GROUPS = () => [
     {id:"play", name:"Solo", rows:[
-      ["daily", "Quiz des Tages", "10 Hinweise, jeden Tag neu", "learnable-daily.html"],
+      ["daily", "Quiz des Tages", "10 Fragen, jeden Tag neu", "learnable-daily.html"],
       ["world", "Welt-Quiz", "Alle Länder auf einer Karte", "learnable-world.html"],
       ["maps", "Alle Karten", "Nach Thema und Land", at("maps"), act("maps")],
       last() ? ["next", "Weiter", "Da, wo du aufgehört hast", at("next"), act("next")] : ["next", "Erste Karte", "Gut für den Anfang", at("next"), act("next")],

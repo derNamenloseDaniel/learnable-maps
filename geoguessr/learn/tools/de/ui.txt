@@ -4534,8 +4534,8 @@ Yesterday’s quiz is still open.
 = Das Quiz von gestern ist noch offen.
 Question {0} of 10 is waiting.
 = Frage {0} von 10 wartet.
-10 clues, the same for everybody.
-= 10 Hinweise, für alle gleich.
+10 questions, the same for everybody.
+= 10 Fragen, für alle gleich.
 {0}Share
 = {0}Teilen
 Practice mistakes
@@ -4552,8 +4552,8 @@ of 30 points
 = {0} Tage am Stück
 Quiz of the day
 = Quiz des Tages
-10 clues, new every day
-= 10 Hinweise, jeden Tag neu
+10 questions, new every day
+= 10 Fragen, jeden Tag neu
 Click the yellow one to go on.
 = Klick auf das gelbe Land, dann geht es weiter.
 Click the green answer to go on.
@@ -5371,3 +5371,5 @@ A watch list: save any quiz for later with the bookmark, it waits on the start p
 = Eine Merkliste: Merk dir jedes Quiz mit dem Lesezeichen, es wartet auf der Startseite und im Menü, auf all deinen Geräten.
 The quiz of the day mixes our quizzes, also inside a country, and shows which quiz every question comes from.
 = Das Quiz des Tages mischt unsere Quizze, auch innerhalb eines Landes, und zeigt, aus welchem Quiz jede Frage kommt.
+Music menu on phones and tablets: the bars at the playing song stay inside their button.
+= Musikmenü auf Handy und Tablet: Die Balken beim laufenden Song bleiben in ihrem Knopf.
