@@ -4,7 +4,13 @@
 "use strict";
 window.Party = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), $e = s => document.querySelector(s), HALL = "learnable-party.html", here = LEARN_PAGE === HALL, hall = q => q?.page === HALL;
-  const day = new Date(window.LEARN_DAY || Date.now()), snowy = [11, 0, 1].includes(day.getMonth());
+  const day = new Date(window.LEARN_DAY || Date.now()), season = Math.floor((day.getMonth() + 1) % 12 / 3), snowy = !season;
+  /* what is thrown while waiting: snow, blossoms, water, leaves. [name, picture, colors of the pieces] */
+  const petals = (n, d, c) => Array.from({length:n}, (_, i) => `<path d="${d}" fill="${c}" transform="rotate(${360 / n * i} 16 16)"/>`).join(""), BALL = [
+    ["Schneebälle werfen", '<circle cx="16" cy="16" r="13" fill="#fff"/><path d="M4.500 21a13 13 0 0 0 24-7q-3 9-12 9.500-7 .5-12-2.500z" fill="#b9d3f5"/><circle cx="11" cy="11" r="1.600" fill="#dbe8fb"/><circle cx="18" cy="15" r="1.300" fill="#dbe8fb"/>', ["#fff", "#dcebff", "#b9d3f5"]],
+    ["Blüten werfen", `${petals(5, "M16 16C8 11 11 2 16 3c5-1 8 8 0 13z", "#ff9ec7")}<circle cx="16" cy="16" r="4" fill="#ffd84d"/>`, ["#ff9ec7", "#ffc4dd", "#ffd84d"]],
+    ["Wasserbomben werfen", '<path d="M16 3c7 0 11 6 11 12 0 7-5 11-11 11S5 22 5 15C5 9 9 3 16 3z" fill="#37b6ff"/><path d="M13 25l3-2 3 2-1 5h-4z" fill="#1d86d8"/><path d="M10 8q3-3 6-2-5 1-7 7-1-3 1-5z" fill="#d4f1ff"/>', ["#37b6ff", "#8fdcff", "#d4f1ff"]],
+    ["Blätter werfen", '<path d="M16 2l3 6 5-2-1 6 6 1-4 5 2 4-9 1-2 7-2-7-9-1 2-4-4-5 6-1-1-6 5 2z" fill="#f0852d"/><path d="M16 8v20M16 17l6-5M16 17l-6-5" stroke="#a84b12" stroke-width="1.600" fill="none" stroke-linecap="round"/>', ["#f0852d", "#ffc04d", "#c8501e"]]][season], ball = `<svg viewBox="0 0 32 32" aria-hidden="true">${BALL[1]}</svg>`;
 
   /* ---- the scene ---- */
   /* a globe of provinces: six-sided areas whose corners are pushed around, always the same ones. Where the waves are low there is sea */
@@ -21,15 +27,44 @@ window.Party = (() => {
   /* body and head are two pictures: so the graphics card moves them, and nothing is drawn again while they breathe */
   const figure = (n, k) => { const pic = k?.p && k.p !== "none" ? Cosmetics.face(k.p, k) : ""; return `<div class="ptfig" style="${coat(n)}"><svg class="body" viewBox="0 0 160 206" aria-hidden="true"><path d="M66 164v22M94 164v22" stroke="#2b2559" stroke-width="17" stroke-linecap="round"/><path d="M52 194h25a6 6 0 0 0 0-12H66q-14 2-14 12zM83 194h25q0-10-14-12H83z" fill="#171238"/>${arm("l")}${arm("r")}<path d="M52 122q0-12 28-12t28 12l5 44q-33 12-66 0z" fill="var(--coat)"/><path d="M80 112v58" stroke="#0003" stroke-width="3"/><path d="M47 160q33 12 66 0l1 7q-34 12-68 0z" fill="#fff5"/><path d="M88 118l16-2 4 30-13 3z" fill="var(--scarf)"/></svg><svg class="head" viewBox="0 0 160 206" aria-hidden="true">${PIN}<path d="M54 116q26 14 52 0l1 9q-27 14-54 0z" fill="var(--scarf)"/></svg><i class="cpic"${pic ? "" : " hidden"}>${pic}</i></div>`; };
   const disc = '<i class="ptdisc" aria-hidden="true"></i>', tiles = c => [...c].map(n => `<b>${n}</b>`).join("");
-  const again = (e, c) => { if (!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); setTimeout(() => e.classList.remove(c), 900); };
-  let known = null; // who has already been seen in this lobby, so that nobody hops twice
-  function draw(d, st, code) { // after every change, from draw() in live.js
-    const who = st?.who || [st?.me, st?.you], boss = who.find(p => p?.host), seats = [...d.querySelectorAll(".seat")], all = who.filter(Boolean).length + (st?.crowd?.length || 0), t = boss ? `Party von ${boss.name}` : "Party", h = d.querySelector("h2 span"); if (h.textContent !== t) h.textContent = t; d.querySelector(".ptn b").textContent = all || 1;
-    seats.forEach((e, i) => { const p = who[i], pic = e.querySelector(".cpic"); e.classList.toggle("isready", !!p?.ready); e.classList.toggle("away", !!p && !p.on); if (!p?.k?.p || p.k.p === "none") pic.hidden = true; });
-    const cw = d.querySelector(".ptcardw[data-no]"); if (cw && !st?.crowd?.some(c => c.no === +cw.dataset.no)) cw.remove(); // they have left
-    const now = {code, l:[...who.filter(p => p?.on).map(p => p.name), ...(st?.crowd || []).map(c => "w" + c.no)]}; if (known?.code === code && st && !st.kept) for (const [i, p] of who.entries()) if (p?.on && !known.l.includes(p.name)) again(seats[i], "new"); if (st && !st.kept) known = now;
+  /* ---- up to six: three on the left, three on the right. Everybody keeps the place while they are here, so nothing jumps. In teams the left ones are blue, the right ones red ---- */
+  const six = () => { const slot = n => `<button type="button" class="slot free" data-n="${n}" disabled>${disc}<i class="fig"></i><span class="ptplate"><i class="crown" hidden></i><b></b><em hidden></em></span><span class="say"></span><span class="cworn" hidden></span></button>`; return `<div class="ptsix" hidden><p class="ptname"></p><div class="ptteam">${[0, 1, 2].map(slot).join("")}</div><div class="ptmid"><i class="ptvs" aria-hidden="true"></i><button type="button" class="btn" data-l="side">Team wechseln</button></div><div class="ptteam">${[3, 4, 5].map(slot).join("")}</div></div>`; };
+  const slot = (d, no) => d.querySelector(no === "me" ? ".slot.me" : `.slot[data-who="${no}"]`), put = (e, v) => { if (e.textContent !== v) e.textContent = v; };
+  function places(d, st) { // who stands where: {number of a player: place}
+    const was = d.at || {}, now = {}, sides = st.mode === "sides", me = st.me && st.all[st.seat], fits = (n, p) => !sides || (n > 2) === !!p.side; for (const p of st.all) if (was[p.no] !== undefined && fits(was[p.no], p)) now[p.no] = was[p.no];
+    for (const p of me ? [me, ...st.all.filter(p => p !== me)] : st.all) if (now[p.no] === undefined) now[p.no] = (sides ? p.side ? [4, 3, 5] : [1, 2, 0] : [1, 4, 0, 5, 2, 3]).find(n => !Object.values(now).includes(n)); return d.at = now;
   }
-  const act = (d, s) => again(s === "me" ? d.querySelector(".seat") : d.querySelectorAll(".seat")[s], "wave");
+  function drawSix(d, st, doing) {
+    const at = places(d, st), sides = st.mode === "sides", mine = st.me && st.all[st.seat], n = st.me?.side; d.classList.toggle("sides", sides); const b = d.querySelector("[data-l=side]"); b.hidden = !sides || !st.me; b.disabled = st.phase === "play" || st.all.filter(p => p.side === 1 - n).length > 2;
+    for (const e of d.querySelectorAll(".slot")) {
+      const i = +e.dataset.n, p = st.all.find(p => at[p.no] === i), fig = e.querySelector(".fig"), coat = sides ? i > 2 ? 1 : 0 : i, sig = p ? [coat, JSON.stringify(p.k), !!window.AVATARS].join() : "", s = e.querySelector(".say"), w = e.querySelector(".cworn"), worn = p ? Cosmetics.titleOf(p.k) : "", crown = e.querySelector(".crown"), won = e.querySelector("em"), name = e.querySelector("b"); e.disabled = !p; e.classList.toggle("free", !p); e.classList.toggle("me", !!p && p === mine); e.classList.toggle("isready", !!p?.ready); e.classList.toggle("away", !!p && !p.on); if (p) e.dataset.who = p.no; else delete e.dataset.who;
+      if (fig.dataset.sig !== sig) { fig.dataset.sig = sig; fig.innerHTML = p ? figure(coat, p.k) : ""; } if (crown.hidden === !!p?.host) { crown.hidden = !p?.host; if (!crown.firstChild) crown.innerHTML = d.querySelector(".seat .crown").innerHTML; } put(name, p ? p.name || "Gast" : ""); name.className = p ? Cosmetics.tint(p.k).trim() : ""; won.hidden = !p?.wins; put(won, String(p?.wins || "")); put(s, p ? doing(p) : ""); s.classList.toggle("yes", !!p?.ready); if (w.dataset.was !== worn) { w.dataset.was = worn; w.innerHTML = worn; w.hidden = !worn; }
+    }
+  }
+  const again = (e, c) => { if (!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); setTimeout(() => e.classList.remove(c), 900); };
+  /* ---- something small to do while waiting: throw a ball at somebody. Only transform and opacity, and nothing the others need is covered for long ---- */
+  const find = (d, no) => no === undefined ? null : [...d.querySelectorAll(`[data-who="${no}"]`)].find(e => e.offsetWidth && !e.closest(".ptcardw"))?.closest(".seat,.slot,.wchip"), calm = () => document.body.classList.contains("still") || matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let heard = 0; const noise = (k, own) => { const t = performance.now(); if (!own && t - heard < 110) return; heard = t; window.Sound?.play(k, {soft:!own}); };
+  function toss(d, from, to, own) { // numbers of two players
+    const a = find(d, from), b = find(d, to); if (document.hidden || !b) return; let air = d.querySelector(".ptair"); if (!air) { air = document.createElement("div"); air.className = "ptair"; air.setAttribute("aria-hidden", "true"); d.append(air); } if (air.childElementCount > 60) return;
+    const head = e => { const r = e.querySelector(".ptfig").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .36, r.width]; }, [x1, y1, w] = head(b), [x0, y0] = a ? head(a) : [innerWidth / 2, innerHeight], px = Math.max(15, Math.min(34, w * .26));
+    const splash = () => {
+      noise("splat", own); if (calm()) { const e = document.createElement("i"); e.className = "ptball"; e.innerHTML = ball; e.style.cssText = `width:${px}px;left:${x1 - px / 2}px;top:${y1 - px / 2}px`; air.append(e); e.animate([{opacity:1}, {opacity:1, offset:.6}, {opacity:0}], 800).onfinish = () => e.remove(); return; }
+      if (b.isConnected) { b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 420); }
+      for (let i = 0; i < 9; i++) { const e = document.createElement("i"), t = Math.PI * 2 * i / 9 + Math.random() * .5, r = w * (.28 + Math.random() * .3), s = px * (.2 + Math.random() * .22); e.className = "ptbit"; e.style.cssText = `width:${s}px;height:${s}px;left:${x1 - s / 2}px;top:${y1 - s / 2}px;background:${BALL[2][i % 3]}`; air.append(e); e.animate([{transform:"none", opacity:1, easing:"cubic-bezier(.1,.7,.4,1)"}, {transform:`translate(${Math.cos(t) * r}px,${Math.sin(t) * r}px)`, opacity:1, offset:.45, easing:"ease-in"}, {transform:`translate(${Math.cos(t) * r * 1.15}px,${Math.sin(t) * r + w * .4}px) scale(.4)`, opacity:0}], 560 + Math.random() * 160).onfinish = () => e.remove(); }
+    };
+    noise("toss", own); if (calm()) return splash(); if (a) again(a, "throw"); const far = Math.hypot(x1 - x0, y1 - y0), ms = Math.min(720, 380 + far * .45), e = document.createElement("i"); e.className = "ptball"; e.innerHTML = `<i>${ball}</i>`; e.style.cssText = `width:${px}px;left:${-px / 2}px;top:${-px / 2}px`; air.append(e);
+    e.firstChild.animate([{transform:"none", easing:"cubic-bezier(.2,.6,.6,1)"}, {transform:`translate(0,${-Math.min(150, 40 + far * .3)}px) rotate(200deg)`, easing:"cubic-bezier(.4,0,.8,.4)"}, {transform:"rotate(420deg)"}], ms); e.animate([{transform:`translate(${x0}px,${y0}px)`}, {transform:`translate(${x1}px,${y1}px)`}], ms).onfinish = () => { e.remove(); splash(); };
+  }
+
+  let known = null; // who has already been seen in this lobby, so that nobody hops twice
+  function draw(d, st, code, doing) { // after every change, from draw() in live.js
+    const who = st?.all || st?.who || [st?.me, st?.you], boss = who.find(p => p?.host), seats = [...d.querySelectorAll(".seat")], all = who.filter(Boolean).length + (st?.crowd?.length || 0), t = boss ? `Party von ${boss.name}` : "Party", h = d.querySelector("h2 span"); if (h.textContent !== t) h.textContent = t; if (st?.many) drawSix(d, st, doing); d.querySelector(".ptn b").textContent = all || 1;
+    seats.forEach((e, i) => { const p = who[i], pic = e.querySelector(".cpic"); e.classList.toggle("isready", !!p?.ready); e.classList.toggle("away", !!p && !p.on); const tap = e.querySelector(".pttap"); tap.disabled = p?.no === undefined; if (tap.disabled) delete tap.dataset.who; else { tap.dataset.who = p.no; tap.setAttribute("aria-label", p.name || "Gast"); tap.classList.toggle("mine", p === st.me); } if (!p?.k?.p || p.k.p === "none") pic.hidden = true; });
+    const cw = d.querySelector(".ptcardw[data-no]"); if (cw && !(st?.crowd || []).concat(who.filter(Boolean)).some(c => c.no === +cw.dataset.no)) cw.remove(); // they have left
+    const now = {code, l:[...who.filter(p => p?.on).map(p => p.name), ...(st?.crowd || []).map(c => "w" + c.no)]}; if (known?.code === code && st && !st.kept) for (const [i, p] of who.entries()) if (p?.on && !known.l.includes(p.name)) again(st.many ? slot(d, p.no) : seats[i], "new"); if (st && !st.kept) known = now;
+  }
+  const act = (d, s, st) => again(st?.many ? slot(d, s === "me" ? s : st.all[s]?.no) : s === "me" ? d.querySelector(".seat") : d.querySelectorAll(".seat")[s], "wave");
 
   /* ---- a click on somebody: a small card. The host can let them play or remove them ---- */
   const plate = (d, html, back) => { // a window inside the lobby
@@ -37,15 +72,16 @@ window.Party = (() => {
     const end = () => { e.remove(); d.querySelector(back)?.focus(); }; e.onclick = v => { if (v.target === e || v.target.closest(".x")) end(); }; e.onkeydown = v => { if (v.key === "Escape") { v.preventDefault(); v.stopPropagation(); end(); } }; e.querySelector(".x").focus(); return e;
   }, show = (d, code, qr) => plate(d, `<div class="cqr">${qr}</div><p class="ccode">${tiles(code)}</p>`, ".ccode"); // to be scanned from this screen
   const shut = d => d.querySelector(".ptcardw")?.remove();
+  const stats = (c, plays) => { const l = [...(c.s ? [[c.s[0], c.s[0] === 1 ? "Punkt" : "Punkte"], [c.s[1], c.s[1] === 1 ? "Stern" : "Sterne"]] : []), ...(plays ? [[c.wins || 0, "Siege"]] : [])]; return l.length ? `<div class="ptstats">${l.map(([n, t]) => `<div><b>${HIST.num(n)}</b><span>${t}</span></div>`).join("")}</div>` : ""; };
   function card(d, st, no) {
-    const c = st?.crowd?.find(c => c.no === +no), n = c && esc(c.name || "Gast"); if (!c) return;
-    plate(d, `<div class="ptwho">${disc}${figure(hash(c.name), c.k)}<b class="${Cosmetics.tint(c.k)}">${n}</b><div class="cworn">${Cosmetics.worn(c.k)}</div></div>${st.me?.host ? `<div class="row"><button type="button" class="btn main" data-swap="${c.no}">Mitspielen lassen</button><button type="button" class="btn kick" data-kick="${c.no}" title="Aus der Lobby entfernen"></button></div>` : ""}`, `[data-who="${no}"]`).dataset.no = no;
+    const w = st?.crowd?.find(c => c.no === +no), two = !st?.many && (st?.who || [st?.me, st?.you]), c = w || (two || st.all).find(p => p?.no === +no), n = c && esc(c.name || "Gast"); if (!c) return; const kick = `<button type="button" class="btn kick" data-kick="${two && !w ? "" : c.no}" title="Aus der Lobby entfernen"></button>`, idle = st.phase !== "play", tools = !st.me?.host || c.no === st.me.no ? "" : w ? (st.many && c.old ? "<p>Zum Mitspielen muss die Seite dort neu geladen werden.</p>" : st.many && (st.all.length > 5 || !idle) ? "" : `<button type="button" class="btn main" data-swap="${c.no}">Mitspielen lassen</button>`) + kick : two ? kick : (idle && st.mode === "sides" && st.all.filter(p => p.side !== c.side).length < 3 ? `<button type="button" class="btn" data-side="${c.no}">Ins andere Team</button>` : "") + (idle ? `<button type="button" class="btn" data-stand="${c.no}">Zusehen lassen</button>` : "") + kick;
+    plate(d, `<div class="ptwho">${disc}${figure(w ? hash(c.name) : two ? two.indexOf(c) : st.mode === "sides" ? c.side : d.at?.[c.no] || 0, c.k)}<b class="${Cosmetics.tint(c.k)}">${n}</b><div class="cworn">${Cosmetics.worn(c.k)}</div></div>${stats(c, !w)}${c.u && window.Friends ? Friends.pals.some(p => p.no === c.u && p.s === "ok") ? '<p class="fduel">Ihr seid Freunde</p>' : Friends.duel(c.u, c.name) : ""}${tools ? `<div class="row">${tools}</div>` : ""}`, `[data-who="${no}"]`).dataset.no = no;
   }
 
   /* ---- a quiz has to be chosen, and this page has none: the list of all maps ---- */
   function maps(d, go) {
     const {maps, categories} = LEARN_CATALOG, by = {}; for (const m of maps) if (/^learnable-/.test(m.page)) (by[categories.find(c => c.id === m.cat)?.title || m.topic] ||= []).push(m);
-    d.querySelector(".ptmaps")?.remove(); const e = document.createElement("div"); e.className = "ptmaps"; e.innerHTML = `<div><button type="button" class="x" aria-label="Schließen">×</button><h3>Karte wählen</h3><input type="search" autocomplete="off" placeholder="Suchen" aria-label="Suchen"><div class="ptlist">${Object.entries(by).map(([t, l]) => `<section><h4>${esc(t)}</h4>${l.map(m => `<button type="button" data-map="${m.page}">${esc(HIST.nameOf(m))}</button>`).join("")}</section>`).join("")}</div></div>`; d.append(e);
+    d.querySelector(".ptmaps:not(.ptset)")?.remove(); const e = document.createElement("div"); e.className = "ptmaps"; e.innerHTML = `<div><button type="button" class="x" aria-label="Schließen">×</button><h3>Karte wählen</h3><input type="search" autocomplete="off" placeholder="Suchen" aria-label="Suchen"><div class="ptlist">${Object.entries(by).map(([t, l]) => `<section><h4>${esc(t)}</h4>${l.map(m => `<button type="button" data-map="${m.page}">${esc(HIST.nameOf(m))}</button>`).join("")}</section>`).join("")}</div></div>`; d.append(e);
     const f = e.querySelector("input"), end = () => { e.remove(); d.querySelector("[data-l=quiz]")?.focus(); }; f.oninput = () => { const v = f.value.trim().toLowerCase(); e.querySelectorAll("[data-map]").forEach(b => { b.hidden = !b.textContent.toLowerCase().includes(v); }); e.querySelectorAll("section").forEach(s => { s.hidden = !s.querySelector("[data-map]:not([hidden])"); }); };
     e.onclick = v => { const b = v.target.closest("[data-map]"); if (b) go(b.dataset.map); else if (v.target === e || v.target.closest(".x")) end(); }; e.onkeydown = v => { if (v.key === "Escape") { v.preventDefault(); v.stopPropagation(); end(); } }; if (matchMedia("(pointer:fine)").matches) f.focus(); else e.querySelector(".x").focus();
   }
@@ -60,5 +96,5 @@ window.Party = (() => {
       $e("#pthost").onclick = () => Live.party(); const q = new URLSearchParams(location.search); if (q.has("host") || q.has("join")) history.replaceState(history.state, "", location.pathname + location.hash); if (q.has("host")) Live.party(); else if (q.has("join")) f.focus();
     }; if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
   }
-  return {HALL, here, hall, sky, figure, disc, tiles, draw, act, maps, card, shut, show, say, hash, get quiz() { return {page:HALL, query:"", title:"Party", what:[], n:1, check:Duel.check(["-"])}; }};
+  return {six, slot, ball, throws:BALL[0], toss, find, HALL, here, hall, sky, figure, disc, tiles, draw, act, maps, card, shut, show, say, hash, get quiz() { return {page:HALL, query:"", title:"Party", what:[], n:1, check:Duel.check(["-"])}; }};
 })();

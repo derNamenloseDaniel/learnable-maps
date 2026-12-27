@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.84", at:"2026-12-27T12:35+01:00", list:[["new", "Party for up to six: free for all or teams, snowballs while you wait, player cards and settings for the host."]]},
     {v:"1.83", at:"2026-12-27T02:17+01:00", list:[["better", "The quiz button is now large in the side panel, above a smaller way to GeoGuessr. On phones it is right under the map."], ["new", "World maps can show only the countries that come up in GeoGuessr."], ["better", "A quiz stays on the map it was started on. The switch for the map and the choice of the quiz go together."], ["better", "The world quiz In GeoGuessr? now says what it asks."], ["better", "Party is now a tab at the top of the start page."]]},
     {v:"1.82", at:"2026-12-27T02:07+01:00", list:[["new", "Party: open a lobby, invite your friends and choose the quiz together. The group stays together over several quizzes."], ["new", "The lobby is a scene under the stars: every player stands on a disc, waves with emotes and raises the arms when ready."], ["better", "After reloading you are back in the lobby or in the round, also when you only watch."]]},
     {v:"1.81", at:"2026-12-27T01:51+01:00", list:[["fixed", "Discord has its own logo in the menu and at the bottom of the start page."]]},

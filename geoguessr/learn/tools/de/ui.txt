@@ -2265,12 +2265,6 @@ Remove from the lobby
 = Aus der Lobby entfernen
 Locked
 = Gesperrt
-Open
-= Offen
-Nobody else can join
-= Niemand sonst kann beitreten
-Everybody with the code can join
-= Mit der Nummer kann jeder beitreten
 Guest
 = Gast
 Let them play
@@ -3163,8 +3157,6 @@ New emote
 = Neues Emote
 {0} new rewards
 = {0} neue Belohnungen
-{0}You
-= {0}Du
 See all
 = Alle ansehen
 1 duel played
@@ -4251,6 +4243,64 @@ The lobby is a scene under the stars: every player stands on a disc, waves with 
 = Die Lobby ist eine Szene unter Sternen: Jeder steht auf einer Scheibe, winkt bei Emotes und hebt die Arme, wenn er bereit ist.
 After reloading you are back in the lobby or in the round, also when you only watch.
 = Nach dem Neuladen bist du wieder in der Lobby oder in der Runde, auch als Zuschauer.
+Free for all
+= Alle gegen alle
+Teams
+= Teams
+{0} players
+= {0} Spieler
+{0} is ready
+= {0} ist bereit
+You are in the red team
+= Du bist im roten Team
+You are in the blue team
+= Du bist im blauen Team
+Against {0} others
+= Gegen {0} andere
+It starts when all are ready.
+= Es beginnt, wenn alle bereit sind.
+Free for all
+= Alle gegen alle
+Teams
+= Teams
+Play along
+= Mitspielen
+Both teams need somebody.
+= Beide Teams brauchen jemanden.
+At least two are needed.
+= Es braucht mindestens zwei.
+Waiting for {0}.
+= Warten auf {0}.
+Same questions for all. The average of a team counts.
+= Gleiche Fragen für alle. Der Durchschnitt im Team zählt.
+Same questions for all. More points win.
+= Gleiche Fragen für alle. Mehr Punkte gewinnen.
+Swap team
+= Team wechseln
+They have to load the page again to play along.
+= Zum Mitspielen muss die Seite dort neu geladen werden.
+To the other team
+= Ins andere Team
+Let them watch
+= Zusehen lassen
+Blue team
+= Team Blau
+Red team
+= Team Rot
+Your team
+= Dein Team
+Left early
+= Ausgestiegen
+Waiting for {0} others
+= Warten auf {0} andere
+Your team wins
+= Dein Team gewinnt
+The others have left
+= Die anderen sind gegangen
+Points per player
+= Punkte pro Kopf
+Place {0} of {1}
+= Platz {0} von {1}
 
 Only in GeoGuessr
 = Nur in GeoGuessr
@@ -4267,3 +4317,41 @@ The world quiz In GeoGuessr? now says what it asks.
 = Das Welt-Quiz In GeoGuessr? sagt jetzt, was gefragt wird.
 Party is now a tab at the top of the start page.
 = Die Party ist jetzt ein Tab oben auf der Startseite.
+Settings
+= Einstellungen
+Only the host can change this.
+= Nur der Host kann das ändern.
+Lock: nobody else can join
+= Schließen: niemand kann mehr dazukommen
+Throw snowballs
+= Schneebälle werfen
+Throw blossoms
+= Blüten werfen
+Throw water balloons
+= Wasserbomben werfen
+Throw leaves
+= Blätter werfen
+Click on somebody.
+= Klick jemanden an.
+New quiz: {0}
+= Neues Quiz: {0}
+How to play: {0}
+= Spielart: {0}
+{0} is the host now
+= {0} ist jetzt der Host
+Reset wins
+= Siege zurücksetzen
+Only for me
+= Nur für mich
+Hide the code
+= Code verbergen
+The host has turned off the chat
+= Der Host hat den Chat abgeschaltet
+The code is hidden
+= Der Code ist verborgen
+Wins
+= Siege
+You are friends
+= Ihr seid Freunde
+Party for up to six: free for all or teams, snowballs while you wait, player cards and settings for the host.
+= Party für bis zu sechs: alle gegen alle oder Teams, Schneebälle beim Warten, Spielerkarten und Einstellungen für den Host.

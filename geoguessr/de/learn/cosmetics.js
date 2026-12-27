@@ -200,8 +200,8 @@ window.Cosmetics = (() => {
   const titleOf = k => { const g = GIFTS["title:" + clean(k).t]; return g ? `<span class="ctitle r${g.rare}">${esc(g.name)}</span>` : ""; }, nameOf = b => stamp(b) ? `${stamp(b).n}-Profi` : byId[b].name;
   const pins = k => { const b = clean(k).b || []; return b.length ? `<span class="cpins">${b.map(([id, g]) => `<i title="${esc(nameOf(id))}">${badge(id, +g)}</i>`).join("")}</span>` : ""; }, tint = k => { const c = clean(k).n; return c ? ` c-${c}` : ""; };
 
-  /* where somebody is shown in a duel. k has the picture (p) with it, who has chosen nothing is only a name as before */
-  const pic = k => k?.p && /^[a-z-]{1,20}$/.test(k.p) ? face(k.p, k) : "", held = (c, k) => { if (!k?.p) return ""; const h = pic(k); return `<i class="${c}"${h ? "" : ` data-look="${esc(JSON.stringify(k))}"`}>${h}</i>`; }, small = k => held("cmini", k), big = k => held("cbig", k), dressed = () => { const k = mine(); return k && {p:load("learn.avatar", "none"), ...k}; };
+  /* where somebody is shown in a duel. k has the picture (p) with it, who has chosen nothing at all is only a name */
+  const pic = k => k?.p && /^[a-z-]{1,20}$/.test(k.p) ? face(k.p, k) : "", held = (c, k) => { if (!k?.p) return ""; const h = pic(k); return `<i class="${c}"${h ? "" : ` data-look="${esc(JSON.stringify(k))}"`}>${h}</i>`; }, small = k => held("cmini", k), big = k => held("cbig", k), dressed = () => { const k = mine(), p = load("learn.avatar", "none"); return k || p !== "none" ? {p, ...k} : null; };
   const boast = (k, name) => titleOf(k) || pins(k) ? `<p class="cboast"><b class="${tint(k)}">${esc(name)}</b>${titleOf(k)}${pins(k)}</p>` : "";
   const worn = k => titleOf(k) + pins(k);
   function seat(e, k) { const i = e.querySelector(".cpic"), w = e.querySelector(".cworn"), h = pic(k), t = titleOf(k) + pins(k), n = e.querySelector("b"); i.hidden = !k?.p; if (i.was !== h) i.innerHTML = i.was = h; w.hidden = !t; if (w.was !== t) w.innerHTML = w.was = t; if (n) for (const c in gifts.color) n.classList.toggle("c-" + c, clean(k).n === c); } // one place in the lobby
