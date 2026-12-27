@@ -3165,8 +3165,6 @@ New emote
 = Neues Emote
 {0} new rewards
 = {0} neue Belohnungen
-{0}You
-= {0}Du
 See all
 = Alle ansehen
 1 duel played
@@ -4255,3 +4253,61 @@ The lobby is a scene under the stars: every player stands on a disc, waves with 
 = Die Lobby ist eine Szene unter Sternen: Jeder steht auf einer Scheibe, winkt bei Emotes und hebt die Arme, wenn er bereit ist.
 After reloading you are back in the lobby or in the round, also when you only watch.
 = Nach dem Neuladen bist du wieder in der Lobby oder in der Runde, auch als Zuschauer.
+Free for all
+= Alle gegen alle
+Teams
+= Teams
+{0} players
+= {0} Spieler
+{0} is ready
+= {0} ist bereit
+You are in the red team
+= Du bist im roten Team
+You are in the blue team
+= Du bist im blauen Team
+Against {0} others
+= Gegen {0} andere
+It starts when all are ready.
+= Es beginnt, wenn alle bereit sind.
+Free for all
+= Alle gegen alle
+Teams
+= Teams
+Play along
+= Mitspielen
+Both teams need somebody.
+= Beide Teams brauchen jemanden.
+At least two are needed.
+= Es braucht mindestens zwei.
+Waiting for {0}.
+= Warten auf {0}.
+Same questions for all. The average of a team counts.
+= Gleiche Fragen für alle. Der Durchschnitt im Team zählt.
+Same questions for all. More points win.
+= Gleiche Fragen für alle. Mehr Punkte gewinnen.
+Swap team
+= Team wechseln
+They have to load the page again to play along.
+= Zum Mitspielen muss die Seite dort neu geladen werden.
+To the other team
+= Ins andere Team
+Let them watch
+= Zusehen lassen
+Blue team
+= Team Blau
+Red team
+= Team Rot
+Your team
+= Dein Team
+Left early
+= Ausgestiegen
+Waiting for {0} others
+= Warten auf {0} andere
+Your team wins
+= Dein Team gewinnt
+The others have left
+= Die anderen sind gegangen
+Points per player
+= Punkte pro Kopf
+Place {0} of {1}
+= Platz {0} von {1}

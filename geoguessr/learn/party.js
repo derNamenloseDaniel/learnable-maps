@@ -20,15 +20,29 @@ window.Party = (() => {
   /* body and head are two pictures: so the graphics card moves them, and nothing is drawn again while they breathe */
   const figure = (n, k) => { const pic = k?.p && k.p !== "none" ? Cosmetics.face(k.p, k) : ""; return `<div class="ptfig" style="${coat(n)}"><svg class="body" viewBox="0 0 160 206" aria-hidden="true"><path d="M66 164v22M94 164v22" stroke="#2b2559" stroke-width="17" stroke-linecap="round"/><path d="M52 194h25a6 6 0 0 0 0-12H66q-14 2-14 12zM83 194h25q0-10-14-12H83z" fill="#171238"/>${arm("l")}${arm("r")}<path d="M52 122q0-12 28-12t28 12l5 44q-33 12-66 0z" fill="var(--coat)"/><path d="M80 112v58" stroke="#0003" stroke-width="3"/><path d="M47 160q33 12 66 0l1 7q-34 12-68 0z" fill="#fff5"/><path d="M88 118l16-2 4 30-13 3z" fill="var(--scarf)"/></svg><svg class="head" viewBox="0 0 160 206" aria-hidden="true">${PIN}<path d="M54 116q26 14 52 0l1 9q-27 14-54 0z" fill="var(--scarf)"/></svg><i class="cpic"${pic ? "" : " hidden"}>${pic}</i></div>`; };
   const disc = '<i class="ptdisc" aria-hidden="true"></i>', tiles = c => [...c].map(n => `<b>${n}</b>`).join("");
+  /* ---- up to six: three on the left, three on the right. Everybody keeps the place while they are here, so nothing jumps. In teams the left ones are blue, the right ones red ---- */
+  const six = () => { const slot = n => `<button type="button" class="slot free" data-n="${n}" disabled>${disc}<i class="fig"></i><span class="ptplate"><i class="crown" hidden></i><b></b><em hidden></em></span><span class="say"></span><span class="cworn" hidden></span></button>`; return `<div class="ptsix" hidden><p class="ptname"></p><div class="ptteam">${[0, 1, 2].map(slot).join("")}</div><div class="ptmid"><i class="ptvs" aria-hidden="true"></i><button type="button" class="btn" data-l="side">Swap team</button></div><div class="ptteam">${[3, 4, 5].map(slot).join("")}</div></div>`; };
+  const slot = (d, no) => d.querySelector(no === "me" ? ".slot.me" : `.slot[data-who="${no}"]`), put = (e, v) => { if (e.textContent !== v) e.textContent = v; };
+  function places(d, st) { // who stands where: {number of a player: place}
+    const was = d.at || {}, now = {}, sides = st.mode === "sides", me = st.me && st.all[st.seat], fits = (n, p) => !sides || (n > 2) === !!p.side; for (const p of st.all) if (was[p.no] !== undefined && fits(was[p.no], p)) now[p.no] = was[p.no];
+    for (const p of me ? [me, ...st.all.filter(p => p !== me)] : st.all) if (now[p.no] === undefined) now[p.no] = (sides ? p.side ? [4, 3, 5] : [1, 2, 0] : [1, 4, 0, 5, 2, 3]).find(n => !Object.values(now).includes(n)); return d.at = now;
+  }
+  function drawSix(d, st, doing) {
+    const at = places(d, st), sides = st.mode === "sides", mine = st.me && st.all[st.seat], n = st.me?.side; d.classList.toggle("sides", sides); const b = d.querySelector("[data-l=side]"); b.hidden = !sides || !st.me; b.disabled = st.phase === "play" || st.all.filter(p => p.side === 1 - n).length > 2;
+    for (const e of d.querySelectorAll(".slot")) {
+      const i = +e.dataset.n, p = st.all.find(p => at[p.no] === i), fig = e.querySelector(".fig"), coat = sides ? i > 2 ? 1 : 0 : i, sig = p ? [coat, JSON.stringify(p.k), !!window.AVATARS].join() : "", s = e.querySelector(".say"), w = e.querySelector(".cworn"), worn = p ? Cosmetics.titleOf(p.k) : "", crown = e.querySelector(".crown"), won = e.querySelector("em"), name = e.querySelector("b"); e.disabled = !p; e.classList.toggle("free", !p); e.classList.toggle("me", !!p && p === mine); e.classList.toggle("isready", !!p?.ready); e.classList.toggle("away", !!p && !p.on); if (p) e.dataset.who = p.no; else delete e.dataset.who;
+      if (fig.dataset.sig !== sig) { fig.dataset.sig = sig; fig.innerHTML = p ? figure(coat, p.k) : ""; } if (crown.hidden === !!p?.host) { crown.hidden = !p?.host; if (!crown.firstChild) crown.innerHTML = d.querySelector(".seat .crown").innerHTML; } put(name, p ? p.name || "Guest" : ""); name.className = p ? Cosmetics.tint(p.k).trim() : ""; won.hidden = !p?.wins; put(won, String(p?.wins || "")); put(s, p ? doing(p) : ""); s.classList.toggle("yes", !!p?.ready); if (w.dataset.was !== worn) { w.dataset.was = worn; w.innerHTML = worn; w.hidden = !worn; }
+    }
+  }
   const again = (e, c) => { if (!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); setTimeout(() => e.classList.remove(c), 900); };
   let known = null; // who has already been seen in this lobby, so that nobody hops twice
-  function draw(d, st, code) { // after every change, from draw() in live.js
-    const who = st?.who || [st?.me, st?.you], boss = who.find(p => p?.host), seats = [...d.querySelectorAll(".seat")], all = who.filter(Boolean).length + (st?.crowd?.length || 0), t = boss ? `${boss.name}'s party` : "Party", h = d.querySelector("h2 span"); if (h.textContent !== t) h.textContent = t; d.querySelector(".ptn b").textContent = all || 1;
+  function draw(d, st, code, doing) { // after every change, from draw() in live.js
+    const who = st?.all || st?.who || [st?.me, st?.you], boss = who.find(p => p?.host), seats = [...d.querySelectorAll(".seat")], all = who.filter(Boolean).length + (st?.crowd?.length || 0), t = boss ? `${boss.name}'s party` : "Party", h = d.querySelector("h2 span"); if (h.textContent !== t) h.textContent = t; if (st?.many) drawSix(d, st, doing); d.querySelector(".ptn b").textContent = all || 1;
     seats.forEach((e, i) => { const p = who[i], pic = e.querySelector(".cpic"); e.classList.toggle("isready", !!p?.ready); e.classList.toggle("away", !!p && !p.on); if (!p?.k?.p || p.k.p === "none") pic.hidden = true; });
-    const cw = d.querySelector(".ptcardw[data-no]"); if (cw && !st?.crowd?.some(c => c.no === +cw.dataset.no)) cw.remove(); // they have left
-    const now = {code, l:[...who.filter(p => p?.on).map(p => p.name), ...(st?.crowd || []).map(c => "w" + c.no)]}; if (known?.code === code && st && !st.kept) for (const [i, p] of who.entries()) if (p?.on && !known.l.includes(p.name)) again(seats[i], "new"); if (st && !st.kept) known = now;
+    const cw = d.querySelector(".ptcardw[data-no]"); if (cw && !(st?.crowd || []).concat(st?.all || []).some(c => c.no === +cw.dataset.no)) cw.remove(); // they have left
+    const now = {code, l:[...who.filter(p => p?.on).map(p => p.name), ...(st?.crowd || []).map(c => "w" + c.no)]}; if (known?.code === code && st && !st.kept) for (const [i, p] of who.entries()) if (p?.on && !known.l.includes(p.name)) again(st.many ? slot(d, p.no) : seats[i], "new"); if (st && !st.kept) known = now;
   }
-  const act = (d, s) => again(s === "me" ? d.querySelector(".seat") : d.querySelectorAll(".seat")[s], "wave");
+  const act = (d, s, st) => again(st?.many ? slot(d, s === "me" ? s : st.all[s]?.no) : s === "me" ? d.querySelector(".seat") : d.querySelectorAll(".seat")[s], "wave");
 
   /* ---- a click on somebody: a small card. The host can let them play or remove them ---- */
   const plate = (d, html, back) => { // a window inside the lobby
@@ -37,8 +51,8 @@ window.Party = (() => {
   }, show = (d, code, qr) => plate(d, `<div class="cqr">${qr}</div><p class="ccode">${tiles(code)}</p>`, ".ccode"); // to be scanned from this screen
   const shut = d => d.querySelector(".ptcardw")?.remove();
   function card(d, st, no) {
-    const c = st?.crowd?.find(c => c.no === +no), n = c && esc(c.name || "Guest"); if (!c) return;
-    plate(d, `<div class="ptwho">${disc}${figure(hash(c.name), c.k)}<b class="${Cosmetics.tint(c.k)}">${n}</b><div class="cworn">${Cosmetics.worn(c.k)}</div></div>${st.me?.host ? `<div class="row"><button type="button" class="btn main" data-swap="${c.no}">Let them play</button><button type="button" class="btn kick" data-kick="${c.no}" title="Remove from the lobby"></button></div>` : ""}`, `[data-who="${no}"]`).dataset.no = no;
+    const w = st?.crowd?.find(c => c.no === +no), c = w || st?.all?.find(p => p.no === +no), n = c && esc(c.name || "Guest"); if (!c) return; const kick = `<button type="button" class="btn kick" data-kick="${c.no}" title="Remove from the lobby"></button>`, idle = st.phase !== "play", tools = !st.me?.host || c.no === st.me.no ? "" : w ? (st.many && c.old ? "<p>They have to load the page again to play along.</p>" : st.many && (st.all.length > 5 || !idle) ? "" : `<button type="button" class="btn main" data-swap="${c.no}">Let them play</button>`) + kick : (idle && st.mode === "sides" && st.all.filter(p => p.side !== c.side).length < 3 ? `<button type="button" class="btn" data-side="${c.no}">To the other team</button>` : "") + (idle ? `<button type="button" class="btn" data-stand="${c.no}">Let them watch</button>` : "") + kick;
+    plate(d, `<div class="ptwho">${disc}${figure(w ? hash(c.name) : st.mode === "sides" ? c.side : d.at?.[c.no] || 0, c.k)}<b class="${Cosmetics.tint(c.k)}">${n}</b><div class="cworn">${Cosmetics.worn(c.k)}</div></div>${tools ? `<div class="row">${tools}</div>` : ""}`, `[data-who="${no}"]`).dataset.no = no;
   }
 
   /* ---- a quiz has to be chosen, and this page has none: the list of all maps ---- */
@@ -59,5 +73,5 @@ window.Party = (() => {
       $e("#pthost").onclick = () => Live.party(); const q = new URLSearchParams(location.search); if (q.has("host") || q.has("join")) history.replaceState(history.state, "", location.pathname + location.hash); if (q.has("host")) Live.party(); else if (q.has("join")) f.focus();
     }; if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
   }
-  return {HALL, here, hall, sky, figure, disc, tiles, draw, act, maps, card, shut, show, say, hash, get quiz() { return {page:HALL, query:"", title:"Party", what:[], n:1, check:Duel.check(["-"])}; }};
+  return {six, slot, HALL, here, hall, sky, figure, disc, tiles, draw, act, maps, card, shut, show, say, hash, get quiz() { return {page:HALL, query:"", title:"Party", what:[], n:1, check:Duel.check(["-"])}; }};
 })();

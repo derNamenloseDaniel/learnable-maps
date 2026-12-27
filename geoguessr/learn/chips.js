@@ -2,7 +2,7 @@
      Chips.html(q)   a row of chips: how you answer (first, big), what is asked, which part, then only what is special (in order, road map, time ...)
      Chips.line(q)   the same as small icons inside a line of text
      Chips.read(o)   makes q from what a link or an invitation says: {page, query, what: [texts], n, lang}, or only from an address "learnable-world.html?mode=..."
-   q: {map: entry of catalog.js, mode, type, set, label: name of the part, n, row, road, scope: [texts], rush, team: true | false (undefined = not said)}
+   q: {map: entry of catalog.js, mode, type, set, label: name of the part, n, row, road, scope: [texts], rush, team: true | false | "all" | "sides" (undefined = not said)}
    Without q.map there are no icons of the subject, everything else works. A new icon belongs in here, never into the page that shows it */
 "use strict";
 window.Chips = (() => {
@@ -41,7 +41,7 @@ window.Chips = (() => {
     const once = mode && l && said(mode, l); if (mode && !once) out.push({k:"what", i:icon, t:mode}); if (l) out.push({k:"part", i:(!mode || once) && q.set === "all" && icon || part(q.set || "all"), t:l});
     for (const t of q.scope || []) out.push({k:"scope", i:ICON[/street view/i.test(t) ? "view" : "island"], t, low:true});
     if (q.some) out.push({k:"num", i:ICON.num, t:Round.many(q.some)}); if (q.row) out.push({k:"row", i:ICON.row, t:"In order", low:true}); if (q.road) out.push({k:"road", i:ICON.road, t:"Road map", low:true}); if (q.rush) out.push({k:"time", i:ICON.time, t:`${String(q.rush).replace(".", document.documentElement.lang === "de" ? "," : ".")} s`, say:"Time for each question"});
-    if (q.team !== undefined) out.push({k:"team", i:ICON[q.team ? "team" : "versus"], t:q.team ? "Together" : "Against each other", low:true}); return out;
+    if (q.team !== undefined) out.push({k:"team", i:ICON[q.team && q.team !== "all" ? "team" : "versus"], t:q.team === "all" ? "Free for all" : q.team === "sides" ? "Teams" : q.team ? "Together" : "Against each other", low:true}); return out;
   }
   const chip = c => `<span class="qc ${c.k}${c.low ? " low" : ""}" title="${esc(c.say || c.t)}">${c.i}<em>${esc(c.t)}</em></span>`;
   const html = (q, title) => `<div class="which chips">${title ? `<b>${esc(title)}</b>` : ""}<div>${list(q).map(chip).join("")}</div></div>`;
