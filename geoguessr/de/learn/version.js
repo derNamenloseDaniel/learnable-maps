@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.81", at:"2026-12-27T01:51+01:00", list:[["fixed", "Discord hat im Menü und unten auf der Startseite sein eigenes Logo."]]},
     {v:"1.80", at:"2026-12-27T01:39+01:00", list:[["better", "Eine Karte, auf der alles den Haken hat, ist fertig: Die Startseite schlägt sie nicht mehr zum Weitermachen vor."], ["new", "Ein kleines Zeichen in der Quizauswahl zeigt, was wieder dran ist, und wann du es zuletzt fehlerfrei hattest."], ["better", "Die Themen auf der Startseite haben Bilder."], ["fixed", "Schwebende Texte verdecken das Ergebnis einer Runde nicht mehr."]]},
     {v:"1.79", at:"2026-12-27T01:15+01:00", list:[["new", "Ein Menü mit allem, was die Seite kann: spielen, lernen, Hinweise, Freunde und mehr. Oben in der Leiste, sonst als ein Knopf."], ["new", "Breite Bildschirme: Deine Freunde stehen rechts auf der Startseite. Wer online ist, Chat und Einladung mit einem Klick."], ["better", "Mehr Bewegung: Fenster, Listen, Ergebnisse und Knöpfe reagieren. Aus, wenn dein Gerät weniger Bewegung wünscht."]]},
     {v:"1.78", at:"2026-12-27T01:10+01:00", list:[["better", "Eine Freundesanfrage als Link zeigt das jetzt auch in der Vorschau."]]},
