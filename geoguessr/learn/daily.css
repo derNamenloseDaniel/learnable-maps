@@ -20,8 +20,10 @@
 @media (max-width:760px){
   #daily{height:76px;padding:8px 12px} #daily.done{height:64px;padding-block:7px} .list #daily{padding-inline:12px} #daily .dcard{gap:10px;padding:0 7px 0 11px} #daily .dsay{display:block} #daily h2{font-size:17px} #daily.done h2{font-size:16px} #daily .dsay p{font-size:13px}
   #daily .dbtns .btn,#daily .dbtns .dplay{min-height:44px} #daily #dshare{width:44px} #daily .dbtns .dplay{min-width:0;padding-inline:18px}
+  /* before the round the flame stands beside the title, so the line below has the whole width */
+  #daily:not(.done) .dcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 10px;align-content:center} #daily:not(.done) .dsay{display:contents} #daily:not(.done) :is(.dcal,.dbtns){grid-row:1/3} #daily:not(.done) h2{grid-area:1/2} #daily:not(.done) .drow{grid-area:1/3} #daily:not(.done) .dsay p{grid-area:2/2/3/4} #daily:not(.done) .dbtns{grid-column:4}
 }
-@media (max-width:560px){#daily .dmore{display:none}} /* it is on the page with the result */ @media (max-width:359px){#daily .dcal,.drow{display:none} #daily .dbtns .dplay{padding-inline:14px;font-size:16px}}
+@media (max-width:560px){#daily .dmore{display:none}} /* it is on the page with the result */ @media (max-width:359px){#daily .dcal,.drow{display:none} #daily:not(.done) .dcard{padding-left:2px} #daily .dbtns .dplay{padding-inline:14px;font-size:16px}}
 
 /* the page before and after the round lies over the map, which is only there while it is played */
 body.dlook>main{display:none} body.dlook{height:auto;min-height:100%} body:has(#dpage){--dw:940px} #dpage{flex:1;width:min(var(--dw),100%);margin:0 auto;padding:22px 18px 40px} #dpage[hidden]{display:none}
