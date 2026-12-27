@@ -71,6 +71,8 @@
   "spain-roads/n": { "use": 1, "why": "Long roads that cross many provinces" },
   "spain-roads/p": { "use": 1, "why": "54 sets of letters for small roads" },
   "spain-roads/c": { "use": 1, "why": "Ring roads of single cities, rare in a round" },
+  "australia-clues/plate": { "use": 2, "why": "Cars are everywhere, four of eight plates have their own color" },
+  "australia-clues/sign": { "use": 2, "why": "A letter or a shield on nearly every main road, but each fits several states" },
   "indonesia-clues/clue": { "use": 1, "why": "60 small things, for Indonesia fans" },
   "india-clues/clue": { "use": 1, "why": "56 small things, for India fans" },
   "world/country": { "use": 3, "why": "Without the place on the map no clue helps" },

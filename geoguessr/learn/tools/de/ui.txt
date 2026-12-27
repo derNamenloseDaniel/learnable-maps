@@ -965,6 +965,14 @@ Where the N and R roads run, with three quiz modes.
 = Wo die N- und R-Straßen verlaufen, mit drei Quizarten.
 R, 3 digits
 = R, 3 Ziffern
+Plates and road signs
+= Kennzeichen und Schilder
+The plates of all states, and the letters and shields on their road signs.
+= Die Kennzeichen aller Bundesstaaten und die Buchstaben und Wappen auf ihren Schildern.
+The colors of a plate give the state away: Where are plates yellow?
+= Die Farben eines Kennzeichens verraten den Bundesstaat: Wo sind sie gelb?
+Letters and shields give the state away: Where is a road called C132?
+= Buchstaben und Wappen verraten den Bundesstaat: Wo heißt eine Straße C132?
 Roofs, fences, poles and landscapes that only a few provinces have.
 = Dächer, Zäune, Masten und Landschaften, die es nur in wenigen Provinzen gibt.
 Roofs, rickshaws, bridges, poles and plants that only a few states have.
