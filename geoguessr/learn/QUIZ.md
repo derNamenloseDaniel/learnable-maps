@@ -323,3 +323,9 @@ A list of countries at the end builds only their maps. After a change of the tex
 - 3 for a right answer at the first try, one less for each hint, 1 at least (`Duel.points(Q.log)`; kinds in the log: ok, hint, hint2, no, late). `sync/worker.js` counts the same way. They are for this round and for a duel, not the points of the profile.
 - A hint never holds the answer. `hintsFor` drops each one that names it, also a part of the country with its name in it or with only this one place. What is left on the map then is where to look: "south". `tests/hints_test.js` reads every hint of every quiz in both languages.
 - A combination of two clues: after the answer each clue can be pointed at and shows its areas (`cluesOf`).
+
+## New countries in Street View
+
+- `.github/workflows/coverage.yml` runs `tools/coverage/check.js` every Monday: Wikipedia's list and the posts of VirtualStreets against `sv` in `data/world.js`. A finding becomes an issue with the label `coverage`. The same title is never reported twice.
+- Then: check it with a second source (does Google Maps show blue lines, is there a map in GeoGuessr). True: set `sv` through `tools/world.py`, build, new version. Wrong: a line with the reason in `tools/coverage/known.json`, close the issue.
+- Clues (bollards, poles, lines, plates) follow when there are good pictures.
