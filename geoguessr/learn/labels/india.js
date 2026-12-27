@@ -13,8 +13,8 @@ Thiruvananthapuram||തിരുവനന്തപുരം
 Shimla||शिमला
 Chennai||சென்னை
 Patna||पटना
-Port Blair||श्री विजयपुरम
+Port Blair||पोर्ट ब्लेयर
 Agartala||আগরতলা
-Silchar||শিলচৰ
+Silchar||শিলচর
 Guwahati||গুৱাহাটী
 Dhaka||ঢাকা`;

@@ -214,7 +214,7 @@ Rossosh||Россошь
 Tuapse||Туапсе
 Aleksandrov||Александров
 Pavlovo||Павлово
-Novaya Balakhna||Балахна
+Novaya Balakhna||Новая Балахна
 Gus-Khrustalny||Гусь-Хрустальный
 Buynaksk||Буйнакск
 Krasnoturinsk||Краснотурьинск
@@ -666,7 +666,7 @@ Khvalynsk||Хвалынск
 Golyshmanovo||Голышманово
 Baley||Балей
 Talovaya||Таловая
-Chuguyevka||Аэродром Чугуевка
+Chuguyevka||Чугуевка
 Kirensk||Киренск
 Syasstroy||Сясьстрой
 Znamenskoye||Знаменское
@@ -776,11 +776,11 @@ Kolyvan||Колывань
 Kez||Кез
 Krasnoslobodsk||Краснослободск
 Yadrin||Ядрин
-Gorodoviki||Бурул
+Gorodoviki||Городовики
 Psebay||Псебай
 Novaya Igirma||Новая Игирма
 Yuzhno-Sukhokumsk||Южно-Сухокумск
-Bologoye-4||Озёрный
+Bologoye-4|Ozyorny|Озёрный
 Samarskoye||Самарское
 Khilok||Хилок
 Soltsy||Сольцы
@@ -1187,7 +1187,7 @@ Konstantinovka||Константиновка
 Tiksi||Тикси
 Demyansk||Демянск
 Shatsk||Шацк
-Strelka||Поселок Стрелка
+Strelka||Стрелка
 Tsentoroy||Центарой
 Obsharovka||Обшаровка
 Ansalta||Ансалта
@@ -1669,7 +1669,7 @@ Birakan||Биракан
 Bolshakovo||Большаково
 Tyrma||Тырма
 Verkhnechusovskiye Gorodki||Верхнечусовские Городки
-Kasivobara||Северо-Курильск
+Kasivobara|Severo-Kurilsk|Северо-Курильск
 Ossora||Оссора
 Khulimsunt||Хулимсунт
 Kirya||Киря
@@ -1684,7 +1684,7 @@ Rochegda||Рочегда
 Pitelino||Пителино
 Zhiryatino||Жирятино
 Yepifan||Епифань
-Bor||Подкаменная Тунгуска
+Bor||Бор
 Manzya||Манзя
 Sovetskaya||Советская
 Sura||Сура
@@ -1705,7 +1705,7 @@ Nebolchi||Неболчи
 Bilyarsk||Билярск
 Ivanovka||Ивановка
 Shilda||Шильда
-Shikotan||Малокурильское
+Shikotan|Malokurilskoye|Малокурильское
 Puksoozero||Пуксоозеро
 Nyda||Ныда
 Tabory||Таборы
@@ -1829,7 +1829,7 @@ Kutopyugan||Кутопьюган
 Buguldeyka||Бугульдейка
 Solovetsky||Соловецкий
 Taskino||Таскино
-Khani||Усть-Хани
+Khani||Хани
 Zhuravlevo||Журавлёво
 Stoyba||Стойба
 Ambarny||Амбарный
@@ -1898,4 +1898,319 @@ Atyuryevo||Атюрьево
 Shchuchye||Щучье
 Ust-Kamchatsk||Усть-Камчатск
 Bolshaya Sosnova||Большая Соснова
-Bolshiye Kaybitsy||Большие Кайбицы`;
+Bolshiye Kaybitsy||Большие Кайбицы
+Abaga||Абага
+Adagum||Адагум
+Akbulak||Акбулак
+Aleksandro-Nevsky||Александро-Невский
+Aleksandrovka||Александровка
+Aleksandrovsk-Sakhalinsky||Александровск-Сахалинский
+Aleksandrovsky Zavod||Александровский Завод
+Almazny||Алмазный
+Almenevo||Альменево
+Aramashevo||Арамашево
+Arkadak||Аркадак
+Arkhangelskoye||Архангельское
+Artezian||Артезиан
+Artyomovsky||Артёмовский
+Askarovo||Аскарово
+Balashikha||Балашиха
+Bataysk||Батайск
+Batetsky||Батецкий
+Belogorsky||Белогорский
+Belogorye||Белогорье
+Beloyarsky||Белоярский
+Belozyorsk||Белозерск
+Bely Gorodok||Белый Городок
+Belyov||Белёв
+Berdyuzhye||Бердюжье
+Bereznyaki||Березняки
+Beringovsky||Беринговский
+Berlin||Берлин
+Beryoznik||Березник
+Beryozovka||Берёзовка
+Beryozovsky||Берёзовский
+Beryozovsky Ryadok||Берёзовский Рядок
+Beryozovy||Берёзовый
+Blagodarny||Благодарный
+Bolkhov||Болхов
+Bolshaya Atnya||Большая Атня
+Bolshaya Chernigovka||Большая Черниговка
+Bolshaya Glushitsa||Большая Глушица
+Bolshaya Martynovka||Большая Мартыновка
+Bolshaya Murta||Большая Мурта
+Bolshaya Ryazan||Большая Рязань
+Bolsheorlovsky||Большеорловский
+Bolshiye Berezniki||Большие Березники
+Bolshiye Uki||Большие Уки
+Bolshoy Tsaryn||Большой Царын
+Bolshoy Uluy||Большой Улуй
+Bolshoye Sorokino||Большое Сорокино
+Bulgunnyakhtakh||Булгунняхтах
+Buren-Khem||Бурен-Хем
+Chaa-Khol||Чаа-Холь
+Chastoozerye||Частоозерье
+Chernyshevsky||Чернышевский
+Chernyshkovsky||Чернышковский
+Chersky||Черский
+Cheryomukhovo||Черёмухово
+Cheryomushki||Черёмушки
+Chikcha||Чикча
+Chistogorsky||Чистогорский
+Chistoozyornoye||Чистоозёрное
+Chunsky||Чунский
+Chyornaya Kholunitsa||Чёрная Холуница
+Debyosy||Дебёсы
+Desyatova||Десятова
+Dmitrovsky Pogost||Дмитровский Погост
+Dolgoprudny||Долгопрудный
+Dombarovsky||Домбаровский
+Domodedovo||Домодедово
+Dor||Дор
+Dovolnoye||Довольное
+Dubovy Umyot||Дубовый Умёт
+Dubyonki||Дубёнки
+Elban||Эльбан
+Engels||Энгельс
+Etyrken||Этыркэн
+Fedorovsky||Фёдоровский
+Fyodorovka||Фёдоровка
+Gazimursky Zavod||Газимурский Завод
+Glubokoye||Глубокое
+Gorkovskoye||Горьковское
+Gorno-Chuysky||Горно-Чуйский
+Gorny||Горный
+Gorny Balykley||Горный Балыклей
+Gorodok||Городок
+Goryachy Klyuch||Горячий Ключ
+Grachovka||Грачёвка
+Gubkinsky||Губкинский
+Guney||Гунэй
+Ilinsky||Ильинский
+Ilsky||Ильский
+Itatsky||Итатский
+Izobilny||Изобильный
+Kamennomostsky||Каменномостский
+Kamskiye Polyany||Камские Поляны
+Kargapolye||Каргаполье
+Kaspiysk||Каспийск
+Kedrovy||Кедровый
+Kerchevsky||Керчевский
+Khimki||Химки
+Khokholsky||Хохольский
+Kholm-Zhirkovsky||Холм-Жирковский
+Kichmengsky Gorodok||Кичменгский Городок
+Kirovsky||Кировский
+Klyuchevsky||Ключевский
+Koashva||Коашва
+Kochenyovo||Коченёво
+Kochovo||Кочёво
+Kommunistichesky||Коммунистический
+Komsomolsky||Комсомольский
+Konyovo||Конёво
+Kopeysk||Копейск
+Kopyyovo||Копьёво
+Korfovsky||Корфовский
+Korolyov||Королёв
+Kozulka||Козулька
+Kozyrevsk||Козыревск
+Krapivinsky||Крапивинский
+Krasnaya Glinka||Красная Глинка
+Krasnoarmeyskoye||Красноармейское
+Krasnobrodsky||Краснобродский
+Krasnogorsky||Красногорский
+Krasnogvardeysky||Красногвардейский
+Krasnokholmsky||Краснохолмский
+Krasnousolsky||Красноусольский
+Krasnozyorskoye||Краснозёрское
+Krasny Luch||Красный Луч
+Kshensky||Кшенский
+Kumyony||Кумёны
+Kurya||Курья
+Kushnaryonkovo||Кушнаренково
+Kuybyshevsky Zaton||Куйбышевский Затон
+Kvartsitny||Кварцитный
+Leningradsky||Ленинградский
+Linyovo||Линёво
+Lugovsky||Луговский
+Lyubertsy||Люберцы
+Lyubinsky||Любинский
+Magas||Магас
+Magistralny||Магистральный
+Mariinsky Posad||Мариинский Посад
+Maryovo||Марёво
+Mekhelta||Мехельта
+Mezgor'e||Межгорье
+Mezhdurechensky||Междуреченский
+Mikhnyovo||Михнево
+Milkovo||Мильково
+Mirnaya||Мирная
+Mnogovershinny||Многовершинный
+Mokrousovo||Мокроусово
+Moskalyonki||Москаленки
+Mumra||Мумра
+Muyezersky||Муезерский
+Muzhichye||Мужичье
+Mys-Kamenny||Мыс-Каменный
+Mytishchi||Мытищи
+Nagibin||Нагибин
+Nagorny||Нагорный
+Narian-Mar||Нарьян-Мар
+Naryan-Mar||Нарьян-Мар
+Nelmin Nos||Нельмин-Нос
+Nerchinsky Zavod||Нерчинский Завод
+Nes||Несь
+Neyvo-Shaytansky||Нейво-Шайтанский
+Nikolayev||Николаев
+Nikolskoye-na-Cheremshane||Никольское-на-Черемшане
+Nizhnesortymsky||Нижнесортымский
+Nizhny Chir||Нижний Чир
+Nizhny Ingash||Нижний Ингаш
+Nizhny Kislyay||Нижний Кисляй
+Nizhny Kuranakh||Нижний Куранах
+Nizhny Lomov||Нижний Ломов
+Nizhny Odes||Нижний Одес
+Nizhny Tsasuchey||Нижний Цасучей
+Noginsk||Ногинск
+Novoanninsky||Новоаннинский
+Novobiryusinsky||Новобирюсинский
+Novobureysky||Новобурейский
+Novocheboksarsk||Новочебоксарск
+Novokiyevsky Uval||Новокиевский Увал
+Novokruchininsky||Новокручининский
+Novokuybyshevsk||Новокуйбышевск
+Novonikolayevsky||Новониколаевский
+Novoshakhtinsk||Новошахтинск
+Novosmolinsky||Новосмолинский
+Novosyolovo||Новосёлово
+Novoyegoryevskoye||Новоегорьевское
+Novy Chirkey||Новый Чиркей
+Novy Nekouz||Новый Некоуз
+Novy Toryal||Новый Торъял
+Novy Uoyan||Новый Уоян
+Novy Urgal||Новый Ургал
+Novy Vasyugan||Новый Васюган
+Odintsovo||Одинцово
+Oksovsky||Оксовский
+Oktyabrskoye||Октябрьское
+Ordzhonikidze||Орджоникидзе
+Orekhovo||Орехово
+Orlovsky||Орловский
+Ovgort||Овгорт
+Oyyok||Оёк
+Ozernovsky||Озерновский
+Ozyorny||Озёрный
+Ozyorsk||Озёрск
+Pavlovsky||Павловский
+Pereslavl-Zalessky||Переславль-Залесский
+Perevolotsky||Переволоцкий
+Pervomaysky||Первомайский
+Petrovsk-Zabaykalsky||Петровск-Забайкальский
+Pionersky||Пионерский
+Pogranichny||Пограничный
+Ponomaryovka||Пономарёвка
+Port-Vladimir||Порт-Владимир
+Poykovsky||Пойковский
+Pravohettinsky||Правохеттинский
+Pribrezhny||Прибрежный
+Priozyorsk||Приозерск
+Pritomsky||Притомский
+Privolzhye||Приволжье
+Prokhladny||Прохладный
+Proletary||Пролетарий
+Pugachov||Пугачёв
+Pyaozersky||Пяозерский
+Reutov||Реутов
+Rovenki||Ровеньки
+Rudnichny||Рудничный
+Rybachy||Рыбачий
+Savinsky||Савинский
+Sedelnikovo||Седельниково
+Seryodka||Серёдка
+Severo-Yeniseysky||Северо-Енисейский
+Seversk||Северск
+Shalsky||Шальский
+Shchyolkovo||Щёлково
+Shiroky||Широкий
+Sibirsky||Сибирский
+Sinsk||Синск
+Siversky||Сиверский
+Sobolevo||Соболево
+Solnechny||Солнечный
+Sosnovo-Ozyorskoye||Сосново-Озерское
+Sovetsky||Советский
+Spassk-Dalny||Спасск-Дальний
+Spassk-Ryazansky||Спасск-Рязанский
+Staraya Terizmorga||Старая Теризморга
+Stary Malgobek||Старый Малгобек
+Suzyomka||Суземка
+Svetly||Светлый
+Sychovka||Сычёвка
+Tagirkent-Kazmalyar||Тагиркент-Казмаляр
+Talinka||Талинка
+Tarnogsky Gorodok||Тарногский Городок
+Terenga||Тереньга
+Teribyorka||Териберка
+Timiryazevsky||Тимирязевский
+Tirlyansky||Тирлянский
+Troyelga||Троельга
+Tryokhgorny||Трёхгорный
+Tumanny||Туманный
+Tyazhinsky||Тяжинский
+Tyomkino||Тёмкино
+Tyoplaya Gora||Тёплая Гора
+Tyotkino||Тёткино
+Tyungyulyu||Тюнгюлю
+Udimsky||Удимский
+Ulakhan-An||Улахан-Ан
+Ulan-Ude||Улан-Удэ
+Ult-Ugun||Ульт-Ягун
+Urshelsky||Уршельский
+Ust-Bolsheretsk||Усть-Большерецк
+Ust-Ordynsky||Усть-Ордынский
+Verkhnetulomsky||Верхнетуломский
+Verkhny Avzyan||Верхний Авзян
+Verkhny Baskunchak||Верхний Баскунчак
+Verkhny Mamon||Верхний Мамон
+Verkhny Ufaley||Верхний Уфалей
+Verkhnyaya Ivolga||Верхняя Иволга
+Vershino-Darasunsky||Вершино-Дарасунский
+Vershino-Shakhtaminsky||Вершино-Шахтаминский
+Vesyoly||Весёлый
+Vidnoye||Видное
+Vinnitsy||Винницы
+Vitimsky||Витимский
+Vladikavkaz||Владикавказ
+Volochayevsky||Волочаевский
+Volot||Волот
+Volzhsky||Волжский
+Voskresensk||Воскресенск
+Vostochny||Восточный
+Voznesenskoye||Вознесенское
+Vyazemsky||Вяземский
+Vyoshenskaya||Вёшенская
+Vyshny Volochok||Вышний Волочёк
+Vysokogorny||Высокогорный
+Vysoky Mys||Высокий Мыс
+Yakshur-Bodya||Якшур-Бодья
+Yambirno||Ямбирно
+Yasny||Ясный
+Yefimovsky||Ефимовский
+Yeletsky||Елецкий
+Yertarsky||Ертарский
+Yessentuki||Ессентуки
+Ytyk-Kyuyyol||Ытык-Кюёль
+Yuryev-Polsky||Юрьев-Польский
+Yuzhno-Yeniseysky||Южно-Енисейский
+Zaozyorsk||Заозёрск
+Zapolyarny||Заполярный
+Zelenoborsky||Зеленоборский
+Zharkovsky||Жарковский
+Zheleznogorsk-Ilimsky||Железногорск-Илимский
+Zhukovsky||Жуковский
+Zvyozdny||Звёздный
+Gornyi||Горный
+Kuminsky||Куминский
+Russkinskiye||Русскинская
+Sinegorsky||Синегорский
+Maysky||Майский`;

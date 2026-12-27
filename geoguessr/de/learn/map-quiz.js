@@ -302,7 +302,7 @@ const named4 = (e, t) => { if (PlaceNames.on) e.dataset.n = t; return e; }, mapN
 function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names this place, so it is written even where it is tight
   const W = map.clientWidth, o = Math.max(0, dotOf(x, y, t).out - 3.2), n = t; t = mapName(t, x, c); const w = t.length * f * .55 + 6; let tight = null; // o: a bigger dot pushes the name out
   for (const [dx, dy, a] of [[8 + o, 4.5, "start"], [-8 - o, 4.5, "end"], [8 + o, 17, "start"], [-8 - o, 17, "end"], [8 + o, -9, "start"], [-8 - o, -9, "end"], [0, 18 + o, "middle"], [0, -9 - o, "middle"], [0, 29 + o, "middle"], [0, -20 - o, "middle"]]) {
-    const X = x + (a === "end" ? -7 - o - w : a === "middle" ? -w / 2 : 7 + o) / s; if (p === lens && (X < p.b[0] || X + w / s > p.b[0] + p.b[2]) || (lesson || guide || must) && p.svg === map && (X * s + V.x < 2 || X * s + w + V.x > W - 2)) continue; // would be cut off
+    const X = x + (a === "end" ? -7 - o - w : a === "middle" ? -w / 2 : 7 + o) / s; if (p === lens && (X < p.b[0] || X + w / s > p.b[0] + p.b[2]) || (lesson || guide || must || PlaceNames.on) && p.svg === map && (X * s + V.x < 2 || X * s + w + V.x > W - 2 || PlaceNames.on && !must && (y * s + V.y + dy < f || y * s + V.y + dy > map.clientHeight - 4))) continue; // would be cut off
     tight ||= [dx, dy, a];
     if (free(X, y + (dy - 4.5) / s, w, f + 1)) { named4(put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5), n).setAttribute("text-anchor", a); return true; }
   }

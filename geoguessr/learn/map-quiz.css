@@ -48,7 +48,7 @@ body.pure:not(.quiz) .r:is(.hot,.sel)+.subs{filter:none} body.pure:not(.quiz) .r
 body.quiz.states .prov{display:inline;stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none}
 .lab,.town{pointer-events:none;paint-order:stroke;stroke-linejoin:round;fill:#141a22}
 .lab{text-anchor:middle;dominant-baseline:central;font-weight:700;stroke:#ffffffb8}
-.town{stroke:#ffffffd9;font-weight:600}
+.town{stroke:#ffffffd9;font-weight:600} .town tspan{font-weight:500}
 .ring{fill:#ffd84d3d;stroke:#ffd84d;stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none}
 .ring.back{fill:none;stroke:#141a22;stroke-width:8} .ring.ok{fill:none;stroke:var(--good-fill)}
 .dot{fill:#141a22;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}

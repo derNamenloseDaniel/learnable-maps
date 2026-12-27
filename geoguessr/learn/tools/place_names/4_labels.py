@@ -13,7 +13,7 @@ for l in open(S+'gn_dl/c500/cities500.txt',encoding='utf-8'):
 SCRIPT={'th':'\u0e00-\u0e7f','ja':'\u3040-\u30ff\u4e00-\u9fff','el':'\u0370-\u03ff\u1f00-\u1fff','ka':'\u10a0-\u10ff','hy':'\u0530-\u058f','he':'\u0590-\u05ff','ko':'\uac00-\ud7af','km':'\u1780-\u17ff','lo':'\u0e80-\u0eff','my':'\u1000-\u109f','am':'\u1200-\u137f','si':'\u0d80-\u0dff','bn':'\u0980-\u09ff','ta':'\u0b80-\u0bff','te':'\u0c00-\u0c7f','kn':'\u0c80-\u0cff','ml':'\u0d00-\u0d7f','gu':'\u0a80-\u0aff','pa':'\u0a00-\u0a7f'}
 def clean(s,cc):
     s=re.sub(r'\s*[（(].*?[)）]','',s).strip()
-    if cc=='TH': s=re.sub(r'^(เทศบาล(นคร|เมือง|ตำบล)|องค์การบริหารส่วนตำบล|อำเภอ|ตำบล)','',s)
+    if cc=='TH': s=re.sub(r'^(เทศบาล(นคร|เมือง|ตำบล)|องค์การบริหารส่วนตำบล|จังหวัด|อำเภอ|ตำบล)','',s)
     if cc in ('RU','UA','BY','KZ','KG','TJ','BG','RS','MK','MN'): s=re.sub(r'^([а-яёіїєқғүұһө-]+ )+(?=[А-ЯЁІЇЄҚӨҰҮ])','',s)
     if cc=='JP': s='東京' if s=='東京都' else re.sub(r'(?<=.)市$','',s) if s not in ('四日市','廿日市') else s
     if cc=='TW': s=re.sub(r'(?<=..)[市區区鎮鄉]$','',s)
@@ -46,6 +46,7 @@ def places(b):
     return a
 FIX={'New Delhi':'नई दिल्ली','Dhaka':'ঢাকা','Kingisepp':'Кингисепп','Yuryevets':'Юрьевец','Imeni Poliny Osipenko':'Имени Полины Осипенко'}
 T=collections.Counter(); show={}
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from fixes import fix # fixes.txt: by hand
 DEG=3
 def fit(P,XY):
     f=lambda p:np.stack([np.ones(len(p)),*(p[:,0]**i*p[:,1]**j for i in range(DEG+1) for j in range(DEG+1) if 0<i+j<=DEG)],1); mu,sd=P.mean(0),P.std(0)+1e-9
@@ -76,7 +77,7 @@ for b in ('japan-prefectures','russia-phone','thailand-phone','world','india'):
         w=(en if en!=c[0] else '',lo)
         if c[0] in res and res[c[0]]!=w: twice[f'{c[0]}@{int(c[1]+.5)}']=w; continue
         res[c[0]]=w
-    L=[k+'|'+(w[0] or '')+('|'+w[1] if w[1] else '') for k,w in {**res,**twice}.items()]
+    L=fix(b,[k+'|'+(w[0] or '')+('|'+w[1] if w[1] else '') for k,w in {**res,**twice}.items()])
     need_lo=[c for c in a if o.get(c[0]) and langs(rows[str(o[c[0]][0])])]; T[b]=len(L)
     if L: open(OUT+b+'.js','w',encoding='utf-8',newline='\n').write('window.LEARN_LABELS = `'+'\n'.join(L).replace('`',"'")+'`;\n')
     elif os.path.exists(OUT+b+'.js'): os.remove(OUT+b+'.js')

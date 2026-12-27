@@ -12,15 +12,15 @@ Moscow||Москва
 Seoul||서울특별시
 Guangzhou||广州市
 Tehran||تهران
-Shenzhen||深圳
+Shenzhen||深圳市
 Wuhan||武汉市
-Tianjin||天津
+Tianjin||天津市
 Chennai||சென்னை
 Taipei||臺北
 Bengaluru||ಬೆಂಗಳೂರು
 Bangkok||กรุงเทพมหานคร
 Lahore||لاہور
-Chongqing||重庆主城区
+Chongqing||重庆市
 Hyderabad||హైదరాబాద్
 Amaravati||అమరావతి
 Ahmedabad||અમદાવાદ
@@ -71,7 +71,7 @@ Lucknow||लखनऊ
 Zhengzhou||郑州市
 Faisalabad||فیصل آباد
 Fuzhou||福州市
-Changsha||長沙
+Changsha||长沙市
 Xiangtan||湘潭市
 Lanzhou||兰州市
 Incheon||인천
@@ -86,7 +86,7 @@ Shijiazhuang||石家庄市
 Tunis||تونس
 Jilin City||吉林市
 Wenzhou||温州市
-Nanchang||南昌
+Nanchang||南昌市
 Sendai||仙台
 Tripoli||طرابلس
 Nanchong||南充市
@@ -107,7 +107,7 @@ Sanaa||صنعاء
 Suzhou||宿州市
 Nanyang||南阳市
 Ningbo||宁波市
-Tangshan||唐山
+Tangshan||唐山市
 Tainan||臺南
 Datong||大同市
 Saidu Sharif||سیدو شریف
@@ -127,7 +127,7 @@ Lu'an||六安市
 Ludhiana||ਲੁਧਿਆਣਾ
 Qiqihar||齐齐哈尔市
 Anshan||鞍山市
-Handan||邯郸
+Handan||邯郸市
 Tai'an||泰安市
 Isfahan||اصفهان
 Agra||आगरा
@@ -164,7 +164,7 @@ Novosibirsk||Новосибирск
 Makkah||مكة المكرمة
 Dubai||دبي
 Ma'anshan||马鞍山市
-Yiyang||益阳
+Yiyang||益阳市
 Varanasi||वाराणसी
 Ghaziabad||गाज़ियाबाद
 Heze||菏泽市
@@ -185,19 +185,19 @@ Dhanbad||धनबाद
 Mudanjiang||牡丹江市
 Shiraz||شیراز
 Huzhou||湖州市
-Tianshui||天水
+Tianshui||天水市
 Liupanshui||六盘水市
 Maoming||茂名市
 Amritsar||ਅੰਮ੍ਰਿਤਸਰ
 Almaty||Алматы
 Warangal||వరంగల్ నగరం
-Allahabad||प्रयागराज
+Allahabad|Prayagraj|प्रयागराज
 Jining||济宁市
 Sofia||София
 Abbottabad||مانسہرہ
 Benghazi||بنغازي
 Leshan||乐山市
-Shangrao||上饶
+Shangrao||上饶市
 Srinagar||سری نگر
 Samara||Самара
 Omsk||Омск
@@ -226,7 +226,7 @@ Solapur||सोलापूर
 Rostov-on-Don||Ростов-на-Дону
 Dnipro||Дніпро
 Xining||西宁市
-Zhangjiakou||张家口
+Zhangjiakou||张家口市
 Ranchi||राँची
 Jerusalem||ירושלים
 Zhuhai||珠海市
@@ -276,8 +276,8 @@ Huaibei||淮北市
 Xinyu||新余市
 Naha||那覇
 Goyang||고양시
-Xinxiang||南干道
-Yibin||宜宾
+Xinxiang||新乡市
+Yibin||宜宾市
 Kathmandu||काठमाडौँ
 Zarqa||الزرقاء
 Bengbu||蚌埠市
@@ -306,8 +306,8 @@ Zunyi||遵义市
 Pingdingshan||平顶山市
 Voronezh||Воронеж
 Saratov||Саратов
-Yuci||榆次
-Yancheng||盐城
+Yuci||榆次区
+Yancheng||盐城市
 Linfen||临汾市
 Kermanshah||کرمانشاه
 Thessaloniki||Θεσσαλονίκη
@@ -317,7 +317,7 @@ Agadir||أكادير
 Bareilly||बरेली
 Xingyi||兴义市
 Wuhu||芜湖市
-Langfang||廊坊
+Langfang||廊坊市
 Rajshahi||রাজশাহী
 Zhaotong||昭通市
 Lingyuan||凌源市
@@ -366,28 +366,28 @@ Nellore||నెల్లూరు
 Gorakhpur||गोरखपुर
 Chongjin||청진시
 Utsunomiya||宇都宮
-Puyang||濮阳
+Puyang||濮阳市
 Najaf||النجف
 Ta'if||الطائف
 Ismailia||الإسماعيلية
 Shivamogga||ಶಿವಮೊಗ್ಗ
 Kryvyi Rih||Кривий Ріг
-Turpan||高昌区
+Turpan||吐鲁番市
 Irbid||إربد
 Tirupur||திருப்பூர்
 Krasnodar||Краснодар
 Ulyanovsk||Ульяновск
-Shihezi||石河子镇
+Shihezi||石河子市
 Izhevsk||Ижевск
 Zhuozhou||涿州市
 Port Said||بورسعيد
 Nanded||नांदेड
 Bannu||بنوں
 Asmara||ኣስመራ
-Changping||昌平
+Changping||昌平区
 Korla||库尔勒市
 Taizhou||泰州市
-Xingtai||邢台
+Xingtai||邢台市
 Luxor||الأقصر
 Belgaum||ಬೆಳಗಾವಿ
 Yaroslavl||Ярославль
@@ -408,7 +408,7 @@ Ajmer||अजमेर
 Vladivostok||Владивосток
 Irkutsk||Иркутск
 Anqing||安庆市
-Hami||伊州区
+Hami||哈密市
 Hachiōji|Hachioji|八王子
 Khabarovsk||Хабаровск
 Kerman||کرمان
@@ -417,7 +417,7 @@ Bikaner||बीकानेर
 Shuozhou||朔州市
 Niigata||新潟
 Manama||المنامة
-Tongling||五松社区
+Tongling||铜陵市
 Weihai||威海市
 Siping||四平市
 Kagoshima||鹿児島
@@ -440,7 +440,7 @@ Matsuyama||松山
 Jiangmen||江门市
 Guntur||గుంటూరు
 Hamadan||همدان
-Cangzhou||沧州
+Cangzhou||沧州市
 Ji'an||吉安市
 Ryazan||Рязань
 Jingzhou||荆州市
@@ -472,7 +472,7 @@ Tula||Тула
 Beni Suef||بني سويف
 Yanji||延吉市
 Saharanpur||सहारनपुर
-Kalaburagi||ಗುಲ್ಬರ್ಗ
+Kalaburagi||ಕಲಬುರಗಿ
 Bhatpara||ভাটপাড়া
 Mariupol||Маріуполь
 Herat||هرات
@@ -494,7 +494,7 @@ Naberezhnye Chelny||Набережные Челны
 Hama||حماة
 Mazar-i-Sharif||مزار شریف
 Kirov||Киров
-Jingdezhen||景德镇
+Jingdezhen||景德镇市
 Hengshui||衡水市
 Sfax||صفاقس
 Luhansk||Луганськ
@@ -529,7 +529,7 @@ Meizhou||梅州市
 Ardabil||اردبیل
 Magnitogorsk||Магнитогорск
 Gifu||岐阜
-Xuanhua||宣化
+Xuanhua||宣化区
 Kursk||Курск
 Oujda||وجدة
 Hotan||和田市
@@ -583,7 +583,7 @@ Al Diwaniyah||الديوانية
 Taraz||Тараз
 Simferopol||Сімферополь
 Zanjan||زنجان
-Iwaki||磐城
+Iwaki||いわき
 Asahikawa||旭川
 Mirpur Khas||میر پور خاص
 Wafangdian||瓦房店市
@@ -626,14 +626,14 @@ Baishan||白山市
 Patiala||ਪਟਿਆਲਾ
 Wonsan||원산시
 Pavlodar||Павлодар
-Sagar||सागर शहर
+Sagar||सागर
 Sochi||Сочи
 Sousse||سوسة
 Birjand||بیرجند
 Yoshkar-Ola||Йошкар-Ола
 Miyazaki||宮崎
 Volzhsky||Волжский
-Chenzhou||郴州
+Chenzhou||郴州市
 Kut||الكوت
 Smolensk||Смоленск
 Podolsk||Подольск
@@ -650,7 +650,7 @@ Dezful||دزفول
 Aswan||أسوان
 Varna||Варна
 Cherepovets||Череповец
-Qurghonteppa||Бохтар
+Qurghonteppa|Bokhtar|Бохтар
 Semey||Семей
 Deir ez-Zor||دير الزور
 Chita||Чита
@@ -698,7 +698,7 @@ Mandya||ಮಂಡ್ಯ
 Bago||ပဲခူးမြို့
 Iksan||익산시
 Alwar||अलवर
-Tongchuan||铜川
+Tongchuan||铜川市
 Zhytomyr||Житомир
 Gorgan||گرگان
 Batna||باتنة
@@ -709,7 +709,7 @@ Kostroma||Кострома
 Komsomolsk-on-Amur||Комсомольск-на-Амуре
 Prokopyevsk||Прокопьевск
 Sétif||سطيف
-Jinshi||津市
+Jinshi||津市市
 Ubon Ratchathani||อุบลราชธานี
 Yamagata||山形
 Sari||ساری
@@ -729,7 +729,7 @@ Mukalla||المكلا
 Etawah||इटावा
 Mendefera||መንደፈራ
 Dzerzhinsk||Дзержинск
-Raichur||ರಾಯಚೂರ
+Raichur||ರಾಯಚೂರು
 Rivne||Рівне
 Pathankot||ਪਠਾਨਕੋਟ
 Chirala||చీరాల
@@ -764,4 +764,58 @@ Ramallah||رام الله
 Suzhou@2089||苏州市
 Hyderabad@1712||حیدرآباد
 Yichun@2149||伊春市
-Jining@2034||集宁`;
+Jining@2034||集宁区
+Salem@706|
+Arak@1245|
+Dushanbe||Душанбе
+Bishkek||Бишкек
+Tangier||طنجة
+Hofuf||الهفوف
+Faiyum||الفيوم
+Al Hillah||الحلة
+Al-Kharj governorate|Al-Kharj|الخرج
+Yanbu governorate|Yanbu|ينبع
+Sunchon||순천
+Nampho||남포
+Cumilla||কুমিল্লা
+Dehradun||देहरादून
+Niš||Ниш
+Ulan-Ude||Улан-Удэ
+Arkhangelsk||Архангельск
+Murmansk||Мурманск
+Hamamatsu||浜松
+Shizuoka||静岡
+Nagasaki||長崎
+Taichung||臺中
+Keelung||基隆
+Chiayi City||嘉義
+Changhua||彰化
+Zhongli||中壢
+Ninde|Ningde|宁德市
+Kuqa County|Kuqa|库车市
+Kashgar City|Kashgar|喀什市
+Yining City|Yining|伊宁市
+Yumen City|Yumen|玉门市
+Jingmen City|Jingmen|荆门市
+Xiantao City|Xiantao|仙桃市
+Zhanyi||沾益区
+Longxi||陇西县
+Fularji||富拉尔基区
+Aguascalientes City|Aguascalientes
+Ciudad Madero Tamaulipas|Ciudad Madero
+Cancun|Cancún
+Fargona|Fergana
+Qoqon|Kokand
+Hechi||河池市
+Shangqiu||商丘市
+Wanzhou||万州区
+Shantou||汕头市
+Liuzhou||柳州市
+Yueyang||岳阳市
+Baoji||宝鸡市
+Lianyungang||连云港市
+Linxia City|Linxia|临夏市
+Songyuan||松原市
+Mengzi City|Mengzi|蒙自市
+Chuxiong City|Chuxiong|楚雄市
+Jiayuguan City|Jiayuguan|嘉峪关市`;

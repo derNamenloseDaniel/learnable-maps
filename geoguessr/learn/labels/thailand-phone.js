@@ -46,7 +46,7 @@ Sai Mai||สายไหม
 Nong Chok||หนองจอก
 Ban Samae Dam||บ้านแสมดำ
 Lat Phrao||ลาดพร้าว
-Laem Chabang||บ้านแหลมฉบัง
+Laem Chabang||แหลมฉบัง
 Krathum Baen||กระทุ่มแบน
 Prachantakham||ประจันตคาม
 Ban Pong||บ้านโป่ง
@@ -135,7 +135,7 @@ Kamalasai||กมลาไสย
 Chok Chai||โชคชัย
 Damnoen Saduak||ดำเนินสะดวก
 Tha Mai||ท่าใหม่
-Ban Kamala||กะตะบีช
+Ban Kamala||บ้านกมลา
 Uthai Thani||อุทัยธานี
 Nang Rong||นางรอง
 Phanat Nikhom||พนัสนิคม
@@ -349,7 +349,7 @@ Samko||สามโก้
 Rueso||รือเสาะ
 Raman||รามัน
 Phana||พนา
-Khong||เมืองคอง
+Khong||คง
 Chana||จะนะ
 Mae Ai||แม่อาย
 Phipun||พิปูน
@@ -410,7 +410,7 @@ Fao Rai||เฝ้าไร่
 Ban Dan||บ้านด่าน
 Wat Bot||วัดโบสถ์
 Wan Yai||หว้านใหญ่
-Tha Tum||ท่าตุ้ม
+Tha Tum||ท่าตูม
 Tha Pla||ท่าปลา
 Than To||ธารโต
 Si Thep||ศรีเทพ
@@ -575,7 +575,7 @@ Na Yai Am||นายายอาม
 Ban Muang||บ้านม่วง
 Ban Luang||บ้านหลวง
 Ban Lueam||บ้านเหลื่อม
-Ban Kruat||บ้านกรววด
+Ban Kruat||บ้านกรวด
 Ban Khwao||บ้านเขว้า
 Khok Sung||โคกสูง
 Bang Phli||บางพลี
@@ -583,7 +583,7 @@ Chakkarat||จักราช
 Bang Klam||บางกล่ำ
 Bang Kaeo||บางแก้ว
 Lue Amnat||ลืออำนาจ
-Bueng Bun||บึงบูรณ์
+Bueng Bun||บึงบูรพ์
 Chumsaeng||ชุมแสง
 Santi Suk||สันติสุข
 Non Daeng||โนนแดง
@@ -593,7 +593,7 @@ Non Narai||โนนนารายณ์
 Wang Yang||วังยาง
 Bung Khla||บุ่งคล้า
 Doi Luang||ดอยหลวง
-Pa Phayom||ป่าพยอม
+Pa Phayom||ป่าพะยอม
 Wiang Chai||เวียงชัย
 Wang Wiset||วังวิเศษ
 Thung Tako||ทุ่งตะโก
@@ -677,7 +677,7 @@ Huai Phueng||ห้วยผึ้ง
 Chum Phuang||ชุมพวง
 Chiang Yuen||เชียงยืน
 Chiang Khan||เชียงคาน
-Chiang Muan||เชียงมวน
+Chiang Muan||เชียงม่วน
 Khao Chakan||เขาฉกรรจ์
 Akat Amnuai||อากาศอำนวย
 Thung Chang||ทุ่งช้าง
@@ -702,7 +702,7 @@ Samrong Thap||สำโรงทาบ
 Phutthaisong||พุทไธสง
 Phrom Phiram||พรหมพิราม
 Phanom Phrai||พนมไพร
-Nong Bun Nak||หนองบุนนาก
+Nong Bun Nak||หนองบุญมาก
 Noen Maprang||เนินมะปราง
 Mueang Suang||เมืองสรวง
 Lat Lum Kaeo||ลาดหลุมแก้ว
@@ -736,7 +736,7 @@ Kham Thale So||ขามทะเลสอ
 Krong Pi Nang||กรงปินัง
 Chumphon Buri||ชุมพลบุรี
 Ban Nang Sata||บันนังสตา
-Khok Pho Chai||โคกโพธิ์ชัย
+Khok Pho Chai||โคกโพธิ์ไชย
 Non Din Daeng||โนนดินแดง
 Khwao Sinarin||เขวาสินรินทร์
 Thung Si Udom||ทุ่งศรีอุดม
@@ -768,14 +768,14 @@ Pang Sila Thong||ปางศิลาทอง
 Thong Saen Khan||ทองแสนขัน
 Nikhom Phattana||นิคมพัฒนา
 Phakdi Chumphon||ภักดีชุมพล
-Khao Khitchakut||เขาคิชฌกูฎ
+Khao Khitchakut||เขาคิชฌกูฏ
 Phra Thong Kham||พระทองคำ
 Phatthana Nikhom||พัฒนานิคม
 Trakan Phut Phon||ตระการพืชผล
 Kham Khuean Kaeo||คำเขื่อนแก้ว
 Khlong Hoi Khong||คลองหอยโข่ง
 Kaeng Sanam Nang||แก้งสนามนาง
-Chaloem Phra Kiat||ท่าช้าง
+Chaloem Phra Kiat||เฉลิมพระเกียรติ
 Wiang Chiang Rung||เวียงเชียงรุ้ง
 Chaturaphak Phiman||จตุรพักตรพิมาน
 Ban Mai Chaiyaphot||บ้านใหม่ไชยพจน์
@@ -786,4 +786,26 @@ Wiang Sa@177||เวียงสา
 Tha Chang@160||ท่าช้าง
 Chaloem Phra Kiat@194||เฉลิมพระเกียรติ
 Chaloem Phra Kiat@142||เฉลิมพระเกียรติ
-Chaloem Phra Kiat@286||เฉลิมพระเกียรติ`;
+Chaloem Phra Kiat@286||เฉลิมพระเกียรติ
+Nonthaburi||นนทบุรี
+Chonburi||ชลบุรี
+Songkhla||สงขลา
+Lopburi||ลพบุรี
+Ayutthaya||พระนครศรีอยุธยา
+Sisaket||ศรีสะเกษ
+Sukhothai||สุโขทัย
+Buriram||บุรีรัมย์
+Pathum Thani||ปทุมธานี
+Ang Thong||อ่างทอง
+Bang Saphan||บางสะพาน
+Khlong Sam Wa||คลองสามวา
+Ban Bang Kadi||บางกะดี
+Ban Selaphum||เสลภูมิ
+Ban Huai Thalaeng||ห้วยแถลง
+Phi Phi Don||เกาะพีพีดอน
+Takua Thung||ตะกั่วทุ่ง
+Ban Mai Khao||บ้านไม้ขาว
+Ban Khlong Prawet||คลองประเวศ
+Ban Lam Luk Ka||ลำลูกกา
+Ban Nong Wua So||หนองวัวซอ
+Ban Phe||บ้านเพ`;
