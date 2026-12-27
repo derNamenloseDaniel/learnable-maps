@@ -45,7 +45,7 @@
   const load = () => { if (!on || !file || asked) return; asked = true; const s = document.createElement("script"); s.src = base + file + ".js?v=2"; s.onload = () => { list = new Map(window.LEARN_LABELS.split("\n").map(l => { const [k, a, b] = l.split("|"); return [k, [a, b]]; })); tell(); }; s.onerror = () => { asked = false; }; document.head.append(s); };
   const row = (n, x) => list?.get(`${n}@${Math.floor(x + .500001)}`) || list?.get(n);
   window.PlaceNames = {
-    get on() { return on; }, lang: file === "japan-prefectures" ? ' lang="ja"' : "", en(t, x) { if (!on) return t; const n = was(t, x); return EN[n] || LANDS[n] || n; },
+    get on() { return on; }, lang: file === "japan-prefectures" ? "ja" : "", en(t, x) { if (!on) return t; const n = was(t, x); return EN[n] || LANDS[n] || n; },
     of(t, x, own) { if (!on) return [t]; const n = was(t, x), e = row(n, x), a = own ? t : e?.[0] || EN[n] || n; return e?.[1] ? [a, e[1]] : [a]; },
     all(t, x) { if (!on) return [t]; const n = was(t, x), e = row(n, x); return [...new Set([t, n, e?.[0], EN[n], e?.[1]])].filter(Boolean); }
   };
