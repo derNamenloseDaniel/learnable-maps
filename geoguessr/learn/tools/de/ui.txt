@@ -4207,3 +4207,11 @@ Tooltips appear beside what they belong to.
 = Tooltips erscheinen neben dem, wozu sie gehören.
 Sharing after a duel: picture and text say whether you won, lost or drew, with both scores.
 = Teilen nach einem Duell: Bild und Text sagen, ob du gewonnen, verloren oder unentschieden gespielt hast, mit beiden Ergebnissen.
+A friend request that is shared as a link says so in its preview.
+= Eine Freundesanfrage als Link zeigt das jetzt auch in der Vorschau.
+A menu with everything the site can do: play, learn, clues, friends and more. In the bar at the top, elsewhere as one button.
+= Ein Menü mit allem, was die Seite kann: spielen, lernen, Hinweise, Freunde und mehr. Oben in der Leiste, sonst als ein Knopf.
+More movement: windows, lists, results and buttons react. Off if your device asks for less movement.
+= Mehr Bewegung: Fenster, Listen, Ergebnisse und Knöpfe reagieren. Aus, wenn dein Gerät weniger Bewegung wünscht.
+Wide screens: your friends stand at the right of the start page. Who is online, chat and invitations with one click.
+= Breite Bildschirme: Deine Freunde stehen rechts auf der Startseite. Wer online ist, Chat und Einladung mit einem Klick.

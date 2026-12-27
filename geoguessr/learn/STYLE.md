@@ -70,7 +70,7 @@ Nothing in the interface lasts longer than half a second. Only a reward may, and
 
 "Floats" is a short text that rises from the place it is about and fades, made by `Float.say()` in `float.js`. It is the only helper for that. The pages do not call it themselves but `NAV.say(where, text, kind)` in `nav.js`, or `NAV.sayAll([[where, text, kind], …])` when several things happen at once: then one comes after the other. Without `float.js` on the page nothing happens. Kinds: `good` (green, something went well), `no` (red), `info`, `points` (gold). A fourth value `true` means that the page says it anyway, then it is not read aloud a second time. Several at one place take turns, and they keep away from the question, the answers, the clock and buttons as far as there is room. The text is always also somewhere else on the page: a float is never the only place that says it. A button that says "Copied" itself, or has a tooltip for it, only moves: a float keeps away from buttons and would say the same again far from it.
 
-After a round everything rises from the wheel, above its number, one after the other: there is no text to cover.
+After a perfect round everything rises from the wheel, above its number, one after the other. After any other round nothing floats: the texts of the result stand closer there and one would be covered.
 
 To let something move once: `NAV.move(element or list, class)`. The class goes away by itself, so drawing the same thing again is calm.
 
@@ -87,7 +87,7 @@ To let something move once: `NAV.move(element or list, class)`. The class goes a
 | New best time | the time jumps, "Best time" floats from it | `.m-yes`, float | `star` |
 | Stars of a lesson | one after another, 170 ms apart | `.m-gain` | `star` |
 | Level up, learned for good | the medal turns in, its name floats from it | `.m-gain`, float | `milestone` |
-| Badge, title or frame | turns in, one at a time | `.m-gain`, float | `milestone` |
+| Badge, title or frame | turns in, one at a time | `.m-gain` | `milestone` |
 | **Friends** | | | |
 | Message or invitation | the red number jumps in | `.m-gain` | `chat`, `invite` |
 | Friends open (start page, from 1500 px) | the list comes from the right edge, its rows one after another | `.m-side`, `.m-list` | none |
