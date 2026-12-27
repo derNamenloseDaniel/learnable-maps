@@ -320,9 +320,10 @@ function labelRoads(P, list) { // every road gets one shield before any gets a s
 }
 const SMALL = (window.LEARN_GEO?.towns || []).slice().sort((a, b) => b[4] - a[4]); // every other town, [name, x, y, thousands, distance to the next more important place], the loneliest first
 const POP = Object.fromEntries([...SMALL, ...B.cities || GEO?.cities || []].map(c => [c[0], c[3]])), dotOf = t => townDot(t, POP[t]); // size by people, a second ring for capitals (towns.js)
-const cityBox = (x, y, t, f, [dx, dy, a], o = 5) => { const w = wide(t, f, 600), l = x + dx - (a === "end" ? w : a === "middle" ? w / 2 : 0); return [Math.min(l, x - o), Math.min(y + dy - f * .8, y - o), Math.max(l + w, x + o), Math.max(y + dy + f * .3, y + o)]; };
+const LINE = 1.12; // the second line of a name, see PlaceNames in towns.js
+const cityBox = (x, y, n, f, [dx, dy, a], o = 5) => { const w = Math.max(...n.map(t => wide(t, f, 600))), l = x + dx - (a === "end" ? w : a === "middle" ? w / 2 : 0); return [Math.min(l, x - o), Math.min(y + dy - f * .8, y - o), Math.max(l + w, x + o), Math.max(y + dy + f * (.3 + LINE * (n.length - 1)), y + o)]; };
 const SIDES = [[8, 4, "start"], [-8, 4, "end"], [0, 18, "middle"], [0, -10, "middle"], [8, 16, "start"], [-8, 16, "end"], [8, -8, "start"], [-8, -8, "end"]];
-function cityAt(P, x, y, t, list, f = 12, sides = SIDES, near) { /* near: only the names stay apart, the dots may touch */ const d = dotOf(t), o = Math.max(0, d.out - 3.2); for (const [u, v, a] of sides) { const q = [u + Math.sign(u) * o, v + (u ? 0 : Math.sign(v) * o), a], b = cityBox(x, y, t, f, q, near ? -99 : Math.max(5, d.out + 1)); if (free(P, b, list)) return {html:`${d.cap ? `<circle class="cap" r="${d.out}"/>` : ""}<circle class="dot${d.cap ? " in" : ""}" r="${d.r}"/><text class="town" x="${q[0]}" y="${q[1]}" text-anchor="${q[2]}" font-size="${f}">${esc(t)}</text>`, box:b}; } return null; }
+function cityAt(P, x, y, t, list, f = 12, sides = SIDES, near) { /* near: only the names stay apart, the dots may touch */ const d = dotOf(t), o = Math.max(0, d.out - 3.2), n = PlaceNames.of(t, (x - P.t.x) / P.t.s), up = n[1] ? f * LINE : 0; for (const [u, v, a] of sides) { const q = [u + Math.sign(u) * o, v + (u ? 0 : Math.sign(v) * o) - (v < 0 ? up : v < 8 ? up * .3 : 0), a], b = cityBox(x, y, n, f, q, near ? -99 : Math.max(5, d.out + 1)); if (free(P, b, list)) return {html:`${d.cap ? `<circle class="cap" r="${d.out}"/>` : ""}<circle class="dot${d.cap ? " in" : ""}" r="${d.r}"/><text class="town" x="${q[0]}" y="${q[1]}" text-anchor="${q[2]}" font-size="${f}">${esc(n[0])}${n[1] ? `<tspan x="${q[0]}" dy="${(f * LINE).toFixed(1)}">${esc(n[1])}</tspan>` : ""}</text>`, box:b}; } return null; }
 const CITIES = (B.cities || GEO?.cities || []).slice().sort((a, b) => (b[3] || 0) - (a[3] || 0));
 let told = null; const tells = t => { // this name would give an answer away: "Kansas City", "Huế" for Thừa Thiên Huế, "Kassel" for Kassel (Landkreis)
   if (L.ask === "number") return false; if (told?.of !== I) told = {of:I, names:Object.keys(I).filter(k => L.areas || !I[k].on).map(k => plainly(I[k].n)), known:new Map()}; let r = told.known.get(t); if (r === undefined) { const c = plainly(t); told.known.set(t, r = told.names.some(n => c.includes(n) || n.includes(c))); } return r;
@@ -343,7 +344,7 @@ const placesIn = memo(k => I[k].n.split(", ").map(t => (AT[t] || []).find(c => o
 const nameHTML = k => L.ask === "number" && !roads ? I[k].n.split(", ").map(t => { const c = placesIn(k).find(c => c[0] === t); return c ? refs.town(c) : refs.text(t, `${full(k)}/Name`); }).join(", ") : esc(I[k].n); // each of them can be pointed at
 const withCities = () => CITIES.length > 0 && L.cities !== false && !C.roadCities && type !== "towns" && !onRoad(), withStates = () => !!B.states && L.ask === "number" && !onRoad(); // quiz options that fit this layer
 function stateNames(P) { // full name, the short one where it is tight. Cities stay where they are, the names move aside
-  const {x:X, y:Y, s} = P.t, f = narrow() ? 10 : 11.5; for (const [n, x, y, r, a] of B.states) { const px = r * s; if (px < 5) continue;
+  const {x:X, y:Y, s} = P.t, f = narrow() ? 10 : 11.5; for (const [name, x, y, r, a] of B.states) { const n = PlaceNames.en(name), px = r * s; if (px < 5) continue;
     let done = false; for (const t of [n, a]) { const W = wide(t, f) * 1.12, two = t === n && t.includes(" ") && W > px * 2.1; if (done || !two && W / 2 > px * 1.5 + (t === a ? 6 : 0)) continue; const m = t.indexOf(" ", t.split(" ").length > 2 ? t.indexOf(" ") + 1 : 0), ls = two ? [t.slice(0, m), t.slice(m + 1)] : [t], w = Math.max(...ls.map(l => wide(l, f) * 1.12)) / 2 + 2, h = ls.length * f * .6; if (w > px * 1.7 + 6) continue;
       for (const [u, v] of [[0, 0], [0, .35], [0, -.35], [.3, 0], [-.3, 0], [0, .7], [0, -.7], [.5, .4], [-.5, .4], [.5, -.4], [-.5, -.4]]) { const cx = x * s + X + u * px, cy = y * s + Y + v * px, b = [cx - w, cy - h, cx + w, cy + h]; if (free(P, b)) { put(P, "q" + n, textHTML(ls, f, "lab st"), cx, cy, b); done = true; break; } } } }
 }
@@ -387,7 +388,7 @@ function layout(P) { // everything that stays while the mouse moves. Order = imp
     for (const [i, j] of w * s > u * 1.7 || group ? [[a, b], [a, b + h * s * .28 + 6]] : [[a, b + h * s / 2 + 9], [a, b - h * s / 2 - 9], [a + w * s / 2 + u + 2, b], [a - w * s / 2 - u - 2, b]]) { const o = [i - u, j - 7, i + u, j + 7]; if (o[0] < 2 || o[2] > P.w - 2 || !free(P, o)) continue; put(P, "i" + t, textHTML([t], f, "isle"), i, j, o); break; }
   }
   if (P === main && !bare) for (const [t, x, y] of B.names || []) { // names in the background, but never one that is asked for
-    if (q && !roads && KS.some(k => I[k].n === t || I[k].a === t) || towns.includes(t)) continue; const f = roads ? 11 : 13, w = wide(t, f) * 1.06, a = x * s + X, b = y * s + Y, box = [a - w / 2 - 2, b - f / 2 - 1, a + w / 2 + 2, b + f / 2 + 1]; if (free(P, box)) put(P, "b" + t, textHTML([t], f, "far"), a, b, box);
+    if (q && !roads && KS.some(k => I[k].n === t || I[k].a === t) || towns.includes(t)) continue; const f = roads ? 11 : 13, n = PlaceNames.en(t), w = wide(n, f) * 1.06, a = x * s + X, b = y * s + Y, box = [a - w / 2 - 2, b - f / 2 - 1, a + w / 2 + 2, b + f / 2 + 1]; if (free(P, box)) put(P, "b" + t, textHTML([n], f, "far"), a, b, box);
   }
   for (const [k, n] of P.pool) if (!P.used.has(k) && n.off !== true) { n.style.display = "none"; n.off = true; }
 }
@@ -1024,6 +1025,7 @@ if (GEO) {
 function setAlt(v) { alt = v; store.set("borders", v); $("#alt").checked = v; if (L) { restyle(); frame(); } } // only the real borders are drawn, the areas are told apart by color
 if (LAND) $("#land select").onchange = e => { const q = new URLSearchParams({set:e.target.value, mode, type}); if (picking()) q.set("quiz", ""); const to = `${LEARN_PAGE}?${q}`.replace(/=(?=&|$)/g, ""); if (Live.pick) Live.map(to); else location.assign(to); }; // another country is another map: the page opens again with it
 if (C.altStyle) { $("#alt").onclick = () => setAlt(!alt); setAlt(alt); }
+addEventListener("placenames", () => { main.sig = lens.key = lens.drawn = ""; frame(); }); // other names of places: written again
 dark.addEventListener("change", () => { restyle(); hl.d = null; lens.key = ""; frame(); });
 for (const [b, k] of [["oKeep", "keep"], ["oNames", "names"], ["oPhotos", "photos"], ["oCities", "cities"], ["oStates", "states"], ["oOne", "one"], ["oTerr", "terr"]]) { $("#" + b).checked = opt[k]; $("#" + b).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); helpers(); if (k === "one" || k === "terr") { least = null; fillSets(setId); progress(); picker?.refresh(); HIST.follow(); } restyle(); frame(); }; }
 addEventListener("keydown", e => {

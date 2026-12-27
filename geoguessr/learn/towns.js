@@ -28,3 +28,20 @@
     return {r, cap, out:r + (cap ? 2.6 : 0)};
   };
 }
+
+/* The names of places like on the map of GeoGuessr, which is Google Maps in English: the English name and, where people write with other letters, the local one below it. Names of countries and states: only in English.
+   On with localStorage "learn.places" = "game" (settings.js), which then sends the event "places". The names are in labels/<file of the map>.js, made by tools/place_names/, and are loaded when they are needed.
+   PlaceNames.of(name, x) = [first line, second line or nothing], PlaceNames.en(name) for countries and states. "placenames": draw them again */
+{
+  const EN = Object.fromEntries("München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freiburg im Breisgau|Frankfurt=Frankfurt am Main|Wien=Vienna|Genève=Geneva|Luzern=Lucerne|Sevilla=Seville|Hà Nội=Hanoi|Hải Phòng=Hai Phong|Đà Nẵng=Da Nang|Cần Thơ=Can Tho|Hồ Chí Minh City=Ho Chi Minh City|Sài Gòn=Ho Chi Minh City|Makkah=Mecca|Puebla City=Puebla|León de Los Aldama=León|Medellin=Medellín|Bielsko-Biala=Bielsko-Biała|Fukui-shi=Fukui|Tottori-shi=Tottori|Kashihara-shi=Kashihara|Sandachō=Sanda|Kakogawachō-honmachi=Kakogawa|Chon Buri=Chonburi|Lop Buri=Lopburi|Nikolayevsk-on-Amure=Nikolayevsk-on-Amur".split("|").map(p => p.split("=")));
+  const FILES = {japan_prefectures:1, russia_phone:1, thailand_phone:1, thailand_roads:1, world:1, india:1}, me = document.currentScript, base = me ? me.src.replace(/\/\w\w\/learn\//, "/learn/").replace(/towns\.js.*/, "labels/") : "";
+  const src = [...document.scripts].map(s => /learn\/(?:geo|data)\/([\w-]+)\.js/.exec(s.src)?.[1]).filter(Boolean), file = src.map(k => k.replace(/^india-.*/, "india").replace("thailand-roads", "thailand-phone")).find(k => FILES[k.replace("-", "_")]);
+  let on = false, list = null, asked = false; const was = t => window._de?.was?.[t] || t, tell = () => dispatchEvent(new Event("placenames"));
+  const read = () => { try { on = localStorage.getItem("learn.places") === "game"; } catch { on = false; } };
+  const load = () => { if (!on || !file || asked) return; asked = true; const s = document.createElement("script"); s.src = base + file + ".js?v=1"; s.onload = () => { list = new Map(window.LEARN_LABELS.split("\n").map(l => { const [k, a, b] = l.split("|"); return [k, [a, b]]; })); tell(); }; s.onerror = () => { asked = false; }; document.head.append(s); };
+  window.PlaceNames = {
+    get on() { return on; }, en:t => on ? was(t) : t,
+    of(t, x) { if (!on) return [t]; const n = was(t), e = list?.get(`${n}@${Math.floor(x + .5)}`) || list?.get(n), a = e?.[0] || EN[n] || n; return e?.[1] ? [a, e[1]] : [a]; } // two towns with one name: the place decides
+  };
+  read(); load(); addEventListener("places", () => { read(); load(); tell(); });
+}

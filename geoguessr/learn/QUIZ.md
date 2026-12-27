@@ -172,6 +172,7 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 
 Nothing covers anything. A part gets a place of its own; if there is no room, it becomes smaller, scrolls or is left out. The rules for map pages are at the end of `learn/picker.css` ("where things are on a map page"), for windows in the file of the window.
 
+- **Names of places** go through `PlaceNames` in `towns.js`: with the setting "Like in GeoGuessr" a town has its English name and below it the local one. Never write a town, country or state on the map without it.
 - **Side panel**, the same on every page: progress with the bookmark, search, the sentence, Play quiz, Play on GeoGuessr, then the parts to open in the order of their use: how to read it (`intro`), the list of areas, more of the country, about this map. Phones: progress and the two buttons first, then the search. What needs an explanation only once goes into a part to open, never between the buttons.
 - **Phone** (`max-width:559px`, or up to 820 px when higher than 500 px; `narrow()` in the scripts): question, map, a bar of 56 px with the buttons of the map, hint, panel, one below the other. No button lies on the map. A new button for the map goes into this bar.
 - **Phone on its side** (from 560 px wide, up to 500 px high): one flat header, map on the left, panel on the right. Name of the page or button texts are left out before anything overlaps.

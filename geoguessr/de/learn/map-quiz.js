@@ -136,6 +136,7 @@ function base(root) { // offline road map
   el("path", {d:D.prov, class:"b-prov"}, g);
   const all = B.roads.map(r => r[1]).join(""); el("path", {d:all, class:"b-case"}, g); el("path", {d:all, class:"b-road"}, g);
 }
+addEventListener("placenames", () => draw()); // other names of places, see towns.js
 function draw() {
   const R = REG[mode];
   for (const p of panes) {
@@ -256,7 +257,7 @@ function roadLabels(p, s, free, named, anchors) {
   const g = p.gB, B = GEO.base, main = p === panes[0], z = main ? zoomed(s) : p === lens ? 3 : 1.5, spots = anchors || !main ? p.spots = [] : p.spots, inside = (x, W) => main || (x > p.b[0] && x + W / s < p.b[0] + p.b[2]), later = (x, y, W, H, t) => mode === 2 && FIRST.some(c => c[0] !== t && c[3] > (baseCity[t]?.[3] || 0) / 2 && !named.has(c[0]) && c[1] > x - 5 / s && c[1] < x + (W + 5) / s && Math.abs(c[2] - y) < (H / 2 + 5) / s), room = (x, y, W, H, t) => inside(x, W) && !later(x, y, W, H, t) && free(x, y, W, H); // later: the dot of a main city of similar size that is still to come
   const town = ([t, x, y, w], gap, rows = [0]) => { // rows: heights the name may be written at, next to its dot
     if (!p.sees(x, y) || named.has(t) || spots.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, gap))) return;
-    const f = w > BIG ? 13.5 : w > 20 ? 12.5 : 11.5, o = Math.max(0, dotOf(x, y, t).out - 3); let left, dy = 0, n = [t, C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12 + o; return rows.some(d => { dy = d / s; const n0 = free.used.length; if (Math.abs(d) > 9 && !free(x - 5 / s, y, 10, 10)) return false; /* a small shift still covers the dot */ left = !room(x - 5 / s, y + dy, W, f + 5, t); const fits = !left || room(x + (5 - W) / s, y + dy, W, f + 5, t); if (!fits) free.used.length = n0; return fits; }); }); if (!n) return; spots.push([x, y]); named.add(t);
+    const f = w > BIG ? 13.5 : w > 20 ? 12.5 : 11.5, o = Math.max(0, dotOf(x, y, t).out - 3); let left, dy = 0, n = [PlaceNames.of(t)[0], C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12 + o; return rows.some(d => { dy = d / s; const n0 = free.used.length; if (Math.abs(d) > 9 && !free(x - 5 / s, y, 10, 10)) return false; /* a small shift still covers the dot */ left = !room(x - 5 / s, y + dy, W, f + 5, t); const fits = !left || room(x + (5 - W) / s, y + dy, W, f + 5, t); if (!fits) free.used.length = n0; return fits; }); }); if (!n) return; spots.push([x, y]); named.add(t);
     drawDot(g, x, y, s, {}, "b-dot", t);
     el("text", {x:x + (left ? -6 - o : 6 + o) / s, y:y + dy + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":w > 20 ? 600 : 500}, g).textContent = n;
   };
@@ -298,7 +299,7 @@ const TOWN = GEO ? Object.fromEntries([...GEO.towns || [], ...GEO.base.cities].m
 const drawDot = (g, x, y, s, a = {}, c = "dot", t) => { const d = dotOf(x, y, t); if (d.cap) el("circle", {cx:x, cy:y, r:d.out / s, class:"cap" + (c === "dot" ? "" : " low"), ...a}, g); el("circle", {cx:x, cy:y, r:d.r / s, class:c + (d.cap ? " in" : ""), ...a}, g); };
 // writes a name at the first free place around its dot
 function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names this place, so it is written even where it is tight
-  const w = t.length * f * .55 + 6, W = map.clientWidth, o = Math.max(0, dotOf(x, y, t).out - 3.2); let tight = null; // o: a bigger dot pushes the name out
+  const W = map.clientWidth, o = Math.max(0, dotOf(x, y, t).out - 3.2); t = PlaceNames.of(t)[0]; const w = t.length * f * .55 + 6; let tight = null; // o: a bigger dot pushes the name out
   for (const [dx, dy, a] of [[8 + o, 4.5, "start"], [-8 - o, 4.5, "end"], [8 + o, 17, "start"], [-8 - o, 17, "end"], [8 + o, -9, "start"], [-8 - o, -9, "end"], [0, 18 + o, "middle"], [0, -9 - o, "middle"], [0, 29 + o, "middle"], [0, -20 - o, "middle"]]) {
     const X = x + (a === "end" ? -7 - o - w : a === "middle" ? -w / 2 : 7 + o) / s; if (p === lens && (X < p.b[0] || X + w / s > p.b[0] + p.b[2]) || (lesson || guide || must) && p.svg === map && (X * s + V.x < 2 || X * s + w + V.x > W - 2)) continue; // would be cut off
     tight ||= [dx, dy, a];
@@ -337,7 +338,7 @@ function repaint() { // everything with a constant on-screen size
       const dot = c => free(D.towns[c][1] - 4 / s, D.towns[c][2], 8, 8), name1 = c => nameTown(p, s, free, put, D.towns[c][1], D.towns[c][2], city(c), "town", p === lens ? 13 : 12);
       if (!cs.length) return; const n = free.used.length; let open = cs.map(() => true), first = true; cs.forEach(dot); // names stay off all dots
       if (!name1(cs[0])) { // the main city always gets its name, even if smaller towns have to go
-        free.used.length = n; dot(cs[0]); first = name1(cs[0]) || p === lens || cs.length === n0; if (!first || p !== lens) {} else if (![...p.gX.childNodes].some(e => e.textContent === city(cs[0]))) put(p.gX, p.b[0] + p.b[2] / 2, D.towns[cs[0]][2] + 18 / s, city(cs[0]), "town", 12, 3.5).setAttribute("text-anchor", "middle");
+        free.used.length = n; dot(cs[0]); first = name1(cs[0]) || p === lens || cs.length === n0; if (!first || p !== lens) {} else if (![...p.gX.childNodes].some(e => e.textContent === PlaceNames.of(city(cs[0]))[0])) put(p.gX, p.b[0] + p.b[2] / 2, D.towns[cs[0]][2] + 18 / s, PlaceNames.of(city(cs[0]))[0], "town", 12, 3.5).setAttribute("text-anchor", "middle");
         open = cs.map((c, i) => !i || dot(c));
       }
       cs.forEach((c, i) => { // no dot without a name: towns that do not fit show up when zooming in
