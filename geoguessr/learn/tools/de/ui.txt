@@ -1465,14 +1465,10 @@ Transfer and sync progress
 = Fortschritt übertragen und synchronisieren
 This device was disconnected
 = Dieses Gerät wurde getrennt
-Get my progress from the old address
-= Meinen Fortschritt von der alten Adresse holen
 We are moving to {0} soon.
 = Wir ziehen bald um: {0}.
 Your progress moves with you.
 = Dein Fortschritt zieht mit um.
-In case you played before the site moved
-= Falls du schon vor dem Umzug gespielt hast
 To a phone, tablet or another browser
 = Auf Handy, Tablet oder einen anderen Browser
 Delete all progress, best times and the history of every map, on all connected devices? This cannot be undone.
@@ -1681,8 +1677,8 @@ I lost to {0} on time, {1} to {2}.
 = Ich habe gegen {0} nach Zeit verloren, {1} zu {2}.
 I lost to {0}, {1} to {2} points.
 = Ich habe gegen {0} verloren, {1} zu {2} Punkte.
-Ranking this week
-= Rangliste dieser Woche
+Points since Monday
+= Punkte seit Montag
 Perfect
 = Perfekt
 Days
@@ -2111,12 +2107,12 @@ Live duel
 = Live-Duell
 Both play at the same time, on two devices.
 = Beide spielen gleichzeitig, auf zwei Geräten.
-This duel is over. Open a new one.
-= Dieses Duell ist vorbei. Eröffne ein neues.
+This party is over. Open a new one.
+= Diese Party ist vorbei. Eröffne eine neue.
 This code is not valid. A lobby is open for 30 minutes.
 = Dieser Code gilt nicht. Eine Lobby ist 30 Minuten offen.
-This duel is full.
-= Dieses Duell ist voll.
+This party is full.
+= Diese Party ist voll.
 Against {0}
 = Gegen {0}
 Get ready
@@ -2143,8 +2139,8 @@ It starts when both are ready.
 = Es geht los, sobald beide bereit sind.
 You are ready.
 = Du bist bereit.
-Live duel: {0}.
-= Live-Duell: {0}.
+Party: {0}.
+= Party: {0}.
 Live duel
 = Live-Duell
 The two devices have different versions of this map. Please reload the page on both.
@@ -2157,8 +2153,8 @@ Join
 = Beitreten
 Duel
 = Duell
-Live duel: both play at the same time, on two devices
-= Live-Duell: Beide spielen gleichzeitig, auf zwei Geräten
+Party: everybody plays at the same time, each on their own device
+= Party: Alle spielen gleichzeitig, jeder auf seinem Gerät
 Live duel
 = Live-Duell
 Live duel on two devices: both press Ready, 3 seconds, go
@@ -2277,8 +2273,8 @@ Remove from the lobby
 = Aus der Lobby entfernen
 Take this quiz
 = Dieses Quiz nehmen
-Quiz for the duel
-= Quiz fürs Duell
+Quiz for the party
+= Quiz für die Party
 You can change your name in your profile
 = Deinen Namen kannst du im Profil ändern
 Your name {0}
@@ -2297,8 +2293,8 @@ You can come back with the code.
 = Mit der Nummer kannst du zurückkommen.
 Give up?
 = Aufgeben?
-The duel is running. {0}
-= Das Duell läuft. {0}
+The round is running. {0}
+= Die Runde läuft. {0}
 It ends for you then.
 = Für dich ist es dann vorbei.
 {0} wins then.
@@ -2551,8 +2547,8 @@ Back to the lobby
 = {0} schlägt vor: {1}
 Suggested: {0}
 = Vorgeschlagen: {0}
-This duel is open in another tab.
-= Dieses Duell ist in einem anderen Tab offen.
+This party is open in another tab.
+= Diese Party ist in einem anderen Tab offen.
 Put aside
 = Beiseitelegen
 Look around, the lobby stays open
@@ -2573,8 +2569,8 @@ Suggest this quiz
 = Dieses Quiz vorschlagen
 Suggest
 = Vorschlagen
-For the duel
-= Fürs Duell
+For the party
+= Für die Party
 Suggest this quiz to the host
 = Dem Host dieses Quiz vorschlagen
 Play this quiz in the lobby
@@ -2631,10 +2627,10 @@ Too many wrong numbers. Please wait 15 minutes.
 = Zu viele falsche Nummern. Bitte warte 15 Minuten.
 Online
 = Online
-In the lobby of a duel
-= In der Lobby eines Duells
-Watching a duel
-= Sieht bei einem Duell zu
+In a party
+= In einer Party
+Watching a party
+= Sieht bei einer Party zu
 wants to be your friend
 = möchte dein Freund sein
 Decline
@@ -2745,20 +2741,20 @@ Not now
 = Jetzt nicht
 Invite a friend
 = Freund einladen
-{0} invites you to a duel. The answer can wait until after the round
-= {0} lädt dich zum Duell ein. Die Antwort hat Zeit bis nach der Runde
-{0} invites you to a duel. After the round
-= {0} lädt dich zum Duell ein. Nach der Runde
+{0} invites you to a party. The answer can wait until after the round
+= {0} lädt dich zu einer Party ein. Die Antwort hat Zeit bis nach der Runde
+{0} invites you to a party. After the round
+= {0} lädt dich zu einer Party ein. Nach der Runde
 After the round
 = Nach der Runde
 invites you
 = lädt dich ein
-{0} invites you to a duel
-= {0} lädt dich zum Duell ein
+{0} invites you to a party
+= {0} lädt dich zu einer Party ein
 Not now
 = Jetzt nicht
-{0} invites you to a duel
-= {0} lädt dich zum Duell ein
+{0} invites you to a party
+= {0} lädt dich zu einer Party ein
 has {0} of {1} here{2}
 = hat hier {0} von {1}{2}
 Starts again every Monday
@@ -3903,8 +3899,8 @@ Sound settings: the lists say that they are about songs.
 = Toneinstellungen: Bei den Auswahllisten steht jetzt, dass es um Musiktitel geht.
 Chat, {0} new
 = Chat, {0} neu
-Show messages during a duel
-= Nachrichten im Duell zeigen
+Show messages during a round
+= Nachrichten während der Runde zeigen
 The address in the browser follows what you choose. Copy it, and friends land exactly there, with the right picture.
 = Die Adresse im Browser folgt deiner Auswahl. Kopier sie, und Freunde landen genau dort, mit dem passenden Bild.
 Links to a duel work on the maps of the biggest cities and of the French departments, too.
@@ -3927,6 +3923,10 @@ in a lesson
 = beim Lernen
 on the map
 = auf der Karte
+on the start page
+= auf der Startseite
+in the lobby
+= in der Lobby
 Song {0}
 = Song {0}
 Listen to it
@@ -3967,8 +3967,8 @@ Vietnam: more exact outlines of the provinces.
 = Vietnam: genauere Umrisse der Provinzen.
 A page with all sources and licenses.
 = Eine Seite mit allen Quellen und Lizenzen.
-Leave this page? The duel is still running.
-= Diese Seite verlassen? Das Duell läuft noch.
+Leave this page? The round is still running.
+= Diese Seite verlassen? Die Runde läuft noch.
 We are moving to learnablemaps.com. Your progress comes along.
 = Wir ziehen um auf learnablemaps.com. Dein Fortschritt kommt mit.
 Four answers to choose from: every button answers again.
@@ -4011,12 +4011,6 @@ Chevrons
 = Pfeiltafeln
 Internet endings
 = Internet-Endungen
-Duels
-= Duelle
-New duel
-= Neues Duell
-Choose a quiz, press “Duel”
-= Quiz wählen, auf „Duell“ drücken
 Enter a code
 = Code eingeben
 See who is playing, watch, chat
@@ -4169,8 +4163,8 @@ Search
 = Suchen
 Search your friends
 = Deine Freunde durchsuchen
-See who is online, write to each other and play duels.
-= Seht, wer online ist, schreibt euch und spielt Duelle.
+See who is online, write to each other and play in a party.
+= Seht, wer online ist, schreibt euch und spielt zusammen in einer Party.
 Nobody with this name.
 = Niemand mit diesem Namen.
 Saved
@@ -4870,5 +4864,77 @@ Quiz of the day: 10 clues, the same for everybody, new at midnight in Berlin. Wi
 = Quiz des Tages: 10 Hinweise, für alle gleich, neu um Mitternacht deutscher Zeit. Mit Medaillen, Tagen in Folge, Üben deiner Fehler und einem Ergebnis zum Teilen.
 The quiz button no longer jumps when you switch between views of a map.
 = Der Quiz-Knopf springt nicht mehr, wenn du die Ansicht einer Karte wechselst.
+Every day
+= Jeden Tag
+The quiz of the day {0} days in a row
+= Das Quiz des Tages {0} Tage am Stück
+All 30 points in the quiz of the day
+= Alle 30 Punkte im Quiz des Tages
+Who knows more today? Invite your friends and compare.
+= Wer weiß heute mehr? Lade Freunde ein und vergleicht euch.
+Invite friends
+= Freunde einladen
+The results of your friends are not here yet.
+= Die Ergebnisse deiner Freunde sind noch nicht da.
+You are ahead of {0} and {1} more
+= Du liegst vor {0} und {1} weiteren
+You are ahead of {0}
+= Du liegst vor {0}
+{0} is ahead of you
+= {0} liegt vor dir
+You are the first today
+= Du bist heute zuerst fertig
+1 friend has not played yet
+= 1 Freund hat noch nicht gespielt
+{0} friends have not played yet
+= {0} Freunde haben noch nicht gespielt
+Friends: place {0} of {1}
+= Freunde: Platz {0} von {1}
+{0} is ahead of you
+= {0} liegt vor dir
+{0} of 30 in the quiz of the day
+= {0} von 30 im Quiz des Tages
+Profile, a friend is ahead of you
+= Profil, ein Freund liegt vor dir
 The category Highways is now called Road codes: What logic do they follow?
 = Die Rubrik Fernstraßen heißt jetzt Straßenkürzel: Nach welcher Logik sind sie angeordnet?
+Phones: logo, link, messages and menu stand in one line, the title has its own line, and the sound button is in the footer.
+= Handy: Logo, Link, Nachrichten und Menü stehen in einer Zeile, der Titel hat seine eigene, und der Tonknopf sitzt im Footer.
+Phones: the button for the patch notes is larger.
+= Handy: Der Knopf für die Versionshinweise ist größer.
+Parties have their own symbol, and an invitation says party.
+= Partys haben ein eigenes Symbol, und in der Einladung steht Party.
+Party: title and badges stand below the name, in the middle, and nobody is there twice after coming back.
+= Party: Titel und Abzeichen stehen mittig unter dem Namen, und niemand ist nach dem Zurückkommen doppelt da.
+Bollard
+= Leitpfosten
+Utility pole
+= Strommast
+Road line
+= Straßenlinie
+Arrow in a curve
+= Pfeil in der Kurve
+License plate
+= Kennzeichen
+Dialing code
+= Vorwahl
+Internet ending
+= Internet-Endung
+Quiz of the day: every question says what is asked and what the picture shows. With two countries to choose from, both have their name on the map.
+= Quiz des Tages: Jede Frage sagt, was gesucht ist und was das Bild zeigt. Stehen zwei Länder zur Wahl, haben beide ihren Namen auf der Karte.
+Start page on phones: the map shows the whole earth again, with the north of Canada and Greenland.
+= Startseite auf dem Handy: Die Karte zeigt wieder die ganze Erde, mit dem Norden Kanadas und Grönland.
+German pages: the answer after asking somebody to be a friend is in German.
+= Deutsche Seiten: Die Antwort nach einer Freundschaftsanfrage ist auf Deutsch.
+What used to be called live duel is a party everywhere now: the button beside “Play”, the menu and the messages. Duel is one of the ways to play in it.
+= Was Live-Duell hieß, heißt jetzt überall Party: der Knopf neben „Spielen“, das Menü und die Meldungen. Duell ist eine der Spielarten darin.
+Quiz of the day: see the results of your friends, a quiet message when one of them does better, and badges for 7, 30 and 100 days in a row.
+= Quiz des Tages: Du siehst die Ergebnisse deiner Freunde, bekommst eine leise Nachricht, wenn jemand besser ist, und Abzeichen für 7, 30 und 100 Tage am Stück.
+Party: a friend who is here is no longer shown as coming, and who left or was removed can be invited again.
+= Party: Wer schon da ist, steht nicht mehr als „Kommt gleich“ da, und wer gegangen ist oder entfernt wurde, lässt sich wieder einladen.
+Friends: the ranking says what it counts, the points since Monday.
+= Freunde: Die Rangliste sagt, was sie zählt, nämlich die Punkte seit Montag.
+Party: the card of a friend no longer offers to add them as a friend again.
+= Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“.
+Music: choose a song for the start page and one for the lobby of a party. At first both are silent.
+= Musik: Wähle einen Song für die Startseite und einen für die Party-Lobby. Am Anfang sind beide still.

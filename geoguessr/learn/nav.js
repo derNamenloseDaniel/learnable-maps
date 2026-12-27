@@ -64,12 +64,10 @@ window.NAV = (() => {
       ["rush", "Time rush", "5 seconds per question", "learnable-world.html?mode=country&set=all&view=code&rush=5&quiz"],
       ["seen", "In GeoGuessr?", "Which countries come up", "learnable-world.html?mode=view"],
       ["teach", "Teach me", "A guided lesson", "learnable-world.html?teach"]]},
-    {id:"duel", name:"Duels", rows:[
-      ["duel", "New duel", "Choose a quiz, press “Duel”", "learnable-world.html?mode=country&set=all&view=code&quiz"],
-      ["friends", "Friends", "See who is playing, watch, chat", at("friends"), act("friends")]]},
     {id:"party", name:"Party", rows:[
       ["party", "Create a party", "One link for all your friends", at("party"), act("party")],
-      ["join", "Enter a code", "Join a party", at("code"), act("code")]]},
+      ["join", "Enter a code", "Join a party", at("code"), act("code")],
+      ["friends", "Friends", "See who is playing, watch, chat", at("friends"), act("friends")]]},
     {id:"clues", name:"Clues", tight:true, rows:[
       ["bollard", "Bollards", "", "learnable-bollards-world.html"], ["chevron", "Chevrons", "", "learnable-chevrons-world.html"], ["lines", "Road lines", "", "learnable-road-lines-world.html"], ["pole", "Utility poles", "", "learnable-poles-world.html"], ["plate", "License plates", "", "learnable-plates-world.html"],
       ["script", "Scripts", "", "learnable-writing-world.html"], ["code", "Internet endings", "", "learnable-country-codes-world.html"], ["pairs", "Lookalike countries", "", "learnable-pairs-world.html"], ["city", "Biggest cities", "", "learnable-cities-world.html"]]},
@@ -136,7 +134,7 @@ window.NAV = (() => {
   }
 
   /* ---- does all of it fit? If not, the search becomes a magnifier, and a click stretches it out again. If that is not enough, the last tabs move into "More", as headings in its card. The widths decide, not the size of the window, so it is right in every language ---- */
-  const FOLD = ["clues", "party", "duel", "play"]; let away = [];
+  const FOLD = ["clues", "party", "play"]; let away = [];
   function fit(row) {
     if (narrow.matches) return; const h1 = $e("h1", row), s = $e(".search", row), top = row.parentNode, late = s && !$e(".me", row) ? 64 : 0, right = row.getBoundingClientRect().right - late; // the picture comes a moment later: its place is kept
     const set = (fold, n) => { top.classList.toggle("sfold", !!s && fold); for (const e of bar.children) e.hidden = FOLD.slice(0, n).includes(e.dataset.g); }, fits = () => Math.max(...[...row.children].filter(e => e.offsetWidth && getComputedStyle(e).position !== "absolute").map(e => e.getBoundingClientRect().right)) <= right + .5;
@@ -155,7 +153,7 @@ window.NAV = (() => {
   /* ================ the button and its window. narrow: a sheet from below with one group at a time, the names of the groups where the thumb is ================ */
   const button = `<button type="button" class="navb" id="navb" aria-haspopup="dialog" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg></button>`;
   const narrow = matchMedia("(max-width:820px),(max-height:500px)"); let win = null, kept = null, after = null; // kept: the window whose history has one entry more, so that "back" closes the sheet
-  const ICON = {play:"next", clues:"bollard", duel:"duel", party:"party", more:"news", you:"me"};
+  const ICON = {play:"next", clues:"bollard", party:"party", more:"news", you:"me"};
   function open() {
     if (win?.open || resting()) return; const gs = GROUPS(), a = areaOf(gs), b = $e("#navb"); win?.remove(); win = document.createElement("dialog"); win.id = "nmenu"; win.setAttribute("aria-label", "Menu"); const sheet = narrow.matches; win.className = sheet ? "m-sheet" : "m-pop";
     win.innerHTML = `<div class="nbody">${gs.map(g => `<section data-g="${g.id}"${g.id === a ? ' class="on"' : ""}><h2>${g.name}</h2>${list(g)}</section>`).join("")}</div><div class="ntabs" role="group" aria-label="Groups">${gs.map(g => `<button type="button" data-tab="${g.id}" aria-pressed="${g.id === a}">${pic(ICON[g.id])}<span>${g.name}</span></button>`).join("")}<button type="button" class="nx" aria-label="Close" title="Close">×</button></div>`;
