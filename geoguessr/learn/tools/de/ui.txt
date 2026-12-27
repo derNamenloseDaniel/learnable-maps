@@ -5409,3 +5409,11 @@ Party: a double click on a player no longer marks the name.
 = Party: Ein Doppelklick auf einen Mitspieler markiert nicht mehr den Namen.
 Party: who has left again or does not come is no longer shown as coming.
 = Party: Wer wieder gegangen ist oder doch nicht kommt, steht nicht mehr als „Kommt gleich“ da.
+Result of a duel: the columns have names, and there is one for right answers.
+= Ergebnis eines Duells: Die Spalten haben Namen, und die richtigen Antworten haben eine eigene.
+Right
+= Richtig
+Time
+= Zeit
+{0} right
+= {0} richtig
