@@ -27,7 +27,7 @@ document.body.innerHTML = `
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Nummer oder Stadt suchen" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div></section>
-    <div id="gobox"></div>
+    <p id="say"></p><div id="gobox"></div>
     <section id="do">${playBtn}${window.linksHTML(C.links)}${GEO ? '<button class="card" id="tour"><b>Grenztour</b><span class="small soft">Sieh, wo eine Vorwahl endet und die nächste beginnt</span></button>' : ""}</section>
     <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.</p></details>${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="read"><summary>So liest du eine Nummer</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
@@ -706,7 +706,7 @@ function scale() { // legend of the shades, 3-digit only
   $("#scale").hidden = mode === 2; $("#scale").innerHTML = "<span>3. Ziffer</span>" + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${56 + 3.7 * step(d) - (dark.matches ? 6 : 0)}%)">${d}</i>`).join("");
 }
 function setMode(m) {
-  if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); shown = pinned = hov = null;
+  if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); $("#say").textContent = pitchOf(m); shown = pinned = hov = null;
   $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); for (const d of [2, 3]) $("#m" + d).classList.toggle("due", !!HIST.again(C.id, d).length); $("#ph").textContent = `${m}-stellige Vorwahlen`; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
   fillSets(); scale(); draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
 }
