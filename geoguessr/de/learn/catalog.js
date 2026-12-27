@@ -18,7 +18,7 @@ window.LEARN_CATALOG = {
     {id:"poles", words:"mast masten strommast strommasten strom pole poles", title:"Masten", what:"Das Land oder die Region an einem Strommast erkennen",
       why:"Masten stehen an fast jeder Straße, und jeder Stromversorger baut sie auf seine Art. Oft reicht ein Blick nach oben.",
       steps:["Lern, worauf es ankommt: Querbalken, Schild, Farbe.", "Fang mit den leichten Masten der Welt an, dann kommen die Regionen eines Landes.", "Dann alle gemischt. Schau dir im Spiel zwei oder drei Masten an."]},
-    {id:"highways", words:"autobahn autobahnen fernstrasse fernstrassen strasse strassen highway highways road interstate interstates route", title:"Fernstraßen", what:"Eine Straße an ihrer Nummer finden",
+    {id:"highways", words:"autobahn autobahnen fernstrasse fernstrassen strasse strassen straße straßen strassenkürzel straßenkürzel kürzel highway highways road interstate interstates route", title:"Straßenkürzel", what:"Nach welcher Logik sind sie angeordnet?",
       why:"Die Nummern folgen einem System. Wenn du es und die langen Straßen kennst, wird aus einer Nummer eine Linie auf der Karte.",
       steps:["Lies, wie die Nummern aufgebaut sind. Das dauert eine Minute.", "Fang dort an, wo eine Ziffer reicht, zum Beispiel Thailand und Irland. Dann die Hauptstraßen der USA und Südafrikas.", "Nimm dann die kleineren dazu."]},
     {id:"clues", words:"hinweis hinweise regional regionale meta metas clue clues", title:"Regionale Hinweise", what:"Dächer, Zäune, Masten und Pflanzen einer Region",

@@ -16,8 +16,8 @@ const map = k => MAPS.find(m => m.key === k), day = n => { const d = new Date();
   const ie = map("ireland-roads"), IE = "learnable-road-numbers-ireland.html", roads = MAPS.filter(m => m.cat === "highways"), europe = MAPS.filter(m => m.place === "Europe"), due = m => ({ [`${m.store}/x`]: { store: m.store, mode: m.modes[0].id, set: "all", type: "find", p: Date.now() - 9e8, np: 1, due: day(-1) } });
   const jobs = [
     () => is("nothing learned", IE, 1366, [], null),
-    () => is("category, the nearest country", IE, 1366, [ie], [/^More: Highways$/, /^United Kingdom$/, /road-numbers-britain\.html\?mode=1$/]),
-    () => is("category, German, phone", "de/" + IE, 390, [ie], [/^Mehr: Fernstraßen$/, /^Vereinigtes Königreich$/, /road-numbers-britain/]),
+    () => is("category, the nearest country", IE, 1366, [ie], [/^More: Road codes$/, /^United Kingdom$/, /road-numbers-britain\.html\?mode=1$/]),
+    () => is("category, German, phone", "de/" + IE, 390, [ie], [/^Mehr: Straßenkürzel$/, /^Vereinigtes Königreich$/, /road-numbers-britain/]),
     () => is("same country first", "learnable-states-germany.html", 1366, [map("germany-states")], [/^More about Germany$/, /./, /germany/]),
     () => is("another view here is open", "learnable-provinces-spain.html?mode=region", 1366, [map("spain-provinces")], null, {}, "region"),
     () => is("same country, half of a map", "learnable-provinces-spain.html", 390, [map("spain-provinces"), map("spain-phone")], [/^More about Spain$/, /^Road letters$/, /road-letters-spain/]),

@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.89", at:"2026-12-27T14:04+01:00", list:[["better", "The category Highways is now called Road codes: What logic do they follow?"]]},
     {v:"1.88", at:"2026-12-27T13:41+01:00", list:[["new", "Quiz of the day: 10 clues, the same for everybody, new at midnight in Berlin. With medals, days in a row, practice of your mistakes and a result to share."], ["fixed", "The quiz button no longer jumps when you switch between views of a map."]]},
     {v:"1.87", at:"2026-12-27T13:07+01:00", list:[["better", "Start page on smaller windows: the menu stays in the bar. The search becomes a magnifier that stretches out with a click, and what does not fit moves into More."]]},
     {v:"1.86", at:"2026-12-27T12:57+01:00", list:[["new", "Everything on a map learned? A button leads to the next quiz that fits: same country, same kind or same continent."], ["better", "The links to Plonk It and other guides are now under About this map."]]},

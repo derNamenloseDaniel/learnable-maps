@@ -30,7 +30,7 @@ window.Cosmetics = (() => {
     ["poles", "Masten", "road", [1, 4, 9], "pole", {l:cat("poles")}, {2:"title:poles"}],
     ["plates", "Kennzeichen", "road", [1, 2], "plate", {l:of("wplates")}, {2:"title:plates"}],
     ["lines", "Straßenlinien", "road", [1, 2], "lines", {l:of("wlines")}, {2:"title:lines"}],
-    ["roads", "Fernstraßen", "road", [1, 5, 12], "shield", {l:cat("highways", "road-signs")}, {2:"frame:road", 3:"title:roads"}],
+    ["roads", "Straßenkürzel", "road", [1, 5, 12], "shield", {l:cat("highways", "road-signs")}, {2:"frame:road", 3:"title:roads"}],
     ["phone", "Vorwahlen", "road", [1, 8, 20], "phone", {l:cat("phone-codes")}, {2:"frame:dial", 3:"title:phone"}],
     ["writing", "Schrift", "road", [1, 3, 5], "letters", {l:cat("writing")}, {3:"title:writing"}],
     ["pairs", "Doppelgänger", "road", [1, 3], "twins", {l:of("wpairs")}, {2:"title:pairs"}],

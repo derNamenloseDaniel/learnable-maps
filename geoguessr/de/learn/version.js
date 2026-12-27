@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.89", at:"2026-12-27T14:04+01:00", list:[["better", "Die Rubrik Fernstraßen heißt jetzt Straßenkürzel: Nach welcher Logik sind sie angeordnet?"]]},
     {v:"1.88", at:"2026-12-27T13:41+01:00", list:[["new", "Quiz des Tages: 10 Hinweise, für alle gleich, neu um Mitternacht deutscher Zeit. Mit Medaillen, Tagen in Folge, Üben deiner Fehler und einem Ergebnis zum Teilen."], ["fixed", "Der Quiz-Knopf springt nicht mehr, wenn du die Ansicht einer Karte wechselst."]]},
     {v:"1.87", at:"2026-12-27T13:07+01:00", list:[["better", "Startseite in kleineren Fenstern: Das Menü bleibt oben in der Leiste. Die Suche wird zur Lupe und streckt sich beim Klick aus, und was nicht passt, steht unter Mehr."]]},
     {v:"1.86", at:"2026-12-27T12:57+01:00", list:[["new", "Alles auf einer Karte gelernt? Ein Knopf führt zum nächsten passenden Quiz: selbes Land, selbe Art oder selber Kontinent."], ["better", "Die Links zu Plonk It und anderen Guides stehen jetzt unter Über diese Karte."]]},

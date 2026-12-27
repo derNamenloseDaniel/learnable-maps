@@ -883,10 +883,10 @@ Then all of them mixed. In the game check two or three poles.
 = Dann alle gemischt. Schau dir im Spiel zwei oder drei Masten an.
 Languages
 = Sprachen
-Highways
-= Fernstraßen
-Find a road by its number
-= Eine Straße an ihrer Nummer finden
+Road codes
+= Straßenkürzel
+What logic do they follow?
+= Nach welcher Logik sind sie angeordnet?
 The numbers follow a system. Knowing it, and the long roads, turns a road number into a line on the map.
 = Die Nummern folgen einem System. Wenn du es und die langen Straßen kennst, wird aus einer Nummer eine Linie auf der Karte.
 Read how the numbers work. It takes a minute.
@@ -921,8 +921,8 @@ road sign signs highway shield shields
 = strassenschild strassenschilder schild schilder strasse strassen road sign signs highway shield
 pole poles post posts utility electricity power
 = mast masten strommast strommasten strom pole poles
-highway highways road roads interstate interstates route routes freeway
-= autobahn autobahnen fernstrasse fernstrassen strasse strassen highway highways road interstate interstates route
+highway highways road roads interstate interstates route routes freeway code codes
+= autobahn autobahnen fernstrasse fernstrassen strasse strassen straße straßen strassenkürzel straßenkürzel kürzel highway highways road interstate interstates route
 clue clues meta metas regional
 = hinweis hinweise regional regionale meta metas clue clues
 state states region regions country countries flag flags capital capitals
@@ -4902,3 +4902,5 @@ Friends: place {0} of {1}
 = {0} von 30 im Quiz des Tages
 Profile, a friend is ahead of you
 = Profil, ein Freund liegt vor dir
+The category Highways is now called Road codes: What logic do they follow?
+= Die Rubrik Fernstraßen heißt jetzt Straßenkürzel: Nach welcher Logik sind sie angeordnet?
