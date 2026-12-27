@@ -203,6 +203,7 @@ window.Cosmetics = (() => {
   /* where somebody is shown in a duel. k has the picture (p) with it, who has chosen nothing is only a name as before */
   const pic = k => k?.p && /^[a-z-]{1,20}$/.test(k.p) ? face(k.p, k) : "", held = (c, k) => { if (!k?.p) return ""; const h = pic(k); return `<i class="${c}"${h ? "" : ` data-look="${esc(JSON.stringify(k))}"`}>${h}</i>`; }, small = k => held("cmini", k), big = k => held("cbig", k), dressed = () => { const k = mine(); return k && {p:load("learn.avatar", "none"), ...k}; };
   const boast = (k, name) => titleOf(k) || pins(k) ? `<p class="cboast"><b class="${tint(k)}">${esc(name)}</b>${titleOf(k)}${pins(k)}</p>` : "";
+  const worn = k => titleOf(k) + pins(k);
   function seat(e, k) { const i = e.querySelector(".cpic"), w = e.querySelector(".cworn"), h = pic(k), t = titleOf(k) + pins(k), n = e.querySelector("b"); i.hidden = !k?.p; if (i.was !== h) i.innerHTML = i.was = h; w.hidden = !t; if (w.was !== t) w.innerHTML = w.was = t; if (n) for (const c in gifts.color) n.classList.toggle("c-" + c, clean(k).n === c); } // one place in the lobby
   document.addEventListener("pictures", () => { for (const e of document.querySelectorAll("[data-look]")) { e.innerHTML = pic(JSON.parse(e.dataset.look)); delete e.dataset.look; } window.Live?.paint?.(); });
 
@@ -221,6 +222,6 @@ window.Cosmetics = (() => {
 
   /* everything that was there before this version counts at once, without a word during a round. The start page tells it in one window */
   function begin() { const m = load("learn.marks", null); if (!m || told()) return; HIST.marks(true); first = Object.keys(load("learn.marks", {})).some(isBadge); }
-  return {DEFS, GROUPS, GIFTS, LANDS, EMOTES, FRAME, METAL, G, byId, counts, notice, value, next, nextText, urlOf, gradeOf, owns, honored, isBadge, ofMark, small, big, dressed, boast, seat, rarity, own, pick, mine, clean, badge, framed, face, pictures, emote, gift, titleOf, pins, tint, nameOf, stamp, line, pop, hint, duel, begin, told, get first() { return first; }, set first(v) { first = v; }};
+  return {worn, DEFS, GROUPS, GIFTS, LANDS, EMOTES, FRAME, METAL, G, byId, counts, notice, value, next, nextText, urlOf, gradeOf, owns, honored, isBadge, ofMark, small, big, dressed, boast, seat, rarity, own, pick, mine, clean, badge, framed, face, pictures, emote, gift, titleOf, pins, tint, nameOf, stamp, line, pop, hint, duel, begin, told, get first() { return first; }, set first(v) { first = v; }};
 })();
 document.readyState === "loading" ? addEventListener("DOMContentLoaded", Cosmetics.begin) : Cosmetics.begin();

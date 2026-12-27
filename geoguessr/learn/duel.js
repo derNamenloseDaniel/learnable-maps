@@ -91,7 +91,7 @@ window.Duel = (() => {
   }
   /* at the start of a page. o = Duel.kit, what a page can do for a duel: {title, all(): every question of the map, tags(): what is chosen, in words, keys(): its questions, row(): in order, inOrder(keys), link(): its address, start(), other(): the choice of a quiz}. True: the address had a challenge, its window is open */
   function invited(o) {
-    const c = /^#duel=(\d{6})([wp]?)$/.exec(location.hash); if (c) { history.replaceState(null, "", location.pathname + location.search); Live.join(c[1], c[2]); return true; }
+    const c = /^#(?:duel|lobby)=(\d{6})([wp]?)$/.exec(location.hash); if (c) { history.replaceState(null, "", location.pathname + location.search); Live.join(c[1], c[2]); return true; }
     const s = /^#vs=(.+)$/.exec(location.hash); if (!s) return false; history.replaceState(null, "", location.pathname + location.search); const r = unpack(s[1], o.all()); if (!r) return false;
     if (r === "old") { window.Friends?.began(s[1]); const e = box(`<h2>${SWORDS}<span>This challenge is too old</span></h2><p>The map has changed since then. You can still play it on your own.</p><div class="row"><button class="btn main">OK</button></div>`); e.querySelector("button").onclick = () => e.close(); e.addEventListener("close", o.other); return true; }
     let took = ""; try { took = JSON.parse(sessionStorage.getItem("learn.vs"))?.v; } catch {}

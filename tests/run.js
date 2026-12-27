@@ -29,6 +29,7 @@ const SUITES = { // name: file, extra argument
   many: ["many_test.js"], points: ["points_test.js"], resume: ["resume_test.js"], boast: ["boast_test.js"], hints: ["hints_test.js"],
   emoji: ["emoji_test.js"], // in the chat of a live duel
   float: ["float_test.js"], // floating texts, and what becomes of a suggestion in a live duel
+  party: ["party_test.js"], // the party: without a quiz, by code and link, up to six people
   cosmetics: ["cosmetics_test.js"], // badges, frames and titles, and how others see them
   honors: ["honor_test.js"], // the titles that only one person has
   data: ["data_check.js"], fourth: ["fourth_check.js"], tips: ["fourth_test.js"], old: ["old_test.js"], // data of the pages with quiz.js, no browser

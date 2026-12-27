@@ -30,6 +30,7 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 `Match` in `worker.js` is a lobby for two players and has nothing to do with the progress. It knows which quiz is played, the names the players typed, and for each question how long it took and whether it was right. It is gone half an hour after the last start. Nothing here is encrypted, there is nothing to protect.
 
 - `POST /d` opens a lobby and gives back six digits, `GET /d/<code>?id=<player>` tells which quiz it is, `/d/<code>/ws` is the WebSocket (hibernating, so waiting costs nothing).
+- A party without a quiz has the page `learnable-party.html` as its quiz. Nobody can be ready there, until the host picks one.
 - Players send `ready`, `name`, `a` (one answer), `log` (all answers, at the end or after a lost connection) and `quit`. They get `state` (everything, from their own side) or `a` (an answer of the other one). Together: `team` and `got` (what is solved).
 - Only the host is listened to for `team`, `lock`, `kick`, `swap` and `pick` (another quiz, first as a preview, then `done`). If the host leaves, the other player is host. Nobody left: the lobby is gone.
 - `emo` is an emote (0 to 9), passed on to everybody: 150 ms apart and at most 20 in 5 seconds for each connection, more is dropped without a word. `emo: 150` in the state tells the page, a store without it takes one every 500 ms.
