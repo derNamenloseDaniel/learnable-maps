@@ -149,8 +149,8 @@ Only the {0} and their labels. No cities, no other names, and nothing lights up.
 = Nur die {0} und ihre Beschriftung. Keine Städte, keine anderen Namen, und nichts leuchtet auf.
 Look at the map and try to remember what is where. Then test yourself with
 = Schau dir die Karte an und merk dir, was wo liegt. Dann teste dich mit
-Quiz me
-= Quiz
+Play a quiz
+= Quiz spielen
 End focus mode
 = Fokusmodus beenden
 From
@@ -367,8 +367,6 @@ Again
 = {0} von {1} beim ersten Versuch richtig
 perfect round, all {0} right
 = perfekte Runde, alle {0} richtig
-Cancel
-= Abbrechen
 All {0}
 = Alle {0}
 Learned before. Refresh them before you forget.
@@ -4023,8 +4021,6 @@ Choose a quiz, press “Duel”
 = Quiz wählen, auf „Duell“ drücken
 Enter a code
 = Code eingeben
-Join the duel of a friend
-= Beim Duell eines Freundes mitmachen
 See who is playing, watch, chat
 = Sehen, wer spielt, zuschauen, chatten
 Create a party
@@ -4311,3 +4307,19 @@ Points per player
 = Punkte pro Kopf
 Place {0} of {1}
 = Platz {0} von {1}
+
+Only in GeoGuessr
+= Nur in GeoGuessr
+
+Countries on the map
+= Länder auf der Karte
+The quiz button is now large in the side panel, above a smaller way to GeoGuessr. On phones it is right under the map.
+= Der Quiz-Knopf steht jetzt groß in der Seitenleiste, über einem kleineren Weg zu GeoGuessr. Auf dem Handy steht er direkt unter der Karte.
+World maps can show only the countries that come up in GeoGuessr.
+= Weltkarten können nur die Länder zeigen, die in GeoGuessr vorkommen.
+A quiz stays on the map it was started on. The switch for the map and the choice of the quiz go together.
+= Ein Quiz bleibt auf der Karte, auf der es gestartet wurde. Der Kartenumschalter und die Auswahl beim Quiz gehören zusammen.
+The world quiz In GeoGuessr? now says what it asks.
+= Das Welt-Quiz In GeoGuessr? sagt jetzt, was gefragt wird.
+Party is now a tab at the top of the start page.
+= Die Party ist jetzt ein Tab oben auf der Startseite.
