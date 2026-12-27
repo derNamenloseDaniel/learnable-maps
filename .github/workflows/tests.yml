@@ -19,6 +19,7 @@ concurrency:
 jobs:
   test:
     name: ${{ matrix.group }}
+    if: github.event_name != 'push' || github.repository == 'derNamenloseDaniel/random' # the same files are pushed to learnable-maps right after: once is enough
     runs-on: windows-latest
     timeout-minutes: 15
     strategy:
