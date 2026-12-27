@@ -72,13 +72,13 @@ full
 2x gone
 mail
 mute
-numeric
+2x numeric
 ok
 over
 reply
 resize
 scroll
-2x short
+3x short
 shut
 talk
 unwrite
@@ -421,6 +421,7 @@ ue
 [data-no="{0}"]
 2x add
 at
+bad
 bests
 block
 2x card
@@ -432,6 +433,7 @@ erase
 fcard
 free
 friends
+fsend
 2x get
 2x invite
 later
@@ -440,12 +442,12 @@ learn/chat.js?v=
 learnable-daily.html
 link
 m-gain
-m-yes
+2x m-yes
 mail
 4x main
 mid
 4x net
-3x no
+4x no
 3x none
 ok
 ping
@@ -455,11 +457,14 @@ resize
 saw
 scroll
 send
+sent
 tiny
 undo
 user
+wait
+write
 ws
-3x yes
+4x yes
 {0}/u/{1}/ws
 {0}go/{1}friend.html#friend={2}.{3}
 {0}{1}#duel={2}
@@ -1118,6 +1123,17 @@ right
 2x set
 2x some
 2x streak
+
+## send.js
+&got={0}.{1}{2}
+&quiz{0}
+all
+code
+en
+learn/parts.js?v=
+learnable-daily.html
+{0}&got={1}
+{0}{1}?day={2}
 
 ## sound.js
 /learn/
