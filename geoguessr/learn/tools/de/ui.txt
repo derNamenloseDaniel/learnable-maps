@@ -5170,3 +5170,17 @@ German pages: the answer after asking somebody to be a friend is in German.
 = Deutsche Seiten: Die Antwort nach einer Freundschaftsanfrage ist auf Deutsch.
 What used to be called live duel is a party everywhere now: the button beside “Play”, the menu and the messages. Duel is one of the ways to play in it.
 = Was Live-Duell hieß, heißt jetzt überall Party: der Knopf neben „Spielen“, das Menü und die Meldungen. Duell ist eine der Spielarten darin.
+The party is over
+= Die Party ist vorbei
+The party is full
+= Die Party ist voll
+The party is locked
+= Die Party ist gesperrt
+Joined
+= Dabei
+Can’t right now
+= Kann gerade nicht
+No answer yet
+= Noch keine Antwort
+You invited {0} to a party
+= Du hast {0} zu einer Party eingeladen
