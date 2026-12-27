@@ -14,7 +14,7 @@
   const busy = () => document.body.classList.contains("quiz"), inside = (r, x, y, d = 2) => x > r.left - d && x < r.right + d && y > r.top - d && y < r.bottom + d;
   function under(svg, x, y) { // the town at this point of a map: its name or its dot
     const k = svg.querySelector("path[data-k],path.r,.areas path")?.getScreenCTM(); if (!k) return null; const map = r => [((r.left + r.right) / 2 - k.e) / k.a, ((r.top + r.bottom) / 2 - k.f) / k.d]; let hit = null;
-    for (const e of svg.querySelectorAll("text.town,text.b-city")) { const r = e.getBoundingClientRect(); if (r.width && inside(r, x, y, 0) && e.checkVisibility()) hit = {r, name:e.textContent, p:map(r), reach:(r.width / 2 + 26) / k.a}; }
+    for (const e of svg.querySelectorAll("text.town,text.b-city")) { const r = e.getBoundingClientRect(); if (r.width && inside(r, x, y, 0) && e.checkVisibility()) hit = {r, name:e.dataset.n || e.textContent, p:map(r), reach:(r.width / 2 + 26) / k.a}; }
     const dots = [...svg.querySelectorAll("circle.dot,circle.b-dot")].map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width && e.checkVisibility());
     if (hit) { for (const [, r] of dots) if (inside(hit.r, (r.left + r.right) / 2, (r.top + r.bottom) / 2, 18)) (hit.dots ||= []).push(map(r)); hit.near = 3 / k.a; } else for (const [, r] of dots) if (inside(r, x, y, 3)) hit = {r, p:map(r), reach:3 / k.a};
     return hit;
