@@ -206,6 +206,7 @@ export class Store extends DurableObject {
 /* A live duel, "d:<code>". Both connect with a WebSocket. Lobby until both are ready, three seconds, then everybody plays the same questions and hears what the other one has answered.
    m: {quiz, phase: lobby | play | over, round, seed, start, who: [{id, name, ready, on, out, log: [[question, ms, how]], got: [places in the list], ms, left}], team, host: id of who opened it, lock, no: ids that were removed, know: ids that have watched or were let in, asks: may others ask to join a locked lobby?, wait: who asks right now [{id, ip, name, no, at}], turned: who was turned down just now, off: who is ignored or was removed [{no, id, ip, name}], the host can take that back}. Only the host chooses the quiz, how to play, who stays and who plays. ms: 0 until all questions are answered. team: both solve one round together, got tells the other one what is solved.
    Who comes when both seats are taken watches: a socket with the tag "w", not in m. see: what somebody is asked and clicks, only passed on, to who watches */
+const HALL = "learnable-party.html"; // the "quiz" of a party that has not chosen one yet
 const AT = ["lobby", "tab", "pick", "learn", "quiz", "map", "home", "over", "play", "watch"], HOW = ["ok", "hint", "hint2", "no", "late"], WORTH = { ok: 3, hint: 2, hint2: 1 }, LEFT = 3400, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const quick = (a, t) => { // emotes of one connection: 150 ms apart (120 here, messages arrive unevenly), at most 20 in 5 seconds. a.e: when the newest one was, a.f: how much older the ones before are
   const l = [0, ...(a.f || [])].map(d => (a.e || 0) - d).filter(x => t - x < 5000); if (l.length >= 20 || t - (a.e || 0) < 120) return false; a.e = t; a.f = l.map(x => t - x); return true; };
@@ -303,7 +304,7 @@ export class Match extends DurableObject {
       p.got = [...new Set([...(p.got || []), ...v.i])]; this.m = m; if (you) for (const s of this.ctx.getWebSockets(you.id)) try { s.send(JSON.stringify({ t: "got", r: m.round, i: v.i })); } catch {} return this.pass({ t: "got", r: m.round, i: v.i }, m, i);
     }
     if (v.t === "ready" && m.phase !== "play") {
-      p.ready = !!v.v; if (p.ready && you?.ready && you.on) { Object.assign(m, { phase: "play", round: m.round + 1, seed: crypto.getRandomValues(new Uint32Array(1))[0] % 1e9, start: Date.now() + LEFT }); for (const w of m.who) Object.assign(w, { ready: false, out: false, log: [], got: [], ms: 0 }); await this.stay(); }
+      p.ready = !!v.v && m.quiz.page !== HALL; /* a party without a quiz cannot begin */ if (p.ready && you?.ready && you.on) { Object.assign(m, { phase: "play", round: m.round + 1, seed: crypto.getRandomValues(new Uint32Array(1))[0] % 1e9, start: Date.now() + LEFT }); for (const w of m.who) Object.assign(w, { ready: false, out: false, log: [], got: [], ms: 0 }); await this.stay(); }
       this.m = m; return this.tell(m);
     }
     if (v.t === "a" && now && right(v.l) && p.log.length < m.quiz.n && !p.log.some(l => l[0] === v.l[0])) {

@@ -3,7 +3,7 @@
      node sources.js check    lists what has no license, exit 1 if the page is out of date (tests/data_check.js does this too)
    The German page is made by translate.js with the same function and the texts in tools/de/pages.txt, "## sources" */
 const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "../.."), FILE = path.join(G, "sources.html");
-const read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), PAGES = fs.readdirSync(G).filter(f => /^learnable-(?!overview).*\.html$/.test(f));
+const read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), PAGES = fs.readdirSync(G).filter(f => /^learnable-(?!overview|party).*\.html$/.test(f));
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), a = (url, t) => `<a href="${esc(url)}" target="_blank" rel="noopener">${t}</a>`;
 
 /* the sources that many maps use. The number of maps is counted in their texts */

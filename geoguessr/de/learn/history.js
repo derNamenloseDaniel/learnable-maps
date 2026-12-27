@@ -134,15 +134,17 @@
   function wheel(p, x, y, r, log) { // every question is a ray, as on the screen with the result (round.js)
     const g = p.g; g.save(); g.translate(x, y); g.scale(r / 100, r / 100); for (const [a, b, i, o, k] of window.Round.rays(log)) { g.beginPath(); g.arc(0, 0, o, a, b); g.arc(0, 0, i, b, a, true); g.closePath(); g.fillStyle = HUES[k]; g.fill(); } g.restore();
   }
-  /* one quiz. o: {title, tags:[], n, missed, ms, note, log, map} */
+  /* one quiz. o: {title, tags:[], n, missed, ms, note, log, map, duel: how it ended, from Duel.tale} */
   function quizCard(o) {
     const [cv, p] = sheet(), x = 560, w = W - x - 48, best = !o.missed; p.box(36, 36, 488, H - 72, 26, C.card); p.map(o.map, 60, 60, 440, H - 120);
     p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); p.text(o.tags.filter(Boolean).join("  ·  "), x, 130, 23, C.soft, {max:w});
-    if (best) { p.star(x + 38, 236, 40, C.gold); p.text("Perfekte Runde", x + 96, 256, 58, C.gold, {w:800, max:w - (o.log?.length ? 280 : 96)}); } else p.text(`${Math.floor((o.n - o.missed) / o.n * 100)}%`, x, 246, 92, C.good, {w:800});
-    if (!best) p.text("beim ersten Versuch richtig", x, 288, 24, C.soft); if (o.log?.length) wheel(p, x + w - 82, 224, 80, o.log);
-    tiles(p, [[`${o.n - o.missed} von ${o.n}`, "beim ersten Versuch"], ...(o.ms ? [[time(o.ms), "Zeit"]] : []), ...(o.med ? [[window.Round.secs(o.med), "Median pro Frage"]] : []), ...(o.kept ? [[plural(o.kept, "Tag"), "gemerkt"]] : [])], x, 318, w);
+    const d = o.duel; if (d) { // the score stands where a round alone says how good it was
+      p.text(d.head, x, 192, 42, d.w > 0 ? C.gold : C.ink, {w:800, max:w - (o.log?.length ? 190 : 0)}); let at = x; [["Ich", d.me, d.w > 0], [d.name, d.foe, d.w < 0]].forEach(([who, [n, t], on], i) => { if (i) at += p.text(":", at, 258, 50, C.soft, {w:600}) + 20; at += Math.max(p.text(String(n), at, 262, 66, on ? C.good : C.ink, {w:800}), p.text(`${who}  ${t}`, at, 294, 21, C.soft, {max:170})) + 20; });
+    } else if (best) { p.star(x + 38, 236, 40, C.gold); p.text("Perfekte Runde", x + 96, 256, 58, C.gold, {w:800, max:w - (o.log?.length ? 280 : 96)}); } else p.text(`${Math.floor((o.n - o.missed) / o.n * 100)}%`, x, 246, 92, C.good, {w:800});
+    if (!best && !d) p.text("beim ersten Versuch richtig", x, 288, 24, C.soft); if (o.log?.length) wheel(p, x + w - 82, 224, 80, o.log);
+    tiles(p, [[`${o.n - o.missed} von ${o.n}`, "beim ersten Versuch"], ...(o.ms && !d ? [[time(o.ms), "Zeit"]] : []), ...(o.med ? [[window.Round.secs(o.med), "Median pro Frage"]] : []), ...(o.kept ? [[plural(o.kept, "Tag"), "gemerkt"]] : [])], x, 318, w);
     if (o.hard) { const X = x, Y = 486; p.text("Schwierigkeit", X, Y - 24, 19, C.soft); p.text(String(o.hard), X, Y + 22, 44, C.ink, {w:800}); const w0 = o.hard > 9 ? 66 : 42; for (let i = 0; i < 10; i++) p.box(X + w0 + i * 17, Y + 22 - 14 - i * 2.4, 12, 14 + i * 2.4, 3, i < o.hard ? heat(i) : C.plain); }
-    p.text(o.note || (best ? "Schaffst du das auch?" : "Schaffst du mehr?"), o.hard ? x + 290 : x, o.hard ? 500 : 486, 27, C.ink, {w:600, max:o.hard ? w - 290 : w}); foot(p); return cv;
+    p.text(o.note || d?.ask || (best ? "Schaffst du das auch?" : "Schaffst du mehr?"), o.hard ? x + 290 : x, o.hard ? 500 : 486, 27, C.ink, {w:600, max:o.hard ? w - 290 : w}); foot(p); return cv;
   }
   /* everything. o: {stats:[[value, text]], maps:[{fit, shapes, name, star}], week:[numbers]} */
   function profileCard(o) {
@@ -184,7 +186,7 @@
   function write() {
     late = false; const link = state(); if (!link || link === open) return; open = link; named(link); const to = address(link).split("/").pop(), at = u => history.replaceState(history.state, "", u + location.hash);
     try { if (to + location.hash !== location.pathname.split("/").pop() + location.search + location.hash) at(to); } catch { // file://: only the page itself can be in the address. It keeps what cannot be remembered
-      const q = new URLSearchParams(to.split("?")[1]), k = new URLSearchParams(); for (const n of ["find", "land", "set"]) if (q.has(n) && (n !== "set" || window.LEARN_DATA?.land)) k.set(n, q.get(n)); try { at(location.pathname + short(k)); } catch {} }
+      const q = new URLSearchParams(to.split("?")[1]), k = new URLSearchParams(); for (const n of ["find", "land", "set"]) if (q.has(n) && (n !== "set" || window.LEARN_DATA?.land)) k.set(n, q.get(n)); const land = window.LEARN_DATA?.land; if (land && !k.has("land") && k.get("set") !== land) k.set(k.has("set") ? "land" : "set", land); if (k.has("set") && q.has("type")) k.set("type", q.get("type")); try { at(location.pathname + short(k)); } catch {} }
   }
   /* the button that copies the link of the open view, last of the buttons on the map. The same address as in the address bar, for phones and installed pages where that is hard to reach */
   const LINK = '<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/>', drawn = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;

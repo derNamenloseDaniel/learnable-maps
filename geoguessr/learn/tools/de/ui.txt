@@ -1643,6 +1643,44 @@ Total score
 = Punkte gesamt
 Points
 = Punkte
+Point
+= Punkt
+Challenge
+= Herausforderung
+Challenges
+= Herausforderungen
+a rival
+= jemanden
+Rival
+= Gegner
+Me
+= Ich
+Draw with {0}
+= Unentschieden gegen {0}
+Won against {0}
+= Gewonnen gegen {0}
+Lost to {0}
+= Verloren gegen {0}
+Can you beat us both?
+= Schlägst du uns beide?
+Can you beat me?
+= Schlägst du mich?
+Can you beat {0}?
+= Schlägst du {0}?
+Can you do better?
+= Kannst du es besser?
+A draw with {0}, {1} points each.
+= Unentschieden gegen {0}, beide {1} Punkte.
+I won against {0} on time, {1} to {2}.
+= Ich habe gegen {0} nach Zeit gewonnen, {1} zu {2}.
+I won against {0}, {1} to {2} points.
+= Ich habe gegen {0} gewonnen, {1} zu {2} Punkte.
+I lost to {0} on time, {1} to {2}.
+= Ich habe gegen {0} nach Zeit verloren, {1} zu {2}.
+I lost to {0}, {1} to {2} points.
+= Ich habe gegen {0} verloren, {1} zu {2} Punkte.
+Ranking this week
+= Rangliste dieser Woche
 Perfect
 = Perfekt
 Days
@@ -2061,8 +2099,8 @@ Rematch
 = Revanche
 Challenge a friend: the same questions by link, against your round
 = Jemanden herausfordern: dieselben Fragen per Link, gegen deine Runde
-Join a duel
-= Einem Duell beitreten
+Join a party
+= Einer Party beitreten
 {0} has left
 = {0} ist gegangen
 Still playing
@@ -2107,28 +2145,20 @@ It starts when both are ready.
 = Es geht los, sobald beide bereit sind.
 You are ready.
 = Du bist bereit.
-Scan it with the other device, or type this code on the start page:
-= Scanne den Code mit dem anderen Gerät oder tippe ihn auf der Startseite ein:
 Live duel: {0}.
 = Live-Duell: {0}.
 Live duel
 = Live-Duell
 The two devices have different versions of this map. Please reload the page on both.
 = Die beiden Geräte haben verschiedene Versionen dieser Karte. Bitte lade die Seite auf beiden neu.
-Join a duel
-= Einem Duell beitreten
-Type the six digits from the other device.
-= Tippe die sechs Ziffern vom anderen Gerät ein.
+Type the code of a party.
+= Gib den Code einer Party ein.
 Code
 = Code
 Join
 = Beitreten
-To open a duel: choose a quiz and press “Duel”.
-= Duell eröffnen: Quiz wählen und „Duell“ drücken.
 Duel
 = Duell
-Join a duel
-= Einem Duell beitreten
 Live duel: both play at the same time, on two devices
 = Live-Duell: Beide spielen gleichzeitig, auf zwei Geräten
 Live duel
@@ -2251,8 +2281,6 @@ Guest
 = Gast
 Let them play
 = Mitspielen lassen
-Play
-= Mitspielen
 Remove from the lobby
 = Aus der Lobby entfernen
 Take this quiz
@@ -4041,6 +4069,34 @@ Pictures of clues have a title. After a right answer, point at the name to see t
 = Bilder von Hinweisen haben einen Titel. Zeig nach einer richtigen Antwort auf den Namen, um das Bild noch einmal zu sehen.
 Duel: a suggested quiz was announced in English on the German page.
 = Duell: Ein vorgeschlagenes Quiz wurde auf der deutschen Seite auf Englisch angekündigt.
+No quiz yet
+= Noch kein Quiz
+Players
+= Spieler
+Play with me on the learnable maps:
+= Spiel mit mir auf den Lernkarten:
+Choose
+= Wählen
+Player 2
+= Spieler 2
+Choose a quiz, then it can start.
+= Wähle ein Quiz, dann kann es losgehen.
+{0} chooses the quiz.
+= {0} wählt das Quiz.
+You are watching. It starts when both are ready.
+= Du siehst zu. Es beginnt, wenn beide bereit sind.
+{0}'s party
+= Party von {0}
+Choose a map
+= Karte wählen
+Search
+= Suchen
+Search
+= Suchen
+Looking for the party…
+= Party wird gesucht …
+The code has six digits.
+= Der Code hat sechs Ziffern.
 H. Costs 1 point
 = H. Kostet 1 Punkt
 3 for a right answer, 1 less for each hint. {0} at most
@@ -4055,3 +4111,31 @@ Two clues together: point at each clue in the answer to see its areas on the map
 = Zwei Hinweise zusammen: Zeig in der Antwort auf einen Hinweis, um seine Gebiete auf der Karte zu sehen.
 Hints no longer give the answer away, on about 20 maps.
 = Tipps verraten die Antwort nicht mehr, auf rund 20 Karten.
+Show the QR code
+= QR-Code zeigen
+Phones: a place you tap in a text stays lit while the page scrolls to the map.
+= Handy: Ein angetippter Ort im Text bleibt markiert, während die Seite zur Karte scrollt.
+The sound button no longer covers a part of the map, and the last button of a result can be reached on phones.
+= Der Ton-Knopf verdeckt keinen Teil der Karte mehr, und am Handy ist der letzte Knopf im Ergebnis erreichbar.
+Low windows: nothing moves when an answer has a long text.
+= Niedrige Fenster: Bei langen Antworttexten verrutscht nichts mehr.
+Live duel: everybody sees whether the host takes or declines a suggestion.
+= Live-Duell: Alle sehen, ob der Host einen Vorschlag annimmt oder ablehnt.
+Short texts float up where something happens.
+= Kurze Texte steigen dort auf, wo gerade etwas passiert.
+Reactions appear at random places, side by side, and you can send them much faster.
+= Reaktionen erscheinen verteilt nebeneinander, und du kannst sie viel schneller schicken.
+Profile: the number of what is waiting sits at the top right of the “+” card, too.
+= Profil: Die rote Zahl sitzt auch bei der Karte mit dem „+“ oben rechts.
+Friends: the list is called a ranking now, that is why you are in it.
+= Freunde: Die Liste heißt jetzt Rangliste, darum stehst du mit darin, und „1 Punkt“ ist richtig übersetzt.
+A quiz goes on where it was when the page is loaded again. In a live duel you are back in the round at once.
+= Nach dem Neuladen geht ein Quiz an derselben Stelle weiter. In einem Live-Duell bist du sofort wieder in der Runde.
+Friends: challenges have their own place in the profile, “Accept” starts at once.
+= Freunde: Herausforderungen haben im Profil einen eigenen Platz, „Annehmen“ startet sofort.
+Tooltips appear beside what they belong to.
+= Tooltips erscheinen neben dem, wozu sie gehören.
+Sharing after a duel: picture and text say whether you won, lost or drew, with both scores.
+= Teilen nach einem Duell: Bild und Text sagen, ob du gewonnen, verloren oder unentschieden gespielt hast, mit beiden Ergebnissen.
+A friend request that is shared as a link says so in its preview.
+= Eine Freundesanfrage als Link zeigt das jetzt auch in der Vorschau.
