@@ -600,6 +600,8 @@ Highway signs
 = Highway-Schilder
 Look at the top: arms, a name or a crown. Nothing there and the shape of a US route: Nova Scotia.
 = Schau nach oben: Wappen, Name oder Krone. Nichts davon und die Form einer US Route: Nova Scotia.
+White
+= Weiß
 In color
 = Farbig
 Green: Quebec and the Atlantic provinces except Nova Scotia. Blue: Saskatchewan and the Northwest Territories.

@@ -5,10 +5,13 @@ const world = () => { const w = {}; w.window = w; vm.createContext(w); return w;
 exports.build = (read = file) => { // read(name of a file) -> its text
   const cat = world(); run(read("learn/catalog.js"), cat); const out = {};
   for (const m of cat.LEARN_CATALOG.maps) {
-    const w = world(), html = read(m.page); for (const x of html.matchAll(/src="(learn\/data\/[^"?]+)/g)) run(read(x[1]), w); const s = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => /window\.LEARN\s*=/.test(x)); run(s, w); const C = w.LEARN, parts = {};
-    if (m.quiz) for (const l of C.layers) parts[l.id] = Object.entries(l.groups).map(([g, v]) => [g, v.n]);
+    const w = world(), html = read(m.page); for (const x of html.matchAll(/src="(learn\/data\/[^"?]+)/g)) run(read(x[1]), w); const s = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => /window\.LEARN\s*=/.test(x)); run(s, w); const C = w.LEARN, parts = {}, opts = [];
+    if (m.quiz) for (const l of C.layers) {
+      parts[l.id] = Object.entries(l.groups).map(([g, v]) => [g, v.n]);
+      for (const f of l.mapFilter || []) for (const o of f.options) if (!opts.some(q => q[0] === `${f.id}:${o.id}`)) opts.push([`${f.id}:${o.id}`, o.label]); // chosen from a filter, such as the color of a sign
+    }
     else parts[3] = Object.entries(C.families).map(([f, v]) => [f, `${f}x ${v.n.split(":")[0]}`]);
-    out[m.key] = {parts};
+    out[m.key] = opts.length ? {parts, opts} : {parts};
   }
   return "/* made by tools/parts.js */\nwindow.LEARN_PARTS = " + JSON.stringify(out).replace(/"},"/g, '"},\n"').replace(/},"(?=[a-z-]+":\{)/g, '},\n"') + ";\n";
 };

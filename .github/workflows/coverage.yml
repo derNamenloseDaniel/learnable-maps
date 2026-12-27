@@ -1,0 +1,41 @@
+# Once a week: has a country got or lost official Street View? One issue per finding, nothing on the site changes by itself. See tools/coverage/check.js
+name: Street View coverage
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      forget:
+        description: "To try it out: act as if this country was missing in our list, e.g. XK"
+        default: ""
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    if: github.repository == 'derNamenloseDaniel/learnable-maps' # the same files are in the old repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      FORGET: ${{ inputs.forget }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare
+        id: compare
+        continue-on-error: true
+        run: node tools/coverage/check.js ${FORGET:+--forget "$FORGET"} > found.json
+      - name: Report
+        run: |
+          cat found.json
+          gh label create coverage --color 7983f5 --description "New or lost Street View coverage" 2>/dev/null || true
+          gh issue list --label coverage --state all --limit 500 --json title --jq '.[].title' > old.txt
+          jq -c '.[]' found.json | while read -r x; do
+            title=$(jq -r .title <<< "$x")
+            if grep -qxF -- "$title" old.txt; then echo "known: $title"; continue; fi
+            jq -r .body <<< "$x" | gh issue create --title "$title" --label coverage --assignee "$GITHUB_REPOSITORY_OWNER" --body-file -
+          done
+      - name: Were both sources read?
+        if: steps.compare.outcome == 'failure'
+        run: echo "::error::A source could not be read, see Compare" && exit 1

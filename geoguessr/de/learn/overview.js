@@ -29,10 +29,10 @@ function nextOf(m, o) {
   if (!p.tried) return {p, word:"Entdecken", url:`${m.page}?mode=${o.id}&view=code`, text:""}; // never tried: only the map, nothing starts. "Teach me" and "Quiz me" are there
   const parts = all.length > 15 ? (info.parts[o.id] || []).map(([id, name]) => { const ks = m.quiz ? keysOf(m, o.id, id) : all.filter(k => k.startsWith(id)); return {id, name, n:ks.length, ok:ok(ks)}; }).filter(x => x.n > 1) : [], open = parts.filter(x => x.ok < x.n);
   const x = parts.length > 1 && open.length && (open.filter(x => x.ok).sort((a, b) => b.ok / b.n - a.ok / a.n)[0] || open[0]); if (x) return {p, word:"Weiter", part:x.name, url:to(x.id), text:`Als Nächstes: ${x.name}${x.ok ? `, ${x.ok} von ${x.n} richtig` : ""}`};
-  const done = ok(all), perfect = known().some(e => e.p && !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (perfect && done === all.length) return {p, word:"Noch mal", url:to("all"), text:"", over:true};
+  const done = ok(all), whole = parts.length < 2 || known().some(e => !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (whole && done === all.length) /* the tick in "Choose a quiz" says the same. In several parts: once all together, too */ return {p, word:"Noch mal", url:to("all"), text:"", over:true};
   return {p, word:"Weiter", part:`alle ${all.length}`, url:to("all"), text:`Als Nächstes: alle ${all.length} zusammen${done && done < all.length ? `, bisher ${done} richtig` : ""}`};
 }
-const setName = (m, mode, set) => m.quiz && (window.LEARN_PARTS || {})[m.key]?.parts[mode]?.find(p => p[0] === set)?.[1]; // in the language of the page, not of the round
+const setName = (m, mode, set) => { const x = (window.LEARN_PARTS || {})[m.key]; return [...x?.parts[mode] || [], ...x?.opts || []].find(p => p[0] === String(set))?.[1]; }; // in the language of the page, not of the round
 const howOf = t => t && t !== "find" && Chips.TYPE[t.replace(/w$/, "")]?.[0]; // "Flag": how you answer, unless it is the usual way
 const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, howOf(e.type), e.rush && `${e.rush} s pro Frage`, /w$/.test(e.type || "") && "geschrieben", e.row && "der Reihe nach", e.road && "Straßenkarte"].filter(Boolean).join(", "); };
 const infoOf = e => ({map:mapBy(e.store), mode:e.mode, type:e.type, set:e.set, label:e.set === "all" ? "" : setName(mapBy(e.store), e.mode, e.set) || e.l, row:e.row, road:e.road, rush:e.rush}); // for chips.js
@@ -150,7 +150,7 @@ $("#views").onclick = e => { const b = e.target.closest("button"); if (b) { if (
 function onward() {
   const path = load("learn.path", null), m = path && mapOf(path.map), last = HIST.rounds().at(-1), n = Profile.notes(), today = !!load("learn.log", {})[day(new Date())];
   if (m && path.got < path.of && !(last && last[0] > path.at)) return {m, url:m.page + "?teach", head:"Lektion fortsetzen", say:`${path.got} von ${path.of} Sternen`, part:path.got / path.of};
-  const x = today ? n.more[0] || n.list[0] : n.list[0] || n.more[0]; return x && {m:x.m, sub:x.sub, set:x.e?.set, url:x.url, head:n.list.includes(x) ? "Zeit zum Wiederholen" : x.go === "Entdecken" ? "Ein guter Einstieg" : "Weiter mit", say:x.tip || ""};
+  const x = today ? n.more[0] || n.list[0] : n.list[0] || n.more[0]; return x && {m:x.m, sub:x.sub, set:x.e?.set, url:x.url, head:n.list.includes(x) ? "Kannst du es noch?" : x.go === "Entdecken" ? "Ein guter Einstieg" : "Weiter mit", say:x.tip || ""};
 }
 const onwardHTML = () => { const x = onward(); return x ? `<a class="cont" href="${x.url}"><span class="th">${Profile.pic(x.m, x.set)}</span><span><small>${x.head}</small><b>${esc(nameOf(x.m))}${x.sub ? `, ${esc(x.sub)}` : ""}</b>${x.say ? `<small>${esc(x.say)}</small>` : ""}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>` : ""; };
 function render() { const fresh = HIST.marks(); if (fresh.length) setTimeout(() => Cosmetics.pop(fresh)); Profile.draw(); Atlas.draw(); sections(); let e = $("#cont"); if (!e) { e = document.createElement("div"); e.id = "cont"; $("main").prepend(e); } e.innerHTML = `${onwardHTML()}<button class="btn djoin" data-join>${Duel.SWORDS}<span>Party</span></button>`; }

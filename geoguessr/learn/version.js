@@ -3,6 +3,9 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.82", at:"2026-12-27T02:07+01:00", list:[["new", "Party: open a lobby, invite your friends and choose the quiz together. The group stays together over several quizzes."], ["new", "The lobby is a scene under the stars: every player stands on a disc, waves with emotes and raises the arms when ready."], ["better", "After reloading you are back in the lobby or in the round, also when you only watch."]]},
+    {v:"1.81", at:"2026-12-27T01:51+01:00", list:[["fixed", "Discord has its own logo in the menu and at the bottom of the start page."]]},
+    {v:"1.80", at:"2026-12-27T01:39+01:00", list:[["better", "A map where everything has its tick is finished: the start page no longer suggests it as something to go on with."], ["new", "A small sign in the choice of quizzes shows what is due again, with the day of your last perfect round."], ["better", "The topics on the start page have pictures."], ["fixed", "Floating texts no longer cover the result of a round."]]},
     {v:"1.79", at:"2026-12-27T01:15+01:00", list:[["new", "A menu with everything the site can do: play, learn, clues, friends and more. In the bar at the top, elsewhere as one button."], ["new", "Wide screens: your friends stand at the right of the start page. Who is online, chat and invitations with one click."], ["better", "More movement: windows, lists, results and buttons react. Off if your device asks for less movement."]]},
     {v:"1.78", at:"2026-12-27T01:10+01:00", list:[["better", "A friend request that is shared as a link says so in its preview."]]},
     {v:"1.77", at:"2026-12-27T01:00+01:00", list:[["better", "Sharing after a duel: picture and text say whether you won, lost or drew, with both scores."]]},
