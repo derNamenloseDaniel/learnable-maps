@@ -80,6 +80,7 @@ window.Duel = (() => {
     return {w, name:r.name || "Rival", me:[a, t], foe:[b, u], head:!w ? `Draw with ${n}` : w > 0 ? `Won against ${n}` : `Lost to ${n}`, ask:!w ? "Can you beat us both?" : w > 0 ? "Can you beat me?" : r.name ? `Can you beat ${r.name}?` : "Can you do better?",
       say:!w ? `A draw with ${n}, ${a} points each.` : w > 0 ? even ? `I won against ${n} on time, ${t} to ${u}.` : `I won against ${n}, ${a} to ${b} points.` : even ? `I lost to ${n} on time, ${t} to ${u}.` : `I lost to ${n}, ${a} to ${b} points.`};
   }
+  const PARTY = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 20.500L8.500 8.500l7 7zM6.500 13.500l4 4M12.500 8.500c0-3 1.500-5 4-5M15.500 11.500c1.500-1.800 3.200-2 5-1M10 3.500v.01M20.500 5.500v.01M19 15.500v.01"/></svg>';
   const SWORDS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.500 11.500M12 18.500l6.500-6.500M16 16l4 4M20 4L8.500 15.500M12 18.500L5.500 12M8 16l-4 4"/></svg>';
   const fits = Q => !Q.rival?.live && !["retry", "due", "short"].includes(Q.set) && Q.log.length === Q.keys.length, button = Q => fits(Q) ? `<button class="btn share" id="dare">${SWORDS}${Q.rival ? "Challenge back" : "Challenge a friend"}</button>` : ""; // what only this player has to repeat is nothing for others
 
@@ -116,5 +117,5 @@ window.Duel = (() => {
     e.querySelector("[data-d=no]").onclick = () => e.close(); e.querySelector("[data-d=go]").onclick = () => { e.close(); window.Friends?.began(s[1]); against(r); o.start(); }; e.querySelector("[data-d=go]").focus(); return true;
   }
   const against = r => { waiting = r; }; // the next round is played against this one
-  return {TEAM, settle, best, part, who, named, kit:null, sets, won, time:fmt, share, got, own, box, quizOf, clean, good, points, from, check, redo, free, seed, take, deal, bar, run, verdict, tale, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
+  return {TEAM, settle, best, part, who, named, kit:null, sets, won, time:fmt, share, got, own, box, quizOf, clean, good, points, from, check, redo, free, seed, take, deal, bar, run, verdict, tale, beat, button, send, invited, against, pack, unpack, timed, SWORDS, PARTY};
 })();

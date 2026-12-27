@@ -91,8 +91,7 @@ window.Connect = (() => {
     d.onkeydown = e => e.stopPropagation(); const own = d; d.onclose = () => { own.remove(); if (d !== own) return; d = null; view = ""; typed = ""; note = ""; back?.focus?.({preventScroll:true}); if (pairing()) watch(); window.Profile?.draw(); }; d.showModal(); go(typeof first === "string" ? first : asked ? "ask" : S.me() && Object.keys(S.devices()).length > 1 ? "list" : "show"); watch();
   }
   /* the line in the profile */
-  const line = () => own() + old();
-  const old = () => SITE.at === SITE.old || S.load("learn.moved", 0) ? "" : `<a class="btn" href="${here}move.html">${ICON}<span><b>Get my progress from the old address</b><small class="soft">In case you played before the site moved</small></span></a>`;
+  const line = () => own();
   function own() {
     const m = S.me(), n = m ? Object.keys(S.devices()).length : 0; if (n > 1 || m?.kept) return `<button type="button" class="btn" data-connect>${ICON}<span><b>${n === 1 ? "1 device connected" : `${n} devices connected`}</b><small class="soft">${S.problem ? "Could not sync. It will be tried again." : `Synced: ${when(m.at || Date.now())}`}</small></span></button>`;
     return `<button type="button" class="btn" data-connect>${ICON}<span><b>Transfer and sync progress</b><small class="soft">${S.load("learn.left", 0) ? "This device was disconnected" : "To a phone, tablet or another browser"}</small></span></button>`;

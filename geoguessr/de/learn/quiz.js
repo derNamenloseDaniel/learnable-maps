@@ -23,11 +23,11 @@ const filterHelp = () => { // what x means, explained with the example that has 
 
 document.body.innerHTML = `
 <header>
-  <div class="name">${HIST.BRAND}<div class="htop"><h1 style="display:grid">${HIST.headline(C.views)}</h1>${HIST.linkButton}</div></div>
+  <div class="name">${HIST.BRAND}<div class="htop"><h1 style="display:grid">${HIST.headline(C.views)}</h1></div></div>
   ${focusTop}
   ${C.layers.length > 1 ? `<div class="seg" role="group" aria-label="Was lernen">${C.layers.map((l, i) => `<button data-layer="${l.id}" title="${esc(Cap(l.unit[1]))} (${i + 1})">${esc(l.label)}</button>`).join("")}${C.other ? `<a href="${C.other.page}" title="${esc(C.other.title)}"><span>${esc(C.other.label)}</span><span>${esc(C.other.short)}</span></a>` : ""}</div>` : ""}
   <button class="btn main" id="go">${goHTML}</button>
-  ${window.NAV?.button || ""}
+  ${HIST.linkButton}${window.NAV?.button || ""}
 </header>
 <main>
   <div id="stage">
@@ -365,6 +365,7 @@ function layout(P) { // everything that stays while the mouse moves. Order = imp
     if (c) { seen.push([t, a, b]); put(P, "c" + t, c.html.replace('class="town"', 'class="town told"').replace(/class="dot/, 'class="told dot'), a, b, c.box); } }
   if (lesson && P === main) for (const n of lesson.names) { if (n.keys.every(k => L.beside?.includes?.(k))) { nameBeside(P, KS, [["z" + n.id, n.at[0], n.at[1], n.n]]); continue; } const x = n.at[0] * s + X, y = n.at[1] * s + Y; for (const f of narrow() ? [12.5, 11] : [15, 13, 11.5]) for (const w of inTwo(n.n)) for (const d of [0, -1, 1]) { const m = Math.max(...w.map(t => wide(t, f))) / 2 + 3, h = w.length * f * .56 + 1, c = y + d * f * 1.6, b = [x - m, c - h, x + m, c + h]; if (!P.used.has("z" + n.id) && free(P, b)) put(P, "z" + n.id, textHTML(w, f, "lab on"), x, c, b); } } // names of whole parts
   if (filt && !q) labelFilter(P); else for (const off of only() && !q ? [false, true] : [false]) { const ks = only() && !q ? open.filter(k => faint(k) === off) : open; P.faint = off; if (roads) labelRoads(P, ks); else for (const k of ks) labelItem(P, k); if (L.beside && P === main && !q && !picking()) nameBeside(P, ks); if ((sel || lesson) && !picking() && !q && !off && !roads && L.show === "image" && P === main) labelBeside(P, ks); } P.faint = false; if (L.areas && !roads && !map2 && !q) for (const k in I) if (I[k].on && I[k].city && z > 2) { const [t, u, v] = I[k].city, x = u * s + X, y = v * s + Y; if (!here(x, y)) continue; const c = cityAt(P, x, y, t, undefined, 12, SIDES, true); put(P, "n" + k, c ? c.html : `<circle class="dot" r="2.6"/>`, x, y, c ? c.box : [x - 3, y - 3, x + 3, y + 3]); } /* the other capitals of a country */ // the chosen ones of the map filter come first
+  if (P === main && !lesson && rivals()) nameBeside(P, rivals(), rivals().filter(k => !P.used.has("n" + k) && !P.used.has("i" + k) && !P.used.has(`t${k}.0`)).map(k => [k, I[k].l[0][0], I[k].l[0][1], I[k].n])); // too small for its name: it stands beside it, or the other one looks like the only answer
   if (map2) { // the names of a real map: big cities first, more of them when zoomed in
     for (const [t, x, y] of CITIES.slice(0, (narrow() ? 14 : 26) * Math.max(1, z) ** 1.8 | 0)) if (!q && !L.points || !tells(t)) add(t, x, y); also(); if (B.states) stateNames(P); small(narrow() ? 50 : 54); if (z > 1.6) roadNumbers(P);
   } else if (q && !lesson && !bare && P === main) { // quiz options: something to go by, not in focus mode
@@ -798,7 +799,7 @@ function drawingOf(k) {
 }
 const drawn = k => { const [x0, y0, x1, y1] = I[k].b, e = Math.max(x1 - x0, y1 - y0) * .03; return `<svg viewBox="${x0 - e} ${y0 - e} ${x1 - x0 + 2 * e} ${y1 - y0 + 2 * e}" role="img" aria-label="Umriss"><path d="${I[k].d}"/></svg>`; }; // always as large as the box: the size says nothing
 /* what a picture of a regional clue is about, above it (not for scripts or plates: there the name is the answer). Empty where the name would give the answer away */
-const TELLS = /Batak|Nias|Banjar|Bugis|Minahasa|Tongkonan|Joglo/, capOf = k => L.clues && LEARN_PAGE.startsWith("learnable-clues-") && !vsOf(k) ? `<small class="cap">${I[k].two /* empty: the box keeps its height */ || TELLS.test(I[k].n) ? "" : esc(I[k].n)}</small>` : "";
+const TELLS = /Batak|Nias|Banjar|Bugis|Minahasa|Tongkonan|Joglo/, capOf = k => C.daily ? (t => t ? `<small class="cap">${esc(t)}</small>` : "")(C.daily.cap(I[k])) : L.clues && LEARN_PAGE.startsWith("learnable-clues-") && !vsOf(k) ? `<small class="cap">${I[k].two /* empty: the box keeps its height */ || TELLS.test(I[k].n) ? "" : esc(I[k].n)}</small>` : "";
 function question(k) { // what is shown. It never contains the name, unless the name is the question.
   if (Q?.type === "two" && !L.clues) return `<span>${esc(I[k].n)}</span>`; if (!vsOf(k) && marked(Q?.type)) return L.areas ? `<span>Wie heißt ${_de.der((units()[0]))}?${I[k].role && !opt.one ? `<br><small>${esc(I[k].role)}</small>` : ""}</span>` : `<span>${_de.Welcher((esc(units()[0])))} ist das?</span>`; if (byFlag(Q?.type)) return `<img src="../learn/${esc(I[k].img)}" alt="Flagge">`; if (Q?.type.startsWith("shape")) return drawn(k); if (Q?.type.startsWith("abbr")) return `<span>${esc(I[k].a)}</span>`; if (Q?.type === "towns") return `<span>${stops(k).map(t => `<span class="stop">${esc(t)}</span>`).join(" – ")}</span>`;
   if (I[k].two) return capOf(k) + duo(k); if (L.ask === "image" && byPhoto(k) && !(L.mixPhotos && chance() < .5)) return capOf(k) + shot(another(k, photosOf(k)), Cap(THING()));
@@ -862,7 +863,7 @@ function later(f) { // a missed one comes back a few questions later. In order: 
 }
 function ask(done) {
   Duel.share(Q); if (!Q.queue.length && !Q.cur) return finish(); Q.f = next(); Duel.deal(Q, Q.f); Q.key = keyOf(Q.f); Q.reveal = false; Q.hinted = 0; $("#hint").classList.remove("free"); Q.wrong = Q.narrow = null; const was = Q.type; if (C.daily) Q.type = vsOf(Q.key) ? "two" : "find"; Q.right = marked(Q.type) && !vsOf(Q.key) ? [Q.key] : askedOf(Q.key); Q.hints = hintsFor(Q.key); if (picked(Q.type) && !C.daily) { Q.options = Q.type === "two" ? rivals() || L.two.map(q => q[0]) : Q.type === "high" ? Q.options || inList([...new Set((Q.set === "retry" || Q.some ? keysFor(setId) : Q.keys).map(keyOf))]) : options(Q.key); showPicks(); } if ((marked(Q.type) || was !== Q.type) && Q.begun) fit(home()); if (typed()) { $("#wr").value = ""; if (!Q.begun) toWrite(); }
-  $("#num").classList.remove("both", "mine"); $("#num").style.height = ""; $("#num").innerHTML = question(Q.key); $("#msg").className = ""; $("#msg").innerHTML = done ? `<span class="yes">✓ ${done}</span>` : TASK(); $("#hint").disabled = !Q.hints.length; $("#skip").disabled = false; score(); restyle(); frame(); Round.ask(Q, () => answer(null)); C.daily?.keep(Q);
+  $("#num").classList.remove("both", "mine"); $("#num").style.height = ""; $("#num").innerHTML = question(Q.key); $("#msg").className = ""; $("#msg").innerHTML = done ? `${C.daily ? `${TASK()}<br>` : ""}<span class="yes">✓ ${done}</span>` : TASK(); $("#hint").disabled = !Q.hints.length; $("#skip").disabled = false; score(); restyle(); frame(); Round.ask(Q, () => answer(null)); C.daily?.keep(Q);
 }
 const PICTURE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="m4 16.500 5-5 4 4 3-2.500 4.500 4"/><circle cx="15.500" cy="9" r="1.300"/></svg>'; // the picture that was just answered, large again: to remember it
 const cluesOf = k => { const c = I[k], names = c.n.split(" + "); return c.two?.length === names.length ? c.two.map((q, i) => I[q]?.on ? `<b>${refs.items(I[q].on.map(full), names[i])}</b>` : `<b>${esc(names[i])}</b>`).join(" + ") : ""; }; // both clues of a combination: each one shows its areas on the map, where they meet is the answer

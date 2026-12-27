@@ -1465,14 +1465,10 @@ Transfer and sync progress
 = Fortschritt übertragen und synchronisieren
 This device was disconnected
 = Dieses Gerät wurde getrennt
-Get my progress from the old address
-= Meinen Fortschritt von der alten Adresse holen
 We are moving to {0} soon.
 = Wir ziehen bald um: {0}.
 Your progress moves with you.
 = Dein Fortschritt zieht mit um.
-In case you played before the site moved
-= Falls du schon vor dem Umzug gespielt hast
 To a phone, tablet or another browser
 = Auf Handy, Tablet oder einen anderen Browser
 Delete all progress, best times and the history of every map, on all connected devices? This cannot be undone.
@@ -2631,8 +2627,8 @@ Too many wrong numbers. Please wait 15 minutes.
 = Zu viele falsche Nummern. Bitte warte 15 Minuten.
 Online
 = Online
-In the lobby of a duel
-= In der Lobby eines Duells
+In a party
+= In einer Party
 Watching a duel
 = Sieht bei einem Duell zu
 wants to be your friend
@@ -2745,20 +2741,20 @@ Not now
 = Jetzt nicht
 Invite a friend
 = Freund einladen
-{0} invites you to a duel. The answer can wait until after the round
-= {0} lädt dich zum Duell ein. Die Antwort hat Zeit bis nach der Runde
-{0} invites you to a duel. After the round
-= {0} lädt dich zum Duell ein. Nach der Runde
+{0} invites you to a party. The answer can wait until after the round
+= {0} lädt dich zu einer Party ein. Die Antwort hat Zeit bis nach der Runde
+{0} invites you to a party. After the round
+= {0} lädt dich zu einer Party ein. Nach der Runde
 After the round
 = Nach der Runde
 invites you
 = lädt dich ein
-{0} invites you to a duel
-= {0} lädt dich zum Duell ein
+{0} invites you to a party
+= {0} lädt dich zu einer Party ein
 Not now
 = Jetzt nicht
-{0} invites you to a duel
-= {0} lädt dich zum Duell ein
+{0} invites you to a party
+= {0} lädt dich zu einer Party ein
 has {0} of {1} here{2}
 = hat hier {0} von {1}{2}
 Starts again every Monday
@@ -4872,3 +4868,31 @@ The quiz button no longer jumps when you switch between views of a map.
 = Der Quiz-Knopf springt nicht mehr, wenn du die Ansicht einer Karte wechselst.
 The category Highways is now called Road codes: What logic do they follow?
 = Die Rubrik Fernstraßen heißt jetzt Straßenkürzel: Nach welcher Logik sind sie angeordnet?
+Phones: logo, link, messages and menu stand in one line, the title has its own line, and the sound button is in the footer.
+= Handy: Logo, Link, Nachrichten und Menü stehen in einer Zeile, der Titel hat seine eigene, und der Tonknopf sitzt im Footer.
+Phones: the button for the patch notes is larger.
+= Handy: Der Knopf für die Versionshinweise ist größer.
+Parties have their own symbol, and an invitation says party.
+= Partys haben ein eigenes Symbol, und in der Einladung steht Party.
+Party: title and badges stand below the name, in the middle, and nobody is there twice after coming back.
+= Party: Titel und Abzeichen stehen mittig unter dem Namen, und niemand ist nach dem Zurückkommen doppelt da.
+Bollard
+= Leitpfosten
+Utility pole
+= Strommast
+Road line
+= Straßenlinie
+Arrow in a curve
+= Pfeil in der Kurve
+License plate
+= Kennzeichen
+Dialing code
+= Vorwahl
+Internet ending
+= Internet-Endung
+Quiz of the day: every question says what is asked and what the picture shows. With two countries to choose from, both have their name on the map.
+= Quiz des Tages: Jede Frage sagt, was gesucht ist und was das Bild zeigt. Stehen zwei Länder zur Wahl, haben beide ihren Namen auf der Karte.
+Start page on phones: the map shows the whole earth again, with the north of Canada and Greenland.
+= Startseite auf dem Handy: Die Karte zeigt wieder die ganze Erde, mit dem Norden Kanadas und Grönland.
+German pages: the answer after asking somebody to be a friend is in German.
+= Deutsche Seiten: Die Antwort nach einer Freundschaftsanfrage ist auf Deutsch.

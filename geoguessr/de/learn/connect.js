@@ -92,8 +92,7 @@ window.Connect = (() => {
     d.onkeydown = e => e.stopPropagation(); const own = d; d.onclose = () => { own.remove(); if (d !== own) return; d = null; view = ""; typed = ""; note = ""; back?.focus?.({preventScroll:true}); if (pairing()) watch(); window.Profile?.draw(); }; d.showModal(); go(typeof first === "string" ? first : asked ? "ask" : S.me() && Object.keys(S.devices()).length > 1 ? "list" : "show"); watch();
   }
   /* the line in the profile */
-  const line = () => own() + old();
-  const old = () => SITE.at === SITE.old || S.load("learn.moved", 0) ? "" : `<a class="btn" href="${here}move.html">${ICON}<span><b>Meinen Fortschritt von der alten Adresse holen</b><small class="soft">Falls du schon vor dem Umzug gespielt hast</small></span></a>`;
+  const line = () => own();
   function own() {
     const m = S.me(), n = m ? Object.keys(S.devices()).length : 0; if (n > 1 || m?.kept) return `<button type="button" class="btn" data-connect>${ICON}<span><b>${n === 1 ? "1 Gerät verbunden" : `${n} Geräte verbunden`}</b><small class="soft">${S.problem ? "Abgleich nicht möglich. Es wird wieder versucht." : `Abgeglichen: ${when(m.at || Date.now())}`}</small></span></button>`;
     return `<button type="button" class="btn" data-connect>${ICON}<span><b>Fortschritt übertragen und synchronisieren</b><small class="soft">${S.load("learn.left", 0) ? "Dieses Gerät wurde getrennt" : "Auf Handy, Tablet oder einen anderen Browser"}</small></span></button>`;
