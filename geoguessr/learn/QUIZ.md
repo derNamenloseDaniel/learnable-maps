@@ -333,6 +333,18 @@ A list of countries at the end builds only their maps. After a change of the tex
 - A hint never holds the answer. `hintsFor` drops each one that names it, also a part of the country with its name in it or with only this one place. What is left on the map then is where to look: "south". `tests/hints_test.js` reads every hint of every quiz in both languages.
 - A combination of two clues: after the answer each clue can be pointed at and shows its areas (`cluesOf`).
 
+## Quiz of the day
+
+Ten clues a day, the same for everybody, on the map of the world. `learnable-daily.html` with `learn/daily-page.js` (before, round, result), `learn/daily.js` (days, streak, card on the start page, share text, store) and `learn/daily.css`.
+
+- **Questions:** `node geoguessr/learn/tools/daily.js` fills up to 90 days ahead (`daily.js <days>` for another number), `build.sh` runs it on every release. `tools/daily.txt` says which question is asked on which day, `learn/daily/<date>.js` is what the page loads. **Today and tomorrow are never written again**, so a new version in the middle of a day changes nothing. Past days stay for two weeks.
+- **Rules of the script:** kinds take turns, never two of one kind in a row, easy to hard, nothing with more than four other possible answers, no question twice while others are left, same country and same kind at least 14 days apart. When all that is left is blocked by the 14 days, an old one comes again.
+- **`daily.js check`** (also in the data check) is red with fewer than 30 days left, and when a question points at something that is gone: a release every two months is enough.
+- **In `quiz.js`** everything different hangs on `C.daily` (`LEARN.daily`): every question once, a miss does not come again, at most two hints (3, 2, 1 points), nothing counts for the levels of a map, the log of the day only gets the number of answers.
+- **A day** is a number, days since 1970 by the date in Berlin (`Daily.today()`), number 1 is `Daily.FIRST`. An attempt can be finished until the end of the next day and counts for its own. After that it is closed as it is.
+- **Storage:** `learn.daily` (synced, the earlier attempt wins) and `learn.dailyrun` (the open attempt, only on this device).
+- **Test:** `node tests/run.js daily`, with a clock that is set.
+
 ## New countries in Street View
 
 - `.github/workflows/coverage.yml` runs `tools/coverage/check.js` every Monday: Wikipedia's list and the posts of VirtualStreets against `sv` in `data/world.js`. A finding becomes an issue with the label `coverage`. The same title is never reported twice.
