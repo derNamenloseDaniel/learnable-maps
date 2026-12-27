@@ -145,7 +145,10 @@ window.quizPicker = api => {
         if (!retry || miss.length < q.keys.length) add("next", "Noch mal", () => retry ? begin(q.keys, q.row, from) : begin(undefined, q.row));
         if (from !== "all" && !q.some && !l.some(w => w.id === "all")) add("all", name(whole), set(whole, q.row));
       }
-      if (l.length < 4) { const duel = q.rival?.live && Live.within, w = {id:"other", t:duel && Live.guest ? "Quiz vorschlagen" : "Anderes Quiz", go:duel ? Live.choose : p.open}; if (!miss.length && !retry && !q.row && !q.some && from === "all") l.unshift(w); else l.push(w); } // everything is right: something new
+      if (l.length < 4) { const duel = q.rival?.live && Live.within, w = {id:"other", t:duel && Live.guest ? "Quiz vorschlagen" : "Anderes Quiz", go:duel ? Live.choose : p.open}; if (miss.length || retry || q.row || q.some || from !== "all") l.push(w); else { // everything is right: something new, and by name. The next view of this map, then the next map
+        const key = window.LEARN.key, at = Duel.kit.at().split(",")[0], v = !q.rival && window.nextView?.(key, at), b = v && document.querySelector(`[data-layer="${v.o.id}"],#m${v.o.id}`), m = !q.rival && !b && window.nextMap?.(key, at, true);
+        if (b) l.unshift({id:"upnext", t:v.name, go() { b.click(); p.open(); }}); else if (m) l.unshift({id:"upnext", t:m.name, href:m.href}); b || m ? l.push(w) : l.unshift(w);
+      } }
       return {html:l.map((w, i) => { const c = `btn${i ? "" : " main"}${i || miss.length ? "" : " nudge"}`; return w.href ? `<a class="${c}" id="${w.id}" href="${w.href}">${w.t}</a>` : `<button class="${c}" id="${w.id}">${esc(w.t)}</button>`; }).join(""), wire() { for (const w of l) if (w.go) document.getElementById(w.id).onclick = () => w.go(); }};
     },
     refresh() { if (!p.on) return; const a = document.activeElement, n = box.contains(a) && a.name; over = null; draw(); if (n) $(`input[name=${n}]:checked`)?.focus({preventScroll:true}); }, // another layer was opened, or the map was switched on the map itself
