@@ -45,7 +45,7 @@ document.body.innerHTML = `
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div></section>
     <p id="say"></p><div id="gobox"></div>
-    <section id="do">${playBtn}${window.linksHTML?.(C.links) || ""}</section>
+    <section id="do">${playBtn}</section>
     ${C.layers.some(l => l.mapFilter) ? `<section id="mfil"><details><summary><span>Map filter<em></em></span></summary><div></div></details></section>` : ""}
     <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft" id="cnote"></p></details>${window.relatedHTML?.(C.key) || ""}
       ${C.intro ? `<details name="more" id="read"><summary>${esc(C.introTitle || "Good to know")}</summary>${C.intro}</details>` : ""}
@@ -61,7 +61,7 @@ document.body.innerHTML = `
         <label class="ck" id="onerow" hidden><input type="checkbox" id="oOne"> Ask for one capital per country only</label>
         <label class="ck" id="terrrow" hidden><input type="checkbox" id="oTerr"> Also territories such as Greenland or Puerto Rico</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved ones on the map</label></details>
-      <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} ${C.layers.some(l => l.ask === "number") ? "The quiz numbers are random. " : ""}Progress is saved in this browser. To have it on other devices too, open the profile on the start page.</p></details>
+      <details name="more" id="about"><summary>About this map</summary>${window.linksHTML?.(C.links) || ""}<p class="small soft">${C.about} ${C.layers.some(l => l.ask === "number") ? "The quiz numbers are random. " : ""}Progress is saved in this browser. To have it on other devices too, open the profile on the start page.</p></details>
     </section>
   </aside>
 </main>`;
@@ -734,7 +734,7 @@ addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Syn
 const mixed = fs => { const ks = fs.map(keyOf); return ks.some(k => /^0\d/.test(k)) && ks.some(k => /^[1-9]\d*$/.test(k)); }; // an object lists keys like 10 before keys like 02, whatever the file says
 function progress(missed = []) {
   const ov = overall(LV, RIGHT), lv = f => ov[f] || 0, fs = all(), done = fs => fs.filter(f => lv(f) >= 3).length, row = fs => fs.map(f => `<button data-c="${f}" class="${missed.includes(f) ? "miss" : ""}" style="--lv:${Math.min(3, lv(f))}" aria-label="${esc(itemOf(f).n)}, ${Math.min(3, lv(f))} of 3">${chip(f)}</button>`).join("");
-  $("#ptext").textContent = `${done(fs)} of ${fs.length} learned`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; $("#csum").textContent = allText();
+  $("#ptext").textContent = `${done(fs)} of ${fs.length} learned`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; seatNext(C.key, mode, done(fs) >= fs.length && !LAND); $("#csum").textContent = allText();
   $("#chips").innerHTML = row(mixed(idsOf(mode)) ? inOrder(idsOf(mode)) : idsOf(mode));
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; open(b.dataset.c); reach(pinned); toMapTop(); });

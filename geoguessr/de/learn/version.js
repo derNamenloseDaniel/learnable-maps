@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.86", at:"2026-12-27T12:57+01:00", list:[["new", "Alles auf einer Karte gelernt? Ein Knopf führt zum nächsten passenden Quiz: selbes Land, selbe Art oder selber Kontinent."], ["better", "Die Links zu Plonk It und anderen Guides stehen jetzt unter Über diese Karte."]]},
     {v:"1.85", at:"2026-12-27T12:45+01:00", list:[["new", "Jedes Quiz sagt in einem Satz, was es dir bringt: über dem Knopf, bei der Auswahl und auf der Startseite."]]},
     {v:"1.84", at:"2026-12-27T12:35+01:00", list:[["new", "Party für bis zu sechs: alle gegen alle oder Teams, Schneebälle beim Warten, Spielerkarten und Einstellungen für den Host."]]},
     {v:"1.83", at:"2026-12-27T02:17+01:00", list:[["better", "Der Quiz-Knopf steht jetzt groß in der Seitenleiste, über einem kleineren Weg zu GeoGuessr. Auf dem Handy steht er direkt unter der Karte."], ["new", "Weltkarten können nur die Länder zeigen, die in GeoGuessr vorkommen."], ["better", "Ein Quiz bleibt auf der Karte, auf der es gestartet wurde. Der Kartenumschalter und die Auswahl beim Quiz gehören zusammen."], ["better", "Das Welt-Quiz In GeoGuessr? sagt jetzt, was gefragt wird."], ["better", "Die Party ist jetzt ein Tab oben auf der Startseite."]]},

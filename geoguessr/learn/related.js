@@ -1,7 +1,24 @@
 /* "Related maps" in the side panel of every map: other maps of the same country first, then the same topic in other countries. Needs catalog.js. */
 "use strict";
-/* Links to other sites: small buttons under "Play on GeoGuessr", never among the sections that open. links = [[address, text, what it offers], ...] */
-window.linksHTML = links => (links || []).map(([u, t, d]) => { const out = /^http/.test(u); return `<a class="guide" href="${u}" title="${d}"${out ? ' target="_blank" rel="noopener"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.300 6.300 4 3 4.500v14c3.300-.500 6.500-.200 9 1.500 2.500-1.700 5.700-2 9-1.500v-14C17.700 4 14.500 4.300 12 6zm0 0v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>${t}</span>${out ? '<span class="out" aria-hidden="true">↗</span>' : ""}</a>`; }).join("");
+/* Links to other sites, in "About this map". links = [[address, text, what it offers], ...] */
+window.linksHTML = links => (links || []).map(([u, t, d]) => { const out = /^http/.test(u); return `<p class="small soft"><a class="guide" href="${u}"${out ? ' target="_blank" rel="noopener"' : ""}>${t}${out ? ' <span aria-hidden="true">↗</span>' : ""}</a> ${d}</p>`; }).join("");
+/* Everything on this map is learned, in every view: a button under "Play a quiz" leads on. The first row with something open wins, in it the nearest country, then the easiest. Nothing open: what has faded, in the same order. Else no button */
+{
+  const AT = {AR:[-34, -64], AT:[47, 14], BR:[-10, -52], CA:[56, -100], CH:[47, 8], DE:[51, 10], ES:[40, -4], FI:[64, 26], FR:[47, 2], GB:[54, -2], ID:[-3, 117], IE:[53, -8], IN:[22, 79], IT:[43, 12], JP:[36, 138], MX:[23, -102], NO:[62, 9], PE:[-10, -75], PH:[12, 122], PL:[52, 19], RU:[58, 60], TH:[15, 101], TR:[39, 35], US:[40, -98], VN:[16, 107], ZA:[-29, 25]}; // where a country is, roughly
+  const far = (a, b) => { const p = AT[a], q = AT[b]; if (!p || !q) return a === b ? 0 : 999; const r = Math.PI / 180; return Math.acos(Math.min(1, Math.sin(p[0] * r) * Math.sin(q[0] * r) + Math.cos(p[0] * r) * Math.cos(q[0] * r) * Math.cos((p[1] - q[1]) * r))); };
+  const openIn = m => { const ov = Object.entries(overallOf(m.store)).filter(e => e[1] >= 3).map(e => e[0]); return m.modes.find(o => ov.filter(k => m.quiz ? k.startsWith(o.id + "/") : k.length === +o.id).length < o.n); };
+  window.nextMap = (key, mode, full) => { // full: this view is learned, as the page counts it (its options can leave some out)
+    const C = window.LEARN_CATALOG, me = C?.maps.find(m => m.key === key), low = t => document.documentElement.lang === "en" && /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; if (!me || !full) return null; const mine = openIn({...me, modes:me.modes.filter(o => String(o.id) !== String(mode))}); if (mine) return null;
+    const ROWS = [[m => m.country === me.country, () => `More about ${me.country === "World" ? "the world" : me.country}`, m => m.topic], [m => m.cat === me.cat, () => `More: ${C.categories.find(c => c.id === me.cat).title}`, m => m.cat === "regions" ? `${m.country}: ${low(m.topic)}` : m.country], [m => me.place && m.place === me.place, () => `More in ${me.place}`, m => `${m.country}: ${low(m.topic)}`]];
+    const others = C.maps.filter(m => m !== me), first = (l, o) => l.map(m => [m, o(m)]).filter(x => x[1]).sort((a, b) => far(me.iso, a[0].iso) - far(me.iso, b[0].iso) || (a[1].lv || 0) - (b[1].lv || 0))[0];
+    for (const [fits, why, name] of ROWS) { const x = first(others.filter(fits), openIn); if (x) return {href:`${x[0].page}?mode=${x[1].id}`, why:why(), name:name(x[0]), say:x[1].say}; }
+    for (const [fits] of ROWS) { const x = first(others.filter(fits), m => { const e = m.modes.flatMap(o => HIST.again(m.store, o.id))[0]; return e && {e, lv:m.modes.find(o => String(o.id) === String(e.mode)).lv, say:m.modes.find(o => String(o.id) === String(e.mode)).say}; }); if (x) return {href:x[0].page + HIST.link(x[1].e), why:"Still got it?", name:`${x[0].country}: ${low(x[0].topic)}`, say:x[1].say}; }
+    return null;
+  };
+  window.seatNext = (key, mode, full) => {
+    const x = nextMap(key, mode, full), old = document.querySelector("#nextq"); if (!x) return old?.remove(); const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), a = old || document.createElement("a"); a.id = "nextq"; a.href = x.href; a.title = x.say || ""; a.innerHTML = `<span><small>${esc(x.why)}</small><b>${esc(x.name)}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`; if (!old) document.querySelector("#do").prepend(a);
+  };
+}
 window.relatedHTML = key => {
   const C = window.LEARN_CATALOG, me = C?.maps.find(m => m.key === key); if (!me) return "";
   const learned = m => { try { return Object.values(overallOf(m.store)).filter(v => v >= 3).length; } catch { return 0; } };

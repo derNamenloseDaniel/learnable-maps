@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.86", at:"2026-12-27T12:57+01:00", list:[["new", "Everything on a map learned? A button leads to the next quiz that fits: same country, same kind or same continent."], ["better", "The links to Plonk It and other guides are now under About this map."]]},
     {v:"1.85", at:"2026-12-27T12:45+01:00", list:[["new", "Every quiz says in one sentence what it is good for: above the button, when choosing and on the start page."]]},
     {v:"1.84", at:"2026-12-27T12:35+01:00", list:[["new", "Party for up to six: free for all or teams, snowballs while you wait, player cards and settings for the host."]]},
     {v:"1.83", at:"2026-12-27T02:17+01:00", list:[["better", "The quiz button is now large in the side panel, above a smaller way to GeoGuessr. On phones it is right under the map."], ["new", "World maps can show only the countries that come up in GeoGuessr."], ["better", "A quiz stays on the map it was started on. The switch for the map and the choice of the quiz go together."], ["better", "The world quiz In GeoGuessr? now says what it asks."], ["better", "Party is now a tab at the top of the start page."]]},
