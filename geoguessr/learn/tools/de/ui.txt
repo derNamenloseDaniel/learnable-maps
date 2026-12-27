@@ -5395,3 +5395,5 @@ Quiz of the day{0}
 = Quiz des Tages{0}
 Not sent
 = Nicht gesendet
+Send a result, the quiz of the day or any quiz to a friend with one tap. It arrives in the chat, ready to play.
+= Schick ein Ergebnis, das Quiz des Tages oder jedes andere Quiz mit einem Tipp an einen Freund. Es kommt im Chat an und lässt sich dort sofort spielen.
