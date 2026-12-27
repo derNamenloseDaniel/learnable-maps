@@ -655,6 +655,12 @@ days practiced
 = Tage geübt
 More about {0}
 = Mehr zu: {0}
+
+More: {0}
+= Mehr: {0}
+
+More in {0}
+= Weiter in {0}
 Related maps
 = Verwandte Karten
 {0} river
@@ -4718,3 +4724,7 @@ Most signs still name the old provinces: Where was Bình Thuận?
 = Die meisten Schilder nennen noch die alten Provinzen: Wo lag Bình Thuận?
 Every quiz says in one sentence what it is good for: above the button, when choosing and on the start page.
 = Jedes Quiz sagt in einem Satz, was es dir bringt: über dem Knopf, bei der Auswahl und auf der Startseite.
+Everything on a map learned? A button leads to the next quiz that fits: same country, same kind or same continent.
+= Alles auf einer Karte gelernt? Ein Knopf führt zum nächsten passenden Quiz: selbes Land, selbe Art oder selber Kontinent.
+The links to Plonk It and other guides are now under About this map.
+= Die Links zu Plonk It und anderen Guides stehen jetzt unter Über diese Karte.

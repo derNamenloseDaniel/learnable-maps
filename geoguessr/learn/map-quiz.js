@@ -27,7 +27,7 @@ document.body.innerHTML = `
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div></section>
     <p id="say"></p><div id="gobox"></div>
-    <section id="do">${playBtn}${window.linksHTML(C.links)}${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}</section>
+    <section id="do">${playBtn}${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}</section>
     <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned once you got it right, in any kind of quiz.</p></details>${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="read"><summary>How to read a number</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details name="more" id="opts"><summary><span>Map options</span></summary>
@@ -38,7 +38,7 @@ document.body.innerHTML = `
       <details id="qopts"><summary><span>Quiz options</span></summary>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
         <label class="ck"><input type="checkbox" id="oStates"> Show province names</label></details>
-      <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth, city sizes from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.</p></details>
+      <details name="more" id="about"><summary>About this map</summary>${window.linksHTML?.(C.links) || ""}<p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth, city sizes from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.</p></details>
     </section>
   </aside>
 </main>`;
@@ -557,7 +557,7 @@ $("#find").addEventListener("input", e => {
 addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!Q && !lesson) chips(); }); // progress came from another device (sync.js)
 function chips(missed = []) {
   const ov = overall(LV, RIGHT), lv = k => ov[k] || 0, ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
-  $("#ptext").textContent = `${done} of ${ks.length} learned`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; $("#csum").textContent = `All ${ks.length} codes`;
+  $("#ptext").textContent = `${done} of ${ks.length} learned`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; seatNext(C.key, mode, done >= ks.length); $("#csum").textContent = `All ${ks.length} codes`;
   $("#chips").innerHTML = ks.map(k => `<button data-c="${k}" class="${missed.includes(k) ? "miss" : ""}" style="--lv:${Math.min(3, lv(k))}" ${live() ? "disabled" : ""} aria-label="${k}, ${Math.min(3, lv(k))} of 3">${k}</button>`).join("");
 }
 $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!k) return; if (guide) endGuide(); src = null; pinned = k; show(k); if (!panes[0].sees(...REG[mode][k].l[0])) fit(); });
