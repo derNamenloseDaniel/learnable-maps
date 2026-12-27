@@ -1,0 +1,78 @@
+/* The questions of the "Quiz of the day" (learn/daily.js, QUIZ.md "Quiz of the day"). Days in advance, so a new version never changes a day that runs.
+     node daily.js [days]    fills up to <days> (90) from today on. tools/release/build.sh does this before every push, after translate.js: the German texts come from de/learn/names/
+     node daily.js check     writes nothing, exit 1 if days are missing or a question points at something that is gone (tests/data_check.js does this too)
+   tools/daily.txt           which questions a day has, one line per day for good: "2026-12-27 bollards/easy/au codes/end/de ...". It also says what was asked already
+   learn/daily/<day>.js      the same with everything the page needs, in both languages. Of the past only the last two weeks
+   learn/data/world-daily.js the map: the countries of the clue quizzes without their clues
+   Today and tomorrow are never touched again (a push at 23:59 is online after midnight). Later days get new texts and pictures when those change, and another question where one is gone.
+   Rules: 10 a day, no question twice while others that may come are left, the same country in the same kind and the same picture at least 14 days apart, never two of a kind in a row, easy ones first */
+"use strict";
+const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "../.."), PLAN = path.join(__dirname, "daily.txt"), OUT = path.join(G, "learn/daily"), MAP = path.join(G, "learn/data/world-daily.js");
+const N = 10, AHEAD = 90, APART = 14, PAST = 14, FIRST = "2026-12-27", read = f => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+const num = d => Date.parse(d + "T00:00Z") / 864e5, name = n => new Date(n * 864e5).toISOString().slice(0, 10), today = () => num(new Intl.DateTimeFormat("sv", { timeZone: "Europe/Berlin" }).format(new Date())); // days are counted from 1970, as in learn/daily.js
+/* kind: file, the layers that are asked with how hard they are (1 to 4). What is left out: the middle line of every country (one of two colors), all codes mixed (the same again) */
+const KINDS = { bollards: { easy: 1, middle: 2, hard: 3 }, poles: { easy: 1, middle: 2, hard: 3 }, lines: { special: 2 }, chevrons: { easy: 2, pairs: 2.5 }, plates: { plate: 2, both: 3 }, writing: { script: 1, street: 2, letter: 3 }, codes: { end: 2, call: 2.5 }, pairs: { europe: 1.5, asia: 1.5, america: 1.5 } };
+const MOST = { codes: 4, pairs: 3, chevrons: 2, writing: 2 }; // of one kind on one day, else 1
+
+function data(kind, lang) { // window.LEARN_DATA of a clue quiz, or only what is different in German
+  const w = {}; w.window = w; if (!lang) { vm.runInContext(read(path.join(G, `learn/data/world-${kind}.js`)), vm.createContext(w)); return w.LEARN_DATA; }
+  let o = {}; w["_" + lang] = { names: v => { if (v) o = v; } }; vm.runInContext(read(path.join(G, lang, `learn/names/world-${kind}.js`)), vm.createContext(w)); return o.LEARN_DATA || {};
+}
+let known = null; function pool() { // {id: question} of everything that is clear enough for a quiz without choices
+  if (known) return known; known = {}; const land = Object.values(data("bollards").layers)[0].items; // the same countries in every file
+  for (const k in KINDS) { const D = data(k), DE = data(k, "de"); for (const l in KINDS[k]) for (const [q, v] of Object.entries(D.layers[l].items)) {
+    if (!v.on || v.skip || !v.img || (v.also || []).length > 4 /* seen in half of the world: a guess */ || v.on.some(c => !land[c]?.d)) continue; if (!v.sv && k === "codes" && v.on.some(c => land[c].t)) continue; // codes of small islands nobody ever sees
+    const de = DE.layers?.[l]?.items?.[q] || {}, t = {}; for (const x of ["n", "hint", "but"]) if (de[x] && de[x] !== v[x]) t[x] = de[x];
+    let lv = KINDS[k][l]; if (k === "codes") { if (!v.sv) lv = 4; else if (l === "end" && land[v.on[0]].n.toLowerCase().replace(/[^a-z]/g, "").startsWith(q)) lv = 1; } // .fr, .it
+    known[`${k}/${l}/${q}`] = { id: `${k}/${l}/${q}`, k, lv, n: v.n, on: v.on, ...(v.also ? { also: v.also } : {}), ...(v.vs ? { vs: v.vs } : {}), img: v.img, hint: v.hint || "", ...(v.but ? { but: v.but } : {}), ...(v.like ? { like: 1 } : {}), src: v.src, ...(Object.keys(t).length ? { de: t } : {}) };
+  } }
+  return known;
+}
+const plan = () => fs.existsSync(PLAN) ? read(PLAN).split("\n").filter(l => /^\d/.test(l)).map(l => { const [d, ...q] = l.split(" "); return { n: num(d), q }; }) : [];
+const text = (n, q) => `/* made by learn/tools/daily.js, do not edit */\n(window.LEARN_DAILY ||= {})[${n}] = ${JSON.stringify({ q }).replace(/\{"id"/g, "\n{\"id\"")};\n`;
+const from = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const ends = q => q.on.length > 3 ? [] : q.on, traits = q => [...ends(q).map(c => c + "|" + q.k), q.img]; // what must not come again soon
+
+function pickDay(n, days, keep = []) { // the questions of day n. days: all other days, keep: questions of this day that stay
+  const P = pool(), all = Object.values(P), r = from(n * 7919), uses = {}, near = new Set(), count = {}, sizes = {}; for (const q of all) sizes[q.k] = (sizes[q.k] || 0) + 1;
+  for (const d of days) for (const id of d.q) { uses[id] = (uses[id] || 0) + 1; const q = P[id], k = id.split("/")[0]; count[k] = (count[k] || 0) + 1; if (q && Math.abs(d.n - n) < APART) traits(q).forEach(t => near.add(t)); }
+  /* how many of each kind: what there is of it, but codes are only filled in. A kind that is behind comes first */
+  const rest = all.length - sizes.codes, share = k => k === "codes" ? 3.6 : 6.4 * sizes[k] / rest, got = keep.map(id => P[id]), done = Object.fromEntries(Object.keys(KINDS).map(k => [k, got.filter(q => q.k === k).length])), dry = new Set(); let more = 0;
+  while (got.length < N) {
+    const ks = Object.keys(KINDS).filter(k => done[k] < (MOST[k] || 1) && !dry.has(k)).sort((a, b) => share(b) * (days.length + 1) - (count[b] || 0) - done[b] - (share(a) * (days.length + 1) - (count[a] || 0) - done[a])); if (!ks.length) { if (more++ > 9) throw Error(`${name(n)}: no question fits`); dry.clear(); continue; } // whatever is left was asked too recently in its kind: one that was asked before
+    const k = ks[0], own = all.filter(q => q.k === k && !got.includes(q)), least = Math.min(...own.map(q => uses[q.id] || 0)), here = new Set(got.flatMap(ends)), hard = got.filter(q => q.lv === 4).length > 1;
+    const can = own.filter(q => (uses[q.id] || 0) <= least + more && !traits(q).some(t => near.has(t)) && !ends(q).some(c => here.has(c)) && !got.some(p => p.img === q.img) && !(hard && q.lv === 4)); if (!can.length) { dry.add(k); continue; }
+    got.push(can[r() * can.length | 0]); done[k]++;
+  }
+  /* easy ones first, with a little chance in it. No two of a kind in a row: a kind that has half of what is left has to be next */
+  const left = got.map(q => [q.lv + r() * .8, q]).sort((a, b) => a[0] - b[0]).map(x => x[1]), out = []; while (left.length) {
+    const last = out.at(-1)?.k, big = Object.keys(KINDS).find(k => left.filter(q => q.k === k).length * 2 > left.length), i = big && big !== last ? left.findIndex(q => q.k === big) : left.findIndex(q => q.k !== last); out.push(left.splice(Math.max(0, i), 1)[0]);
+  }
+  return out.map(q => q.id);
+}
+function mapFile() { // the countries alone: outlines, names, parts of the world
+  const D = data("bollards"), items = Object.fromEntries(Object.entries(Object.values(D.layers)[0].items).filter(([, v]) => !v.on)); return `/* made by learn/tools/daily.js from learn/data/world-bollards.js, do not edit */\nwindow.LEARN_DATA = ${JSON.stringify({ fit: D.fit, layers: { day: { items } }, base: D.base })};\n`;
+}
+const file = n => path.join(OUT, name(n) + ".js"), full = d => text(d.n, d.q.map(id => pool()[id]));
+function fill(ahead = AHEAD) {
+  const t = today(), P = pool(), days = plan(); fs.mkdirSync(OUT, { recursive: true }); if (!fs.existsSync(MAP) || read(MAP) !== mapFile()) fs.writeFileSync(MAP, mapFile());
+  let made = 0, fixed = 0; for (const d of days) if (d.n > t + 1 && d.q.some(id => !P[id])) { d.q = pickDay(d.n, days.filter(x => x !== d), d.q.filter(id => P[id])); fixed++; }
+  for (let n = days.length ? days.at(-1).n + 1 : num(FIRST); n < t + ahead; n++) { days.push({ n, q: pickDay(n, days) }); made++; }
+  fs.writeFileSync(PLAN, `# made by learn/tools/daily.js, do not edit: which questions each "Quiz of the day" has\n${days.map(d => [name(d.n), ...d.q].join(" ")).join("\n")}\n`);
+  for (const d of days) if (d.n >= t - PAST && (d.n > t + 1 || !fs.existsSync(file(d.n)))) { const s = full(d); if (!fs.existsSync(file(d.n)) || read(file(d.n)) !== s) fs.writeFileSync(file(d.n), s); }
+  const on = new Set(days.filter(d => d.n >= t - PAST).map(d => name(d.n) + ".js")); for (const f of fs.readdirSync(OUT)) if (!on.has(f)) fs.unlinkSync(path.join(OUT, f));
+  console.log(`quiz of the day: ${days.at(-1).n - t} more days, ${made} new, ${fixed} changed`);
+}
+function check(t = today(), least = 30) { // a list of what is wrong
+  const bad = [], P = pool(), days = plan(), more = (days.at(-1)?.n ?? t) - t; if (more < least) bad.push(`only ${more} days left, at least ${least} are needed: run node geoguessr/learn/tools/daily.js`);
+  if (!fs.existsSync(MAP) || read(MAP) !== mapFile()) bad.push("learn/data/world-daily.js is out of date");
+  days.forEach((d, i) => { const at = name(d.n); if (i && d.n !== days[i - 1].n + 1) bad.push(`${at}: a day is missing before it`); if (d.n < t) return; if (d.q.length !== N || new Set(d.q).size !== N) bad.push(`${at}: not ${N} questions`);
+    if (!fs.existsSync(file(d.n))) return bad.push(`${at}: no file in learn/daily/`); const w = {}; w.window = w; vm.runInContext(read(file(d.n)), vm.createContext(w)); const q = w.LEARN_DAILY?.[d.n]?.q || []; if (q.map(x => x.id).join() !== d.q.join()) bad.push(`${at}: the file has other questions than daily.txt`);
+    for (const id of d.q) if (!P[id] && d.n > t + 1) bad.push(`${at}: ${id} does not exist any more`); for (const x of q) if (!fs.existsSync(path.join(G, "learn", x.img))) bad.push(`${at}: the picture of ${x.id} is gone: ${x.img}`);
+    if (d.n > t + 1 && d.q.every(id => P[id]) && read(file(d.n)) !== full(d)) bad.push(`${at}: out of date, run node geoguessr/learn/tools/daily.js`);
+    q.forEach((x, j) => { if (j && q[j - 1].k === x.k) bad.push(`${at}: two of a kind in a row`); }); });
+  for (const [i, a] of days.entries()) for (const b of days.slice(i + 1, i + APART)) { const s = new Set(a.q.filter(id => P[id]).flatMap(id => traits(P[id]))); for (const id of b.q) if (P[id] && traits(P[id]).some(x => s.has(x))) bad.push(`${name(b.n)}: ${id} is too close to ${name(a.n)}`); }
+  return bad;
+}
+module.exports = { check, plan, pool, num, name, today, N, APART };
+if (require.main === module) { if (process.argv[2] === "check") { const bad = check(); console.log(bad.join("\n") || "quiz of the day: fine"); process.exitCode = bad.length ? 1 : 0; } else fill(+process.argv[2] || AHEAD); }
