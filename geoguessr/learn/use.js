@@ -35,6 +35,7 @@ window.LEARN_USE = {
   "france-departments":{"region":[2, "Thirteen regions, the frame for everything else in France"], "department":[1, "96 names, they pay off slowly"], "number":[2, "Postal codes are on many signs, but there are 96"]},
   "spain-provinces":{"region":[2, "Seventeen regions, the letters are on road signs"], "province":[1, "50 names that you rarely read as a province"]},
   "spain-roads":{"r":[3, "Letters on most road signs name the region at once"], "i":[1, "Only for the islands"], "n":[1, "Long roads that cross many provinces"], "p":[1, "54 sets of letters for small roads"], "c":[1, "Ring roads of single cities, rare in a round"]},
+  "australia-clues":{"plate":[2, "Cars are everywhere, four of eight plates have their own color"], "sign":[2, "A letter or a shield on nearly every main road, but each fits several states"]},
   "indonesia-clues":{"clue":[1, "60 small things, for Indonesia fans"]},
   "india-clues":{"clue":[1, "56 small things, for India fans"]},
   "world":{"country":[3, "Without the place on the map no clue helps"], "capital":[2, "Capitals are on direction signs and in many clues"], "side":[3, "Seen in almost every round, and left rules out most of the world at once"], "view":[3, "Leaves out the many countries that never come up"]},
