@@ -602,6 +602,8 @@ width
 .lquiz small
 3x .ltip
 3x .lwait
+2x .ptballs
+.ptballs>:not(.gone)
 2x .ptfield
 2x .ptname
 .ptonly
@@ -898,14 +900,16 @@ us
 #7ef0d0
 #8fdcff
 #9a5cf0
+#9b5cf6
 #d4f1ff
 #dcebff
 #ea5146
+#ff8a1f
 #ff9ec7
 #ff9f43
-#ffc04d
 #ffc4dd
 #ffc93c
+#ffd23d
 #ffd84d
 #ffe27a
 #fff
