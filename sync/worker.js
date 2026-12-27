@@ -75,11 +75,11 @@ export class Store extends DurableObject {
   other(no) { const e = this.env.LOCAL ? this.env.STORE : this.env.STORE.jurisdiction("eu"); return e.get(e.idFromName("u:" + no)); }
   pals() { return this.kv.get("pals") || {}; }
   pal(no, state, card) { // no state: not any more. Always read again: something else may have happened while another object was asked
-    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); if (no in on) { delete on[no]; this.kv.put("on", on); } for (const x of this.inbox()) if (x.no === no) this.drop(x.id); this.kv.put("sent", { ...this.sent(), [no]: undefined }); const c = this.chats(); this.kv.delete("t:" + no); if (c[no]) { delete c[no]; this.kv.put("chats", c); } } this.kv.put("pals", l);
+    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); if (no in on) { delete on[no]; this.kv.put("on", on); } for (const x of this.inbox()) if (x.no === no) this.lose(x.id); this.kv.put("sent", { ...this.sent(), [no]: undefined }); const c = this.chats(); this.kv.delete("t:" + no); if (c[no]) { delete c[no]; this.kv.put("chats", c); } } this.kv.put("pals", l);
   }
   inbox() { return (this.kv.get("inbox") || []).filter(x => x.t !== "duel" || Date.now() - x.at < OPEN); } // an invitation is valid as long as a lobby
   sent() { return Object.fromEntries(Object.entries(this.kv.get("sent") || {}).filter(([, x]) => x && Date.now() - x.at < OPEN)); }
-  drop(id) { this.kv.put("inbox", this.inbox().filter(x => x.id !== id)); this.kv.delete("v:" + id); }
+  lose(id) { this.kv.put("inbox", this.inbox().filter(x => x.id !== id)); this.kv.delete("v:" + id); }
   friends() { return Object.entries(this.pals()).filter(([, p]) => p[0] === "ok").map(([no]) => no); }
   each(list, f) { this.ctx.waitUntil(Promise.allSettled(list.map(no => f(this.other(no), no)))); }
   tell(o) { const s = JSON.stringify(o); for (const ws of this.ctx.getWebSockets()) try { ws.send(s); } catch {} }
@@ -98,7 +98,7 @@ export class Store extends DurableObject {
     if (t === "read") { const v = text(b.id, 20) && this.kv.get("v:" + b.id); return v ? { v } : { error: "gone" }; }
     if (t === "reply" || t === "done") { // s: "yes" coming, "later" after this round, "no". done: a challenge was begun or put away
       const x = this.inbox().find(x => x.id === b.id), s = t === "done" ? "no" : b.s; if (!x) return { error: "gone" }; if (!["yes", "later", "no"].includes(s)) return { error: "bad" };
-      if (s === "later") this.kv.put("inbox", this.inbox().map(y => y.id === x.id ? { ...y, s } : y)); else this.drop(x.id); if (x.t === "duel") this.each([x.no], o => o.heard(no, x.id, s)); return this.done();
+      if (s === "later") this.kv.put("inbox", this.inbox().map(y => y.id === x.id ? { ...y, s } : y)); else this.lose(x.id); if (x.t === "duel") this.each([x.no], o => o.heard(no, x.id, s)); return this.done();
     }
     if (t === "undo") { const l = Object.entries(this.sent()).filter(([n]) => !b.no || n === b.no); this.kv.put("sent", b.no ? { ...this.sent(), [b.no]: undefined } : {}); for (const [n, x] of l) this.each([n], o => o.undone(no, x.id)); return this.done(); } // the lobby is gone, or its second seat is taken
     if (t === "mail") { if (b.v === false) this.kv.put("mute", 1); else this.kv.delete("mute"); return this.done(); } // may friends write to me?
@@ -135,7 +135,7 @@ export class Store extends DurableObject {
     const id = crypto.randomUUID().slice(0, 13); if (v) this.kv.put("v:" + id, v); this.kv.put("inbox", [...l, { id, no: from, at: Date.now(), ...x }]); this.tell(this.all()); return { id };
   }
   async heard(from, id, s) { const l = this.sent(); if (l[from]?.id !== id) return; l[from].s = s; this.kv.put("sent", l); this.tell(this.all()); } // the answer to an invitation
-  async undone(from, id) { const x = this.inbox().find(x => x.id === id); if (x?.no === from && x.t === "duel") { this.drop(id); this.tell(this.all()); } }
+  async undone(from, id) { const x = this.inbox().find(x => x.id === id); if (x?.no === from && x.t === "duel") { this.lose(id); this.tell(this.all()); } }
   async parted(from, gone) { const p = this.pals()[from]?.[0]; if (p && (p !== "out" || gone)) { this.pal(from); this.tell(this.all()); } } // gone: the number does not exist any more
   async carded(from, card) { if (this.pals()[from]?.[0] !== "ok") return; this.kv.put("c:" + from, card); this.tell({ t: "card", no: from, card: short(card) }); }
   async known(k) { const l = this.kv.get("link"); return l && text(k, 40) && same(l.k, k) && l.until > Date.now() ? { card: faceOf(this.kv.get("card")) } : { error: "gone" }; } // whose link is this?
