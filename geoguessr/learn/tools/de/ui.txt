@@ -655,6 +655,12 @@ days practiced
 = Tage geübt
 More about {0}
 = Mehr zu: {0}
+
+More: {0}
+= Mehr: {0}
+
+More in {0}
+= Weiter in {0}
 Related maps
 = Verwandte Karten
 {0} river
@@ -4491,3 +4497,372 @@ Not played
 = Nicht gespielt
 {0} or {1}? Click the right one.
 = {0} oder {1}? Klick auf das richtige Land.
+
+# one sentence for every view (catalog.js)
+Two digits after the 0 lead you to the area: Where is 0351?
+= Zwei Ziffern nach der 0 verraten die Gegend: Wo liegt die 0351?
+
+A phone number on a sign gives the area away: Where is 0294?
+= Eine Telefonnummer auf dem Schild verrät die Gegend: Wo liegt die 0294?
+
+The first digit gives the region away: Where is 71?
+= Die erste Ziffer verrät den Landesteil: Wo liegt die 71?
+
+Two digits lead you to the area: Where is 92?
+= Zwei Ziffern führen dich in die richtige Gegend: Wo liegt die 92?
+
+The first digit gives the region away: Where is 998?
+= Die erste Ziffer verrät den Landesteil: Wo liegt die 998?
+
+Two digits lead you to the area: Where is 664?
+= Zwei Ziffern führen dich in die richtige Gegend: Wo liegt die 664?
+
+Some states have a single area code: Where is 907?
+= Manche Staaten haben nur eine Vorwahl: Wo liegt die 907?
+
+An area code on a van gives the big city away: Where is 312?
+= Die Vorwahl auf dem Lieferwagen verrät die Großstadt: Wo liegt die 312?
+
+A phone number on a truck gives the area away: Where is 505?
+= Eine Nummer auf dem Lkw verrät die Gegend: Wo liegt die 505?
+
+The digit after the 0 gives the region away: Where is 0442?
+= Die Ziffer nach der 0 verrät den Landesteil: Wo liegt die 0442?
+
+Two digits after the 0 lead you to the area: Where is 0232?
+= Zwei Ziffern nach der 0 verraten die Gegend: Wo liegt die 0232?
+
+The area code gives the province away: Where is 0242?
+= Die Vorwahl verrät die Provinz: Wo liegt die 0242?
+
+The digit after the 0 gives the region away: Where is 053?
+= Die Ziffer nach der 0 verrät den Landesteil: Wo liegt die 053?
+
+A phone number on a sign gives the area away: Where is 074?
+= Eine Telefonnummer auf dem Schild verrät die Gegend: Wo liegt die 074?
+
+The digit after the 0 gives the region away: Where is 0341?
+= Die Ziffer nach der 0 verrät den Landesteil: Wo liegt die 0341?
+
+Two digits after the 0 lead you to the area: Where is 0711?
+= Zwei Ziffern nach der 0 verraten die Gegend: Wo liegt die 0711?
+
+The first two digits give the region away: Where is 04?
+= Die ersten zwei Ziffern verraten den Landesteil: Wo liegt die 04?
+
+The digit after the 0 gives the region away: Where is 055?
+= Die Ziffer nach der 0 verrät den Landesteil: Wo liegt die 055?
+
+Two digits after the 0 lead you to the area: Where is 081?
+= Zwei Ziffern nach der 0 verraten die Gegend: Wo liegt die 081?
+
+The first two digits give the region away: Where is 96?
+= Die ersten zwei Ziffern verraten den Landesteil: Wo liegt die 96?
+
+A phone number on a shop gives the province away: Where is 958?
+= Eine Nummer am Laden verrät die Provinz: Wo liegt die 958?
+
+The digit after the 0 gives the region away: Where is 052?
+= Die Ziffer nach der 0 verrät den Landesteil: Wo liegt die 052?
+
+Two digits after the 0 lead you to the area: Where is 075?
+= Zwei Ziffern nach der 0 verraten die Gegend: Wo liegt die 075?
+
+A phone number on a sign gives the area away: Where is 0166?
+= Eine Telefonnummer auf dem Schild verrät die Gegend: Wo liegt die 0166?
+
+Two digits after +7 or 8 lead you to the area: Where is 391?
+= Zwei Ziffern nach +7 oder 8 verraten die Gegend: Wo liegt die 391?
+
+A phone number on a sign gives the area away: Where is 812?
+= Eine Telefonnummer auf dem Schild verrät die Gegend: Wo liegt die 812?
+
+The digit after the 0 gives the region away: Where is 031?
+= Die Ziffer nach der 0 verrät den Landesteil: Wo liegt die 031?
+
+A phone number on a sign gives the area away: Where is 051?
+= Eine Telefonnummer auf dem Schild verrät die Gegend: Wo liegt die 051?
+
+Two digits after the 0 lead you to the area: Where is 0263?
+= Zwei Ziffern nach der 0 verraten die Gegend: Wo liegt die 0263?
+
+The area code gives the province away: Where is 0258?
+= Die Vorwahl verrät die Provinz: Wo liegt die 0258?
+
+Many signs show the old codes, the first digit gives the region away: Where is 064?
+= Viele Schilder zeigen alte Vorwahlen, die erste Ziffer verrät den Landesteil: Wo liegt die 064?
+
+Many signs still show the old area codes: Where was 063?
+= Viele Schilder zeigen noch die alten Vorwahlen: Wo galt die 063?
+
+Every state has its own highway sign: Where is it a beehive?
+= Jeder Staat hat sein eigenes Highway-Schild: Wo ist es ein Bienenkorb?
+
+The shape of the highway sign gives the province away: Where does it have a crown?
+= Die Form des Highway-Schilds verrät die Provinz: Wo trägt es eine Krone?
+
+Utility poles give the country away: Where do the stripes reach the ground?
+= Strommasten verraten das Land: Wo reichen die Streifen bis zum Boden?
+
+Steps, bands and paint give the country away: Where are poles pink or green?
+= Stufen, Bänder und Farbe verraten das Land: Wo sind Masten rosa oder grün?
+
+The top of a pole gives the country away: Where does it look like a trident?
+= Die Mastspitze verrät das Land: Wo sieht sie aus wie ein Dreizack?
+
+One clue settles it: Is this Thailand or Laos?
+= Ein Hinweis entscheidet: Ist das Thailand oder Laos?
+
+One clue settles it: Is this Norway or Sweden?
+= Ein Hinweis entscheidet: Ist das Norwegen oder Schweden?
+
+One clue settles it: Is this Chile or Argentina?
+= Ein Hinweis entscheidet: Ist das Chile oder Argentinien?
+
+The plate on a pole gives the region away: Is this Kansai or Kyushu?
+= Das Schild am Mast verrät die Region: Ist das Kansai oder Kyushu?
+
+The cover of a guy wire gives the region away: Is this Tokyo or Hokkaido?
+= Die Hülle am Abspannseil verrät die Region: Ist das Tokio oder Hokkaido?
+
+The top of a pole gives the province away: Is this Java or Bali?
+= Die Mastspitze verrät die Provinz: Ist das Java oder Bali?
+
+Paint on a pole gives the province away: Where are the tops yellow?
+= Farbe am Mast verrät die Provinz: Wo sind die Spitzen gelb?
+
+The top of a pole gives the state away: Where does it look like a trident?
+= Die Mastspitze verrät den Bundesstaat: Wo sieht sie aus wie ein Dreizack?
+
+Paint and stickers on a pole give the state away: Where is it white, black, white?
+= Farbe und Aufkleber am Mast verraten den Bundesstaat: Wo ist er weiß, schwarz, weiß?
+
+One typical letter gives the language away: Is this Tamil or Malayalam?
+= Ein typischer Buchstabe verrät die Sprache: Ist das Tamil oder Malayalam?
+
+Small differences give the country away: Is this Bengali from India or Bangladesh?
+= Kleine Unterschiede verraten das Land: Ist das Bengalisch aus Indien oder Bangladesch?
+
+Even Interstates run east to west, odd ones north to south: Where is I-80?
+= Gerade Interstates führen von Ost nach West, ungerade von Nord nach Süd: Wo verläuft die I-80?
+
+US highway numbers grow from east to west and from north to south: Where is US 61?
+= US-Highways zählen von Ost nach West und von Nord nach Süd hoch: Wo verläuft der US 61?
+
+An N on the sign is a national road across the country: Where does the N7 run?
+= Ein N auf dem Schild ist eine Nationalstraße quer durchs Land: Wo verläuft die N7?
+
+An R with two digits is a main road between towns: Where does the R62 run?
+= Ein R mit zwei Ziffern verbindet Städte: Wo verläuft die R62?
+
+The first digit of a long R number gives the region away: Where is the R318?
+= Bei drei Ziffern verrät die erste den Landesteil: Wo liegt die R318?
+
+The first digit gives the region away: Where is the R639?
+= Die erste Ziffer verrät den Landesteil: Wo liegt die R639?
+
+The first digit of an A or B road gives the region away: Where is the A38?
+= Die erste Ziffer einer A- oder B-Straße verrät den Landesteil: Wo liegt die A38?
+
+Three digits on yellow, the first one gives the region away: Where is road 958?
+= Drei Ziffern auf Gelb, die erste verrät den Landesteil: Wo liegt die 958?
+
+The first digit of three or four gives the region away: Where is road 955?
+= Bei drei oder vier Ziffern verrät die erste den Landesteil: Wo liegt die 955?
+
+The first digit gives the region away: Where is road 1095?
+= Die erste Ziffer verrät den Landesteil: Wo liegt die 1095?
+
+Two digits, and the higher, the farther north: Where is road 80?
+= Zwei Ziffern, je höher, desto weiter nördlich: Wo liegt die 80?
+
+The first digit of three gives the region away: Where is road 815?
+= Bei drei Ziffern verrät die erste den Landesteil: Wo liegt die 815?
+
+The regions are the first step to all departments: Where is Occitanie?
+= Die Regionen sind der erste Schritt zu allen Départements: Wo liegt Occitanie?
+
+Signs at the border name the department: Where is Lozère?
+= Schilder an der Grenze nennen das Département: Wo liegt Lozère?
+
+Two digits of a postal code give the department away: Where is 33?
+= Zwei Ziffern der Postleitzahl verraten das Département: Wo liegt die 33?
+
+Road signs carry the letters of the region: Where is Extremadura?
+= Straßenschilder tragen die Buchstaben der Region: Wo liegt Extremadura?
+
+A name on a sign becomes a place on the map: Where is Teruel?
+= Aus einem Namen auf dem Schild wird ein Ort auf der Karte: Wo liegt Teruel?
+
+The letters on a road sign give the region away: Where is CL?
+= Die Buchstaben auf dem Schild verraten die Region: Wo steht CL?
+
+The letters on a road sign give the island away: Where is GC?
+= Die Buchstaben auf dem Schild verraten die Insel: Wo steht GC?
+
+A and N roads run across the whole country: Where is the N-340?
+= A- und N-Straßen führen durchs ganze Land: Wo verläuft die N-340?
+
+The letters on small roads give the province away: Where is TE?
+= Die Buchstaben kleiner Straßen verraten die Provinz: Wo steht TE?
+
+Blue signs with two digits give the city away: Where is the SE-30?
+= Blaue Schilder mit zwei Ziffern verraten die Stadt: Wo liegt die SE-30?
+
+Roofs, fences and poles give the region away: Where do roofs have many spires?
+= Dächer, Zäune und Masten verraten die Region: Wo haben Dächer viele Spitzen?
+
+Houses and vehicles give the state away: Where are rickshaws black with a yellow roof?
+= Häuser und Fahrzeuge verraten den Staat: Wo sind Rikschas schwarz mit gelbem Dach?
+
+Every guess starts with the right country: Where is Kyrgyzstan?
+= Jeder Tipp beginnt mit dem richtigen Land: Wo liegt Kirgisistan?
+
+Direction signs lead to the capital: Where is Ouagadougou?
+= Wegweiser führen zur Hauptstadt: Wo liegt Ouagadougou?
+
+Cars on the left rule out three quarters of all countries: How do they drive in Thailand?
+= Linksverkehr schließt drei Viertel aller Länder aus: Wie fährt man in Thailand?
+
+Not every country comes up in GeoGuessr: Does China? Answer yes or no.
+= Nicht jedes Land kommt in GeoGuessr vor: China zum Beispiel? Antworte mit Ja oder Nein.
+
+Direction signs name the big cities: Where is Salvador in Brazil?
+= Wegweiser nennen die großen Städte: Wo liegt Salvador in Brasilien?
+
+Direction signs name the next larger city: Where is Belém in Brazil?
+= Wegweiser nennen die nächste größere Stadt: Wo liegt Belém in Brasilien?
+
+The smaller the city on the sign, the closer you are: Where is Cuiabá in Brazil?
+= Je kleiner die Stadt auf dem Schild, desto näher bist du: Wo liegt Cuiabá in Brasilien?
+
+The color of the middle line rules out half the world: Where is it yellow?
+= Die Farbe der Mittellinie schließt die halbe Welt aus: Wo ist sie gelb?
+
+Rare road lines leave only a few countries: Where is there a green one?
+= Seltene Straßenlinien lassen nur wenige Länder übrig: Wo gibt es eine grüne?
+
+The script gives the country away, even unread: Where is it made of circles?
+= Die Schrift verrät das Land, auch ungelesen: Wo besteht sie aus Kreisen?
+
+One special letter gives the country away: Where do you see an ő?
+= Ein besonderer Buchstabe verrät das Land: Wo steht ein ő?
+
+The word for street gives the country away: Where is it called iela?
+= Das Wort für Straße verrät das Land: Wo heißt sie iela?
+
+A web address on a van gives the country away: Whose is .hr?
+= Eine Webadresse am Lieferwagen verrät das Land: Wem gehört .hr?
+
+The number after the plus gives the country away: Who has +56?
+= Die Zahl nach dem Plus verrät das Land: Wer hat die +56?
+
+Web address or phone number, both give the country away: Where are .ee and +977?
+= Webadresse oder Telefonnummer, beides verrät das Land: Wohin gehören .ee und +977?
+
+Colors and strips give the country away, even blurred: Where are plates turquoise?
+= Farben und Streifen verraten das Land, auch unscharf: Wo sind Kennzeichen türkis?
+
+A second clue leaves only one country: Where do yellow plates meet hills?
+= Ein zweiter Hinweis lässt nur ein Land übrig: Wo gibt es gelbe Kennzeichen und Hügel?
+
+The number is blurred, but the colors give the state away: Whose plate has a peach?
+= Die Nummer ist unscharf, aber die Farben verraten den Staat: Wo ist ein Pfirsich drauf?
+
+Old pictures show old plates: Do you also know the other one of New York?
+= Alte Bilder zeigen alte Kennzeichen: Kennst du auch das andere von New York?
+
+No plate in front rules out more than half of the USA: Does Florida have one?
+= Vorn kein Kennzeichen, und die halben USA fallen weg: Hat Florida vorn eins?
+
+Bollards give the country away: Where do they look like a bowling pin?
+= Leitpfosten verraten das Land: Wo sehen sie aus wie ein Kegel?
+
+Reflector and top give the country away: Where are bollards yellow at the top?
+= Reflektor und Spitze verraten das Land: Wo sind Leitpfosten oben gelb?
+
+Small details give the country away: Is this bollard from Norway or Sweden?
+= Kleine Details verraten das Land: Steht der Leitpfosten in Norwegen oder Schweden?
+
+Arrows in curves give the country away: Where are they yellow on blue?
+= Pfeile in Kurven verraten das Land: Wo sind sie gelb auf blau?
+
+One look at the curve arrow settles it: Is this Chile or Argentina?
+= Ein Blick auf den Kurvenpfeil entscheidet: Ist das Chile oder Argentinien?
+
+Arrows in curves rule out most countries: Where are they white on red?
+= Pfeile in Kurven schließen die meisten Länder aus: Wo sind sie weiß auf rot?
+
+Highway signs and plates name the state: Where is Nebraska?
+= Highway-Schilder und Kennzeichen nennen den Staat: Wo liegt Nebraska?
+
+The capital is often not the city you know: Where is Albany?
+= Die Hauptstadt ist oft nicht die bekannteste Stadt: Wo liegt Albany?
+
+With the province you know where to look in this huge country: Where is Manitoba?
+= Mit der Provinz weißt du, wo du in diesem Riesenland suchst: Wo liegt Manitoba?
+
+Letters on road signs give the state away: Where is JAL?
+= Buchstaben auf Straßenschildern verraten den Staat: Wo liegt JAL?
+
+Eight regions make Japan easy to learn: Where is Chugoku?
+= Acht Regionen machen Japan übersichtlich: Wo liegt Chugoku?
+
+Signs at the border name the prefecture: Where is Tottori?
+= Schilder an der Grenze nennen die Präfektur: Wo liegt Tottori?
+
+Two or three characters give the prefecture away: Where is 長野?
+= Zwei oder drei Zeichen verraten die Präfektur: Wo liegt 長野?
+
+Two letters on a road sign give the department away: Where is CU?
+= Zwei Buchstaben auf dem Straßenschild verraten die Region: Wo steht CU?
+
+The town hall names the province: Where is Huaraz?
+= Am Rathaus steht die Provinz: Wo liegt Huaraz?
+
+Two letters on a road sign give the state away: Where is MG?
+= Zwei Buchstaben auf dem Straßenschild verraten den Staat: Wo liegt MG?
+
+Know the state and you search a sixteenth of Germany: Where is Thüringen?
+= Kennst du das Bundesland, bleibt nur ein kleiner Teil zum Suchen: Wo liegt Thüringen?
+
+The yellow town sign names the district: Where is Görlitz?
+= Auf dem gelben Ortsschild steht der Landkreis: Wo liegt Görlitz?
+
+Only nine states, learned in one short round: Where is Burgenland?
+= Nur neun Bundesländer, gelernt in einer kurzen Runde: Wo liegt das Burgenland?
+
+The language on signs narrows Switzerland down: Where do they speak Italian?
+= Die Sprache auf Schildern grenzt die Schweiz ein: Wo spricht man Italienisch?
+
+Short names on signs give the province away: Where is Kalteng?
+= Kurznamen auf Schildern verraten die Provinz: Wo liegt Kalteng?
+
+First the island, then the place: Where is Sumbawa?
+= Erst die Insel, dann der Ort: Wo liegt Sumbawa?
+
+Signs of schools and mosques name the kabupaten: Where is Banyuwangi?
+= Schilder von Schulen und Moscheen nennen das Kabupaten: Wo liegt Banyuwangi?
+
+Behind long names are clear places: Where is SOCCSKSARGEN?
+= Hinter langen Namen steckt ein klarer Ort: Wo liegt SOCCSKSARGEN?
+
+Signs name the province, the map in the game does not: Where is Albay?
+= Schilder nennen die Provinz, die Karte im Spiel nicht: Wo liegt Albay?
+
+First the island, then the place: Where is Palawan?
+= Erst die Insel, dann der Ort: Wo liegt Palawan?
+
+In 2025, 63 provinces became 34: Where is Lâm Đồng now?
+= 2025 wurden aus 63 Provinzen 34: Wo liegt Lâm Đồng jetzt?
+
+Most signs still name the old provinces: Where was Bình Thuận?
+= Die meisten Schilder nennen noch die alten Provinzen: Wo lag Bình Thuận?
+Every quiz says in one sentence what it is good for: above the button, when choosing and on the start page.
+= Jedes Quiz sagt in einem Satz, was es dir bringt: über dem Knopf, bei der Auswahl und auf der Startseite.
+Everything on a map learned? A button leads to the next quiz that fits: same country, same kind or same continent.
+= Alles auf einer Karte gelernt? Ein Knopf führt zum nächsten passenden Quiz: selbes Land, selbe Art oder selber Kontinent.
+The links to Plonk It and other guides are now under About this map.
+= Die Links zu Plonk It und anderen Guides stehen jetzt unter Über diese Karte.
+Start page on smaller windows: the menu stays in the bar. The search becomes a magnifier that stretches out with a click, and what does not fit moves into More.
+= Startseite in kleineren Fenstern: Das Menü bleibt oben in der Leiste. Die Suche wird zur Lupe und streckt sich beim Klick aus, und was nicht passt, steht unter Mehr.

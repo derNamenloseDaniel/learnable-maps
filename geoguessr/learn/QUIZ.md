@@ -191,6 +191,14 @@ What a quiz is about is shown with icons from `chips.js`, the same everywhere: `
 
 `data` below 450 KB (400 districts: 700 KB). Simplify with shared borders kept together (`quizlib.simplify`).
 
+## The sentence of a view
+
+Every view has one sentence, `say`, at the end of `catalog.js`, German in `tools/de/ui.txt`. It stands above "Play a quiz", in the window that chooses a quiz and on the start page. First what you gain, named exactly, then a direct question with a real example that is in the quiz: "The first digit gives the region away: Where is the R639?" At most 100 letters. Name the kind of road (R, A and B, N). `data_check.js` turns red without it.
+
+## The way on
+
+Everything on a map is learned, in every view: `seatNext` (related.js) puts a button under "Play a quiz". It leads to the first of these with something open: the same country, the same category, the same continent; in it the nearest country, then the easiest view. Nothing open: a perfect round that is due again, in the same order. Else there is no button. The small line says why this one. It needs the number of questions of every view, `n` at the end of `catalog.js`; `data_check.js` counts them again.
+
 ## Link previews
 
 Discord, WhatsApp and others show a title, a sentence and a picture for a shared link. `views` in `window.LEARN` holds title and text for every layer (`map-quiz.js`: for `2` and `3`). They are also the headline and the name of the browser tab.

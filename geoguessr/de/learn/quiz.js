@@ -45,8 +45,8 @@ document.body.innerHTML = `
     ${C.layers.some(l => l.scope) ? `<div id="svsw" role="group" aria-label="Länder auf der Karte"><button type="button" data-sv="">Alle Länder</button><button type="button" data-sv="1">Nur in GeoGuessr</button></div>` : ""}
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div></section>
-    <div id="gobox"></div>
-    <section id="do">${playBtn}${window.linksHTML?.(C.links) || ""}</section>
+    <p id="say"></p><div id="gobox"></div>
+    <section id="do">${playBtn}</section>
     ${C.layers.some(l => l.mapFilter) ? `<section id="mfil"><details><summary><span>Kartenfilter<em></em></span></summary><div></div></details></section>` : ""}
     <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft" id="cnote"></p></details>${window.relatedHTML?.(C.key) || ""}
       ${C.intro ? `<details name="more" id="read"><summary>${esc(C.introTitle || "Gut zu wissen")}</summary>${C.intro}</details>` : ""}
@@ -62,7 +62,7 @@ document.body.innerHTML = `
         <label class="ck" id="onerow" hidden><input type="checkbox" id="oOne"> Nur eine Hauptstadt pro Land fragen</label>
         <label class="ck" id="terrrow" hidden><input type="checkbox" id="oTerr"> Auch Gebiete wie Grönland oder Puerto Rico</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Gelöste auf der Karte lassen</label></details>
-      <details name="more" id="about"><summary>Über diese Karte</summary><p class="small soft">${C.about} ${C.layers.some(l => l.ask === "number") ? "Die Nummern im Quiz sind zufällig. " : ""}Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.</p></details>
+      <details name="more" id="about"><summary>Über diese Karte</summary>${window.linksHTML?.(C.links) || ""}<p class="small soft">${C.about} ${C.layers.some(l => l.ask === "number") ? "Die Nummern im Quiz sind zufällig. " : ""}Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.</p></details>
     </section>
   </aside>
 </main>`;
@@ -655,7 +655,7 @@ function show(k) {
   box.setAttribute("aria-live", !k && filt ? "off" : "polite");
   if (!k) {
     if (filt && !live()) { details(true); box.innerHTML = listHTML(); return; }
-    box.innerHTML = isPure() ? `<h2>Fokusmodus</h2><p>Nur die ${esc(AREA()[1])} und ihre Beschriftung. Keine Städte, keine anderen Namen, und nichts leuchtet auf.</p><p>Schau dir die Karte an und merk dir, was wo liegt. Dann teste dich mit <b>Quiz</b>.</p><button class="btn" id="unbare" title="F">Fokusmodus beenden</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; else if (L.note && !live() && !lesson) box.innerHTML = aboutNow() + noteNow(); return;
+    box.innerHTML = isPure() ? `<h2>Fokusmodus</h2><p>Nur die ${esc(AREA()[1])} und ihre Beschriftung. Keine Städte, keine anderen Namen, und nichts leuchtet auf.</p><p>Schau dir die Karte an und merk dir, was wo liegt. Dann teste dich mit <b>Quiz</b>.</p><button class="btn" id="unbare" title="F">Fokusmodus beenden</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; else if (L.note && !live() && !lesson) box.innerHTML = noteNow(); return;
   }
   hideTip(); if (L.clues) return showClue(k, box); const v = I[k], g = G(k), t = codeOf(k), hint = hintOf(k), many = Object.keys(L.groups).length > 1, n = ofGroup(v.g).length;
   const two = v.of ? KS.concat(Object.keys(I).filter(q => I[q].on)).filter(q => I[q].of === v.of) : [], rows = [...(v.city && v.city[0] !== v.n ? [[cityWord(), v.city]] : []), ...(v.from && v.to ? [["From", v.from], ...(v.via?.length ? [["Via", v.via.join(", ")]] : []), ["To", v.to]] : []), ...(v.of ? [["Land", {h:refs.items([full(k)], v.of)}], ...(two.length > 1 ? [["Hauptstädte", {h:two.map(q => `${refs.town(I[q].city)}${I[q].role ? ` (${esc(I[q].role)})` : ""}`).join(", ")}]] : [])] : []), ...(v.aka ? [["Auch genannt", v.aka]] : []), ...(v.once ? [["Frühere Namen", v.once]] : []), ...(v.t ? [["Gehört zu", {h:refs.items([cur + "/" + v.t], ownerOf(k))}]] : []), ...(landsOf(k).length ? [[landsOf(k).length > 1 ? "Gebiete" : "Gebiet", {h:landsOf(k).length > 3 ? refs.items(landsOf(k).map(full), `Alle ${landsOf(k).length} Gebiete`) : landsOf(k).map(q => refs.items([full(q)], I[q].n)).join(", ")}]] : []), ...(L.facts?.(v) || []), ...(v.more || [])], image = v.img && (L.modes?.includes("flag") || L.ask === "image" || L.show === "image" || L.picture);
@@ -735,7 +735,7 @@ addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Syn
 const mixed = fs => { const ks = fs.map(keyOf); return ks.some(k => /^0\d/.test(k)) && ks.some(k => /^[1-9]\d*$/.test(k)); }; // an object lists keys like 10 before keys like 02, whatever the file says
 function progress(missed = []) {
   const ov = overall(LV, RIGHT), lv = f => ov[f] || 0, fs = all(), done = fs => fs.filter(f => lv(f) >= 3).length, row = fs => fs.map(f => `<button data-c="${f}" class="${missed.includes(f) ? "miss" : ""}" style="--lv:${Math.min(3, lv(f))}" aria-label="${esc(itemOf(f).n)}, ${Math.min(3, lv(f))} von 3">${chip(f)}</button>`).join("");
-  $("#ptext").textContent = `${done(fs)} von ${fs.length} gelernt`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; $("#csum").textContent = allText();
+  $("#ptext").textContent = `${done(fs)} von ${fs.length} gelernt`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; seatNext(C.key, mode, done(fs) >= fs.length && !LAND); $("#csum").textContent = allText();
   $("#chips").innerHTML = row(mixed(idsOf(mode)) ? inOrder(idsOf(mode)) : idsOf(mode));
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; open(b.dataset.c); reach(pinned); toMapTop(); });
@@ -963,7 +963,7 @@ const nearBy = ks => { // phones: a small part comes closer, with some land arou
 const helpsOf = () => [["keep", true], ["cities", !$("#cityrow").hidden && !onRoad()], ["states", !$("#staterow").hidden && !onRoad()]].filter(h => h[1]).map(h => h[0]), hardOf = (n, row, t = type, helps = helpsOf()) => HIST.hardness({type:t, row, road:onRoad(), n, off:helps.filter(k => !opt[k]).length, on:!$("#namesrow").hidden && opt.names ? 1 : 0, rush:Round.level(Round.rush, {type:t, road:onRoad(), all:KS.length})}), showOf = () => ["keep", "names", "photos", "cities", "states", "one", "sv", "terr"].filter(k => opt[k]).join();
 let lifted = false; // the side panel was closed (focus mode)
 picker = quizPicker({
-  here:() => [C.id, mode], about:() => L.about, whole:WHOLE, hard:s => hardOf(s.n, ordered && !!ORDER()), badge:() => HIST.badge(C.id, mode), rush:() => ({type, road:onRoad(), all:KS.length}),
+  here:() => [C.id, mode], whole:WHOLE, hard:s => hardOf(s.n, ordered && !!ORDER()), badge:() => HIST.badge(C.id, mode), rush:() => ({type, road:onRoad(), all:KS.length}),
   opened() { lifted = folded; folded = false; hov = pinned = null; if (Q?.over) { Q = null; $("#hud").hidden = true; } layAside(); show(null); hideTip(); goText(); foldSide(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); shown = undefined; show(null); restyle(); foldSide(); fit(home()); putBack(); },
   show(chosen) { restyle(); frame(); if (chosen && narrow()) fit(nearBy(picker.keys)); },
@@ -978,7 +978,7 @@ picker = quizPicker({
 const tall = () => document.body.style.setProperty("--tall", ((VIEW[3] - VIEW[1]) / (VIEW[2] - VIEW[0])).toFixed(3)); // phones: the map is as high as the country needs
 let wanted = url.get("type") || (url.has("set") ? "find" : store.get("type", "find")); // the type that was picked last. A layer without it uses its first one
 function setLayer(m) {
-  if (m === mode) return; const on = live(), row = Q?.row; if (Q) stop(); mode = m; store.set("mode", m); HIST.headed(m); least = null; L = C.layers.find(l => l.id === m); const was = VIEW; VIEW = D.layers[m].fit || D.fit; tall(); shown = pinned = null; type = wanted; showTypes(); use(m); choosable();
+  if (m === mode) return; const on = live(), row = Q?.row; if (Q) stop(); mode = m; store.set("mode", m); HIST.headed(m); $("#say").textContent = pitchOf(m); least = null; L = C.layers.find(l => l.id === m); const was = VIEW; VIEW = D.layers[m].fit || D.fit; tall(); shown = pinned = null; type = wanted; showTypes(); use(m); choosable();
   $$("[data-layer]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.layer === m); b.classList.toggle("due", !!HIST.again(C.id, b.dataset.layer).length); }); $("#ph").textContent = Cap(L.unit[1]); $("#cnote").textContent = `Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.`; $("#namesrow").hidden = L.ask !== "image"; helpers(); { const a = idsOf(m).map(keyOf), n = a.filter(k => window.LEARN_PHOTOS?.[m]?.[k]).length; $("#photorow").hidden = !n || !!L.clues; $("#photorow span").textContent = `Mit echten Fotos fragen${n < a.length ? ` (${n} von ${a.length} haben eines)` : ""}`; } $("#blindrow span").textContent = `${L.ask === "number" ? "Vorwahlgebiete" : AREA()[1]} zeigen`; $("#namesrow span").textContent = `Namen auf der Karte zeigen`;
   $("#barerow").title = `Nur die ${AREA()[1]} und ihre Beschriftung`; $("#tip").textContent = matchMedia("(hover:hover)").matches ? `Zeig auf ${_de.ein(AREA()[0], "a")}, um ${L.clues ? "die Hinweise" : "mehr"} zu sehen. Ein Klick hält es offen.` : `Tipp auf ${_de.ein(AREA()[0], "a")}, um ${L.clues ? "die Hinweise" : "mehr"} zu sehen.`;
   loadPictures(); scale(); showSv(); fillSets(); show(null); progress(); if (was !== VIEW) fit(undefined, true); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
@@ -988,7 +988,7 @@ $$("[data-layer]").forEach(b => b.onclick = () => { if (!live()) clearFind(); se
 function setSv(v) { opt.sv = v; store.set("opt", opt); const set = setId; least = null; fillSets(set); progress(); HIST.follow(); showSv(); restyle(); if (!live() && !shown) { shown = undefined; show(null); } lens.key = ""; frame(); }
 function showSv() { const e = $("#svsw"); if (e) for (const b of e.children) { b.disabled = !L.scope; b.setAttribute("aria-pressed", !!b.dataset.sv === (!!L.scope && opt.sv)); } }
 if ($("#svsw")) $("#svsw").onclick = e => { const b = e.target.closest("[data-sv]"); if (b && !!b.dataset.sv !== opt.sv) setSv(!!b.dataset.sv); };
-const noteNow = () => { let i = 0; return L.two && scoped(mode) ? L.note.replace(/: \d+/g, () => `: ${all().filter(f => String(itemOf(f)[L.by]) === L.two[i][0]).length + 0 * i++}`) : L.note; }, aboutNow = () => L.about ? `<p class="about">${L.about}</p>` : ""; // the numbers of the legend follow the choice
+const noteNow = () => { let i = 0; return L.two && scoped(mode) ? L.note.replace(/: \d+/g, () => `: ${all().filter(f => String(itemOf(f)[L.by]) === L.two[i][0]).length + 0 * i++}`) : L.note; }; // the numbers of the legend follow the choice
 function showTypes() { // the choice is only there if the layer has more than one type
   const t = typesOf(L); if (!t.includes(type)) type = t[0] || "find"; helpers();
 }

@@ -5475,8 +5475,6 @@ No
 = Nein
 not in GeoGuessr
 = nicht in GeoGuessr
-Does this country come up in GeoGuessr? Answer yes or no.
-= Kommt dieses Land in GeoGuessr vor? Antworte mit Ja oder Nein.
 In GeoGuessr?
 =
 Does this country come up in GeoGuessr?
@@ -8053,8 +8051,8 @@ on a slanted black band
 Sebastian Rittau
 = Sebastian Rittau
 ## road-numbers-ireland
-Road numbers of Ireland
-= Straßennummern in Irland
+R roads of Ireland
+= R-Straßen in Irland
 R639 is in the south. The first digit of an R road tells you which of {n} parts of Ireland you are in.
 = R639 liegt im Süden. Die erste Ziffer einer R-Straße zeigt dir, in welchem von {n} Teilen Irlands du bist.
 e.g. R639 or Cork

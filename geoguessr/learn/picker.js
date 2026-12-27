@@ -158,7 +158,7 @@ window.quizPicker = api => {
   function mark() { // what is selected, in words. The button says what will start
     const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true; $("#plive").disabled = s.id === "due" || s.id === "short"; const n = Round.part(s.n) || s.n, many = $(".pmany"); if (many.dataset.n !== String(s.n)) many.outerHTML = amount(s); if (Live.pick) { $("#pgo").disabled = $("#plive").disabled; Live.peeked(); } // what only this player has to repeat
     const facts = [s.done ? `${s.done === s.n ? "✓ " : ""}${s.done} of ${s.n} right` : "", s.best ? `best time ${s.best}` : ""].filter(Boolean).join(" · "), was = chosen(s.id)?.[0];
-    $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard({...s, n})) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${was ? `<b class="redo">Still got it?</b> Perfect ${HIST.ago(was.p)}.` : esc([api.about?.() || TYPE[api.type().replace(/w$/, "")]?.[1], s.note].filter(Boolean).join(" "))}</p>`;
+    $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard({...s, n})) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${was ? `<b class="redo">Still got it?</b> Perfect ${HIST.ago(was.p)}.` : esc([api.type() === "two" ? "" : TYPE[api.type().replace(/w$/, "")]?.[1], s.note].filter(Boolean).join(" "))}</p>`;
     $("#pgo").innerHTML = `${Live.pick ? Live.guest ? "Suggest this quiz" : "Take this quiz" : "Start"} <span>${esc(api.count(n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
   }
   function times() { // time rush: no limit, three times that fit this quiz, or a time of your own
@@ -169,7 +169,7 @@ window.quizPicker = api => {
   }
   function draw() {
     sets = api.sets(); old = HIST.again(...api.here()); const types = api.types(), kind = t => /w$/.test(t) ? t.slice(0, -1) : t, kinds = types.filter(t => kind(t) === t), own = t => types.filter(q => kind(q) === t), me = kind(api.type()), o = api.order(), at = $(".pbody")?.scrollTop || 0, ty = [api.type()], maps = api.maps() ? [false, true] : [false], row = [!!o && api.ordered()];
-    box.innerHTML = `<div class="phead"><h2>${Live.pick ? "Quiz for the duel" : "Choose a quiz"}</h2>${api.badge?.() || ""}<button type="button" class="x" id="pclose" aria-label="Close" title="Close (Esc)">×</button></div><div class="pbody">${Live.pick ? Live.maps() : ""}
+    box.innerHTML = `<div class="phead"><h2>${Live.pick ? "Quiz for the duel" : "Choose a quiz"}</h2>${api.badge?.() || ""}<button type="button" class="x" id="pclose" aria-label="Close" title="Close (Esc)">×</button></div><p class="psay">${esc(pitchOf(api.here()[1]))}</p><div class="pbody">${Live.pick ? Live.maps() : ""}
       ${kinds.length > 1 ? `<fieldset class="pseg${kinds.length > 2 ? " three" : ""}${kinds.length > 4 ? " five" : ""}"><legend class="vh">How</legend><div>${kinds.map(t => choice("type", t, t === me, TYPE[t][2], TYPE[t][0], behind(own(t), null, maps), TYPE[t][1], again(own(t), null, maps))).join("")}</div></fieldset>` : ""}
       ${types.some(t => kind(t) !== t) ? `<fieldset class="pseg"${own(me).length > 1 ? "" : " disabled"} title="${own(me).length > 1 ? "" : "Here you always click: the name is the question."}"><legend class="vh">Answer</legend><div>${choice("write", "", api.type() === me, CLICK, "Click", behind([me], null, maps), "", again([me], null, maps))}${choice("write", "w", api.type() !== me, WRITE, "Write", own(me).length > 1 ? behind([me + "w"], null, maps) : [0, 1], "Harder. Small typos are fine.", again([me + "w"], null, maps))}</div></fieldset>` : ""}
       ${o ? `<fieldset class="pseg"><legend class="vh">Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed", behind(ty, [false], maps), "Like in the game.", again(ty, [false], maps))}${choice("order", "1", api.ordered(), LINE, "In order", behind(ty, [true], maps), `${o} Good for learning.`, again(ty, [true], maps))}</div></fieldset>` : ""}
@@ -195,6 +195,7 @@ window.quizPicker = api => {
 };
 
 /* ---- the button that starts a quiz: large in the side panel, on phones first under the map. While a quiz runs it is "Stop" in the header, while one is being chosen it is not there: the window has its own cross. There it stands, too, when the panel is closed or full of something else (a lesson, a result) ---- */
+window.pitchOf = id => LEARN_CATALOG.maps.find(m => m.key === LEARN.key)?.modes.find(o => String(o.id) === String(id))?.say || ""; // what this view is good for, in one sentence: above the button and in the window that chooses
 window.goHTML = `${window.LEARN_HEAD || ""}<span class="wide">Play a quiz</span><span class="slim">Quiz</span>`;
 window.seatGo = () => {
   const $ = s => document.querySelector(s), g = $("#go"), panel = $("#panel"), box = $("#gobox"), head = $("header"), next = g.nextElementSibling;
