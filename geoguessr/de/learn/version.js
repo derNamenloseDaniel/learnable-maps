@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.96", at:"2026-12-27T15:56+01:00", list:[["new", "Jedes Quiz zeigt, wie nützlich es für GeoGuessr ist: wichtig, nützlich oder extra. Die nützlichsten stehen vorn."], ["new", "Eine Party-Einladung steht jetzt auch im Chat mit dem Freund: So kannst du auch nach einem ersten Nein noch mitspielen."]]},
     {v:"1.95", at:"2026-12-27T15:54+01:00", list:[["fixed", "Bei ausgeschalteten Animationen steht jetzt wirklich alles still: kein Winken und Jubeln mehr in der Lobby, die Karte springt statt zu fliegen, kein Konfetti."]]},
     {v:"1.94", at:"2026-12-27T15:24+01:00", list:[["better", "Profil: Die rote Zahl verschwindet, sobald du gesehen hast, worum es geht, und kommt wieder, wenn es etwas Neues gibt."], ["better", "Die Ecke oben rechts leuchtet nach einem Update, bis du die Versionshinweise gelesen hast."]]},
     {v:"1.93", at:"2026-12-27T15:18+01:00", list:[["new", "Musik: Wähle einen Song für die Startseite und einen für die Party-Lobby. Am Anfang sind beide still."]]},
