@@ -4229,3 +4229,5 @@ Floating texts no longer cover the result of a round.
 
 Perfect {0}.
 = Zuletzt fehlerfrei: {0}.
+Discord has its own logo in the menu and at the bottom of the start page.
+= Discord hat im Menü und unten auf der Startseite sein eigenes Logo.
