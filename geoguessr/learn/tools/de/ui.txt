@@ -1,6 +1,9 @@
 # German for the scripts. Two lines per text: the English one as in the script, then "= " and the German one. See tools/translate.js
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
+## catalog.js
+Letters
+= Buchstaben
 ## quiz.js
 from
 = von
@@ -5287,18 +5290,6 @@ The map is loading …
 = Die Karte lädt …
 The map did not load. Your answers are saved.
 = Die Karte wurde nicht geladen. Deine Antworten sind gespeichert.
-Where is this phone number from? Click the area.
-= Woher kommt diese Telefonnummer? Klick auf das Gebiet.
-Where is this road? The first digit tells it.
-= Wo ist diese Straße? Die erste Ziffer verrät es.
-Where is this highway sign? Click it on the map.
-= Wo steht dieses Highway-Schild? Klick es auf der Karte an.
-Where do signs look like this? Click the area.
-= Wo sehen Schilder so aus? Klick auf das Gebiet.
-Where is this plate on the poles? Click the area.
-= Wo hängt dieses Schild an den Masten? Klick auf das Gebiet.
-Where is it? Click it on the map.
-= Wo liegt das? Klick es auf der Karte an.
 Phone number
 = Telefonnummer
 Road number
@@ -5307,8 +5298,8 @@ Highway sign
 = Highway-Schild
 Plate on a pole
 = Schild am Mast
-State or province
-= Bundesstaat oder Provinz
+Where is this?
+= Wo ist das?
 The map is loading …
 = Die Karte lädt …
 The map did not load.
@@ -5321,6 +5312,13 @@ You clicked:
 = {0}{1}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.{3}
 10 questions from all quizzes, the same for everybody. Click the right place on the map.
 = 10 Fragen aus allen Quizzen, für alle gleich. Klick auf der Karte auf die richtige Stelle.
-## catalog.js
-Letters
-= Buchstaben
+Where is this road? The first digit decides.
+= Wo ist die Straße? Die 1. Ziffer entscheidet.
+Where does this highway sign stand?
+= Wo steht dieses Highway-Schild?
+Where do signs look like this?
+= Wo sehen Schilder so aus?
+Where is this plate on the poles?
+= Wo hängt dieses Schild an den Masten?
+Click it on the map.
+= Klick es auf der Karte an.
