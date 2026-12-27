@@ -5405,3 +5405,5 @@ Emotes: at most ten in five seconds, and fewer of them on the screen at once.
 = Emojis: höchstens zehn in fünf Sekunden, und weniger davon gleichzeitig auf dem Bildschirm.
 Party: sweets fly in autumn instead of leaves.
 = Party: Im Herbst fliegen Süßigkeiten statt Laub.
+Party: a double click on a player no longer marks the name.
+= Party: Ein Doppelklick auf einen Mitspieler markiert nicht mehr den Namen.
