@@ -24,7 +24,7 @@ let known = null; function pool() { // {id: question} of everything that is clea
     if (!v.on || v.skip || !v.img || (v.also || []).length > 4 /* seen in half of the world: a guess */ || v.on.some(c => !land[c]?.d)) continue; if (!v.sv && k === "codes" && v.on.some(c => land[c].t)) continue; // codes of small islands nobody ever sees
     const de = DE.layers?.[l]?.items?.[q] || {}, t = {}; for (const x of ["n", "hint", "but"]) if (de[x] && de[x] !== v[x]) t[x] = de[x];
     let lv = KINDS[k][l]; if (k === "codes") { if (!v.sv) lv = 4; else if (l === "end" && land[v.on[0]].n.toLowerCase().replace(/[^a-z]/g, "").startsWith(q)) lv = 1; } // .fr, .it
-    known[`${k}/${l}/${q}`] = { id: `${k}/${l}/${q}`, k, lv, n: v.n, on: v.on, ...(v.also ? { also: v.also } : {}), ...(v.vs ? { vs: v.vs } : {}), img: v.img, hint: v.hint || "", ...(v.but ? { but: v.but } : {}), ...(v.like ? { like: 1 } : {}), src: v.src, ...(Object.keys(t).length ? { de: t } : {}) };
+    known[`${k}/${l}/${q}`] = { id: `${k}/${l}/${q}`, k, lv, n: v.n, on: v.on, ...(v.also ? { also: v.also } : {}), ...(v.vs ? { vs: v.vs } : {}), img: v.img, hint: v.hint || "", ...(v.but ? { but: v.but } : {}), ...(Object.keys(t).length ? { de: t } : {}) };
   } }
   return known;
 }
@@ -53,7 +53,7 @@ function pickDay(n, days, keep = []) { // the questions of day n. days: all othe
 function mapFile() { // the countries alone: outlines, names, parts of the world
   const D = data("bollards"), items = Object.fromEntries(Object.entries(Object.values(D.layers)[0].items).filter(([, v]) => !v.on)); return `/* made by learn/tools/daily.js from learn/data/world-bollards.js, do not edit */\nwindow.LEARN_DATA = ${JSON.stringify({ fit: D.fit, layers: { day: { items } }, base: D.base })};\n`;
 }
-const file = n => path.join(OUT, name(n) + ".js"), full = d => text(d.n, d.q.map(id => pool()[id]));
+const file = n => path.join(OUT, name(n) + ".js"), full = d => text(d.n, d.q.map(id => ({ ...pool()[id], lv: undefined })));
 function fill(ahead = AHEAD) {
   const t = today(), P = pool(), days = plan(); fs.mkdirSync(OUT, { recursive: true }); if (!fs.existsSync(MAP) || read(MAP) !== mapFile()) fs.writeFileSync(MAP, mapFile());
   let made = 0, fixed = 0; for (const d of days) if (d.n > t + 1 && d.q.some(id => !P[id])) { d.q = pickDay(d.n, days.filter(x => x !== d), d.q.filter(id => P[id])); fixed++; }

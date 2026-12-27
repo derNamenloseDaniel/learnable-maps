@@ -13656,3 +13656,19 @@ Code
 = Code
 Join the party
 = Party beitreten
+## daily
+Quiz of the day for GeoGuessr
+= Quiz des Tages für GeoGuessr
+10 clues from all over the world, new every day and the same for everybody. Click the country on the map.
+= 10 Hinweise aus aller Welt, jeden Tag neu und für alle dieselben. Klick auf der Karte auf das Land.
+Quiz of the day
+= Quiz des Tages
+10 clues from all over the world.
+= 10 Hinweise aus aller Welt.
+question
+= Frage
+questions
+= Fragen
+## overview
+Quiz of the day
+= Quiz des Tages
