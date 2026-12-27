@@ -204,6 +204,7 @@ window.quizPicker = api => {
 
 /* ---- the button that starts a quiz: large in the side panel, on phones first under the map. While a quiz runs it is "Stop" in the header, while one is being chosen it is not there: the window has its own cross. There it stands, too, when the panel is closed or full of something else (a lesson, a result) ---- */
 window.pitchOf = id => LEARN_CATALOG.maps.find(m => m.key === LEARN.key)?.modes.find(o => String(o.id) === String(id))?.say || ""; // what this view is good for, in one sentence: above the button and in the window that chooses
+window.pitchAt = id => { const s = document.querySelector("#say"); if (!s.firstChild) for (const o of LEARN_CATALOG.maps.find(m => m.key === LEARN.key)?.modes || []) { const e = document.createElement("span"); e.dataset.v = o.id; e.textContent = o.say || ""; s.append(e); } for (const e of s.children) e.classList.toggle("on", e.dataset.v === String(id)); }; // all of them lie in one place, so there is room for the longest one and another view moves nothing
 window.goHTML = `${window.LEARN_HEAD || ""}<span class="wide">Quiz spielen</span><span class="slim">Quiz</span>`;
 window.seatGo = () => {
   const $ = s => document.querySelector(s), g = $("#go"), panel = $("#panel"), box = $("#gobox"), head = $("header"), next = g.nextElementSibling;

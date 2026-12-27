@@ -878,8 +878,6 @@ Hint: {0}.
 = : {0}. Klick auf die {1}, um weiterzumachen.
 {0} phone codes
 = Vorwahlen: {0}
-{0}-digit codes
-= {0}-stellige Vorwahlen
 Official capital
 = Offizieller Hauptort
 
