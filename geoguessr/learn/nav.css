@@ -20,7 +20,7 @@
   .hasbar #nbar{display:flex} .hasbar #navb{display:none} .hasbar h1{margin-right:0} .hasbar .search{flex:1 1 150px}
   .hasbar h1:has(#home){position:relative;isolation:isolate;align-self:stretch;display:grid;align-items:center;margin-right:34px} .hasbar h1:has(#home)::before{content:"";position:absolute;z-index:-1;left:-60px;right:-20px;top:-9px;bottom:-10px;background:linear-gradient(#7a58ee,#4a2fc0);border-right:2px solid #a78fff;border-radius:0 0 30px 0;transform:skewX(-16deg)}
 }
-@media (min-width:1200px) and (max-width:1499px){.hasbar #views span{display:none} .hasbar #views button{padding:7px 10px} .hasbar h1:has(#home){font-size:21px}}
+@media (min-width:1200px) and (max-width:1499px){.hasbar #views span{display:none} .hasbar #views button{padding:7px 10px} .hasbar h1:has(#home){font-size:21px}} @media (min-width:1200px) and (max-width:1365px){.hasbar .nent>button{padding:0 8px;gap:5px;font-size:16.5px} .hasbar .nent.less>button{font-size:14.5px} .hasbar h1:has(#home){margin-right:26px}} /* the search needs the room */
 
 /* ---- the button. Where there is little room it stands at the place of the flag, the language is in the menu then ---- */
 .navb{position:relative;flex:none;display:grid;place-items:center;width:44px;height:40px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);transition:opacity var(--t-fast)} .navb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round} .navb:hover{background:var(--bg)} .navb:disabled{opacity:.35;cursor:default;background:none}
@@ -45,3 +45,4 @@ header:not(.top) :is(.navb,.lang){order:4} /* the button for messages stands bef
 @media (max-width:359px){.ntabs button{font-size:11px}}
 
 #nsound{width:min(400px,calc(100vw - 20px));padding:18px 22px 20px;border:2px solid var(--rim);border-radius:24px;background:var(--pane);color:var(--ink);box-shadow:var(--shadow)} #nsound::backdrop{background:var(--veil)} #nsound h2{margin:0 0 12px;font-size:23px} #nsound .x{float:right;border:0;background:none;font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -10px 0 0;border-radius:10px}
+@media (max-width:389px){.ntabs{gap:1px;padding-inline:4px} .ntabs button{flex:1 1 auto;min-width:40px;font-size:11px;letter-spacing:-.01em}} /* six names: the longer one gets more room */

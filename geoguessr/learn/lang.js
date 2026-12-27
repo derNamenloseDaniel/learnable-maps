@@ -7,6 +7,7 @@ window.LEARN_LOGO = (() => {
   const dir = new URL("logo/", document.currentScript.src).href, d = new Date(window.LEARN_DAY || Date.now()), day = (d.getMonth() + 1) * 100 + d.getDate(), in_ = (a, b) => day >= a && day <= b;
   const s = day === 1231 || day === 101 ? "-newyear" : day >= 1201 || day <= 131 ? "-winter" : in_(320, 430) ? "-spring" : in_(701, 831) ? "-summer" : in_(1025, 1031) ? "-halloween" : in_(922, 1115) ? "-autumn" : "";
   if (s) addEventListener("DOMContentLoaded", () => { const l = document.querySelector("link[rel=icon]"); if (l) l.href = `${dir}icon${s}.svg`; });
+  window.LEARN_HEAD = `<img class="head" src="${dir}icon${s}.svg" width="40" height="40" alt="">`; // only the pin with the cap
   return `<img class="logo" src="${dir}logo${s}.svg" width="883" height="128" alt="Learnable maps">`;
 })();
 /* A script or style of the page that does not arrive (GitHub Pages answers 503 now and then) would leave an empty page. It is asked for again, past the cache, and the page is loaded again

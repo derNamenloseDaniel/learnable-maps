@@ -147,7 +147,7 @@ window.quizPicker = api => {
       if (l.length < 4) { const duel = q.rival?.live && Live.within, w = {id:"other", t:duel && Live.guest ? "Suggest a quiz" : "Other quiz", go:duel ? Live.choose : p.open}; if (!miss.length && !retry && !q.row && !q.some && from === "all") l.unshift(w); else l.push(w); } // everything is right: something new
       return {html:l.map((w, i) => { const c = `btn${i ? "" : " main"}${i || miss.length ? "" : " nudge"}`; return w.href ? `<a class="${c}" id="${w.id}" href="${w.href}">${w.t}</a>` : `<button class="${c}" id="${w.id}">${esc(w.t)}</button>`; }).join(""), wire() { for (const w of l) if (w.go) document.getElementById(w.id).onclick = () => w.go(); }};
     },
-    refresh() { if (p.on) { over = null; draw(); } }, // another layer was opened
+    refresh() { if (!p.on) return; const a = document.activeElement, n = box.contains(a) && a.name; over = null; draw(); if (n) $(`input[name=${n}]:checked`)?.focus({preventScroll:true}); }, // another layer was opened, or the map was switched on the map itself
     hover(k) { if (!p.on) return; const s = k && sets.find(s => s.group && s.has(k)), id = s ? s.id : null; if (id === over) return; look(id); if (s) show(row(id)); }, // pointing at the map works like pointing at the list
     take(k) { const s = k && sets.find(s => s.group && s.has(k)); if (s) { api.setSet(s.id); mark(); show(row(s.id)); } }
   };
@@ -158,7 +158,7 @@ window.quizPicker = api => {
   function mark() { // what is selected, in words. The button says what will start
     const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true; $("#plive").disabled = s.id === "due" || s.id === "short"; const n = Round.part(s.n) || s.n, many = $(".pmany"); if (many.dataset.n !== String(s.n)) many.outerHTML = amount(s); if (Live.pick) { $("#pgo").disabled = $("#plive").disabled; Live.peeked(); } // what only this player has to repeat
     const facts = [s.done ? `${s.done === s.n ? "✓ " : ""}${s.done} of ${s.n} right` : "", s.best ? `best time ${s.best}` : ""].filter(Boolean).join(" · "), was = chosen(s.id)?.[0];
-    $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard({...s, n})) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${was ? `<b class="redo">Still got it?</b> Perfect ${HIST.ago(was.p)}.` : esc([TYPE[api.type().replace(/w$/, "")]?.[1], s.note].filter(Boolean).join(" "))}</p>`;
+    $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard({...s, n})) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${was ? `<b class="redo">Still got it?</b> Perfect ${HIST.ago(was.p)}.` : esc([api.about?.() || TYPE[api.type().replace(/w$/, "")]?.[1], s.note].filter(Boolean).join(" "))}</p>`;
     $("#pgo").innerHTML = `${Live.pick ? Live.guest ? "Suggest this quiz" : "Take this quiz" : "Start"} <span>${esc(api.count(n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
   }
   function times() { // time rush: no limit, three times that fit this quiz, or a time of your own
@@ -192,6 +192,14 @@ window.quizPicker = api => {
   box.addEventListener("pointerdown", () => { fresh = false; }); box.addEventListener("dblclick", e => { if (at(e) && !fresh) box.requestSubmit(); }); // twice on the same row, not on two rows in a hurry
   addEventListener("keydown", e => { if (p.on && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); leave(); } }, true);
   return p;
+};
+
+/* ---- the button that starts a quiz: large in the side panel, on phones first under the map. While a quiz runs it is "Stop" in the header, while one is being chosen it is not there: the window has its own cross. There it stands, too, when the panel is closed or full of something else (a lesson, a result) ---- */
+window.goHTML = `${window.LEARN_HEAD || ""}<span class="wide">Play a quiz</span><span class="slim">Quiz</span>`;
+window.seatGo = () => {
+  const $ = s => document.querySelector(s), g = $("#go"), panel = $("#panel"), box = $("#gobox"), head = $("header"), next = g.nextElementSibling;
+  const put = () => { const to = g.classList.contains("main") && !panel.hidden && !document.body.matches(".quiz,.teach,.result,.folded") ? box : head; if (g.parentNode === to) return; const had = document.activeElement === g; if (to === head) head.insertBefore(g, next?.parentNode === head ? next : null); else to.append(g); if (had) g.focus({preventScroll:true}); };
+  const o = new MutationObserver(put), see = (e, a) => o.observe(e, {attributes:true, attributeFilter:[a]}); see(document.body, "class"); see(g, "class"); see(panel, "hidden"); put();
 };
 
 /* ---- lesson: an area with lines is asked in two parts, first in order, then mixed. Each has its own result and can be repeated on its own ---- */

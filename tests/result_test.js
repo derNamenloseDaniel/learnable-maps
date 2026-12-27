@@ -1,7 +1,7 @@
 // The result of a round stands alone in the side panel: nothing covers it or stands beside it until it is closed. Solved places stay green until then. The smaller window plays in German.
 const flip = async (p, tap) => { await (tap || p.touch ? p.tap("#go") : p.click("#go")); if (await p.evaluate(() => picking())) await p.$eval("#pgo", e => e.click()); }; // starts the chosen quiz, or stops the one that runs
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), b = process.argv[3], out = process.argv[4], only = process.argv[5], z = ms => new Promise(r => setTimeout(r, ms));
-const every = fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)).map(f => f.slice(10, -5)), [nr, of] = /^\d+\/\d+$/.test(only) ? only.split("/").map(Number) : []; // only: names, or a part such as 2/4
+const every = fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview|party)/.test(f)).map(f => f.slice(10, -5)), [nr, of] = /^\d+\/\d+$/.test(only) ? only.split("/").map(Number) : []; // only: names, or a part such as 2/4
 const pages = of ? every.filter((_, i) => i % of === nr - 1) : only ? only.split(",") : every;
 (async () => {
   const br = await pp.launch(require("./browser.js")), jobs = pages.flatMap(g => [[1440, 900], [1100, 640]].map(s => [g, ...s])), res = []; let next = 0, fails = 0;
