@@ -4333,3 +4333,23 @@ Throw leaves
 = Blätter werfen
 Click on somebody.
 = Klick jemanden an.
+New quiz: {0}
+= Neues Quiz: {0}
+How to play: {0}
+= Spielart: {0}
+{0} is the host now
+= {0} ist jetzt der Host
+Reset wins
+= Siege zurücksetzen
+Only for me
+= Nur für mich
+Hide the code
+= Code verbergen
+The host has turned off the chat
+= Der Host hat den Chat abgeschaltet
+The code is hidden
+= Der Code ist verborgen
+Wins
+= Siege
+You are friends
+= Ihr seid Freunde

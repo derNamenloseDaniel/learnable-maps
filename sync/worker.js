@@ -251,16 +251,16 @@ export class Match extends DurableObject {
     const i = m.who.findIndex(p => p.id === id); if (many(m) && i < 0 && (!more || m.phase === "play")) return -1; /* a page of an older version knows only two players: it watches */ return i >= 0 ? i : m.who.length < (many(m) ? SIX : 2) ? m.who.length : m.phase === "play" ? -1 : m.who.findIndex(p => !p.on && Date.now() - (p.left || 0) > 20000); // not at once: another quiz means another page
   }
   tell(m, gone) { // each one gets the whole state from the own side. The ids stay here
-    const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { no: p.no, side: p.side, at: at(live(p)), tip: p.tip, name: p.name, k: p.k, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, k: a.k, at: a.at, old: a.v ? undefined : 1 }; }), six = many(m);
+    const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { no: p.no, side: p.side, at: at(live(p)), tip: p.tip, name: p.name, k: p.k, s: p.s, u: p.u, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, k: a.k, s: a.s, u: a.u, at: a.at, old: a.v ? undefined : 1 }; }), six = many(m);
     for (const ws of this.ctx.getWebSockets()) {
       const [id, watch] = this.ctx.getTags(ws), i = watch ? -1 : m.who.findIndex(p => p.id === id); if (ws === gone || i < 0 && !watch) continue;
-      try { ws.send(JSON.stringify({ t: "state", multi: 1, mode: m.mode || (m.team ? "team" : "duel"), look: 1, chat: 640, emo: 150, fun: m.calm ? 0 : 1, said: m.said ? { ...m.said, at: undefined, ago: Date.now() - m.said.at } : null, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), ...(six ? { seats: m.who.map((p, j) => j === i ? { ...side(p), log: [] } : { ...side(p), u: p.u }) } : { you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) }) })); } catch {}
+      try { ws.send(JSON.stringify({ t: "state", multi: 1, mode: m.mode || (m.team ? "team" : "duel"), look: 1, chat: 640, emo: 150, fun: m.calm ? 0 : 1, talk: m.mute ? 0 : 1, said: m.said ? { ...m.said, at: undefined, ago: Date.now() - m.said.at } : null, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), ...(six ? { seats: m.who.map((p, j) => j === i ? { ...side(p), log: [] } : side(p)) } : { you: side(m.who[1 - i]) }) }) })); } catch {}
     }
   }
   /* ---- up to six: who sits where ---- */
   free(m) { const n = [0, 1].map(s => m.who.filter(p => p.side === s).length); return n[1] < n[0] ? 1 : 0; } // the team with fewer players
   sit(m, s) { // who watches gets a seat. The page connects again then
-    const id = this.ctx.getTags(s)[0], a = s.deserializeAttachment() || {}; if (m.who.length >= SIX || m.who.some(p => p.id === id)) return; m.who.push({ ...fresh(id, a.name), k: a.k, v: 1, side: this.free(m), on: false, left: Date.now() }); m.know = [...(m.know || []), id].slice(-60); try { s.send('{"t":"role"}'); } catch {}
+    const id = this.ctx.getTags(s)[0], a = s.deserializeAttachment() || {}; if (m.who.length >= SIX || m.who.some(p => p.id === id)) return; m.who.push({ ...fresh(id, a.name, a.u), k: a.k, s: a.s, v: 1, side: this.free(m), on: false, left: Date.now() }); m.know = [...(m.know || []), id].slice(-60); try { s.send('{"t":"role"}'); } catch {}
   }
   stand(m, p) { m.who = m.who.filter(x => x !== p); m.know = [...(m.know || []), p.id].slice(-60); for (const o of this.ctx.getWebSockets(p.id)) try { o.send('{"t":"role","watch":true}'); } catch {} }
   play(m, to) { // another way to play. From two to six: who is in the lobby takes a seat, and back: the host and the first one stay
@@ -277,13 +277,13 @@ export class Match extends DurableObject {
     const q = new URL(req.url).searchParams, id = q.get("id"), u = q.get("u"), more = q.get("many") === "1", name = q.get("name").slice(0, 20), m = this.m, i = !m || q.get("watch") ? -1 : this.seat(m, id, more); if (!m || i < 0 && this.eyes().length >= 20) return say({ error: m ? "busy" : "gone" }, 409);
     const no = this.shut(m, id); if (no) return say({ error: no }, 409);
     for (const ws of this.ctx.getWebSockets(id)) try { ws.close(4001, "again"); } catch {}
-    const [client, server] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(server, i < 0 ? [id, "w"] : [id]); server.serializeAttachment({ name, no: any(), ...(more ? { v: 1 } : {}) });
+    const [client, server] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(server, i < 0 ? [id, "w"] : [id]); server.serializeAttachment({ name, no: any(), ...(u ? { u } : {}), ...(more ? { v: 1 } : {}) });
     if (i < 0) { if (!m.know?.includes(id)) { m.know = [...(m.know || []), id].slice(-60); this.m = m; } this.tell(m); this.ask(m); return new Response(null, { status: 101, webSocket: client }); }
     const old = m.who[i], same = old?.id === id, side = many(m) ? old?.side ?? this.free(m) : undefined; m.who[i] = same ? { ...old, on: true, name, ...(u ? { u } : {}) } : { ...fresh(id, name, u), side }; if (more) m.who[i].v = 1; else delete m.who[i].v; if (!same && !many(m) && m.who[1 - i]) m.who[1 - i].wins = 0; if (!m.host || !same && old?.id === m.host) m.host = (this.rest(m, i).find(p => p.on) || this.rest(m, i)[0] || m.who[i]).id; if (!same && m.phase === "over") m.phase = "lobby";
     this.m = m; await this.stay(); await this.wake(m); this.tell(m); if (m.who[i].ms) this.ask(m, id); return new Response(null, { status: 101, webSocket: client });
   }
   user(no) { const e = this.env.LOCAL ? this.env.STORE : this.env.STORE.jurisdiction("eu"); return e.get(e.idFromName("u:" + no)); }
-  looks(ws, v, honor) { const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m) return; const k = lookOf(v.k, true, honor), a = ws.deserializeAttachment() || {}, was = i < 0 ? a.k : m.who[i].k; if (JSON.stringify(k) === JSON.stringify(was)) return; if (i < 0) ws.serializeAttachment({ ...a, k }); else { m.who[i].k = k; this.m = m; } return this.tell(m); }
+  looks(ws, v, honor) { const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m) return; const k = lookOf(v.k, true, honor), n = pairOk(v.s, 1e6) ? v.s : undefined /* points and stars, for the card */, a = ws.deserializeAttachment() || {}, was = i < 0 ? a : m.who[i]; if (JSON.stringify([k, n]) === JSON.stringify([was.k, was.s])) return; if (i < 0) ws.serializeAttachment({ ...a, k, s: n }); else { m.who[i].k = k; m.who[i].s = n; this.m = m; } return this.tell(m); }
   async webSocketMessage(ws, msg) {
     let v; try { if (typeof msg !== "string" || msg.length > 60000) return; v = JSON.parse(msg); } catch { return; }
     const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m || !v) return;
@@ -293,7 +293,7 @@ export class Match extends DurableObject {
       ws.serializeAttachment(a); const s = JSON.stringify({ t: "toss", n: no, w: v.w }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
     }
     if (v.t === "chat") { // only passed on, never stored
-      const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = plain(v.v); if (!spoken(v1) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
+      if (m.mute) return; const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = plain(v.v); if (!spoken(v1) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
       const s = JSON.stringify({ t: "chat", v: v1, s: i, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
     }
     if (v.t === "at") { // where somebody is right now. p: the page. Kept with the connection only
@@ -310,7 +310,7 @@ export class Match extends DurableObject {
       if (p.id === m.host) { const o = m.who.find(o => o !== p && o.tip && (v.w === undefined || o.no === v.w)); if (!o) return; this.said(m, o, "no"); delete o.tip; } else if (v.q) { if (!quizOk(v.q)) return; p.tip = { ...quizOf(v.q), lang: text(v.q.lang, 5) ? v.q.lang : "" }; this.said(m, p, "new"); } else { if (!p.tip) return; this.said(m, p, "back"); delete p.tip; } this.m = m; return this.tell(m);
     }
     if (v.t === "lock") { m.lock = !!v.v; if (!m.lock) { m.asks = false; m.wait = []; } this.m = m; return this.tell(m); }
-    if (v.t === "set") { if (v.k !== "fun") return; m.calm = !v.v; this.m = m; return this.tell(m); } // the settings of the party
+    if (v.t === "set") { if (v.k === "fun") m.calm = !v.v; else if (v.k === "chat") m.mute = !v.v; else if (v.k === "wins" && m.phase !== "play") for (const w of m.who) w.wins = 0; else return; this.m = m; return this.tell(m); } // the settings of the party
     if (v.t === "asks") { m.asks = !!v.v && m.lock; if (!m.asks) m.wait = []; this.m = m; return this.tell(m); }
     if (v.t === "back") { const o = m.off?.find(o => o.no === v.w); if (!o) return; m.off = m.off.filter(x => x !== o); m.no = (m.no || []).filter(x => x !== o.id); this.m = m; return this.tell(m); } // ignored or removed: taken back
     if (v.t === "let") { // v: 1 may come in, 0 not now, -1 ignored: this one and its address cannot ask here again
