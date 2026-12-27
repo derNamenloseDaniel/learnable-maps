@@ -121,7 +121,9 @@ window.quizPicker = api => {
   const bar = (done, n) => done ? `<i class="pbar" style="--w:${Math.max(3, Math.floor(done / n * 100))}%"></i>` : "";
   /* how much of everything behind a button is right. A button stands for every choice below it: "Mixed" for both maps, a map only for the order that is chosen */
   const behind = (types, rows, maps) => types.flatMap(t => (rows || (api.order(t) ? [false, true] : [false])).flatMap(r => maps.map(m => api.part(t, r, m)))).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
-  const choice = (name, id, on, icon, t, [done, n], say = "", due) => `<label title="${[say, `${done} of ${n} right`].filter(Boolean).map(esc).join(" ")}"><input type="radio" name="${name}" value="${esc(id)}"${on ? " checked" : ""}>${icon}<span>${esc(t)}</span>${done === n ? `<small class="full" aria-hidden="true">✓</small>` : ""}<small class="vh">, ${done} of ${n} right</small>${due ? AGAIN : ""}${bar(done, n)}</label>`;
+  /* how far, in words. The number counts every combination of the rows, so with one of them complete it must not sound like mistakes */
+  const far = (on, done, n) => { const a = on && sets.find(s => s.id === "all"); return done === n ? "All done." : a && a.done === a.n ? "You have done everything in this combination. Now try the others." : done ? `${done} of ${n} done.` : "Not started yet."; };
+  const choice = (name, id, on, icon, t, [done, n], say = "", due) => `<label data-n="${done}/${n}" title="${[say, far(on, done, n)].filter(Boolean).map(esc).join(" ")}"><input type="radio" name="${name}" value="${esc(id)}"${on ? " checked" : ""}>${icon}<span>${esc(t)}</span>${done === n ? `<small class="full" aria-hidden="true">✓</small>` : ""}<small class="vh">. ${far(on, done, n)}</small>${due ? AGAIN : ""}${bar(done, n)}</label>`;
   const p = {
     on:false, keys:null, line:false, // keys: what the map shows in color, line: draw the way from one to the next
     open() { Duel.free();

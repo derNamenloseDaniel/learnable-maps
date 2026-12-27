@@ -2362,8 +2362,6 @@ All countries
 = Alle Länder
 Also those that never come up.
 = Auch die, die nie vorkommen.
-{0} of {1} right
-= {0} von {1} richtig
 Here you always click: the name is the question.
 = Hier klickst du immer: Der Name ist die Frage.
 Quiz settings fit on one screen: less text, every button explains itself
@@ -4430,6 +4428,14 @@ More quizzes
 = Weitere Quizze
 All countries and topics
 = Alle Länder und Themen
+All done.
+= Alles geschafft.
+You have done everything in this combination. Now try the others.
+= In dieser Kombination hast du alles geschafft. Probier auch die anderen aus.
+{0} of {1} done.
+= {0} von {1} geschafft.
+Not started yet.
+= Noch nicht begonnen.
 Learn: {0}
 = Lernen: {0}
 You are here
