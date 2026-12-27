@@ -5298,8 +5298,8 @@ Highway sign
 = Highway-Schild
 Plate on a pole
 = Schild am Mast
-Where is this?
-= Wo ist das?
+Region
+= Region
 The map is loading …
 = Die Karte lädt …
 The map did not load.
@@ -5320,5 +5320,5 @@ Where do signs look like this?
 = Wo sehen Schilder so aus?
 Where is this plate on the poles?
 = Wo hängt dieses Schild an den Masten?
-Click it on the map.
-= Klick es auf der Karte an.
+Where is it? Click it on the map.
+= Wo liegt das? Klick es auf der Karte an.
