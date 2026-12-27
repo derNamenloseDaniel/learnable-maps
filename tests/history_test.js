@@ -1,6 +1,6 @@
 // Finished rounds, reminders, where the buttons of the overview lead, pictures to share. node history_test.js <puppeteer> <base url> <outdir> [part]   part: "pages" = everything but the pictures of all maps, 0-2 = a third of those, nothing = all
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], sleep = ms => new Promise(r => setTimeout(r, ms));
-const pages = fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)), OV = "learnable-overview.html", AR = "learnable-phone-codes-argentina.html";
+const pages = fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview|party)/.test(f)), OV = "learnable-overview.html", AR = "learnable-phone-codes-argentina.html";
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; }, J = JSON.stringify;
 const DAY = 864e5, now = Date.now(), dn = t => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY; };
 const ago = (n, o) => ({c:1, np:1, lv:1, best:o.n, keep:0, ms:30000, at:now - n * DAY, p:now - n * DAY, s:dn(now - n * DAY), due:dn(now - n * DAY) + 1, ...o});

@@ -50,7 +50,7 @@ window.NAV = (() => {
   /* ================ what there is. [picture, title, one line or "", address, o]. o.act: a name in DO, o.own: only on the new address of the site, o.if: only then ================ */
   const last = () => { for (const k of ["learn.last", "learn.path"]) try { if (JSON.parse(localStorage.getItem(k))) return true; } catch {} return false; };
   const act = (k, more) => ({act:k, ...more}), at = k => `${HOME}#open=${k}`, other = () => $e("#langs a:not([aria-current])");
-  /* Party: a room for many, as soon as live.js has it (Live.party, Live.join without a number). Until then there is only the duel with a code */
+  /* Party: is there on every page. live.js opens it (Live.party, Live.join without a number); where that is not loaded, or not yet, the row leads to the start page */
   const party = () => typeof window.Live?.party === "function";
   const GROUPS = () => [
     {id:"play", name:"Solo", rows:[
@@ -64,11 +64,10 @@ window.NAV = (() => {
       ["teach", "Teach me", "A guided lesson", "learnable-world.html?teach"]]},
     {id:"duel", name:"Duels", rows:[
       ["duel", "New duel", "Choose a quiz, press “Duel”", "learnable-world.html?mode=country&set=all&view=code&quiz"],
-      ...(party() ? [] : [["join", "Enter a code", "Join the duel of a friend", at("code"), act("code")]]),
       ["friends", "Friends", "See who is playing, watch, chat", at("friends"), act("friends")]]},
-    ...(party() ? [{id:"party", name:"Party", rows:[
+    {id:"party", name:"Party", rows:[
       ["party", "Create a party", "One link for all your friends", at("party"), act("party")],
-      ["join", "Enter a code", "Join a party", at("code"), act("code")]]}] : []),
+      ["join", "Enter a code", "Join a party", at("code"), act("code")]]},
     {id:"clues", name:"Clues", tight:true, rows:[
       ["bollard", "Bollards", "", "learnable-bollards-world.html"], ["chevron", "Chevrons", "", "learnable-chevrons-world.html"], ["lines", "Road lines", "", "learnable-road-lines-world.html"], ["pole", "Utility poles", "", "learnable-poles-world.html"], ["plate", "License plates", "", "learnable-plates-world.html"],
       ["script", "Scripts", "", "learnable-writing-world.html"], ["code", "Internet endings", "", "learnable-country-codes-world.html"], ["pairs", "Lookalike countries", "", "learnable-pairs-world.html"], ["city", "Biggest cities", "", "learnable-cities-world.html"]]},
@@ -104,7 +103,7 @@ window.NAV = (() => {
     return `<li>${url ? `<a class="nrow" href="${url}"${o.act ? ` data-nav="${o.act}"` : ""}${o.out ? ' target="_blank" rel="noopener"' : ""}${isHere(url) ? ' aria-current="page"' : ""}>${t}</a>` : `<button type="button" class="nrow" data-nav="${o.act}">${t}</button>`}</li>`;
   }
   const words = () => `<ul class="nlist nwords">${GROUPS().find(g => g.id === "you").rows.map(row).join("")}</ul>`; /* below the picture on the right, only the words */ const list = g => `<ul class="nlist m-list${g.tight ? " tight" : ""}${g.small ? " small" : ""}">${g.rows.map(row).join("")}</ul>`;
-  const areaOf = gs => gs.find(g => g.rows.some(r => isHere(r[3])))?.id || (party() && where() === "party" ? "party" : /^learnable-/.test(page()) ? "play" : "more"); // where I am
+  const areaOf = gs => gs.find(g => g.rows.some(r => isHere(r[3])))?.id || (where() === "party" ? "party" : /^learnable-/.test(page()) ? "play" : "more"); // where I am
 
   /* ================ the bar: a name for each group, its card below. It opens with a click, with the pointer and with the arrow keys ================ */
   let bar = null, now = null, timer = 0, byHand = false; const hover = matchMedia("(hover:hover)");

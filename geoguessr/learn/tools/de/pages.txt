@@ -5475,6 +5475,10 @@ No
 = Nein
 not in GeoGuessr
 = nicht in GeoGuessr
+Does this country come up in GeoGuessr? Answer yes or no.
+= Kommt dieses Land in GeoGuessr vor? Antworte mit Ja oder Nein.
+In GeoGuessr?
+=
 Does this country come up in GeoGuessr?
 = Kommt dieses Land in GeoGuessr vor?
 yes
