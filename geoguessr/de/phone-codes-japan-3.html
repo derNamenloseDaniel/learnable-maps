@@ -86,16 +86,16 @@ window.LEARN = {
     {layer:"2", t:"06, 07x: Osaka und Umgebung", en:"06, 07x: Osaka and around it", ch:"07x", g:["6", "7"]},
     {layer:"2", t:"08x: Chugoku und Shikoku", en:"08x: Chugoku and Shikoku", ch:"08x", g:"8"},
     {layer:"2", t:"09x: Kyushu und Okinawa", en:"09x: Kyushu and Okinawa", ch:"09x", g:"9"},
-    {layer:"2", t:"Alle zwei Ziffern", en:"All two digits", html:"Zwei Ziffern verraten schon die Präfektur, oder zwei davon.", ch:"alle"},
-    {layer:"3", t:"Die großen Städte", en:"The big cities", ch:"groß", html:"Städte mit eigenen drei Ziffern. Diese siehst du am häufigsten.", keys:"166 138 154 178 246 258 263 276 532 564 565 568 742 776 798 823 852 857 942 952 956 985".split(" ")},
+    {layer:"2", t:"Alle zwei Ziffern", en:"All two digits", html:"Zwei Ziffern verraten schon die Präfektur, oder zwei davon.", ch:"xx"},
+    {layer:"3", t:"Die großen Städte", en:"The big cities", ch:"xxx", html:"Städte mit eigenen drei Ziffern. Diese siehst du am häufigsten.", keys:"166 138 154 178 246 258 263 276 532 564 565 568 742 776 798 823 852 857 942 952 956 985".split(" ")},
     ...Object.keys(ZONES).filter(z => z !== "3" && z !== "6").map(z => ({layer:"3", t:`0${z}x: drei Ziffern`, en:`0${z}x: three digits`, ch:`0${z}xx`, pick:Object.keys(PARTS).filter(k => k[0] === z && k.length > 1 && Object.keys(LEARN_DATA.layers["3"].items).filter(q => q.startsWith(k)).length > 1)})),
-    {layer:"3", t:"Alle Vorwahlen", en:"All area codes", html:"Je 12 auf einmal. Was du findest, wird abgehakt.", ch:"alle Vorwahlen"},
+    {layer:"3", t:"Alle Vorwahlen", en:"All area codes", html:"Je 12 auf einmal. Was du findest, wird abgehakt.", ch:"xxx"},
     {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
   ]
 };
 }
 </script>
-<script src="../learn/geo/japan-prefectures.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=44317b"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=4d3781"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=add872"></script><script src="learn/party.js?v=fe2e4b"></script><script src="learn/history.js?v=a1d2a4"></script>
+<script src="../learn/geo/japan-prefectures.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=44317b"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=065a75"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=add872"></script><script src="learn/party.js?v=fe2e4b"></script><script src="learn/history.js?v=a1d2a4"></script>
 <script src="learn/cosmetics.js?v=86b989"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=14caad"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=7ed578"></script><script src="../learn/places/japan-phone.js?v=1"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=4abe82"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=7ed578"></script><script src="../learn/places/japan-phone.js?v=1"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=9e9def"></script>
 </body></html>

@@ -115,7 +115,7 @@ if (C.lesson) (() => {
   addEventListener("level", e => { // another layer was chosen: the lesson goes on with its first open chapter, once it was opened
     const n = store.get(STEP, null), of = s => mid(s) ? null : layerOf(s).id, ks = S.map((s, n) => n).filter(n => of(S[n]) === e.detail && S[n].ch); if (n === null || !ks.length || S[n] && of(S[n]) === e.detail) return; store.set(STEP, ks.find(n => !doneOf(S[n])) ?? ks[0]); button();
   });
-  function button() { const t = chapter()[1], e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (t) e.insertAdjacentHTML("beforeend", `<small>(${esc(t)})</small>`); }
+  function button() { const [at, t] = chapter(), e = $("#learn"); e.title = t ? `Goes on with: ${titleOf(S[at])}` : "A short guided lesson"; e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (t) e.insertAdjacentHTML("beforeend", `<small>(${esc(t)})</small>`); }
 
   /* ---- exercise: a missed one comes back ---- */
   const word = () => now.s.word || (now.s.split ? "region" : "group"), TASKS = {name:() => L.areas ? `Click the ${L.areas[0]} with this ${L.unit[0]}.` : `Click this ${L.unit[0]} on the map.`, image:() => L.clues ? vsOf(lesson.test.key) ? `${I[vsOf(lesson.test.key)[0]].n} or ${I[vsOf(lesson.test.key)[1]].n}? Click the country.` : I[lesson.test.key].two ? `Which ${AREA()[0]} has both? Click it.` : `Where is this found? Click ${an(AREA()[0])}${lesson.test.right.length > 1 ? " that has it" : ""}.` : `Click the ${L.unit[0]} with this ${THING()}.`, shield:() => `Click this ${L.unit[0]} on the map.`, number:() => "Click the area this number is from."};
@@ -177,5 +177,7 @@ if (C.lesson) (() => {
     const stay = before.mode !== mode && before.i !== i; type = before.type; /* the layer of the last slide stays open, unless the lesson was only looked at */ if (before.mode !== mode && !stay) setLayer(before.mode); else { if (stay) { showTypes(); fillSets(); before.chosen = null; before.text = ""; } use(mode); } if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) { place(); room = {}; } });
+  /* for the result of a round (picker.ways): is there something left to learn for this view, and the way there */
+  { const of = m => S.map((s, n) => n).filter(n => !info(S[n]) && String(layerOf(S[n]).id) === String(m)); window.Lesson = {left:m => of(m).some(n => !doneOf(S[n])), start(m) { store.set(STEP, of(m).find(n => !doneOf(S[n])) ?? of(m)[0] ?? 0); button(); open(); }}; }
   $("#learn").onclick = open; button(); setTimeout(() => HIST.learned(C.id, "lesson", starsOf(S))); /* completed before lessons had points */ if (url.has("teach")) open();
 })();

@@ -121,7 +121,9 @@ window.quizPicker = api => {
   const bar = (done, n) => done ? `<i class="pbar" style="--w:${Math.max(3, Math.floor(done / n * 100))}%"></i>` : "";
   /* how much of everything behind a button is right. A button stands for every choice below it: "Mixed" for both maps, a map only for the order that is chosen */
   const behind = (types, rows, maps) => types.flatMap(t => (rows || (api.order(t) ? [false, true] : [false])).flatMap(r => maps.map(m => api.part(t, r, m)))).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
-  const choice = (name, id, on, icon, t, [done, n], say = "", due) => `<label title="${[say, `${done} of ${n} right`].filter(Boolean).map(esc).join(" ")}"><input type="radio" name="${name}" value="${esc(id)}"${on ? " checked" : ""}>${icon}<span>${esc(t)}</span>${done === n ? `<small class="full" aria-hidden="true">✓</small>` : ""}<small class="vh">, ${done} of ${n} right</small>${due ? AGAIN : ""}${bar(done, n)}</label>`;
+  /* how far, in words. The number counts every combination of the rows, so with one of them complete it must not sound like mistakes */
+  const far = (on, done, n) => { const a = on && sets.find(s => s.id === "all"); return done === n ? "All done." : a && a.done === a.n ? "You have done everything in this combination. Now try the others." : done ? `${done} of ${n} done.` : "Not started yet."; };
+  const choice = (name, id, on, icon, t, [done, n], say = "", due) => `<label data-n="${done}/${n}" title="${[say, far(on, done, n)].filter(Boolean).map(esc).join(" ")}"><input type="radio" name="${name}" value="${esc(id)}"${on ? " checked" : ""}>${icon}<span>${esc(t)}</span>${done === n ? `<small class="full" aria-hidden="true">✓</small>` : ""}<small class="vh">. ${far(on, done, n)}</small>${due ? AGAIN : ""}${bar(done, n)}</label>`;
   const p = {
     on:false, keys:null, line:false, // keys: what the map shows in color, line: draw the way from one to the next
     open() { Duel.free();
@@ -134,6 +136,8 @@ window.quizPicker = api => {
     ways(q, miss, begin) { // q: the round that is over
       const retry = q.set === "retry", from = retry ? q.from : q.set, all = api.sets(), of = id => all.find(s => s.id === id), src = of(from), whole = of("all"), name = s => Round.part(s.n) ? Round.many(Round.part(s.n)) : s.id === "all" || !s.group ? s.label : `${s.label} (${s.n})`, l = [], add = (id, t, go) => l.push({id, t, go}), set = (s, row) => () => { api.setSet(s.id); begin(undefined, row); };
       if (q.rival) add("rematch", q.rival.team ? "Together again" : "Rematch", () => { if (q.rival.live) return Live.rematch(); Duel.against(q.rival); begin(undefined, q.row); });
+      const key = window.LEARN.key, at = Duel.kit.at().split(",")[0], hard = miss.length > 2 && !retry && !q.rival && q.set !== "due"; // more than two mistakes: first learn it, unless the lesson of this view is done, or try it all again
+      if (hard) { const o = window.LEARN_CATALOG.maps.find(m => m.key === key)?.modes.find(o => String(o.id) === at); if (o && window.Lesson?.left(o.id)) add("teachthis", `Learn: ${o.label}`, () => Lesson.start(o.id)); add("next", "Try again", () => begin(undefined, q.row)); }
       if (miss.length) add("again", "Retry missed", () => begin(miss, q.row, from));
       if (q.set === "due") l.push({id:"maps", t:"All maps", href:"learnable-overview.html"});
       else {
@@ -141,12 +145,12 @@ window.quizPicker = api => {
         if (q.some && !q.rival && src) add("full", src.id === "all" || !src.group ? src.label : `${src.label} (${src.n})`, () => { Round.some = 0; begin(undefined, q.row); }); // some of them are done: now everything
         else if (!miss.length && !retry) { if (q.row) add("mix", "Now mixed", set(src || whole, false)); else if (src?.group && open) add("onward", `Next: ${name(open)}`, set(open, false)); else if (from !== "all") add("all", name(whole), set(whole, false)); }
         if (retry && src) add("whole", name(src), set(src, q.row));
-        if (!retry || miss.length < q.keys.length) add("next", "Again", () => retry ? begin(q.keys, q.row, from) : begin(undefined, q.row));
+        if (!hard && (!retry || miss.length < q.keys.length)) add("next", "Again", () => retry ? begin(q.keys, q.row, from) : begin(undefined, q.row));
         if (from !== "all" && !q.some && !l.some(w => w.id === "all")) add("all", name(whole), set(whole, q.row));
       }
       if (l.length < 4) { const duel = q.rival?.live && Live.within, w = {id:"other", t:duel && Live.guest ? "Suggest a quiz" : "Other quiz", go:duel ? Live.choose : p.open}; if (miss.length || retry || q.row || q.some || from !== "all") l.push(w); else { // everything is right: something new, and by name. The next view of this map, then the next map
-        const key = window.LEARN.key, at = Duel.kit.at().split(",")[0], v = !q.rival && window.nextView?.(key, at), b = v && document.querySelector(`[data-layer="${v.o.id}"],#m${v.o.id}`), m = !q.rival && !b && window.nextMap?.(key, at, true);
-        if (b) l.unshift({id:"upnext", t:v.name, go() { b.click(); p.open(); }}); else if (m) l.unshift({id:"upnext", t:m.name, href:m.href}); b || m ? l.push(w) : l.unshift(w);
+        const v = !q.rival && window.nextView?.(key, at), b = v && document.querySelector(`[data-layer="${v.o.id}"],#m${v.o.id}`), m = !q.rival && !b && window.nextMap?.(key, at, true);
+        if (b) { const teach = window.Lesson?.left(v.o.id); l.unshift(...teach ? [{id:"teachnext", t:`Learn: ${v.o.label}`, go() { b.click(); Lesson.start(v.o.id); }}] : [], {id:"upnext", t:teach ? `Quiz: ${v.o.label}` : v.name, go() { b.click(); p.open(); }}); } else if (m) l.unshift({id:"upnext", t:m.name, href:m.href}); b || m ? l.push(w) : l.unshift(w);
       } }
       return {html:l.map((w, i) => { const c = `btn${i ? "" : " main"}${i || miss.length ? "" : " nudge"}`; return w.href ? `<a class="${c}" id="${w.id}" href="${w.href}">${w.t}</a>` : `<button class="${c}" id="${w.id}">${esc(w.t)}</button>`; }).join(""), wire() { for (const w of l) if (w.go) document.getElementById(w.id).onclick = () => w.go(); }};
     },
