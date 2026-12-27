@@ -4215,3 +4215,17 @@ More movement: windows, lists, results and buttons react. Off if your device ask
 = Mehr Bewegung: Fenster, Listen, Ergebnisse und Knöpfe reagieren. Aus, wenn dein Gerät weniger Bewegung wünscht.
 Wide screens: your friends stand at the right of the start page. Who is online, chat and invitations with one click.
 = Breite Bildschirme: Deine Freunde stehen rechts auf der Startseite. Wer online ist, Chat und Einladung mit einem Klick.
+
+Go on
+= Weitermachen
+A map where everything has its tick is finished: the start page no longer suggests it as something to go on with.
+= Eine Karte, auf der alles den Haken hat, ist fertig: Die Startseite schlägt sie nicht mehr zum Weitermachen vor.
+A small sign in the choice of quizzes shows what is due again, with the day of your last perfect round.
+= Ein kleines Zeichen in der Quizauswahl zeigt, was wieder dran ist, und wann du es zuletzt fehlerfrei hattest.
+The topics on the start page have pictures.
+= Die Themen auf der Startseite haben Bilder.
+Floating texts no longer cover the result of a round.
+= Schwebende Texte verdecken das Ergebnis einer Runde nicht mehr.
+
+Perfect {0}.
+= Zuletzt fehlerfrei: {0}.
