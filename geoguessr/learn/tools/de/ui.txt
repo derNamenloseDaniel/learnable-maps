@@ -965,6 +965,14 @@ Where the N and R roads run, with three quiz modes.
 = Wo die N- und R-Straßen verlaufen, mit drei Quizarten.
 R, 3 digits
 = R, 3 Ziffern
+Plates and road signs
+= Kennzeichen und Schilder
+The plates of all states, and the letters and shields on their road signs.
+= Die Kennzeichen aller Bundesstaaten und die Buchstaben und Wappen auf ihren Schildern.
+The colors of a plate give the state away: Where are plates yellow?
+= Die Farben eines Kennzeichens verraten den Bundesstaat: Wo sind sie gelb?
+Letters and shields give the state away: Where is a road called C132?
+= Buchstaben und Wappen verraten den Bundesstaat: Wo heißt eine Straße C132?
 Roofs, fences, poles and landscapes that only a few provinces have.
 = Dächer, Zäune, Masten und Landschaften, die es nur in wenigen Provinzen gibt.
 Roofs, rickshaws, bridges, poles and plants that only a few states have.
@@ -4914,6 +4922,10 @@ Brazil comes up often, and one digit names the region
 = Brasilien kommt oft vor, und eine Ziffer nennt die Region
 Two digits lead to the area, numbers are on most shops
 = Zwei Ziffern führen ins Gebiet, Nummern stehen an den meisten Läden
+Cars are everywhere, four of eight plates have their own color
+= Autos sind überall, vier von acht Kennzeichen haben eine eigene Farbe
+A letter or a shield on nearly every main road, but each fits several states
+= Buchstabe oder Wappen an fast jeder Hauptstraße, aber jedes passt zu mehreren Bundesstaaten
 One digit names the region, numbers are on many shops
 = Eine Ziffer nennt die Region, Nummern stehen an vielen Läden
 59 areas, pays off only for regular Mexico players
@@ -5214,3 +5226,5 @@ Small phones: the question starts right at the top, so more of the map stays in 
 = Kleine Handys: Die Frage beginnt ganz oben, so bleibt mehr von der Karte zu sehen.
 After a wrong answer about a photo, the two captions no longer lie on each other.
 = Nach einer falschen Antwort bei Fotofragen liegen die zwei Beschriftungen nicht mehr aufeinander.
+New quiz: Australia by state, with license plates and road signs.
+= Neues Quiz: Australien nach Bundesstaaten, mit Kennzeichen und Straßenschildern.
