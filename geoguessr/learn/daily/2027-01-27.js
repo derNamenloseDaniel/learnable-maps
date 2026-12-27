@@ -1,0 +1,12 @@
+/* made by learn/tools/daily.js, do not edit */
+(window.LEARN_DAILY ||= {})[20845] = {"q":[
+{"id":"pairs/asia/ghkeOwright","k":"pairs","n":"They drive on the right","on":["GH"],"vs":["GH","KE"],"img":"img/world-pairs/right.svg","hint":"Look at the other cars and at the parked ones.","de":{"n":"Man fährt rechts","hint":"Achte auf die anderen Autos und auf die geparkten."}},
+{"id":"writing/street/vagen","k":"writing","n":"-gatan, -vägen","on":["SE"],"also":["FI"],"img":"img/world-writing/street-vagen.svg","hint":"At the end of the name, in one word.","de":{"hint":"Am Ende des Namens, in einem Wort."}},
+{"id":"pairs/asia/ghkePlsquare","k":"pairs","n":"Yellow at the back and nearly square","on":["KE"],"vs":["GH","KE"],"img":"img/world-plates/plate-square.svg","hint":"The one in front is long and white.","de":{"n":"Hinten gelb und fast quadratisch","hint":"Das vordere ist lang und weiß."}},
+{"id":"plates/plate/reddot","k":"plates","n":"Red circle in the middle","on":["ME"],"img":"img/world-plates/plate-reddot.svg","hint":"White with a blue strip.","de":{"n":"Roter Kreis in der Mitte","hint":"Weiß mit blauem Streifen."}},
+{"id":"codes/end/lb","k":"codes","n":".lb","on":["LB"],"img":"img/world-codes/lb.svg","hint":"Often .com.lb.","de":{"hint":"Oft .com.lb."}},
+{"id":"poles/middle/kh","k":"poles","n":"Ladder, but smooth at the foot","on":["KH"],"img":"img/world-poles/kh.svg","hint":"Square concrete, the steps do not reach the ground.","but":"Others are round with tiny holes.","de":{"n":"Leiter, aber unten glatt","hint":"Eckiger Beton, die Stufen reichen nicht bis zum Boden.","but":"Andere sind rund mit winzigen Löchern."}},
+{"id":"bollards/middle/thla","k":"bollards","n":"Square, black and white bands","on":["TH","LA"],"also":["KH","ID"],"img":"img/world-bollards/thla.svg","hint":"Concrete with a pointed top.","de":{"n":"Eckig, schwarze und weiße Bänder","hint":"Aus Beton mit Spitze."}},
+{"id":"codes/call/c372","k":"codes","n":"+372","on":["EE"],"img":"img/world-codes/c372.svg","hint":"+370, +371, +372: the Baltic states from south to north.","de":{"hint":"+370, +371, +372: die baltischen Staaten von Süden nach Norden."}},
+{"id":"chevrons/pairs/huroHUlRW","k":"chevrons","n":"White arrows on red, long","on":["HU"],"vs":["HU","RO"],"img":"img/world-chevrons/lRW.svg","hint":"","de":{"n":"Weiße Pfeile auf Rot, lang"}},
+{"id":"codes/call/c256","k":"codes","n":"+256","on":["UG"],"img":"img/world-codes/c256.svg","hint":""}]};

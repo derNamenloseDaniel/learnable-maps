@@ -13,6 +13,7 @@ window.NAV = (() => {
   const p = (fill, d, more = "") => `<path fill="${fill}" d="${d}"${more}/>`, c = (fill, x, y, r) => `<circle fill="${fill}" cx="${x}" cy="${y}" r="${r}"/>`, b = (fill, x, y, w, h, r = 0, more = "") => `<rect fill="${fill}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"${more}/>`, l = (color, w, d) => `<path fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
   const PIC = {
     world:c(B, 24, 24, 20) + p(G, "M10 14c4-5 9-7 13-6l2 4-5 3 1 5-6 2-2 5-7-3c0-4 1-7 4-10zM28 24l8-3 6 3c0 6-3 11-7 14l-5-5 1-4zM18 33l6 2 1 7c-4 0-7-1-10-3z") + p(W, "M12 13c5-6 12-8 18-6-7 0-13 3-17 9z", ' opacity=".5"'),
+    daily:b(W, 4, 8, 40, 36, 8) + p(R, "M12 8h24a8 8 0 0 1 8 8v4H4v-4a8 8 0 0 1 8-8z") + b(L, 12, 3, 5, 10, 2.500) + b(L, 31, 3, 5, 10, 2.500) + p(Y, "M24 22.500l2.500 5.100 5.600.8-4 3.900 1 5.600-5.100-2.600-5 2.600.9-5.600-4-3.900 5.600-.8z"),
     maps:p(G, "M5 11l12-5v31L5 42z") + p(Y, "M17 6l14 5v31l-14-5z") + p(B, "M31 11l12-5v31l-12 5z") + p(R, "M24 12a7 7 0 0 1 7 7c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 7-7z") + c(W, 24, 19, 2.600),
     next:c("#3f8f24", 24, 26, 19) + c(G, 24, 23, 19) + p(W, "M19 13.500c0-1.500 1.600-2.400 2.900-1.600l13.400 9.200c1.200.8 1.200 2.500 0 3.300l-13.400 9.200c-1.300.8-2.900-.1-2.900-1.600z"),
     due:c(D, 24, 25, 15) + l(L, 5, "M41 24a17 17 0 1 1-6-13") + p(L, "M41 4v13H28z") + l(Y, 4, "M24 16v9l6 4"),
@@ -54,6 +55,7 @@ window.NAV = (() => {
   const party = () => typeof window.Live?.party === "function";
   const GROUPS = () => [
     {id:"play", name:"Solo", rows:[
+      ["daily", "Quiz of the day", "10 clues, new every day", "learnable-daily.html"],
       ["world", "World quiz", "All countries on one map", "learnable-world.html"],
       ["maps", "All maps", "By topic and country", at("maps"), act("maps")],
       last() ? ["next", "Continue", "Where you stopped", at("next"), act("next")] : ["next", "First map", "A good one to start with", at("next"), act("next")],

@@ -182,7 +182,7 @@ for (const [k, l] of Object.entries({
   "indonesia-poles":{top:"Die Mastspitze verrät die Provinz: Ist das Java oder Bali?", paint:"Farbe am Mast verrät die Provinz: Wo sind die Spitzen gelb?"},
   "india-poles":{top:"Die Mastspitze verrät den Bundesstaat: Wo sieht sie aus wie ein Dreizack?", body:"Farbe und Aufkleber am Mast verraten den Bundesstaat: Wo ist er weiß, schwarz, weiß?"},
   "india-languages":{all:"Ein typischer Buchstabe verrät die Sprache: Ist das Tamil oder Malayalam?", bn:"Kleine Unterschiede verraten das Land: Ist das Bengalisch aus Indien oder Bangladesch?"},
-  "usa-highways":{is:"Gerade Interstates führen von Ost nach West, ungerade von Nord nach Süd: Wo verläuft die I-80?", us:"US-Highways zählen von Ost nach West und von Nord nach Süd hoch: Wo verläuft der US 61?"},
+  "usa-highways":{is:"Gerade Interstates führen nach Ost und West, ungerade nach Nord und Süd: Wo ist die I-80?", us:"US-Highways zählen von Ost nach West und von Nord nach Süd hoch: Wo verläuft der US 61?"},
   "south-africa-highways":{n:"Ein N auf dem Schild ist eine Nationalstraße quer durchs Land: Wo verläuft die N7?", r:"Ein R mit zwei Ziffern verbindet Städte: Wo verläuft die R62?", r3:"Bei drei Ziffern verrät die erste den Landesteil: Wo liegt die R318?"},
   "ireland-roads":{1:"Die erste Ziffer verrät den Landesteil: Wo liegt die R639?"},
   "britain-roads":{1:"Die erste Ziffer einer A- oder B-Straße verrät den Landesteil: Wo liegt die A38?"},

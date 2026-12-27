@@ -1931,8 +1931,6 @@ This is {0}, not {1}.
 = Das ist {0}, nicht {1}.
 In {0} instead:
 = Dagegen {0}:
-{0}. Click the green answer to go on.{1}
-= {0}. Klick auf die grüne Antwort, dann geht es weiter.{1}
 {0} or {1}? Click the country.
 = {0} oder {1}? Klick auf das Land.
 America
@@ -4361,6 +4359,144 @@ You are friends
 = Ihr seid Freunde
 Party for up to six: free for all or teams, snowballs while you wait, player cards and settings for the host.
 = Party für bis zu sechs: alle gegen alle oder Teams, Schneebälle beim Warten, Spielerkarten und Einstellungen für den Host.
+Which country has this bollard?
+= Welches Land hat diesen Leitpfosten?
+Which country has this pole?
+= Welches Land hat diesen Strommast?
+Where does the road look like this?
+= Wo sieht die Straße so aus?
+Where does the arrow in a curve look like this?
+= Wo sieht der Pfeil in der Kurve so aus?
+Which country has this plate?
+= Welches Land hat dieses Kennzeichen?
+Where is this written on signs?
+= Wo steht das auf Schildern?
+Which country has this code?
+= Welches Land hat dieses Kürzel?
+Where is this found?
+= Wo gibt es das?
+Practice
+= Übung
+Quiz of the day #{0}
+= Quiz des Tages #{0}
+{0} Click one that fits.
+= {0} Klick auf eins, das passt.
+{0} Click it.
+= {0} Klick auf das Land.
+Quiz of the day
+= Quiz des Tages
+The questions did not load.
+= Die Fragen wurden nicht geladen.
+Check your connection and try again.
+= Prüf deine Verbindung und versuch es noch einmal.
+Quiz of the day #{0}
+= Quiz des Tages #{0}
+10 clues from all over the world, the same for everybody. Click the country on the map.
+= 10 Hinweise aus aller Welt, für alle dieselben. Klick auf der Karte auf das Land.
+points for a right answer
+= Punkte für eine richtige Antwort
+for each hint
+= für jeden Tipp
+attempt counts, then you can practice
+= Versuch zählt, danach kannst du üben
+Play
+= Spielen
+Clue {0}
+= Hinweis {0}
+✗ Not answered
+= ✗ Nicht beantwortet
+Practice all 10
+= Alle 10 üben
+Practice mistakes ({0})
+= Fehler üben ({0})
+Practice: {0} of {1} right
+= Übung: {0} von {1} richtig
+Your result stays as it is.
+= Dein Ergebnis bleibt, wie es ist.
+Back to the result
+= Zurück zum Ergebnis
+of 30 points{0}
+= von 30 Punkten{0}
+Points of each question: {0}
+= Punkte je Frage: {0}
+{0}Share
+= {0}Teilen
+in {0}:{1}
+= in {0}:{1}
+Play today’s quiz
+= Quiz von heute spielen
+Europe/Berlin
+= Europe/Berlin
+en-CA
+= en-CA
+Platinum
+= Platin
+Silver
+= Silber
+Bronze
+= Bronze
+No medal
+= Keine Medaille
+1 day in a row
+= 1 Tag am Stück
+{0} days in a row
+= {0} Tage am Stück
+1 protection: a missed day does not count
+= 1 Schutz: Ein verpasster Tag zählt nicht
+{0} protections: a missed day does not count
+= {0}-mal Schutz: Ein verpasster Tag zählt nicht
+UTC
+= UTC
+Play every day. The result does not matter.
+= Spiel jeden Tag. Das Ergebnis ist egal.
+day in a row
+= Tag am Stück
+days in a row
+= Tage am Stück
+Next one in
+= Das nächste in
+{0}{1} of 30 points
+= {0}{1} von 30 Punkten
+Quiz of the day
+= Quiz des Tages
+Yesterday’s quiz is still open.
+= Das Quiz von gestern ist noch offen.
+Question {0} of 10 is waiting.
+= Frage {0} von 10 wartet.
+10 clues, the same for everybody.
+= 10 Hinweise, für alle dieselben.
+{0}Share
+= {0}Teilen
+Practice mistakes
+= Fehler üben
+See the answers
+= Antworten ansehen
+Play
+= Spielen
+Quiz of the day
+= Quiz des Tages
+No. {0}
+= Nr. {0}
+of 30 points
+= von 30 Punkten
+{0} days in a row
+= {0} Tage am Stück
+Quiz of the day
+= Quiz des Tages
+10 clues, new every day
+= 10 Hinweise, jeden Tag neu
+Click the yellow one to go on.
+= Klick auf das gelbe Land, dann geht es weiter.
+Click the green answer to go on.
+= Klick auf die grüne Antwort, dann geht es weiter.
+Played
+= Gespielt
+Protected
+= Geschützt
+Not played
+= Nicht gespielt
+{0} or {1}? Click the right one.
+= {0} oder {1}? Klick auf das richtige Land.
 
 # one sentence for every view (catalog.js)
 Two digits after the 0 lead you to the area: Where is 0351?
@@ -4508,7 +4644,7 @@ Small differences give the country away: Is this Bengali from India or Banglades
 = Kleine Unterschiede verraten das Land: Ist das Bengalisch aus Indien oder Bangladesch?
 
 Even Interstates run east to west, odd ones north to south: Where is I-80?
-= Gerade Interstates führen von Ost nach West, ungerade von Nord nach Süd: Wo verläuft die I-80?
+= Gerade Interstates führen nach Ost und West, ungerade nach Nord und Süd: Wo ist die I-80?
 
 US highway numbers grow from east to west and from north to south: Where is US 61?
 = US-Highways zählen von Ost nach West und von Nord nach Süd hoch: Wo verläuft der US 61?
@@ -4730,3 +4866,7 @@ The links to Plonk It and other guides are now under About this map.
 = Die Links zu Plonk It und anderen Guides stehen jetzt unter Über diese Karte.
 Start page on smaller windows: the menu stays in the bar. The search becomes a magnifier that stretches out with a click, and what does not fit moves into More.
 = Startseite in kleineren Fenstern: Das Menü bleibt oben in der Leiste. Die Suche wird zur Lupe und streckt sich beim Klick aus, und was nicht passt, steht unter Mehr.
+Quiz of the day: 10 clues, the same for everybody, new at midnight in Berlin. With medals, days in a row, practice of your mistakes and a result to share.
+= Quiz des Tages: 10 Hinweise, für alle gleich, neu um Mitternacht deutscher Zeit. Mit Medaillen, Tagen in Folge, Üben deiner Fehler und einem Ergebnis zum Teilen.
+The quiz button no longer jumps when you switch between views of a map.
+= Der Quiz-Knopf springt nicht mehr, wenn du die Ansicht einer Karte wechselst.

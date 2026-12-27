@@ -1,0 +1,67 @@
+/* The page of the quiz of the day (learnable-daily.html): before, the round itself with quiz.js, and the result. Days, streak and storage: daily.js. See QUIZ.md, "Quiz of the day"
+   quiz.js calls LEARN.daily where this quiz is different: every question comes once, nothing counts for the levels of a map, and it can be left and goes on later. The map is only there during a round */
+"use strict";
+Daily.page = (() => {
+  const D = Daily, esc = D.esc, asks = new URLSearchParams(location.search), $d = s => document.querySelector(s);
+  const run = D.open(), day = run ? run.d : D.today(); // yesterday's open one comes first
+  let Q0 = null, ms0 = 0, trial = null; // trial: practising, the numbers of the questions. ms0: what the round has taken
+  const src = u => "learn/" + u;
+
+  /* ---- before quiz.js: the ten questions as items of its only layer ---- */
+  const fetch = () => document.write(`<script src="${"learn/" + "daily/" + D.file(day)}.js"><\/script>`); // while the page is read, so quiz.js finds them there
+  const list = () => window.LEARN_DAILY?.[day]?.q || [];
+  function fill(C, data) {
+    const l = C.layers[0], items = data.layers.day.items; l.hints = {}; l.also = {}; for (const v of Object.values(items)) v.p = l.groups[v.g]?.n;
+    list().forEach((q, i) => { const o = {...q, ...D.lang === "de" ? q.de : {}}, k = "q" + i; items[k] = {n:o.n, on:o.on, img:o.img, g:items[o.on[0]].g, k:o.k, but:o.but, id:o.id, ...o.vs ? {vs:o.vs} : {}}; if (o.hint) l.hints[k] = o.hint; if (o.also) l.also[k] = o.also; });
+    C.daily = hooks; return C;
+  }
+
+  /* ---- during the round ---- */
+  const ASK = {bollards:"Which country has this bollard?", poles:"Which country has this pole?", lines:"Where does the road look like this?", chevrons:"Where does the arrow in a curve look like this?", plates:"Which country has this plate?", writing:"Where is this written on signs?", codes:"Which country has this code?", pairs:"Where is this found?"};
+  const title = () => trial ? "Practice" : `Quiz of the day #${D.number(day)}`;
+  const hooks = {
+    title, task:v => v.vs ? `${esc(I[v.vs[0]].n)} or ${esc(I[v.vs[1]].n)}? Click the right one.` : v.on.length > 1 ? `${ASK[v.k]} Click one that fits.` : `${ASK[v.k]} Click it.`,
+    said(Q, k) { (Q.said ||= [])[Q.log.length] = k ? I[k].t && Q.right.includes(I[k].t) ? I[k].t : k : ""; }, // Greenland counts for Denmark
+    keep(Q) { // after every question and every hint. The tenth answer is the result, also when the page is closed before it is shown
+      if (trial) return; const r = {d:day, log:Q.log.map(l => [l[0], Math.round(l[1]), l[2]]), a:Q.said || [], hinted:Q.reveal ? 0 : Q.hinted, ms:Math.max(0, Q.lead ? Q.ran || 0 : performance.now() - Q.t0)}; if (r.log.length < Q.keys.length) D.save(D.RUN, r); else if (!D.of(day)) D.settle(day, D.sum(r));
+    },
+    goOn(Q, r) { Q.log = r.log; Q.said = r.a; Q.queue = Q.keys.slice(r.log.length); for (const [f, , how] of r.log) (how === "no" ? Q.missed : Q.solved).add(f); Q.asked = r.log.length; Q.good = Q.solved.size; for (const l of [...r.log].reverse()) if (l[2] === "no") break; else Q.streak++; Q.cheered = Q.streak; Q.ran = r.ms; Q.t0 = performance.now() - r.ms; Q.shown = Duel.points(r.log); },
+    finish(Q) { Q0 = Q; for (const e of document.querySelectorAll(".float")) e.remove(); /* what still floats up belongs to the round */ if (!trial) { this.keep(Q); if (D.points(D.of(day).m) >= 27) confetti(D.points(D.of(day).m) === 30 ? 1.5 : 1); } result(); scrollTo(0, 0); },
+    open:start
+  };
+  addEventListener("pagehide", () => { if (Q && !Q.over) hooks.keep(Q); }); document.addEventListener("visibilitychange", () => { if (document.hidden && Q && !Q.over) hooks.keep(Q); });
+  const show = on => { document.body.classList.toggle("dlook", on); $d("#dpage").hidden = !on; }; // the page over the map, or the map
+  function play(ks, r) { // ks: the numbers of the questions
+    trial = r === undefined ? ks : null; show(false); const h = $d("#hud"); h.hidden = false; begin(ks.map(i => "day/q" + i), undefined, undefined, r || undefined); document.activeElement?.blur?.();
+  }
+  const TEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  /* ---- before and after ---- */
+  function start() {
+    const e = document.createElement("section"); e.id = "dpage"; e.setAttribute("aria-label", "Quiz of the day"); $d("main").after(e); const r = D.of(day);
+    if (!r && list().length < 10) { show(true); e.innerHTML = `<div class="dbox">${D.CAL}<h2>The questions did not load.</h2><p>Check your connection and try again.</p><div class="dbtns"><button class="btn main" id="dagain">Reload</button></div></div>`; $d("#dagain").onclick = () => location.reload(); return; }
+    D.clock(() => { if (!Q || Q.over) location.reload(); }); addEventListener("daily", () => { if (!Q || Q.over) result(); });
+    if (run) return play(TEN, run); if (!r) return asks.has("start") ? play(TEN, null) : before(); if (list().length < 10) return result(); const no = D.missed(r); if (asks.has("practice") && no.length) play(no); else result();
+  }
+  function before() {
+    show(true); $d("#dpage").innerHTML = `<div class="dbox">${D.CAL}<h2>Quiz of the day #${D.number(day)}</h2><p>10 clues from all over the world, the same for everybody. Click the country on the map.</p><ul class="drules"><li><b>3</b> points for a right answer</li><li><b>−1</b> for each hint</li><li><b>1</b> attempt counts, then you can practice</li></ul>${D.week()}<div class="dbtns"><button class="btn main dplay" id="dplay">Play</button></div><p>${D.next()}</p></div>`;
+    $d("#dplay").onclick = () => play(TEN, null);
+  }
+  const land = c => esc(I[c]?.n || c), lands = cs => cs.length > 4 ? `${cs.slice(0, 4).map(land).join(", ")} …` : cs.map(land).join(", ");
+  function row(i, c, said) { // one question: the clue, what was clicked, what is right, how to recognize it
+    const v = I["q" + i], tip = L.hints["q" + i] || v.but || "", ok = c > 0; return `<li class="dq ${ok ? c > 2 ? "d3" : "d1" : "d0"}"><span class="dpic"><img src="${esc(src(v.img))}" alt="Clue ${i + 1}"></span><div><p class="dname"><small>${i + 1}</small><b>${esc(v.n)}</b><i>${c > 0 ? "+" + c : 0}</i></p>${ok ? `<p class="dyes">✓ ${lands(v.on)}</p>` : `<p class="dno">${said ? `✗ ${land(said)}` : "✗ Not answered"}</p><p class="dyes">✓ ${lands(v.on)}</p>`}${tip ? `<p class="dtip">${esc(tip)}</p>` : ""}</div></li>`;
+  }
+  const again = no => `${no.length ? `<button class="btn main" id="dmiss">Practice mistakes (${no.length})</button>` : ""}<button class="btn" id="dall">Practice all 10</button>`;
+  function wire(no) { const m = $d("#dmiss"); if (m) m.onclick = () => play(no); const a = $d("#dall"); if (a) a.onclick = () => play(TEN); }
+  function result() {
+    show(true); const e = $d("#dpage"), can = list().length > 9, r = D.of(day), old = day < D.today();
+    if (trial) { // practice changes nothing
+      const no = trial.filter((q, n) => !/^(ok|hint2?)$/.test(Q0.log[n][2])); e.innerHTML = `<div class="dbox">${D.CAL}<h2>Practice: ${trial.length - no.length} of ${trial.length} right</h2><p>Your result stays as it is.</p><div class="dbtns">${again(no)}<button class="btn" id="dback">Back to the result</button></div></div><ol class="dlist">${trial.map((q, n) => row(q, Duel.points([Q0.log[n]]), Q0.said[n])).join("")}</ol>`;
+      wire(no); $d("#dback").onclick = () => { trial = null; result(); scrollTo(0, 0); }; return;
+    }
+    const p = D.points(r.m), no = D.missed(r), s = r.s ? Math.round(r.s / 1000) : 0;
+    e.innerHTML = `<div class="dbox">${D.badge(p)}<h2>${D.medal(p)[2]}</h2><p class="dpts"><b>${p}</b> of 30 points${s ? ` in ${s / 60 | 0}:${String(s % 60).padStart(2, "0")}` : ""}</p><p class="dsq" role="img" aria-label="Points of each question: ${[...r.m].join(", ")}">${[...r.m].map(c => `<i class="${c === "3" ? "d3" : c === "0" ? "d0" : "d1"}"></i>`).join("")}</p>${D.week()}<div class="dbtns"><button class="btn" id="dshare">${D.ICON}Share</button>${can ? again(no) : ""}${old ? `<a class="btn main dplay" href="${D.PAGE}?start">Play today’s quiz</a>` : ""}</div>${old ? "" : `<p>${D.next()}</p>`}</div>${can ? `<ol class="dlist">${TEN.map(i => row(i, +r.m[i], r.a?.[i])).join("")}</ol>` : ""}`;
+    wire(no); $d("#dshare").onclick = () => D.share(day);
+  }
+  return {day, fetch, fill};
+})();

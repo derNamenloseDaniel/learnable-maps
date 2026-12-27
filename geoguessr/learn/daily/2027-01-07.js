@@ -1,0 +1,12 @@
+/* made by learn/tools/daily.js, do not edit */
+(window.LEARN_DAILY ||= {})[20825] = {"q":[
+{"id":"bollards/easy/lk","k":"bollards","n":"Short, wide block with a black foot","on":["LK"],"img":"img/world-bollards/lk.svg","hint":"Stone, with a white top.","de":{"n":"Kurzer, breiter Block, unten schwarz","hint":"Aus Stein, oben weiß."}},
+{"id":"pairs/europe/nlbeLigreen","k":"pairs","n":"Green line in the middle","on":["NL"],"vs":["BE","NL"],"img":"img/world-lines/green.svg","hint":"Between two white lines. Not on every road, but found nowhere else.","de":{"n":"Grüne Linie in der Mitte","hint":"Zwischen zwei weißen Linien. Nicht auf jeder Straße, aber nirgends sonst zu finden."}},
+{"id":"codes/end/lt","k":"codes","n":".lt","on":["LT"],"img":"img/world-codes/lt.svg","hint":"The south of the three Baltic states. Latvia is .lv.","de":{"hint":"Der südlichste der drei baltischen Staaten. Lettland ist .lv."}},
+{"id":"pairs/europe/mkbgPlredblock","k":"pairs","n":"Small red block after the first letters","on":["MK"],"vs":["MK","BG"],"img":"img/world-plates/plate-redblock.svg","hint":"White, some with a blue strip.","de":{"n":"Kleiner roter Block nach den ersten Buchstaben","hint":"Weiß, manche mit blauem Streifen."}},
+{"id":"chevrons/pairs/huroHUsRW","k":"chevrons","n":"White arrow on red","on":["HU"],"vs":["HU","RO"],"img":"img/world-chevrons/sRW.svg","hint":"","de":{"n":"Weißer Pfeil auf Rot"}},
+{"id":"pairs/america/crpaPlturqbar","k":"pairs","n":"Turquoise bar on top, none in front","on":["PA"],"vs":["CR","PA"],"img":"img/world-plates/plate-turqbar.svg","hint":"Short, and only at the back of the car.","de":{"n":"Türkiser Balken oben, vorne keines","hint":"Kurz und nur hinten am Auto."}},
+{"id":"writing/letter/kz","k":"writing","n":"ә ғ қ ң ұ","on":["KZ"],"img":"img/world-writing/letter-kz.svg","hint":"Many extra letters at once. Kyrgyzstan and Mongolia have far fewer.","de":{"hint":"Viele zusätzliche Buchstaben auf einmal. Kirgisistan und die Mongolei haben viel weniger."}},
+{"id":"codes/end/cf","k":"codes","n":".cf","on":["CF"],"img":"img/world-codes/cf.svg","hint":""},
+{"id":"poles/hard/in","k":"poles","n":"Trident on square concrete","on":["IN"],"img":"img/world-poles/in.svg","hint":"Two tips on the crossbar, one in the middle.","de":{"n":"Dreizack auf eckigem Beton","hint":"Zwei Spitzen auf dem Querbalken, eine in der Mitte."}},
+{"id":"codes/call/c964","k":"codes","n":"+964","on":["IQ"],"img":"img/world-codes/c964.svg","hint":""}]};

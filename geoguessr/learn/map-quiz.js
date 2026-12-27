@@ -24,9 +24,9 @@ document.body.innerHTML = `
   </div>
   <aside id="panel">
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Look up a number or city" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
+    <p id="say"></p><div id="gobox"></div>
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div></section>
-    <p id="say"></p><div id="gobox"></div>
     <section id="do">${playBtn}${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}</section>
     <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned once you got it right, in any kind of quiz.</p></details>${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="read"><summary>How to read a number</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>

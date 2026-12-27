@@ -1,7 +1,8 @@
 // Checks pages and data of the click quiz without a browser. node data_check.js [key ...]     no key = every map in catalog.js that uses quiz.js
 const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "..", "geoguessr"), L = path.join(G, "learn");
 let bad = 0; const fail = (k, m) => { bad++; console.log(`FAIL ${k}: ${m}`); }, read = f => fs.existsSync(f) ? fs.readFileSync(f, "utf8") : null;
-const pages = fs.readdirSync(G).filter(f => /^learnable-.*\.html$/.test(f)).map(f => ({ f, t: read(path.join(G, f)) })).filter(p => /learn\/quiz\.js/.test(p.t));
+const pages = fs.readdirSync(G).filter(f => /^learnable-.*\.html$/.test(f)).map(f => ({ f, t: read(path.join(G, f)) })).filter(p => /learn\/quiz\.js/.test(p.t) && !/learn\/daily-page\.js/.test(p.t)); // the quiz of the day has no map of its own: its questions are checked below
+for (const m of require("../geoguessr/learn/tools/daily.js").check()) fail("quiz of the day", m); // enough days ahead, every question and picture still there
 const want = process.argv.slice(2), seen = [], cfgs = {};
 for (const { f, t } of pages) {
   const box = { window: {} }; box.window.window = box.window; vm.createContext(box);

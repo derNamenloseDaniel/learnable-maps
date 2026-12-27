@@ -1,0 +1,12 @@
+/* made by learn/tools/daily.js, do not edit */
+(window.LEARN_DAILY ||= {})[20855] = {"q":[
+{"id":"pairs/europe/uaruPlnostrip","k":"pairs","n":"Long and white, no strip","on":["RU"],"vs":["UA","RU"],"img":"img/world-plates/plate-nostrip.svg","hint":"Rare in Europe. In Switzerland the one in front is short.","de":{"n":"Lang und weiß, kein Streifen","hint":"Selten in Europa. In der Schweiz ist das vordere kurz."}},
+{"id":"codes/end/sm","k":"codes","n":".sm","on":["SM"],"img":"img/world-codes/sm.svg","hint":""},
+{"id":"pairs/america/mxgtBogt","k":"pairs","n":"Round, two thin black rings","on":["GT"],"vs":["MX","GT"],"img":"img/world-bollards/gt.svg","hint":"White with a small tip. Bollards are rare there.","de":{"n":"Rund, zwei dünne schwarze Ringe","hint":"Weiß mit kleiner Spitze. Leitpfosten sind dort selten."}},
+{"id":"chevrons/pairs/mysgSGlKW","k":"chevrons","n":"White arrows on black, long","on":["SG"],"vs":["SG","MY"],"img":"img/world-chevrons/lKW.svg","hint":"","de":{"n":"Weiße Pfeile auf Schwarz, lang"}},
+{"id":"bollards/hard/hu","k":"bollards","n":"Red reflector, rounded top","on":["HU"],"also":["BG","UA","GE"],"img":"img/world-bollards/hu.svg","hint":"The black band is lower, more white above it.","de":{"n":"Roter Reflektor, runde Spitze","hint":"Das schwarze Band sitzt tiefer, darüber ist mehr Weiß."}},
+{"id":"poles/hard/uy","k":"poles","n":"Trident: three tips straight up","on":["UY"],"also":["BR","ID"],"img":"img/world-poles/uy.svg","hint":"Round and plain below.","but":"In Brazil only near the border.","de":{"n":"Dreizack: drei Spitzen gerade nach oben","hint":"Unten rund und schlicht.","but":"In Brasilien nur nahe der Grenze."}},
+{"id":"writing/letter/cat","k":"writing","n":"l·l","on":["AD","ES"],"img":"img/world-writing/letter-cat.svg","hint":"Catalan, in Andorra and in northeastern Spain.","de":{"hint":"Katalanisch, in Andorra und im Nordosten von Spanien."}},
+{"id":"codes/call/c238","k":"codes","n":"+238","on":["CV"],"img":"img/world-codes/c238.svg","hint":""},
+{"id":"plates/both/lk","k":"plates","n":"Yellow at the back + round letters","on":["LK"],"img":"img/world-plates/both-lk.svg","hint":"Nobody else in South Asia has this for normal cars.","de":{"n":"Hinten gelb + runde Schrift","hint":"Niemand sonst in Südasien hat das an normalen Autos."}},
+{"id":"codes/call/c291","k":"codes","n":"+291","on":["ER"],"img":"img/world-codes/c291.svg","hint":""}]};
