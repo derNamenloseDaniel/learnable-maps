@@ -15,7 +15,7 @@ const MAY = [
   ["#duel .psky,#ptsky", "*", "the sky of the party is the background"],
   ["#unfold", "#lens", "the enlarged area is asked for by pointing, the tab is still there afterwards"],
 ];
-const DECO = ".tag,#ver"; // the badge on the corner of a picture in the profile. It has a text of its own to point at, the rest of the picture is the link. And the corner with the patch notes, see above
+const DECO = ".tag,#ver,.arow .use"; /* .use: how useful a map is, in its row, explains itself, the rest of the row opens the map. use_test.js looks that no text lies below it */ // the badge on the corner of a picture in the profile. It has a text of its own to point at, the rest of the picture is the link. And the corner with the patch notes, see above
 /* smaller than 44 px (40 between lines of text) on purpose */
 const SMALL = [
   ["#clink", "beside the title: 40 px, more would lie on the logo and the buttons"],

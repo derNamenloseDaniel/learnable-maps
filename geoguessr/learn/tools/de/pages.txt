@@ -6651,13 +6651,12 @@ While a page is open, your friends see where on this site you are. This is delet
 = Solange eine Seite offen ist, sehen deine Freunde, wo auf dieser Seite du bist. Das wird wenige Sekunden nach dem Schließen gelöscht. Herausforderungen bleiben, bis sie beantwortet sind, Einladungen gelten 30 Minuten, ein Link 7 Tage.
 If you remove a friend, each of you loses the data of the other. If you delete your number, all of this is deleted. Only somebody who has blocked you keeps your number and name.
 = Wenn du einen Freund entfernst, verliert jeder die Daten des anderen. Wenn du deine Nummer löschst, wird das alles gelöscht. Nur wer dich blockiert hat, behält deine Nummer und deinen Namen.
-Messages between friends are stored on the server, the last 100 with each friend. Each is deleted after 30 days. They are not encrypted end to end: the server could read them. A message you take back is deleted for both of you. If you remove or block a friend, or delete your number, the whole conversation is deleted for both.
-= Nachrichten zwischen Freunden liegen auf dem Server, die letzten 100 mit jedem Freund. Jede wird nach 30 Tagen gelöscht. Sie sind nicht Ende-zu-Ende-verschlüsselt: Der Server könnte sie lesen. Eine Nachricht, die du zurücknimmst, wird für euch beide gelöscht. Wenn du einen Freund entfernst oder blockierst oder deine Nummer löschst, wird das ganze Gespräch für beide gelöscht.
+Messages between friends are stored on the server, the last 100 with each friend. Each is deleted after 30 days. They are not encrypted end to end: the server could read them. A message you take back is deleted for both of you. If you remove or block a friend, or delete your number, the whole conversation is deleted for both. An invitation to a party stays in the conversation, too: when it came, the quiz and the answer, the last 20 with each friend, for 30 days. The code of the party is deleted when it is over.
+= Nachrichten zwischen Freunden liegen auf dem Server, die letzten 100 mit jedem Freund. Jede wird nach 30 Tagen gelöscht. Sie sind nicht Ende-zu-Ende-verschlüsselt: Der Server könnte sie lesen. Eine Nachricht, die du zurücknimmst, wird für euch beide gelöscht. Wenn du einen Freund entfernst oder blockierst oder deine Nummer löschst, wird das ganze Gespräch für beide gelöscht. Eine Einladung zu einer Party bleibt auch im Gespräch: wann sie kam, das Quiz und die Antwort, die letzten 20 mit jedem Freund, 30 Tage lang. Der Code der Party wird gelöscht, wenn sie vorbei ist.
 If you write to us
 = Wenn du uns schreibst
 We use your email address and your message only to answer you. We delete them when nothing is open any more, unless a law says that we have to keep them.
 = Wir nutzen deine E-Mail-Adresse und deine Nachricht nur, um dir zu antworten. Wir löschen sie, wenn nichts mehr offen ist, außer ein Gesetz verlangt, dass wir sie aufheben.
-
 ## sources
 Sources and licenses: learnable maps
 = Quellen und Lizenzen: Lernkarten

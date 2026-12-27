@@ -25,11 +25,12 @@ const SUITES = { // name: file, extra argument
   sound: ["sound_test.js"], // nothing is played, the browser is muted
   overlap_1: ["overlap_test.js", "proof,sound,mail,area,viewer"], overlap_8: ["overlap_test.js", "nav,tray,daily"], overlap_2: ["overlap_test.js", "codes,brazil,vietnam"], overlap_3: ["overlap_test.js", "argentina,roads"], overlap_4: ["overlap_test.js", "japan,signs"], overlap_5: ["overlap_test.js", "world"], overlap_6: ["overlap_test.js", "photos,overview"], overlap_7: ["overlap_test.js", "every"], overlap_duel: ["overlap_test.js", "duel"], // nothing covers anything, on every size and in both languages. Needs the German pages
   sync: ["sync_test.js"], // several devices, starts the store of sync/ on this computer
-  friends_1: ["friends_test.js", "0,2,4,6"], friends_2: ["friends_test.js", "1,3,5"], // the same with friends
+  friends_1: ["friends_test.js", "even"], friends_2: ["friends_test.js", "odd"], // the same with friends
   chat: ["chat_test.js"], // messages between friends
   many: ["many_test.js"], points: ["points_test.js"], resume: ["resume_test.js"], boast: ["boast_test.js"], hints: ["hints_test.js"],
   emoji: ["emoji_test.js"], // in the chat of a live duel
   float: ["float_test.js"], // floating texts, and what becomes of a suggestion in a live duel
+  use: ["use_test.js"], // how useful each quiz is for GeoGuessr
   next: ["next_test.js"], // the button to the next map when everything is learned
   go: ["go_test.js"], // the button that starts a quiz, and "Only in GeoGuessr"
   party: ["party_test.js"], party_2: ["party_test.js", "waiting"], // the party: without a quiz, by code and link, up to six people. And the card, settings and snowballs
