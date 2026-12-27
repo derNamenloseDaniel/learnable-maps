@@ -24,13 +24,14 @@ document.body.innerHTML = `
     <div id="zoom"><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="zr" aria-label="Ganzes Land zeigen" title="Ganzes Land zeigen (0)">⤢</button></div>
   </div>
   <aside id="panel">
+    <section id="prog"><div class="prow"><span id="plater"></span><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div></section>
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Nummer oder Stadt suchen" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <p id="say"></p><div id="gobox"></div>
     <section id="info" aria-live="polite"></section>
-    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="pline"><div class="bar"><i id="pbar"></i></div><span id="plater"></span></div><div id="scale" hidden></div></section>
-    <section id="do">${playBtn}${GEO ? '<button class="card" id="tour"><b>Grenztour</b><span class="small soft">Sieh, wo eine Vorwahl endet und die nächste beginnt</span></button>' : ""}</section>
-    <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.</p></details>${window.relatedHTML?.(C.key) || ""}
+    <section id="do">${playBtn}</section>
+    <section id="more">${/* what helps most comes first: how to read it, then the list, then more of the country */ ""}
       <details name="more" id="read"><summary>So liest du eine Nummer</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
+      <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.</p><p class="small soft" id="shade" hidden>Je dunkler die Farbe, desto kleiner die letzte Ziffer. 0 ist am hellsten.</p>${GEO ? '<button class="card" id="tour"><b>Grenztour</b><span class="small soft">Sieh, wo eine Vorwahl endet und die nächste beginnt</span></button>' : ""}</details>${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="opts"><summary><span>Kartenoptionen</span></summary>
         <div id="barerow" title="Nur die Vorwahlgebiete und ihre Nummern">${focusBtn}</div>
         <label class="ck" id="altrow" title="Dicke Grenzen, Vorwahlen nur als Farbe (A)"><input type="checkbox" id="alt"> Provinzgrenzen hervorheben</label>
@@ -157,7 +158,7 @@ const linesOf = f => FAM[f]?.plain || !waysOf(f).some(w => w.length > 1) ? [] : 
 const VIA = wayVia(Object.values(FAM).flatMap(f => f.ways || []), k => D.r3[k].l); // where a line passes and its numbers stand, map units
 const waysOf = f => (FAM[f]?.ways || []).map(w => w[0].split(" ")), wayName = (w, to = "–") => { const c = w[0].split(" "); return c.length > 2 && c.every((x, i) => !i || +x === +c[i - 1] + 1) ? c[0] + to + c.at(-1) : c.join(" "); }, wayRows = f => FAM[f].ways ? `<ul class="ways${quiet(f) ? " say" : ""}">${FAM[f].ways.map(w => `<li>${wayNums(w[0].split(" "), tint, (k, a, b = FAM[f].plain ? `style="--c:${tint(k)};--w:transparent"` : a) => `<span class="ref ref-k wn" data-ref="k|${k}" ${b}>${k}</span>`)}<span class="wt">${refs.link(esc(w[1]))}</span></li>`).join("")}</ul>` : `<p>${refs.link(esc(FAM[f].k))}</p>`;
 for (const f in FAM) if (FAM[f].ways) FAM[f].k = FAM[f].ways.map(w => `${wayName(w, " bis ")}: ${w[1]}`).join(" ");
-const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.setProperty("--f", p.style.fill = fillOf(p.dataset.k))); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.setProperty("--f", p.style.fill = tint(p.dataset.c))); scale(); };
+const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.setProperty("--f", p.style.fill = fillOf(p.dataset.k))); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.setProperty("--f", p.style.fill = tint(p.dataset.c))); };
 const live = () => Q && !Q.over;
 
 /* what the 4th digit tells: C.fourth. C.apart: pieces far apart, always visible. The rest opens and stays the way it was left */
@@ -702,13 +703,10 @@ function looks() { // which map style, and whether the phone code areas are visi
   $("#blindrow").hidden = !road || live(); $("#blind").checked = !blind;
 }
 function setRoad(v) { road = v && !!GEO; if (!lesson) store.set("road", road); HIST.follow(); looks(); if (road && !lesson) simpleView(false); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Auf der Lernkarte zeigen" : "Auf der Straßenkarte zeigen"; picker?.refresh(); }
-function scale() { // legend of the shades, 3-digit only
-  $("#scale").hidden = mode === 2; $("#scale").innerHTML = "<span>3. Ziffer</span>" + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${56 + 3.7 * step(d) - (dark.matches ? 6 : 0)}%)">${d}</i>`).join("");
-}
 function setMode(m) {
   if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); $("#say").textContent = pitchOf(m); shown = pinned = hov = null;
   $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); for (const d of [2, 3]) $("#m" + d).classList.toggle("due", !!HIST.again(C.id, d).length); $("#ph").textContent = `${m}-stellige Vorwahlen`; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
-  fillSets(); scale(); draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
+  fillSets(); $("#shade").hidden = mode === 2; draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
 }
 const pickMode = m => { setMode(m); dispatchEvent(new CustomEvent("level", {detail:m})); }; $("#m2").onclick = () => pickMode(2); $("#m3").onclick = () => pickMode(3); /* the user chose it: the lesson follows */ if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);
 $("#vMap").onclick = () => lesson ? lesson.flip() : live() || setRoad(!road);

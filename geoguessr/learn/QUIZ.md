@@ -65,7 +65,7 @@ window.LEARN = {
 
 | Setting | Where | What it does |
 | --- | --- | --- |
-| `shade:"digit"` | layer | Color code of the phone maps: one hue per group, the shade is the last digit of the key, 1 darkest to 9 and then 0 lightest. A small scale is shown in the side panel, its title is "2nd digit" for keys of two digits or `shadeLabel`. Without it the shade is `c` of the item. |
+| `shade:"digit"` | layer | Color code of the phone maps: one hue per group, the shade is the last digit of the key, 1 darkest to 9 and then 0 lightest. One line under the list of areas says so. Without it the shade is `c` of the item. |
 | `altStyle:true` | page | Option "Highlight state borders" (with `stateWord:"province"`: "province borders"; key A, remembered): `base.lines` and the outer border thick, the areas only colored and without lines. Needs `base.lines` = the real province borders. In the quiz the areas keep a faint line. Goes well with `shade:"digit"`. |
 | `same:[["DE","IA"], ...]` | layer, `ask:"image"` | Items with the same picture. Each of them is a right answer, and they are never asked one after the other. In a part (Europe) only those of this part count and are named (`askedOf`), a click on the other one says so and is no mistake. |
 | `beside:true` | layer | With `show:"name"`: a name without room in its area stands next to it, with a thin line (`nameBeside`). A list like `beside:["40"]` does it only for these items, also with codes: tiny areas far away from the rest that are easy to miss (Kaliningrad). |
@@ -172,6 +172,7 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 
 Nothing covers anything. A part gets a place of its own; if there is no room, it becomes smaller, scrolls or is left out. The rules for map pages are at the end of `learn/picker.css` ("where things are on a map page"), for windows in the file of the window.
 
+- **Side panel**, the same on every page: progress with the bookmark, search, the sentence, Play quiz, Play on GeoGuessr, then the parts to open in the order of their use: how to read it (`intro`), the list of areas, more of the country, about this map. Phones: progress and the two buttons first, then the search. What needs an explanation only once goes into a part to open, never between the buttons.
 - **Phone** (`max-width:559px`, or up to 820 px when higher than 500 px; `narrow()` in the scripts): question, map, a bar of 56 px with the buttons of the map, hint, panel, one below the other. No button lies on the map. A new button for the map goes into this bar.
 - **Phone on its side** (from 560 px wide, up to 500 px high): one flat header, map on the left, panel on the right. Name of the page or button texts are left out before anything overlaps.
 - **Tablet and desktop**: buttons lie in the corners of the map, and the areas are fitted between them: `things()` in `quiz.js` lists what the map keeps free. A new part on the map belongs into that list.

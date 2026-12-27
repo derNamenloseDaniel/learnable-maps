@@ -122,10 +122,10 @@ body.road .r.sel{stroke-width:3.5}
 #vMap span{position:absolute;left:3px;right:3px;bottom:3px;padding:12px 0 4px;font-size:12px;line-height:1.1;color:#fff;background:linear-gradient(#0000,#000b);border-radius:0 0 8px 8px}
 aside{background:var(--pane);border-left:1px solid var(--line);overflow:auto;padding:18px}
 aside section{margin:0 0 18px} aside section:empty{display:none}
-body.detail :is(#prog,#do,#more),body.result #panel>:not(#hud),body.quiz :is(#prog,#do,#codes,#related,#about){display:none}
+body.detail :is(#do,#more),body.result #panel>:not(#hud),body.quiz :is(#prog,#do,#codes,#related,#about){display:none}
 aside #find{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808a98' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 12px 50%/16px no-repeat;padding-left:36px!important}
 #found{margin:6px 0 0} #found:empty{display:none}
-.prow{display:flex;justify-content:space-between;align-items:baseline}
+.prow{display:flex;align-items:center;gap:4px} #ptext{margin-left:auto;white-space:nowrap} #prog{margin-bottom:14px} #prog .bar{margin-top:4px} #plater{flex:none;display:flex;margin-left:-9px} #codes #tour{width:100%;margin-top:6px}
 #do{display:grid;gap:8px}
 .card{display:grid;gap:1px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 13px;color:var(--ink);text-decoration:none} .card:hover{border-color:var(--accent)}
 .gg{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;border-radius:99px;background:linear-gradient(#8258ec,#5a34c4);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0000002e,0 3px 10px #2a145c4d;color:#fff;font:italic 900 16.5px/1.2 var(--font);text-decoration:none;text-shadow:0 1px 2px #1a0b40} .gg:hover{filter:brightness(1.1)} .gg svg{width:19px;height:24px;flex:none}
@@ -186,8 +186,6 @@ body.flat3 .subs{display:none} body.flat3:not(.quiz,.road) .r.has{fill-opacity:1
 .r.sel+.subs{filter:saturate(1.35) brightness(.98)} .r.sel+.subs .edge{stroke-width:3.5}
 body.road .subs{filter:none} body.road .subs path{fill-opacity:.38} body.road .subs .edge{stroke:#5a2ca0;stroke-width:2.2} body.road .r.sel+.subs .edge{stroke-width:3.5}
 .lab.four{font-weight:500;fill:#2b3440} .teach .lab.four.up{font-weight:700;transform:none} .four4{margin-top:9px;padding:7px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft);cursor:pointer} .four4:hover{color:var(--ink)}
-#scale{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--soft);margin:8px 0} #scale[hidden]{display:none} #scale span{margin-right:6px;white-space:nowrap}
-#scale i{flex:1;font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:1px 0;color:#141a22}
 
 /* quiz number: marker can be switched off; short pop when a new number comes */
 #num span{display:inline-block;animation:pop .2s ease-out} @keyframes pop{from{transform:scale(1.12)}} #msg .yes{color:var(--good)}

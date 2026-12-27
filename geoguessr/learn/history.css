@@ -15,7 +15,7 @@
 /* the watch list (later.js): the bookmark, alone or with words. Both words lie on each other, so nothing moves when it is pressed */
 .later{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;color:var(--accent);cursor:pointer} .later:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)} .later svg{width:23px;height:23px} .later path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round} .later[aria-pressed=true] path{fill:currentColor}
 .later.say{grid-template-columns:auto auto;gap:5px;width:auto;height:34px;margin-right:-8px;padding:0 10px 0 7px;border-radius:99px;font-size:14px;font-weight:800;font-style:italic;white-space:nowrap} .later.say svg{width:19px;height:19px} .later span{display:grid} .later i{grid-area:1/1;text-align:left} .later[aria-pressed=false] i+i,.later[aria-pressed=true] i:first-child{visibility:hidden}
-.pline{display:flex;align-items:center;gap:12px;margin-top:2px} .pline .bar{flex:1;min-width:40px;margin-top:0} #plater{flex:none;display:flex}
+
 .heart{display:inline-block;vertical-align:-.1em;margin-left:5px;color:#ff5c86;line-height:0} .heart svg{width:14px;height:14px} .heart path{fill:currentColor;fill-opacity:var(--l);stroke:currentColor;stroke-width:2;stroke-opacity:calc(.35 + .65*var(--l))}
 /* copy the link of the view: beside the title, on narrow phones beside the logo. Nothing moves for it */
 /* the buttons at the right of the header: link, messages (friends.css), menu (nav.css), all of one size and on one line */
