@@ -1,12 +1,12 @@
 /* made by learn/tools/daily.js, do not edit */
 (window.LEARN_DAILY ||= {})[20866] = {"q":[
-{"id":"pairs/europe/czplBopl","k":"pairs","n":"Slanted red band","on":["PL"],"vs":["CZ","PL"],"img":"img/world-bollards/pl.svg","hint":"A dark red reflector inside the band, often a number below.","de":{"n":"Schräges rotes Band","hint":"Ein dunkelroter Reflektor im Band, darunter oft eine Nummer."}},
-{"id":"plates/plate/nofront","k":"plates","n":"None in front","on":["PA","DO"],"also":["PR","US","CA"],"img":"img/world-plates/plate-nofront.svg","hint":"In the USA it depends on the state.","de":{"n":"Vorne keines","hint":"In den USA hängt es vom Bundesstaat ab."}},
-{"id":"pairs/europe/huroWrstrada","k":"pairs","n":"strada, șoseaua","on":["RO"],"vs":["HU","RO"],"img":"img/world-writing/street-strada.svg","hint":"In front of the name, short Str.","de":{"hint":"Vor dem Namen, kurz Str."}},
-{"id":"codes/call/c267","k":"codes","n":"+267","on":["BW"],"img":"img/world-codes/c267.svg","hint":""},
-{"id":"chevrons/pairs/chdeDElWRk","k":"chevrons","n":"Red arrows on white, long","on":["DE"],"vs":["CH","DE"],"img":"img/world-chevrons/lWRk.svg","hint":"","de":{"n":"Rote Pfeile auf Weiß, lang"}},
-{"id":"codes/call/c591","k":"codes","n":"+591","on":["BO"],"img":"img/world-codes/c591.svg","hint":""},
-{"id":"bollards/hard/se","k":"bollards","n":"White top, black band further down","on":["SE"],"img":"img/world-bollards/se.svg","hint":"A narrow gray reflector, orange at junctions. Many shapes: slanted, round or flat.","but":"In the south like Germany.","de":{"n":"Oben weiß, schwarzes Band weiter unten","hint":"Ein schmaler grauer Reflektor, an Kreuzungen orange. Viele Formen: schräg, rund oder flach.","but":"Im Süden wie in Deutschland."}},
-{"id":"codes/call/c692","k":"codes","n":"+692","on":["MH"],"img":"img/world-codes/c692.svg","hint":""},
-{"id":"writing/letter/cz","k":"writing","n":"ř ě ů","on":["CZ"],"img":"img/world-writing/letter-cz.svg","hint":"Slovakia has none of these three.","de":{"hint":"Die Slowakei hat keinen dieser drei."}},
-{"id":"codes/end/lr","k":"codes","n":".lr","on":["LR"],"img":"img/world-codes/lr.svg","hint":""}]};
+{"id":"poles/easy/mx","k":"poles","n":"Concrete with eight sides","on":["MX"],"also":["CO","GU"],"img":"img/world-poles/mx.svg","hint":"Often letters or numbers pressed into the side.","de":{"n":"Beton mit acht Seiten","hint":"Oft sind Buchstaben oder Zahlen in die Seite geprägt."}},
+{"id":"pairs/europe/nodkArsKO","k":"pairs","n":"Yellow arrow on black","on":["NO"],"vs":["NO","DK"],"img":"img/world-chevrons/sKO.svg","hint":"The arrow signs in sharp curves.","de":{"n":"Gelber Pfeil auf Schwarz","hint":"Die Pfeiltafeln in scharfen Kurven."}},
+{"id":"chevrons/easy/siblack","k":"chevrons","n":"Black arrow on white","on":["SI","RS","ME","MK"],"also":["CH"],"img":"img/world-chevrons/sWKk.svg","hint":"Croatia and Bosnia use red.","de":{"n":"Schwarzer Pfeil auf Weiß","hint":"Kroatien und Bosnien haben Rot."}},
+{"id":"pairs/europe/uaruWrulcyr","k":"pairs","n":"ул. (улица)","on":["RU"],"vs":["UA","RU"],"img":"img/world-writing/street-ulcyr.svg","hint":"Ukraine writes вулиця.","de":{"hint":"Die Ukraine schreibt вулиця."}},
+{"id":"bollards/middle/pe","k":"bollards","n":"Yellow top","on":["PE"],"img":"img/world-bollards/pe.svg","hint":"Concrete, sometimes with a red top instead.","de":{"n":"Oben gelb","hint":"Aus Beton, manchmal oben rot."}},
+{"id":"codes/end/ng","k":"codes","n":".ng","on":["NG"],"img":"img/world-codes/ng.svg","hint":"Often .com.ng.","de":{"hint":"Oft .com.ng."}},
+{"id":"pairs/europe/chatWrschweiz","k":"pairs","n":"-strasse with ss","on":["CH"],"vs":["CH","AT"],"img":"img/world-writing/street-schweiz.svg","hint":"Germany and Austria write straße with ß.","de":{"n":"-strasse mit ss","hint":"Deutschland und Österreich schreiben straße mit ß."}},
+{"id":"plates/both/tn","k":"plates","n":"Black + Arabic","on":["TN"],"img":"img/world-plates/both-tn.svg","hint":"Long and narrow.","de":{"n":"Schwarz + Arabisch","hint":"Lang und schmal."}},
+{"id":"codes/end/se","k":"codes","n":".se","on":["SE"],"img":"img/world-codes/se.svg","hint":""},
+{"id":"plates/both/ie","k":"plates","n":"White + green, driving on the left","on":["IE"],"img":"img/world-plates/both-ie.svg","hint":"A blue strip, and white at both ends. The United Kingdom is yellow at the back.","de":{"n":"Weiß + grün, Linksverkehr","hint":"Mit blauem Streifen, vorne und hinten weiß. Das Vereinigte Königreich ist hinten gelb."}}]};

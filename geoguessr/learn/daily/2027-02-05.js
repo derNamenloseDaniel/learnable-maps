@@ -1,12 +1,12 @@
 /* made by learn/tools/daily.js, do not edit */
 (window.LEARN_DAILY ||= {})[20854] = {"q":[
-{"id":"pairs/europe/frbeBobe","k":"pairs","n":"Orange reflector, no black","on":["BE"],"vs":["FR","BE"],"img":"img/world-bollards/be.svg","hint":"White at the back.","de":{"n":"Oranger Reflektor, kein Schwarz","hint":"Hinten weiß."}},
-{"id":"writing/street/utca","k":"writing","n":"utca, út","on":["HU"],"img":"img/world-writing/street-utca.svg","hint":"utca is a street, út a road.","de":{"hint":"utca ist eine Straße im Ort, út eine Landstraße."}},
-{"id":"pairs/europe/frbeBofr","k":"pairs","n":"Round, red band below the top","on":["FR"],"vs":["FR","BE"],"img":"img/world-bollards/fr.svg","hint":"White with a small tip.","de":{"n":"Rund, rotes Band unter der Spitze","hint":"Weiß mit kleiner Spitze."}},
-{"id":"codes/call/c62","k":"codes","n":"+62","on":["ID"],"img":"img/world-codes/c62.svg","hint":""},
-{"id":"pairs/america/peboPobo","k":"pairs","n":"Crooked like a tree trunk","on":["BO"],"vs":["PE","BO"],"img":"img/world-poles/bo.svg","hint":"Raw wood, all kinds of tops.","de":{"n":"Krumm wie ein Baumstamm","hint":"Rohes Holz, alle möglichen Spitzen."}},
-{"id":"codes/call/c63","k":"codes","n":"+63","on":["PH"],"img":"img/world-codes/c63.svg","hint":""},
-{"id":"chevrons/easy/zared","k":"chevrons","n":"Red arrow on white with a gap","on":["ZA","BW","NA","LS","SZ","AE","TR"],"img":"img/world-chevrons/sWRki.svg","hint":"The tip stops before the edge.","de":{"n":"Roter Pfeil auf Weiß mit Lücke","hint":"Die Spitze endet vor dem Rand."}},
-{"id":"codes/call/c211","k":"codes","n":"+211","on":["SS"],"img":"img/world-codes/c211.svg","hint":""},
-{"id":"plates/both/kg","k":"plates","n":"Red strip + Cyrillic","on":["KG"],"img":"img/world-plates/both-kg.svg","hint":"Albania also has a red strip, but our letters.","de":{"n":"Roter Streifen + Kyrillisch","hint":"Albanien hat auch einen roten Streifen, aber unsere Buchstaben."}},
-{"id":"codes/end/to","k":"codes","n":".to","on":["TO"],"img":"img/world-codes/to.svg","hint":""}]};
+{"id":"poles/easy/fr","k":"poles","n":"Small blue plate","on":["FR"],"img":"img/world-poles/fr.svg","hint":"On wooden and metal poles, all over the country.","de":{"n":"Kleines blaues Schild","hint":"An Masten aus Holz und Metall, im ganzen Land."}},
+{"id":"pairs/europe/rsbgWrrs","k":"pairs","n":"ђ ћ","on":["RS"],"vs":["RS","BG"],"img":"img/world-writing/letter-rs.svg","hint":"North Macedonia writes ѓ and ќ instead.","de":{"hint":"Nordmazedonien schreibt stattdessen ѓ und ќ."}},
+{"id":"bollards/middle/nl","k":"bollards","n":"Red reflector, no black","on":["NL"],"also":["CY"],"img":"img/world-bollards/nl.svg","hint":"Light gray or white, with a flat dome.","de":{"n":"Roter Reflektor, kein Schwarz","hint":"Hellgrau oder weiß, oben leicht rund."}},
+{"id":"pairs/america/brptPlbluebar","k":"pairs","n":"Blue bar on top","on":["BR"],"vs":["BR","PT"],"img":"img/world-plates/plate-bluebar.svg","hint":"White, a bit shorter than in Europe.","de":{"n":"Blauer Balken oben","hint":"Weiß, etwas kürzer als in Europa."}},
+{"id":"writing/street/carrera","k":"writing","n":"carrera, Cra.","on":["CO"],"img":"img/world-writing/street-carrera.svg","hint":"Streets have numbers: calle and carrera cross each other.","de":{"hint":"Straßen haben Nummern: calle und carrera kreuzen sich."}},
+{"id":"pairs/asia/inbdWrdevanagari","k":"pairs","n":"Devanagari","on":["IN"],"vs":["IN","BD"],"img":"img/world-writing/script-devanagari.svg","hint":"Hangs from a line on top, with many vertical strokes. Numbers like १२३ point to Nepal.","de":{"hint":"Hängt an einem Strich, mit vielen senkrechten Linien. Zahlen wie १२३ sprechen für Nepal."}},
+{"id":"codes/end/kg","k":"codes","n":".kg","on":["KG"],"img":"img/world-codes/kg.svg","hint":""},
+{"id":"chevrons/easy/chblack","k":"chevrons","n":"White arrow on black","on":["CH","LI","IT","AL","GR"],"also":["AU","NP","BD"],"img":"img/world-chevrons/sKW.svg","hint":"Tall in Switzerland, square in Italy.","de":{"n":"Weißer Pfeil auf Schwarz","hint":"In der Schweiz hoch, in Italien quadratisch."}},
+{"id":"codes/end/sk","k":"codes","n":".sk","on":["SK"],"img":"img/world-codes/sk.svg","hint":"East of Austria. Slovenia is .si.","de":{"hint":"Östlich von Österreich. Slowenien ist .si."}},
+{"id":"writing/letter/is","k":"writing","n":"þ ð æ ö","on":["IS"],"also":["FO"],"img":"img/world-writing/letter-is.svg","hint":"Only Iceland has the þ. The Faroe Islands have the ð, but no þ.","de":{"hint":"Nur Island hat das þ. Die Färöer haben das ð, aber kein þ."}}]};

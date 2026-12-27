@@ -1,12 +1,12 @@
 /* made by learn/tools/daily.js, do not edit */
 (window.LEARN_DAILY ||= {})[20846] = {"q":[
-{"id":"codes/end/hu","k":"codes","n":".hu","on":["HU"],"img":"img/world-codes/hu.svg","hint":""},
-{"id":"pairs/europe/lvltBolt","k":"pairs","n":"Orange in front, white rectangle at the back","on":["LT"],"vs":["LT","LV"],"img":"img/world-bollards/lt.svg","hint":"Slanted at the top. The other two Baltic states have dots at the back.","de":{"n":"Vorne orange, hinten weißes Rechteck","hint":"Oben schräg. Die anderen beiden baltischen Staaten haben hinten Punkte."}},
-{"id":"codes/end/sn","k":"codes","n":".sn","on":["SN"],"img":"img/world-codes/sn.svg","hint":""},
-{"id":"pairs/europe/gbieLireflect","k":"pairs","n":"Long dashes with reflectors","on":["GB"],"vs":["IE","GB"],"img":"img/world-lines/reflect.svg","hint":"Small reflectors sit in the gaps between the dashes.","de":{"n":"Lange Striche mit Reflektoren","hint":"In den Lücken zwischen den Strichen sitzen kleine Reflektoren."}},
-{"id":"chevrons/pairs/chatCHtKW","k":"chevrons","n":"Tall, white arrow on black","on":["CH"],"vs":["CH","AT"],"img":"img/world-chevrons/tKW.svg","hint":"","de":{"n":"Hoch, weißer Pfeil auf Schwarz"}},
-{"id":"pairs/america/aruyLitriple","k":"pairs","n":"White dashes between two yellow lines","on":["UY"],"vs":["AR","UY"],"img":"img/world-lines/triple.svg","hint":"Three lines in the middle. In South America nobody else has them.","de":{"n":"Weiße Striche zwischen zwei gelben Linien","hint":"Drei Linien in der Mitte. In Südamerika hat sie sonst niemand."}},
-{"id":"codes/call/c593","k":"codes","n":"+593","on":["EC"],"img":"img/world-codes/c593.svg","hint":""},
-{"id":"writing/letter/vn","k":"writing","n":"ơ ư đ ế ộ","on":["VN"],"img":"img/world-writing/letter-vn.svg","hint":"Up to two marks on one letter.","de":{"hint":"Bis zu zwei Zeichen auf einem Buchstaben."}},
-{"id":"codes/call/c46","k":"codes","n":"+46","on":["SE"],"img":"img/world-codes/c46.svg","hint":"+45, +46, +47: Scandinavia.","de":{"hint":"+45, +46, +47: Skandinavien."}},
-{"id":"plates/both/np","k":"plates","n":"Red + Devanagari","on":["NP"],"img":"img/world-plates/both-np.svg","hint":"The line on top of the letters. Bhutan has other letters.","de":{"n":"Rot + Devanagari","hint":"Der Strich oben an den Buchstaben. Bhutan hat andere."}}]};
+{"id":"bollards/easy/lk","k":"bollards","n":"Short, wide block with a black foot","on":["LK"],"img":"img/world-bollards/lk.svg","hint":"Stone, with a white top.","de":{"n":"Kurzer, breiter Block, unten schwarz","hint":"Aus Stein, oben weiß."}},
+{"id":"codes/end/gi","k":"codes","n":".gi","on":["GI"],"img":"img/world-codes/gi.svg","hint":""},
+{"id":"pairs/europe/sefiWrtie","k":"pairs","n":"katu, tie","on":["FI"],"vs":["SE","FI"],"img":"img/world-writing/street-tie.svg","hint":"katu is a street, tie a road. At the end of the name, in one word.","de":{"hint":"katu ist eine Straße im Ort, tie eine Landstraße. Am Ende des Namens, in einem Wort."}},
+{"id":"plates/plate/redfont","k":"plates","n":"Reddish characters","on":["BE"],"also":["PY"],"img":"img/world-plates/plate-redfont.svg","hint":"White with a blue strip, the number looks pink.","de":{"n":"Rötliche Zeichen","hint":"Weiß mit blauem Streifen, die Nummer wirkt rosa."}},
+{"id":"pairs/europe/mkbgWrmk","k":"pairs","n":"ѓ ќ ѕ","on":["MK"],"vs":["MK","BG"],"img":"img/world-writing/letter-mk.svg","hint":"Serbia writes ђ and ћ instead.","de":{"hint":"Serbien schreibt stattdessen ђ und ћ."}},
+{"id":"codes/end/hr","k":"codes","n":".hr","on":["HR"],"img":"img/world-codes/hr.svg","hint":"Hrvatska."},
+{"id":"pairs/asia/kgmnBomn","k":"pairs","n":"Like a bowling pin","on":["MN"],"vs":["KG","MN"],"img":"img/world-bollards/mn.svg","hint":"Two red bands and a wide foot.","de":{"n":"Wie ein Bowling-Pin","hint":"Zwei rote Bänder und ein breiter Fuß."}},
+{"id":"writing/street/utca","k":"writing","n":"utca, út","on":["HU"],"img":"img/world-writing/street-utca.svg","hint":"utca is a street, út a road.","de":{"hint":"utca ist eine Straße im Ort, út eine Landstraße."}},
+{"id":"poles/middle/cr","k":"poles","n":"Pink or green paint","on":["CR"],"img":"img/world-poles/cr.svg","hint":"Sometimes both colors on one pole.","de":{"n":"Rosa oder grüne Farbe","hint":"Manchmal beide Farben an einem Mast."}},
+{"id":"writing/letter/ro","k":"writing","n":"ș ț ă â î","on":["RO"],"also":["MD"],"img":"img/world-writing/letter-ro.svg","hint":"Commas below the ș and the ț.","de":{"hint":"Kommas unter dem ș und dem ț."}}]};

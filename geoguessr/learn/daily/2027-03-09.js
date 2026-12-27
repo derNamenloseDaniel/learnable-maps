@@ -1,12 +1,12 @@
 /* made by learn/tools/daily.js, do not edit */
 (window.LEARN_DAILY ||= {})[20886] = {"q":[
-{"id":"poles/easy/co","k":"poles","n":"Yellow and black bands","on":["CO"],"img":"img/world-poles/co.svg","hint":"Straight bands around the pole, sometimes orange and black.","but":"Some have eight sides, as in Mexico.","de":{"n":"Gelbe und schwarze Bänder","hint":"Gerade Bänder um den Mast, manchmal orange und schwarz.","but":"Manche haben acht Seiten, wie in Mexiko."}},
-{"id":"pairs/europe/lvltWrlv","k":"pairs","n":"ā ē ī ģ ķ ļ ņ","on":["LV"],"vs":["LT","LV"],"img":"img/world-writing/letter-lv.svg","hint":"Lines on top, commas below.","de":{"hint":"Striche oben, Kommas unten."}},
-{"id":"writing/street/vul","k":"writing","n":"вул. (вулиця)","on":["UA"],"img":"img/world-writing/street-vul.svg","hint":"Starts with a в. Russia and Bulgaria write улица.","de":{"hint":"Beginnt mit einem в. Russland und Bulgarien schreiben улица."}},
-{"id":"codes/end/mc","k":"codes","n":".mc","on":["MC"],"img":"img/world-codes/mc.svg","hint":""},
-{"id":"pairs/europe/grcyArsKW","k":"pairs","n":"White arrow on black","on":["GR"],"vs":["GR","CY"],"img":"img/world-chevrons/sKW.svg","hint":"The arrow signs in sharp curves.","de":{"n":"Weißer Pfeil auf Schwarz","hint":"Die Pfeiltafeln in scharfen Kurven."}},
-{"id":"codes/call/c378","k":"codes","n":"+378","on":["SM"],"img":"img/world-codes/c378.svg","hint":""},
-{"id":"pairs/europe/sihrArsWKk","k":"pairs","n":"Black arrow on white","on":["SI"],"vs":["SI","HR"],"img":"img/world-chevrons/sWKk.svg","hint":"The arrow signs in sharp curves.","de":{"n":"Schwarzer Pfeil auf Weiß","hint":"Die Pfeiltafeln in scharfen Kurven."}},
-{"id":"codes/end/iq","k":"codes","n":".iq","on":["IQ"],"img":"img/world-codes/iq.svg","hint":""},
-{"id":"chevrons/pairs/gbieGBlKW","k":"chevrons","n":"White arrows on black, long","on":["GB"],"vs":["IE","GB"],"img":"img/world-chevrons/lKW.svg","hint":"","de":{"n":"Weiße Pfeile auf Schwarz, lang"}},
-{"id":"codes/end/az","k":"codes","n":".az","on":["AZ"],"img":"img/world-codes/az.svg","hint":""}]};
+{"id":"codes/end/gr","k":"codes","n":".gr","on":["GR"],"img":"img/world-codes/gr.svg","hint":""},
+{"id":"pairs/asia/iljoPlyellowstrip","k":"pairs","n":"Yellow with a blue strip","on":["IL"],"vs":["IL","JO"],"img":"img/world-plates/plate-yellowstrip.svg","hint":"At both ends of the car.","de":{"n":"Gelb mit blauem Streifen","hint":"Vorne und hinten am Auto."}},
+{"id":"codes/end/as","k":"codes","n":".as","on":["AS"],"img":"img/world-codes/as.svg","hint":""},
+{"id":"pairs/europe/czskWrsk","k":"pairs","n":"ľ ĺ ŕ ô ä","on":["SK"],"vs":["CZ","SK"],"img":"img/world-writing/letter-sk.svg","hint":"Czechia has none of these five.","de":{"hint":"Tschechien hat keinen dieser fünf."}},
+{"id":"lines/special/tiny","k":"lines","n":"Very short yellow dashes","on":["VN"],"img":"img/world-lines/tiny.svg","hint":"Much shorter than dashes elsewhere. White and longer ones are found there, too.","de":{"n":"Sehr kurze gelbe Striche","hint":"Viel kürzer als Striche anderswo. Weiße und längere gibt es dort auch."}},
+{"id":"pairs/asia/inbdWrdevanagari","k":"pairs","n":"Devanagari","on":["IN"],"vs":["IN","BD"],"img":"img/world-writing/script-devanagari.svg","hint":"Hangs from a line on top, with many vertical strokes. Numbers like १२३ point to Nepal.","de":{"hint":"Hängt an einem Strich, mit vielen senkrechten Linien. Zahlen wie १२३ sprechen für Nepal."}},
+{"id":"plates/plate/shortfront","k":"plates","n":"Two blue strips, short in front","on":["IT"],"img":"img/world-plates/plate-shortfront.svg","hint":"The one at the back is as long as anywhere in Europe.","de":{"n":"Zwei blaue Streifen, vorne kurz","hint":"Das hintere ist so lang wie überall in Europa."}},
+{"id":"writing/street/tee","k":"writing","n":"tänav, tn, tee","on":["EE"],"img":"img/world-writing/street-tee.svg","hint":"tänav is a street, tee a road. Finland writes tie.","de":{"hint":"tänav ist eine Straße im Ort, tee eine Landstraße. Finnland schreibt tie."}},
+{"id":"plates/both/nl","k":"plates","n":"Yellow + flat land","on":["NL"],"img":"img/world-plates/both-nl.svg","hint":"Canals and bricks. Luxembourg has hills.","de":{"n":"Gelb + flaches Land","hint":"Kanäle und Backstein. Luxemburg hat Hügel."}},
+{"id":"writing/street/sokak","k":"writing","n":"sokak, cadde","on":["TR"],"also":["BA","ME","CY"],"img":"img/world-writing/street-sokak.svg","hint":"sokak is a small street, cadde a large one. Short Sk. and Cd.","de":{"hint":"sokak ist eine kleine Straße, cadde eine große. Kurz Sk. und Cd."}}]};

@@ -4426,6 +4426,26 @@ Quiz of the day #{0}
 = Quiz des Tages #{0}
 10 clues from all over the world, the same for everybody. Click the country on the map.
 = 10 Hinweise aus aller Welt, für alle dieselben. Klick auf der Karte auf das Land.
+Perfect! 30 of 30 in the quiz of the day, not one mistake.
+= Perfekt! 30 von 30 im Quiz des Tages, kein einziger Fehler.
+Can you match that?
+= Kommst du da ran?
+{0} of 30 in the quiz of the day, that is gold!
+= {0} von 30 im Quiz des Tages, das ist Gold!
+Beat me if you can!
+= Schlag mich, wenn du kannst!
+{0} of 30 in the quiz of the day, that is silver!
+= {0} von 30 im Quiz des Tages, das ist Silber!
+Can you get gold?
+= Holst du Gold?
+{0} of 30 in the quiz of the day, that was a tough one.
+= {0} von 30 im Quiz des Tages, das war knifflig.
+Bet you can’t beat it?
+= Wetten, du schaffst nicht mehr?
+Only {0} of 30 in the quiz of the day, it caught me cold.
+= Nur {0} von 30 im Quiz des Tages, das hat mich kalt erwischt.
+Will you save my honor?
+= Rettest du meine Ehre?
 points for a right answer
 = Punkte für eine richtige Antwort
 for each hint
@@ -5259,3 +5279,11 @@ New quiz: Australia by state, with license plates and road signs.
 = Neues Quiz: Australien nach Bundesstaaten, mit Kennzeichen und Straßenschildern.
 One language everywhere: the last English words on the German pages are gone, and a check now stops new ones before they go online.
 = Überall nur noch eine Sprache: Die letzten englischen Wörter auf den deutschen Seiten sind weg, und eine Prüfung stoppt neue, bevor sie online gehen.
+The quiz of the day asks only about countries with Street View, and only clues that really help. Dialing codes are gone.
+= Das Quiz des Tages fragt nur noch Länder mit Street View und nur Hinweise, die wirklich helfen. Vorwahlen sind raus.
+Quiz of the day: after a miss you also see what the country you clicked has.
+= Quiz des Tages: Nach einer falschen Antwort siehst du auch, was das angeklickte Land hat.
+Shorter address: the start page is now learnablemaps.com.
+= Kürzere Adresse: Die Startseite ist jetzt learnablemaps.com/de/.
+Sharing your result of the day is now a real challenge, to match how you did.
+= Dein Ergebnis des Tages zu teilen ist jetzt eine echte Kampfansage, passend zu deiner Leistung.

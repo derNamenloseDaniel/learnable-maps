@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.99", at:"2026-12-27T17:33+01:00", list:[["better", "Das Quiz des Tages fragt nur noch Länder mit Street View und nur Hinweise, die wirklich helfen. Vorwahlen sind raus."], ["new", "Quiz des Tages: Nach einer falschen Antwort siehst du auch, was das angeklickte Land hat."], ["better", "Kürzere Adresse: Die Startseite ist jetzt learnablemaps.com/de/."], ["better", "Dein Ergebnis des Tages zu teilen ist jetzt eine echte Kampfansage, passend zu deiner Leistung."]]},
     {v:"1.98", at:"2026-12-27T17:24+01:00", list:[["fixed", "Überall nur noch eine Sprache: Die letzten englischen Wörter auf den deutschen Seiten sind weg, und eine Prüfung stoppt neue, bevor sie online gehen."]]},
     {v:"1.97", at:"2026-12-27T16:46+01:00", list:[["new", "Neues Quiz: Australien nach Bundesstaaten, mit Kennzeichen und Straßenschildern."]]},
     {v:"1.96", at:"2026-12-27T16:44+01:00", list:[["new", "Jedes Quiz zeigt, wie nützlich es für GeoGuessr ist: wichtig, nützlich oder extra. Die nützlichsten stehen vorn."], ["new", "Eine Party-Einladung steht jetzt auch im Chat mit dem Freund: So kannst du auch nach einem ersten Nein noch mitspielen."], ["better", "Kleine Handys: Die Frage beginnt ganz oben, so bleibt mehr von der Karte zu sehen."], ["fixed", "Nach einer falschen Antwort bei Fotofragen liegen die zwei Beschriftungen nicht mehr aufeinander."]]},

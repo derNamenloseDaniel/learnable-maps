@@ -20,7 +20,14 @@ Daily.page = (() => {
   const ASK = {bollards:"Which country has this bollard?", poles:"Which country has this pole?", lines:"Where does the road look like this?", chevrons:"Where does the arrow in a curve look like this?", plates:"Which country has this plate?", writing:"Where is this written on signs?", codes:"Which country has this code?", pairs:"Where is this found?"};
   const CAP = {bollards:"Bollard", poles:"Utility pole", lines:"Road line", chevrons:"Arrow in a curve", plates:"License plate", writing:"Writing on signs", pairs:"Lookalike countries"}, cap = v => v.k === "codes" ? /^\+/.test(v.n) ? "Dialing code" : "Internet ending" : CAP[(/world-(\w+)/.exec(v.img) || [])[1]] || CAP[v.k]; // above the picture: what it shows. Never the answer
   const title = () => trial ? "Practice" : `Quiz of the day #${D.number(day)}`;
+  /* the picture of country q that is closest to the clue a, for "Mexico has this" after a miss: of the same kind, then with the most words in common, then the one found in the fewest places. LEARN_HAS: data/world-daily-has.js, [layer, picture, countries, words as numbers, the two countries of a pair] */
+  function near(q, a) {
+    const l = window.LEARN_HAS?.[a.k] || [], at = a.id.split("/")[1], dir = u => u.slice(0, u.lastIndexOf("/")), said = l.find(x => x[0] === at && x[1] === a.img)?.[3] || [], alike = x => (x[0] === at ? 1.5 : 0) + x[3].filter(w => said.includes(w)).length;
+    const fits = x => a.vs ? x[4]?.join() === a.vs.join() && dir(x[1]) === dir(a.img) : !x[4] && (x[0] === at || /^(bollards|poles)$/.test(a.k)); // easy, middle and hard are the same thing
+    return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1];
+  }
   const hooks = {
+    near,
     title, cap, task:v => v.vs ? `${esc(I[v.vs[0]].n)} or ${esc(I[v.vs[1]].n)}? Click the right one.` : v.on.length > 1 ? `${ASK[v.k]} Click one that fits.` : `${ASK[v.k]} Click it.`,
     said(Q, k) { (Q.said ||= [])[Q.log.length] = k ? I[k].t && Q.right.includes(I[k].t) ? I[k].t : k : ""; }, // Greenland counts for Denmark
     keep(Q) { // after every question and every hint. The tenth answer is the result, also when the page is closed before it is shown

@@ -1,12 +1,12 @@
 /* made by learn/tools/daily.js, do not edit */
 (window.LEARN_DAILY ||= {})[20900] = {"q":[
-{"id":"codes/end/fr","k":"codes","n":".fr","on":["FR"],"img":"img/world-codes/fr.svg","hint":""},
-{"id":"pairs/europe/lvltBolv","k":"pairs","n":"Thin and bent, number below","on":["LV"],"vs":["LT","LV"],"img":"img/world-bollards/lv.svg","hint":"One reflector in front, two dots at the back, white or orange.","de":{"n":"Dünn und gebogen, darunter eine Nummer","hint":"Vorne ein Reflektor, hinten zwei Punkte, weiß oder orange."}},
-{"id":"bollards/middle/thla","k":"bollards","n":"Square, black and white bands","on":["TH","LA"],"also":["KH","ID"],"img":"img/world-bollards/thla.svg","hint":"Concrete with a pointed top.","de":{"n":"Eckig, schwarze und weiße Bänder","hint":"Aus Beton mit Spitze."}},
-{"id":"chevrons/easy/chblack","k":"chevrons","n":"White arrow on black","on":["CH","LI","IT","AL","GR"],"also":["AU","NP","BD"],"img":"img/world-chevrons/sKW.svg","hint":"Tall in Switzerland, square in Italy.","de":{"n":"Weißer Pfeil auf Schwarz","hint":"In der Schweiz hoch, in Italien quadratisch."}},
-{"id":"pairs/europe/rsbgWrrs","k":"pairs","n":"ђ ћ","on":["RS"],"vs":["RS","BG"],"img":"img/world-writing/letter-rs.svg","hint":"North Macedonia writes ѓ and ќ instead.","de":{"hint":"Nordmazedonien schreibt stattdessen ѓ und ќ."}},
-{"id":"codes/end/cr","k":"codes","n":".cr","on":["CR"],"img":"img/world-codes/cr.svg","hint":"Also .co.cr.","de":{"hint":"Auch .co.cr."}},
-{"id":"lines/special/rededge","k":"lines","n":"Red lines at the edges","on":["TW"],"also":["GB","ZA","NA"],"img":"img/world-lines/rededge.svg","hint":"No stopping here. Mostly in cities.","de":{"n":"Rote Linien am Rand","hint":"Hier ist Halten verboten. Meist in Städten."}},
-{"id":"codes/call/c503","k":"codes","n":"+503","on":["SV"],"img":"img/world-codes/c503.svg","hint":""},
-{"id":"chevrons/pairs/itsiSIsWKk","k":"chevrons","n":"Black arrow on white","on":["SI"],"vs":["IT","SI"],"img":"img/world-chevrons/sWKk.svg","hint":"","de":{"n":"Schwarzer Pfeil auf Weiß"}},
-{"id":"codes/end/md","k":"codes","n":".md","on":["MD"],"img":"img/world-codes/md.svg","hint":""}]};
+{"id":"bollards/easy/mn","k":"bollards","n":"Like a bowling pin","on":["MN"],"img":"img/world-bollards/mn.svg","hint":"Two red bands and a wide foot.","de":{"n":"Wie ein Bowling-Pin","hint":"Zwei rote Bänder und ein breiter Fuß."}},
+{"id":"codes/end/ke","k":"codes","n":".ke","on":["KE"],"img":"img/world-codes/ke.svg","hint":"Often .co.ke.","de":{"hint":"Oft .co.ke."}},
+{"id":"pairs/asia/thlaPlyellow","k":"pairs","n":"Yellow without a strip","on":["LA"],"vs":["TH","LA"],"img":"img/world-plates/plate-yellow.svg","hint":"At both ends of the car. The first two are short, in Namibia they are long.","de":{"n":"Gelb ohne Streifen","hint":"Vorne und hinten am Auto. Meist kurz, in Namibia lang."}},
+{"id":"poles/middle/czsk","k":"poles","n":"Two wide round poles tied together","on":["CZ","SK"],"also":["AR"],"img":"img/world-poles/czsk.svg","hint":"Concrete. Single ones are just as wide.","de":{"n":"Zwei breite runde Masten, verbunden","hint":"Beton. Einzelne sind genauso breit."}},
+{"id":"pairs/asia/npbtPonp","k":"pairs","n":"Trident with a triangle below","on":["NP"],"vs":["NP","BT"],"img":"img/world-poles/np.svg","hint":"Square concrete, found only there.","de":{"n":"Dreizack mit einem Dreieck darunter","hint":"Eckiger Beton, gibt es nur dort."}},
+{"id":"codes/end/de","k":"codes","n":".de","on":["DE"],"img":"img/world-codes/de.svg","hint":"Deutschland."},
+{"id":"pairs/europe/nlbeBonl","k":"pairs","n":"Red reflector, no black","on":["NL"],"vs":["BE","NL"],"img":"img/world-bollards/nl.svg","hint":"Light gray or white, with a flat dome.","de":{"n":"Roter Reflektor, kein Schwarz","hint":"Hellgrau oder weiß, oben leicht rund."}},
+{"id":"writing/letter/tr","k":"writing","n":"ı ğ ş İ","on":["TR"],"also":["AZ","CY"],"img":"img/world-writing/letter-tr.svg","hint":"An i without a dot, and a capital İ with one.","de":{"hint":"Ein i ohne Punkt und ein großes İ mit Punkt."}},
+{"id":"chevrons/easy/phred","k":"chevrons","n":"Tall, red arrow, no border","on":["PH"],"img":"img/world-chevrons/tWR.svg","hint":"The countries around it have black arrows on yellow.","de":{"n":"Hoch, roter Pfeil, kein Rand","hint":"Die Länder ringsum haben schwarze Pfeile auf Gelb."}},
+{"id":"writing/letter/ee","k":"writing","n":"õ ä ö ü","on":["EE"],"img":"img/world-writing/letter-ee.svg","hint":"õ together with ä, ö and ü. Many double letters.","de":{"hint":"õ zusammen mit ä, ö und ü. Viele doppelte Buchstaben."}}]};

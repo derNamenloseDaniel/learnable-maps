@@ -1,12 +1,12 @@
 /* made by learn/tools/daily.js, do not edit */
 (window.LEARN_DAILY ||= {})[20833] = {"q":[
-{"id":"bollards/easy/nz","k":"bollards","n":"Red strip around the post","on":["NZ"],"img":"img/world-bollards/nz.svg","hint":"In Australia the red stops at the edge.","but":"Some are green or black.","de":{"n":"Roter Streifen um den Pfosten","hint":"In Australien hört das Rot an der Kante auf.","but":"Manche sind grün oder schwarz."}},
-{"id":"pairs/europe/eelvWree","k":"pairs","n":"õ ä ö ü","on":["EE"],"vs":["EE","LV"],"img":"img/world-writing/letter-ee.svg","hint":"õ together with ä, ö and ü. Many double letters.","de":{"hint":"õ zusammen mit ä, ö und ü. Viele doppelte Buchstaben."}},
-{"id":"codes/end/nl","k":"codes","n":".nl","on":["NL"],"img":"img/world-codes/nl.svg","hint":""},
-{"id":"pairs/europe/deatBoat","k":"pairs","n":"Black top, dark red reflector","on":["AT"],"vs":["DE","AT"],"img":"img/world-bollards/at.svg","hint":"Dark gray at the back. Many have a small knob on top.","de":{"n":"Schwarze Spitze, dunkelroter Reflektor","hint":"Hinten dunkelgrau. Viele haben oben einen kleinen Knopf."}},
-{"id":"codes/call/c264","k":"codes","n":"+264","on":["NA"],"img":"img/world-codes/c264.svg","hint":""},
-{"id":"chevrons/pairs/thkhTHtYK","k":"chevrons","n":"Tall, black arrow on yellow","on":["TH"],"vs":["TH","KH"],"img":"img/world-chevrons/tYK.svg","hint":"","de":{"n":"Hoch, schwarzer Pfeil auf Gelb"}},
-{"id":"codes/call/c995","k":"codes","n":"+995","on":["GE"],"img":"img/world-codes/c995.svg","hint":""},
+{"id":"poles/easy/jp","k":"poles","n":"Short striped pad, bolts up the side","on":["JP"],"img":"img/world-poles/jp.svg","hint":"The pad hangs above the ground. The small plates tell you the region.","de":{"n":"Kurze gestreifte Matte, Bolzen an der Seite","hint":"Die Matte endet über dem Boden. Die kleinen Schilder verraten die Region."}},
+{"id":"bollards/easy/au","k":"bollards","n":"White, red in front, gray at the back","on":["AU"],"also":["CX"],"img":"img/world-bollards/au.svg","hint":"Flat, no black at all. The red ones are mostly on the left, the side they drive on.","but":"Turkey has a similar one, but there they drive on the right.","de":{"n":"Weiß, vorne rot, hinten grau","hint":"Flach, ganz ohne Schwarz. Die roten stehen meist links, auf der Fahrseite.","but":"Die Türkei hat einen ähnlichen, aber dort ist Rechtsverkehr."}},
+{"id":"codes/end/hu","k":"codes","n":".hu","on":["HU"],"img":"img/world-codes/hu.svg","hint":""},
+{"id":"pairs/asia/kgmnBokg","k":"pairs","n":"One thin black stripe, no reflector","on":["KG"],"vs":["KG","MN"],"img":"img/world-bollards/kg.svg","hint":"White, the stripe is slanted and near the top.","de":{"n":"Ein dünner schwarzer Streifen, kein Reflektor","hint":"Weiß, der Streifen ist schräg und weit oben."}},
+{"id":"codes/end/vi","k":"codes","n":".vi","on":["VI"],"img":"img/world-codes/vi.svg","hint":""},
+{"id":"pairs/europe/grcyOwleft","k":"pairs","n":"They drive on the left","on":["CY"],"vs":["GR","CY"],"img":"img/world-pairs/left.svg","hint":"Look at the other cars and at the parked ones.","de":{"n":"Man fährt links","hint":"Achte auf die anderen Autos und auf die geparkten."}},
+{"id":"writing/street/sokak","k":"writing","n":"sokak, cadde","on":["TR"],"also":["BA","ME","CY"],"img":"img/world-writing/street-sokak.svg","hint":"sokak is a small street, cadde a large one. Short Sk. and Cd.","de":{"hint":"sokak ist eine kleine Straße, cadde eine große. Kurz Sk. und Cd."}},
+{"id":"pairs/europe/eelvWrlv","k":"pairs","n":"ā ē ī ģ ķ ļ ņ","on":["LV"],"vs":["EE","LV"],"img":"img/world-writing/letter-lv.svg","hint":"Lines on top, commas below.","de":{"hint":"Striche oben, Kommas unten."}},
 {"id":"plates/both/li","k":"plates","n":"Black + Alps","on":["LI"],"img":"img/world-plates/both-li.svg","hint":"Switzerland is white.","de":{"n":"Schwarz + Alpen","hint":"Die Schweiz ist weiß."}},
-{"id":"writing/letter/lv","k":"writing","n":"ā ē ī ģ ķ ļ ņ","on":["LV"],"img":"img/world-writing/letter-lv.svg","hint":"Lines on top, commas below.","de":{"hint":"Striche oben, Kommas unten."}},
-{"id":"codes/end/ye","k":"codes","n":".ye","on":["YE"],"img":"img/world-codes/ye.svg","hint":""}]};
+{"id":"writing/letter/cz","k":"writing","n":"ř ě ů","on":["CZ"],"img":"img/world-writing/letter-cz.svg","hint":"Slovakia has none of these three.","de":{"hint":"Die Slowakei hat keinen dieser drei."}}]};

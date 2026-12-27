@@ -1,0 +1,16 @@
+// The start page has one address in each language, / and /de/, and the long ones lead there: the pages of tools/move/new-site.js behind tools/cloudflare/worker.js, without a browser.
+const fs = require("fs"), os = require("os"), path = require("path"), { build } = require("../tools/move/new-site.js"), AT = "https://learnablemaps.com/";
+(async () => {
+  let fails = 0; const ok = (c, m, x = "") => { if (!c) fails++; console.log(c ? "ok  " : "FAIL", m, c ? "" : x); }, dir = fs.mkdtempSync(path.join(os.tmpdir(), "home-"));
+  try {
+    build(dir, { at: AT, draft: true }); for (const l of ["", "de"]) fs.unlinkSync(path.join(dir, l, "learnable-overview.html")); // as publish.sh does
+    const read = p => { const f = path.join(dir, p); return fs.existsSync(f) && fs.statSync(f).isFile() ? fs.readFileSync(f, "utf8") : null; }, env = { ASSETS: { fetch: async u => { const t = read(new URL(u).pathname); return new Response(t ?? "", { status: t === null ? 404 : 200 }); } } };
+    const W = Function(fs.readFileSync(path.join(__dirname, "../tools/cloudflare/worker.js"), "utf8").replace("export default", "return"))(), get = async p => { const file = p.split("?")[0], r = read(file) !== null ? await env.ASSETS.fetch(AT + file.slice(1)) : await W.fetch(new Request(AT + p.slice(1)), env); return [r.status, r.headers.get("Location"), r.status === 301 ? "" : await r.text()]; }; // what is a file is sent before the worker is asked
+    for (const [from, to] of [["/learnable-overview.html", ""], ["/learnable-overview", ""], ["/de/learnable-overview.html", "de/"], ["/de/learnable-overview", "de/"], ["/de", "de/"], ["/de/learnable-overview.html?fresh=1.99", "de/?fresh=1.99"]]) { const r = await get(from); ok(r[0] === 301 && r[1] === AT + to, `${from} leads to /${to}`, r.slice(0, 2)); }
+    for (const [p, lang, own] of [["/", "en", ""], ["/de/", "de", "de/"]]) { const [s, , h] = await get(p); ok(s === 200 && h.includes(`<html data-page="learnable-overview.html" lang="${lang}"`), `${p} is the start page`, h.slice(0, 200)); ok(h.includes(`<link rel="canonical" href="${AT}${own}">`) && h.includes(`hreflang="en" href="${AT}"`) && h.includes(`hreflang="de" href="${AT}de/"`) && new RegExp(`property="og:url" content="https://[^"]*/${own}"`).test(h) && !/og:url"[^>]*overview/.test(h), `${p} names its own address and the other language`); ok(!h.includes('href="learnable-overview.html"'), `${p}: the logo stays here`); }
+    for (const p of ["/world", "/de/world", "/de/world.html", "/learnable-daily.html"]) ok((await get(p))[0] === 200, p + " as before"); for (const p of ["/go", "/xx", "/xx/", "/learnable-overviews", "/nothing.html"]) ok((await get(p))[0] === 404, p + " does not exist");
+    const map = read("sitemap.xml"); ok(map.includes(`<loc>${AT}</loc>`) && map.includes(`<loc>${AT}de/</loc>`) && !/learnable-overview|index\.html/.test(map), "the sitemap names the short addresses"); ok(!read("404.html").includes("learnable-overview"), "a wrong address leads to the start page");
+    ok(read("imprint.html").includes('href="learnable-overview.html"'), "links of other pages stay as they are, also for a site without Cloudflare");
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
+})();
