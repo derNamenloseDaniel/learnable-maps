@@ -13,7 +13,7 @@ Research of December 2026. All clues with scores, reasons and sources are in `co
 
 | | Build | Scores | Items | Why | Data | Effort |
 |---|---|---|---|---|---|---|
-| 1 | **Australia by state: plate colors, road letters** | 4 4 4<br>3 4 4 | 8 + 8 | Huge country, often in the game, nothing on our site yet. Plate colors survive the blur. | Wikipedia (plates, route numbering), state shapes from Natural Earth | small |
+| 1 | **Australia by state: plate colors, road letters**, built: `learnable-clues-australia.html` | 4 4 4<br>3 4 4 | 8 + 6 | Huge country, often in the game. Plate colors survive the blur. | Wikipedia (plates, route numbering), state shapes from Natural Earth | small |
 | 2 | **Chile: letters on small roads** | 4 4 3 | 25 | Letters run from A in the north to Y in the south, most rounds are rural. Hardly any country has a better clue for the region. | Wikipedia (es): Rutas regionales, own drawing of the sign | medium |
 | 3 | **Argentina: zones of the national roads** | 4 4 4 | 8 | The number stands on kilometer posts even where nobody lives. The area codes only help in towns. | Wikipedia (es): Rutas nacionales | medium |
 | 4 | **Canada: area codes** | 3 4 3 | 20 | Second largest country, we only have signs and provinces. 20 old zones, newer codes lie on top of them. | Wikipedia: Telephone numbers in Canada | medium |

@@ -10271,6 +10271,18 @@ Exactly four thick stripes
 = Genau vier dicke Streifen
 
 ## clues-australia
+state
+= Bundesstaat
+states
+= Bundesstaaten
+plate
+= Kennzeichen
+plates
+= Kennzeichen
+sign
+= Schild
+signs
+= Schilder
 License plates of Australia
 = Kennzeichen in Australien
 The number is blurred, but the colors stay: learn the plates of all {n} states and territories.
@@ -10341,8 +10353,8 @@ Two things by the road name the state: the plates of the cars and the signs with
 = Zwei Dinge an der Straße verraten den Bundesstaat: die Kennzeichen der Autos und die Schilder mit der Straßennummer.
 Green road sign with four towns and a white shield with the number 1 above them
 = Grünes Straßenschild mit vier Orten, darüber ein weißes Wappen mit der Nummer 1
-white shield
-= weißes Wappen
+White shield
+= Weißes Wappen
 , no letter
 = , kein Buchstabe
 Bahnfrend
@@ -10372,9 +10384,9 @@ Plates:
 Queensland Government
 = Regierung von Queensland
 Transport for NSW
-=
+= Verkehrsbehörde von NSW
 Main Roads Western Australia
-=
+= Straßenbehörde von Western Australia
 Expressway
 =
 . The usual plates only: there are many others to buy. All plates and signs are our own drawings. Borders and road map:

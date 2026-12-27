@@ -30,7 +30,7 @@ KEY = "australia-clues"; P = q.Proj(112.8, -9.8, 20)
 #         name, group on the plate page, capital, name on the map
 STATES = {"NSW": ("New South Wales", "colour", ("Sydney", 151.21, -33.87)), "NT": ("Northern Territory", "colour", ("Darwin", 130.84, -12.46)), "QLD": ("Queensland", "colour", ("Brisbane", 153.03, -27.47)),
           "SA": ("South Australia", "colour", ("Adelaide", 138.6, -34.93)), "WA": ("Western Australia", "blue", ("Perth", 115.86, -31.95)), "VIC": ("Victoria", "blue", ("Melbourne", 144.96, -37.81)),
-          "TAS": ("Tasmania", "blue", ("Hobart", 147.33, -42.88)), "ACT": ("Australian Capital Territory", "blue", ("Canberra", 149.13, -35.28))}
+          "TAS": ("Tasmania", "blue", ("Hobart", 147.33, -42.88)), "ACT": ("Canberra (ACT)", "blue", ("Canberra", 149.13, -35.28))}
 
 # ---------------------------------------------------------------- plates, 372 x 134 mm
 W, H = 200, 72
@@ -43,7 +43,7 @@ def num(f, *spans, y=16, h=35):
 def word(f, a, b, y, h=7):
     """Name or slogan: only a smudge"""
     k = max(2, round((b - a) / 8)); w = (b - a) / k; return '<g filter="url(#s)" opacity=".85">' + "".join(r(a + j * w + .6, y + (j % 3 == 1) * .6, w - 1.7, h - (j % 2) * .7, f, 1.3) for j in range(k)) + "</g>"
-def plate(back, edge, art): return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><filter id="b" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.7"/></filter>'
+def plate(back, edge, art): return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 {W} {H + 4}" width="{W}" height="{H + 4}"><filter id="b" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.7"/></filter>'
     f'<filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation=".9"/></filter><clipPath id="p"><rect x="1" y="1" width="198" height="70" rx="6"/></clipPath><g clip-path="url(#p)">{r(0, 0, W, H, back)}{art}</g>'
     f'<rect x="3.2" y="3.2" width="193.6" height="65.6" rx="4.5" fill="none" stroke="{edge}" stroke-width="2"/><rect x="1" y="1" width="198" height="70" rx="6" fill="none" stroke="#0007" stroke-width="1.4"/></svg>\n')
 INK, WH, OCHRE, MAROON, BLUE, DARK, BRIGHT = "#1b1d22", "#f8f8f4", "#d9401c", "#5e1523", "#2349b4", "#274383", "#1f46e0"
@@ -104,7 +104,7 @@ if __name__ == "__main__":
     base = [dict(key=k, n=n, a=k, g=g, geom=G[k], city=c) for k, (n, g, c) in sorted(STATES.items(), key=lambda s: s[1][0])]
     view = box(100, -47, 172, 0); nb = [make_valid(q.shape(f["geometry"])).intersection(view) for f in q.rd(f"{SRC}/ne_10m_admin_0_countries.geojson")["features"] if f["properties"]["ADM0_A3"] not in ("AUS", "ATC", "CSI", "IOA") and q.shape(f["geometry"]).intersects(view)]
     D = q.write(KEY, LEARN, P, {"plate": [{**b, "img": f"img/{KEY}/{b['key']}.svg"} for b in base],
-                                "sign": [dict(key=k, n=n, g=g, img=pics[k][0], on=on.split(), also=al.split(), hint=h, but=but, src=src) for k, g, n, on, al, h, but, src in CLUES] + [{**b, "g": "state", "skip": 1} for b in base]},
+                                "sign": [dict(key=k, n=n, g=g, img=pics[k][0], on=on.split(), also=al.split(), hint=h, but=but, src=src) for k, g, n, on, al, h, but, src in CLUES] + [{**b, "g": "land", "skip": 1} for b in base]},
                 base=dict(land=unary_union(nb).simplify(.03), names=[("Indonesia", 116.2, -8.6), ("Papua New Guinea", 143.6, -7.2)]), minarea=.8)
     for k, v in D["layers"]["sign"]["items"].items():
         if k in pics: v["pics"] = pics[k][1:]
