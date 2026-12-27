@@ -30,7 +30,7 @@ const SUITES = { // name: file, extra argument
   emoji: ["emoji_test.js"], // in the chat of a live duel
   float: ["float_test.js"], // floating texts, and what becomes of a suggestion in a live duel
   go: ["go_test.js"], // the button that starts a quiz, and "Only in GeoGuessr"
-  party: ["party_test.js"], // the party: without a quiz, by code and link, up to six people
+  party: ["party_test.js"], party_2: ["party_test.js", "waiting"], // the party: without a quiz, by code and link, up to six people. And the card, settings and snowballs
   cosmetics: ["cosmetics_test.js"], // badges, frames and titles, and how others see them
   honors: ["honor_test.js"], // the titles that only one person has
   data: ["data_check.js"], fourth: ["fourth_check.js"], tips: ["fourth_test.js"], old: ["old_test.js"], // data of the pages with quiz.js, no browser
