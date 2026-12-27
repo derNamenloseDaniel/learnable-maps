@@ -90,7 +90,7 @@ const atRest = () => !lively() || matchMedia("(prefers-reduced-motion:reduce)").
 /* several right answers one after the other: a flame from the third one on, larger at 5, 10 and 20 */
 window.flame = n => n < 3 ? "" : `<span class="flame f${n < 5 ? 1 : n < 10 ? 2 : n < 20 ? 3 : 4}${[3, 5, 10, 20].includes(n) ? " up" : ""}" role="img" title="${n} in a row" aria-label="${n} in a row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.500 1.500c.6 4.300 6.500 6.300 6.500 13a7 7 0 0 1-14 0c0-3.300 2-4.800 2.700-7.500 1 .8 1.600 1.700 1.900 3 1.700-2.300 2.700-5 2.900-8.500z"/><path class="in" d="M12.300 12c.4 2 2.700 2.800 2.700 5.300a3 3 0 0 1-6 0c0-1.500.9-2.200 1.300-3.300.5.400.7.700.9 1.200.6-.9 1-1.900 1.100-3.200z"/></svg><b>${n}</b></span>`;
 /* every fifth right answer in a row is said once, beside the score */
-window.streakUp = Q => { const n = Q.streak; if (n === Q.cheered) return; Q.cheered = n; if (n && n % 5 === 0) NAV.say("#score", `${n} in a row`, "good", true); };
+window.streakUp = Q => { const n = Q.streak; if (n === Q.cheered) return; Q.cheered = n; if (n && n % 5 === 0 && Q.solved.size < Q.keys.length) /* not over the result */ NAV.say("#score", `${n} in a row`, "good", true); };
 /* a wrong click: a short line leads from there to the right place. at: places on the map, the nearest one counts. Nothing when the map has to move first */
 let tapAt = null; addEventListener("pointerup", e => { tapAt = e.target.closest?.("#map") ? [e.clientX, e.clientY, performance.now()] : null; }, true);
 window.leadTo = at => {

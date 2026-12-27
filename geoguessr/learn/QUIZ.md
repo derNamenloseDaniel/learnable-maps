@@ -314,6 +314,10 @@ A list of countries at the end builds only their maps. After a change of the tex
 - `Round.cut(keys, seed)` draws the questions from the seed of the round, so both players of a duel get the same ones. `Q.some` is the number, 0 = all.
 - Such a round has a best time of its own (`.n20` behind the key) and stands in the list of rounds, but gives no points and no perfect round (`HIST.add`). The first button after it is the whole quiz.
 
+## A round goes on after a reload
+
+`round.js` writes the running round into `sessionStorage` (`learn.run`) with every question and when the page goes: questions left, answers, points, streak, used hints, time, opponent. After a reload `Duel.kit.again(run)` puts it back, a live duel is joined again with what the other one did meanwhile. It is forgotten at the end, with Stop, on another page and when the page is opened by a link. A new value of `Q` that matters after a reload has to be in the list in `keep`. Tests: `resume_test.js`, live duels in `live_test.js` ("back in the round").
+
 ## Points of a round and hints
 
 - 3 for a right answer at the first try, one less for each hint, 1 at least (`Duel.points(Q.log)`; kinds in the log: ok, hint, hint2, no, late). `sync/worker.js` counts the same way. They are for this round and for a duel, not the points of the profile.

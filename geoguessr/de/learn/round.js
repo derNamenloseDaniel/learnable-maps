@@ -26,8 +26,25 @@ window.Round = (() => {
     const gone = off = () => { clearInterval(t); removeEventListener("keydown", key, true); if (off === gone) off = null; e.classList.add("cout"); setTimeout(() => e.remove(), calm() ? 0 : 260); }, over = () => { if (off !== gone) return; gone(); window.Sound?.play?.("go"); o.done(); };
     const look = () => { const left = end - performance.now(), n = Math.min(3, Math.ceil(left / step)); if (left <= 0) return over(); if (n !== was) go(was = n); }; addEventListener("keydown", key, true); if (o.skip) e.onclick = () => { if (end - performance.now() < o.ms - 250) over(); }; else /* not the second half of a double click */ e.classList.add("cfix"); look(); t = setInterval(look, 30);
   }
-  const lead = Q => { Q.lead = 0; if (Q.rival?.live || !leads()) return; Q.lead = SHORT; Q.t0 = performance.now() + SHORT; }; // before the first question: the clock of the round starts after the countdown
-  const start = (Q, quiz) => { if (Q.lead) count({ms:SHORT, quiz, skip:true, done() { Q.lead = 0; Q.t0 = performance.now(); if (!Q.log.length && Q.late0) { Q.at0 = 0; window.Round.ask(Q, Q.late0); /* not only ask(): sound.js listens there */ } }}); };
+  /* ---- a round goes on after the page was loaded again. The state is written down with every question and when the page goes, in this tab only (learn.run), and forgotten as soon as the round ends.
+     keep: a round has begun. saved: the round this page was in, if it was loaded again. A live one only with its lobby (at: [code, round]), for it the time went on. goOn: puts what is saved into a new round. cur: the question that was open, unless it was answered wrong: that one comes again anyway ---- */
+  const RUN = "learn.run"; let run = null, sum = "";
+  const forget = () => { run = null; try { sessionStorage.removeItem(RUN); } catch {} };
+  function write() {
+    const Q = run; if (!Q || Q.over || !Q.keys?.length) return; const now = performance.now(), id = Q.f || Q.id, open = !Q.reveal && id && !Q.solved.has(id), r = Q.rival, live = r?.live ? r.keep() : null, dealt = {...Q.dealt}; if (open && dealt[id]) dealt[id]--;
+    const o = {page:PAGE, lang, kit:Duel.kit.at(), sum, when:Date.now(), ms:Math.max(0, Q.lead ? Q.ran || 0 : now - Q.t0), past:open && !Q.lead ? Math.max(0, now - Q.at0) : 0, cur:open ? id : null, queue:Q.queue, solved:[...Q.solved], missed:[...Q.missed], hinted:open ? Q.hinted || 0 : 0, dealt, live, foe:r && !r.live ? r : null};
+    for (const k of ["some", "from", "row", "set", "label", "group", "keys", "seed", "asked", "good", "streak", "cheered", "rush", "log", "link"]) o[k] = Q[k]; if (typeof Q.right === "number") o.right = Q.right; try { sessionStorage.setItem(RUN, JSON.stringify(o)); } catch {}
+  }
+  const keep = Q => { run = Q; sum = Duel.check(Duel.kit.all()); write(); };
+  addEventListener("pagehide", write); document.addEventListener("visibilitychange", () => { if (document.hidden) write(); });
+  const again = (() => { let o = null; try { o = JSON.parse(sessionStorage.getItem(RUN)); } catch {} const n = performance.getEntriesByType?.("navigation")[0]; return o && o.page === PAGE && o.lang === lang && Date.now() - o.when < 12 * 3600e3 && (n?.type === "reload" || document.wasDiscarded) ? o : (forget(), null); /* another page, or here again by a link: a new start */ })();
+  function saved(at) { const o = again; if (!o || !Duel.kit || o.kit !== Duel.kit.at() || o.sum !== Duel.check(Duel.kit.all())) return null; return at ? o.live?.code === at[0] && o.live.round === at[1] ? o : null : o.live ? null : o; }
+  function goOn(Q, o) {
+    for (const k of ["some", "from", "row", "set", "label", "group", "seed", "asked", "good", "right", "streak", "cheered", "rush", "log", "link", "queue", "dealt", "cur", "past"]) if (o[k] !== undefined) Q[k] = o[k]; Q.solved = new Set(o.solved); Q.missed = new Set(o.missed); Q.ran = o.ms + (o.live ? Date.now() - o.when : 0); if (o.live) Q.past += o.cur ? Date.now() - o.when : 0; Q.t0 = performance.now() - Q.ran; Q.shown = Duel.points(Q.log);
+  }
+
+  const lead = Q => { Q.lead = 0; if (Q.rival?.live || !leads()) return; Q.lead = SHORT; Q.t0 = performance.now() + SHORT - (Q.ran || 0); }; // before the first question: the clock of the round starts after the countdown
+  const start = (Q, quiz) => { if (Q.lead) count({ms:SHORT, quiz, skip:true, done() { Q.lead = 0; Q.t0 = performance.now() - (Q.ran || 0); if ((!Q.log.length || Q.ran) && Q.late0) { Q.at0 = 0; window.Round.ask(Q, Q.late0); /* not only ask(): sound.js listens there */ } }}); };
 
   /* ---- time rush. o: {type, road, all: places on the map} ---- */
   const choices = o => /.w$/.test(o.type || "") ? [8, 12, 20] : o.type === "two" ? [2, 3, 5] : o.road || o.type === "towns" ? [5, 10, 20] : o.all > 60 ? [4, 8, 15] : o.all > 15 ? [3, 5, 10] : [2, 5, 10];
@@ -35,8 +52,8 @@ window.Round = (() => {
   let timer = 0, tick = 0, end = 0, q = null;
   function stop() { clearTimeout(timer); clearInterval(tick); timer = tick = 0; $e("#rush")?.classList.add("held"); }
   function ask(Q, late) { // a new question: its clock starts. The first one gets a second more, to look at the map
-    stop(); q = Q; const first = !Q.log.length && !Q.at0; if (Q.lead) { Q.late0 = late; Q.at0 = Q.t0; const e = $e("#rush"); if (e && Q.rush) { e.innerHTML = `<i></i><b>${Q.rush.toLocaleString(lang, {minimumFractionDigits:1})}</b>`; e.classList.add("held"); } return; } Q.at0 = performance.now() + (first && Q.rush ? 1000 : 0); const e = $e("#rush"); if (!Q.rush || !e) return;
-    e.innerHTML = `<i style="animation-duration:${Q.rush}s;animation-delay:${first ? 1 : 0}s"></i><b></b>`; e.classList.remove("held"); end = Q.at0 + Q.rush * 1000;
+    stop(); q = Q; const first = !Q.log.length && !Q.at0; if (Q.lead) { Q.late0 = late; Q.at0 = Q.t0; const e = $e("#rush"); if (e && Q.rush) { e.innerHTML = `<i></i><b>${Q.rush.toLocaleString(lang, {minimumFractionDigits:1})}</b>`; e.classList.add("held"); } return; } const past = Math.min(Q.past || 0, Q.rush ? Q.rush * 1000 - 1000 : Infinity); /* after a reload: what this question has taken already */ Q.past = 0; Q.at0 = performance.now() + (first && Q.rush && !past ? 1000 : 0) - past; if (run === Q) write(); const e = $e("#rush"); if (!Q.rush || !e) return;
+    e.innerHTML = `<i style="animation-duration:${Q.rush}s;animation-delay:${past ? -past / 1000 : first ? 1 : 0}s"></i><b></b>`; e.classList.remove("held"); end = Q.at0 + Q.rush * 1000;
     const b = e.lastChild, show = () => { const s = Math.min(Q.rush, Math.max(0, (end - performance.now()) / 1000)); b.textContent = s.toLocaleString(lang, {minimumFractionDigits:1, maximumFractionDigits:1}); }; show(); tick = setInterval(show, 100);
     timer = setTimeout(() => { if (q !== Q || Q.over || Q.reveal) return; stop(); b.textContent = "0"; Q.late = true; late(); Q.late = false; const m = $e("#msg"); if (m) { m.classList.add("bad"); m.insertAdjacentHTML("afterbegin", "<b>Die Zeit ist um.</b> "); } }, end - performance.now());
   }
@@ -78,7 +95,7 @@ window.Round = (() => {
     ks = [...new Set(ks)]; if (still() || ks.length > 80) return; const step = Math.min(45, 900 / ks.length);
     ks.forEach((k, i) => { for (const e of document.querySelectorAll(`#map .r[data-k="${CSS.escape(k)}"]`)) e.animate?.([{opacity:.12}, {opacity:1}], {duration:320, delay:150 + i * step, fill:"backwards", easing:"ease-out"}); });
   }
-  return {
+  return {keep, forget, saved, goOn, 
     count, lead, start, choices, level, facts, secs, PACE, ask, stop, note, result, wire, replay, rays, say,
     get rush() { return cur; }, set rush(v) { cur = clean(v); HIST.follow(); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
     part, amounts, cut, LEAST, manyKey:n => n ? ".n" + n : "", many:n => n ? `${n} Fragen` : "",

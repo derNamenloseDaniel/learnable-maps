@@ -3,6 +3,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.77", at:"2026-12-27T01:00+01:00", list:[["better", "Sharing after a duel: picture and text say whether you won, lost or drew, with both scores."]]},
+    {v:"1.76", at:"2026-12-27T00:54+01:00", list:[["new", "A quiz goes on where it was when the page is loaded again. In a live duel you are back in the round at once."], ["better", "Friends: challenges have their own place in the profile, “Accept” starts at once."], ["fixed", "Tooltips appear beside what they belong to."]]},
     {v:"1.75", at:"2026-12-27T00:50+01:00", list:[["new", "Live duel: everybody sees whether the host takes or declines a suggestion."], ["new", "Short texts float up where something happens."], ["better", "Reactions appear at random places, side by side, and you can send them much faster."], ["fixed", "Profile: the number of what is waiting sits at the top right of the “+” card, too."], ["fixed", "Friends: the list is called a ranking now, that is why you are in it."]]},
     {v:"1.74", at:"2026-12-27T00:28+01:00", list:[["fixed", "Phones: a place you tap in a text stays lit while the page scrolls to the map."], ["fixed", "The sound button no longer covers a part of the map, and the last button of a result can be reached on phones."], ["fixed", "Low windows: nothing moves when an answer has a long text."]]},
     {v:"1.73", at:"2026-12-26T23:57+01:00", list:[["new", "A right answer is worth 3 points, each hint costs 1, at least 1 stays. In a duel, more points win."], ["new", "Two clues together: point at each clue in the answer to see its areas on the map."], ["fixed", "Hints no longer give the answer away, on about 20 maps."]]},

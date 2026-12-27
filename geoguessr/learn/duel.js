@@ -10,7 +10,7 @@ window.Duel = (() => {
   const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), WORTH = {ok:3, hint:2, hint2:1}, good = l => l[2] in WORTH, points = log => log.reduce((a, l) => a + (WORTH[l[2]] || 0), 0), fmt = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
   const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }, from = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.chance = Math.random; let timer = 0, waiting = null, d = null;
-  const free = () => { window.Live?.aside(); if (cur && !cur.over) cur.rival.quit?.(); cur = null; clearInterval(timer); timer = 0; window.chance = Math.random; }, seed = () => Math.random() * 1e9 | 0, take = () => { const r = waiting; waiting = null; return r; };
+  const free = () => { window.Round?.forget(); window.Live?.aside(); if (cur && !cur.over) cur.rival.quit?.(); cur = null; clearInterval(timer); timer = 0; window.chance = Math.random; }, seed = () => Math.random() * 1e9 | 0, take = () => { const r = waiting; waiting = null; return r; };
   function deal(Q, id) { const n = (Q.dealt ||= {})[id] = (Q.dealt?.[id] || 0) + 1; window.chance = from(hash(`${Q.seed} ${id} ${n}`)); Q.rival?.see?.(id); }
 
   /* ---- a round as text: 1 (or 2: five kinds of answers instead of four).<check>.<seed>.<ms>.<name>.<questions>, five letters for each question: three for which one and how it went, two for its time in tenths of a second ---- */
@@ -59,6 +59,11 @@ window.Duel = (() => {
     const e = $e("#hud .vbox") || $e("#hud .versus"), r = last?.Q.rival; if (!e || !last) return; if (e.matches(".vbox") && !r.gone) { e.querySelector(".versus").outerHTML = said(last); const s = e.querySelector(".series"), t = Live.series(r); s.textContent = t; s.hidden = !t; } else e.outerHTML = verdict(last); if (beat(last)) confetti(1); Cosmetics.duel(last); Cosmetics.pop(HIST.marks());
   }; // a live duel: the other one has finished, too
   const beat = o => !!o.Q.rival && !o.Q.rival.team && (!o.Q.rival.live || o.Q.rival.ms > 0) && won(o.Q.rival, points(o.Q.log), o.ms) > 0;
+  function tale(Q, ms) { // what a shared picture and its text say about a duel that is decided, as the one who shares it. null: played alone, as a team, or the other one is not done
+    const r = Q.rival; if (!r || r.team || r.live && !r.ms) return null; const a = points(Q.log), w = won(r, a, ms), b = r.pts, n = r.name || "a rival", t = fmt(ms), u = fmt(r.ms), even = a === b;
+    return {w, name:r.name || "Rival", me:[a, t], foe:[b, u], head:!w ? `Draw with ${n}` : w > 0 ? `Won against ${n}` : `Lost to ${n}`, ask:!w ? "Can you beat us both?" : w > 0 ? "Can you beat me?" : r.name ? `Can you beat ${r.name}?` : "Can you do better?",
+      say:!w ? `A draw with ${n}, ${a} points each.` : w > 0 ? even ? `I won against ${n} on time, ${t} to ${u}.` : `I won against ${n}, ${a} to ${b} points.` : even ? `I lost to ${n} on time, ${t} to ${u}.` : `I lost to ${n}, ${a} to ${b} points.`};
+  }
   const SWORDS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.500 11.500M12 18.500l6.500-6.500M16 16l4 4M20 4L8.500 15.500M12 18.500L5.500 12M8 16l-4 4"/></svg>';
   const fits = Q => !Q.rival?.live && !["retry", "due", "short"].includes(Q.set) && Q.log.length === Q.keys.length, button = Q => fits(Q) ? `<button class="btn share" id="dare">${SWORDS}${Q.rival ? "Challenge back" : "Challenge a friend"}</button>` : ""; // what only this player has to repeat is nothing for others
 
@@ -89,9 +94,11 @@ window.Duel = (() => {
     const c = /^#duel=(\d{6})([wp]?)$/.exec(location.hash); if (c) { history.replaceState(null, "", location.pathname + location.search); Live.join(c[1], c[2]); return true; }
     const s = /^#vs=(.+)$/.exec(location.hash); if (!s) return false; history.replaceState(null, "", location.pathname + location.search); const r = unpack(s[1], o.all()); if (!r) return false;
     if (r === "old") { window.Friends?.began(s[1]); const e = box(`<h2>${SWORDS}<span>This challenge is too old</span></h2><p>The map has changed since then. You can still play it on your own.</p><div class="row"><button class="btn main">OK</button></div>`); e.querySelector("button").onclick = () => e.close(); e.addEventListener("close", o.other); return true; }
+    let took = ""; try { took = JSON.parse(sessionStorage.getItem("learn.vs"))?.v; } catch {}
+    if (took === s[1]) { const tell = () => window.Friends?.began(took); if (document.readyState === "loading") addEventListener("DOMContentLoaded", tell); else tell(); against(r); o.start(); return true; } // accepted in the profile: it starts at once
     const e = box(`<button class="x" data-d="no" aria-label="Close">×</button><h2>${SWORDS}<span>${r.name ? `${esc(r.name)} challenges you` : "You are challenged"}</span></h2>${Chips.html(Chips.read(quizOf(o.link(), o.tags())), o.title)}${score(r)}<p>Same questions, same order. More points win, then the faster time.</p><div class="row"><button class="btn main nudge" data-d="go">Start</button></div>`);
     e.querySelector("[data-d=no]").onclick = () => e.close(); e.querySelector("[data-d=go]").onclick = () => { e.close(); window.Friends?.began(s[1]); against(r); o.start(); }; e.querySelector("[data-d=go]").focus(); return true;
   }
   const against = r => { waiting = r; }; // the next round is played against this one
-  return {part, who, named, kit:null, sets, won, time:fmt, share, got, own, box, quizOf, clean, good, points, from, check, redo, free, seed, take, deal, bar, run, verdict, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
+  return {part, who, named, kit:null, sets, won, time:fmt, share, got, own, box, quizOf, clean, good, points, from, check, redo, free, seed, take, deal, bar, run, verdict, tale, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
 })();
