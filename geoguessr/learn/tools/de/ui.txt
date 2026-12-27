@@ -1677,8 +1677,8 @@ I lost to {0} on time, {1} to {2}.
 = Ich habe gegen {0} nach Zeit verloren, {1} zu {2}.
 I lost to {0}, {1} to {2} points.
 = Ich habe gegen {0} verloren, {1} zu {2} Punkte.
-Ranking this week
-= Rangliste dieser Woche
+Points since Monday
+= Punkte seit Montag
 Perfect
 = Perfekt
 Days
@@ -3923,6 +3923,10 @@ in a lesson
 = beim Lernen
 on the map
 = auf der Karte
+on the start page
+= auf der Startseite
+in the lobby
+= in der Lobby
 Song {0}
 = Song {0}
 Listen to it
@@ -5184,3 +5188,13 @@ No answer yet
 = Noch keine Antwort
 You invited {0} to a party
 = Du hast {0} zu einer Party eingeladen
+Quiz of the day: see the results of your friends, a quiet message when one of them does better, and badges for 7, 30 and 100 days in a row.
+= Quiz des Tages: Du siehst die Ergebnisse deiner Freunde, bekommst eine leise Nachricht, wenn jemand besser ist, und Abzeichen für 7, 30 und 100 Tage am Stück.
+Party: a friend who is here is no longer shown as coming, and who left or was removed can be invited again.
+= Party: Wer schon da ist, steht nicht mehr als „Kommt gleich“ da, und wer gegangen ist oder entfernt wurde, lässt sich wieder einladen.
+Friends: the ranking says what it counts, the points since Monday.
+= Freunde: Die Rangliste sagt, was sie zählt, nämlich die Punkte seit Montag.
+Party: the card of a friend no longer offers to add them as a friend again.
+= Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“.
+Music: choose a song for the start page and one for the lobby of a party. At first both are silent.
+= Musik: Wähle einen Song für die Startseite und einen für die Party-Lobby. Am Anfang sind beide still.
