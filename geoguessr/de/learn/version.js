@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.77", at:"2026-12-27T01:00+01:00", list:[["better", "Teilen nach einem Duell: Bild und Text sagen, ob du gewonnen, verloren oder unentschieden gespielt hast, mit beiden Ergebnissen."]]},
     {v:"1.76", at:"2026-12-27T00:54+01:00", list:[["new", "Nach dem Neuladen geht ein Quiz an derselben Stelle weiter. In einem Live-Duell bist du sofort wieder in der Runde."], ["better", "Freunde: Herausforderungen haben im Profil einen eigenen Platz, „Annehmen“ startet sofort."], ["fixed", "Tooltips erscheinen neben dem, wozu sie gehören."]]},
     {v:"1.75", at:"2026-12-27T00:50+01:00", list:[["new", "Live-Duell: Alle sehen, ob der Host einen Vorschlag annimmt oder ablehnt."], ["new", "Kurze Texte steigen dort auf, wo gerade etwas passiert."], ["better", "Reaktionen erscheinen verteilt nebeneinander, und du kannst sie viel schneller schicken."], ["fixed", "Profil: Die rote Zahl sitzt auch bei der Karte mit dem „+“ oben rechts."], ["fixed", "Freunde: Die Liste heißt jetzt Rangliste, darum stehst du mit darin, und „1 Punkt“ ist richtig übersetzt."]]},
     {v:"1.74", at:"2026-12-27T00:28+01:00", list:[["fixed", "Handy: Ein angetippter Ort im Text bleibt markiert, während die Seite zur Karte scrollt."], ["fixed", "Der Ton-Knopf verdeckt keinen Teil der Karte mehr, und am Handy ist der letzte Knopf im Ergebnis erreichbar."], ["fixed", "Niedrige Fenster: Bei langen Antworttexten verrutscht nichts mehr."]]},
