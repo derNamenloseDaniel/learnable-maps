@@ -20,7 +20,7 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../road-lines-world.html">
-<script src="learn/spa.js?v=38d83a"></script><script src="../learn/lang.js?v=12"></script><script src="learn/tips.js?v=0a027f"></script><script src="learn/version.js?v=e99db0"></script><script src="learn/sound.js?v=a47c9f"></script><script src="learn/nav.js?v=d3486b"></script>
+<script src="learn/spa.js?v=38d83a"></script><script src="../learn/lang.js?v=12"></script><script src="learn/tips.js?v=0a027f"></script><script src="learn/version.js?v=52c3db"></script><script src="learn/sound.js?v=a47c9f"></script><script src="learn/nav.js?v=d3486b"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=21"><link rel="stylesheet" href="../learn/quiz.css?v=57"><link rel="stylesheet" href="../learn/nav.css?v=4">
 <link rel="stylesheet" href="../learn/picker.css?v=46"><link rel="stylesheet" href="../learn/history.css?v=11">
@@ -233,9 +233,9 @@ window.LEARN = {
       southam:{n:"Südamerika", h:94, s:44, k:"Im Norden gelb, im Süden beides."},
       oceania:{n:"Ozeanien", h:276, s:46, k:"Australien ist weiß. In Neuseeland ist beides üblich."}
     },
-    by:"m", two:[["W", "Weiß", "white"], ["Y", "Gelb", "yellow"], ["B", "Beides", "weiß und gelb, beides ist üblich"]], task:"Welche Farbe hat die Linie in der Mitte der Straße? Die Pfeiltasten gehen auch.",
+    by:"m", two:[["W", "Weiß", "weiß"], ["Y", "Gelb", "gelb"], ["B", "Beides", "weiß und gelb, beides ist üblich"]], task:"Welche Farbe hat die Linie in der Mitte der Straße? Die Pfeiltasten gehen auch.",
     tints:{W:{h:46, s:42, l:26}, Y:{h:47, s:92}, B:{h:204, s:66}, 0:{h:215, s:7}},
-    facts:v => [["In der Mitte", {W:"white", Y:"yellow", B:"weiß oder gelb"}[v.m] || "unknown"], ...(v.e ? [["Am Rand", "yellow"]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "no"]])],
+    facts:v => [["In der Mitte", {W:"weiß", Y:"gelb", B:"weiß oder gelb"}[v.m] || "unbekannt"], ...(v.e ? [["Am Rand", "gelb"]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "nein"]])],
     note:`<p class="svn"><b>Die Linie in der Mitte der Straße</b></p><ul class="key"><li><i style="background:hsl(46 42% 90%);outline:1px solid var(--line)"></i>Weiß</li><li><i style="background:hsl(47 92% 62%)"></i>Gelb</li><li><i style="background:hsl(204 66% 62%)"></i>Beides üblich</li><li><i style="background:hsl(215 7% 62%)"></i>Nicht abgefragt</li></ul>`
   }, {
     id:"special", label:"Besondere", unit:["Linie", "Linien"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, thing:"Linie", none:"Hier gibt es keine besonderen Linien.",
@@ -308,7 +308,7 @@ window.LEARN = {
   for (const [k, {img, m, e, ...v}] of Object.entries(D.mid.items)) I[k] = {...v, skip:v.skip || 1};
 }
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=346deb"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=aecf23"></script><script src="learn/sync.js?v=c947cd"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=add872"></script><script src="learn/party.js?v=fe2e4b"></script><script src="learn/history.js?v=b39d0a"></script>
-<script src="learn/cosmetics.js?v=86b989"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=d7b7d7"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=d65ba5"></script><script src="../learn/places/world-lines.js?v=3"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=79b8e1"></script><script src="learn/look.js?v=59f10d"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=44317b"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=aecf23"></script><script src="learn/sync.js?v=c947cd"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=add872"></script><script src="learn/party.js?v=fe2e4b"></script><script src="learn/history.js?v=3cc212"></script>
+<script src="learn/cosmetics.js?v=86b989"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=14caad"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=977157"></script><script src="../learn/places/world-lines.js?v=3"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=4abe82"></script><script src="learn/look.js?v=59f10d"></script>
 </body></html>

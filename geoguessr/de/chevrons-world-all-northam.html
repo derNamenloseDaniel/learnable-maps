@@ -20,7 +20,7 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../chevrons-world-all-northam.html">
-<script src="learn/spa.js?v=38d83a"></script><script src="../learn/lang.js?v=12"></script><script src="learn/tips.js?v=0a027f"></script><script src="learn/version.js?v=e99db0"></script><script src="learn/sound.js?v=a47c9f"></script><script src="learn/nav.js?v=d3486b"></script>
+<script src="learn/spa.js?v=38d83a"></script><script src="../learn/lang.js?v=12"></script><script src="learn/tips.js?v=0a027f"></script><script src="learn/version.js?v=52c3db"></script><script src="learn/sound.js?v=a47c9f"></script><script src="learn/nav.js?v=d3486b"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=21"><link rel="stylesheet" href="../learn/quiz.css?v=57"><link rel="stylesheet" href="../learn/nav.css?v=4">
 <link rel="stylesheet" href="../learn/picker.css?v=46"><link rel="stylesheet" href="../learn/history.css?v=11">
@@ -70,8 +70,8 @@ window.LEARN = {
     },
     by:"m", two:[["Y", "Gelb und schwarz", "gelb und schwarz"], ["R", "Rot und weiß", "rot und weiß"], ["O", "Andere Farben", "schwarz-weiß, blau oder zwei Arten"]], task:"Welche Farben haben die meisten Pfeiltafeln hier? Die Pfeiltasten gehen auch.",
     tints:{Y:{h:47, s:92}, R:{h:352, s:72}, O:{h:212, s:58}, 0:{h:215, s:7}},
-    facts:v => { const kinds = [...new Set((v.types || []).map(t => t.slice(1, 3)))].map(t => ({YK:"Schwarz auf Gelb", KY:"Gelb auf Schwarz", KO:"Orangegelb auf Schwarz", WR:"Rot auf Weiß", RW:"Weiß auf Rot", WK:"Schwarz auf Weiß", KW:"Weiß auf Schwarz", BW:"Weiß auf Blau", BY:"Gelb auf Blau", WB:"Blau auf Weiß"})[t]), forms = [...new Set((v.types || []).map(t => t[0]))].map(t => ({s:"square", t:"tall", l:"lange Tafel"})[t]);
-      return [["Pfeil", kinds[0] || "unknown"], ...(kinds.length > 1 ? [["Auch", kinds.slice(1).join(", ")]] : []), ...(forms.length ? [["Form", forms.join(", ")]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "no"]]), ...(v.src ? [["Quelle", {h:`<a href="${v.src[1]}" target="_blank" rel="noopener">${v.src[0]}</a>`}]] : [])]; },
+    facts:v => { const kinds = [...new Set((v.types || []).map(t => t.slice(1, 3)))].map(t => ({YK:"Schwarz auf Gelb", KY:"Gelb auf Schwarz", KO:"Orangegelb auf Schwarz", WR:"Rot auf Weiß", RW:"Weiß auf Rot", WK:"Schwarz auf Weiß", KW:"Weiß auf Schwarz", BW:"Weiß auf Blau", BY:"Gelb auf Blau", WB:"Blau auf Weiß"})[t]), forms = [...new Set((v.types || []).map(t => t[0]))].map(t => ({s:"quadratisch", t:"hochkant", l:"lange Tafel"})[t]);
+      return [["Pfeil", kinds[0] || "unbekannt"], ...(kinds.length > 1 ? [["Auch", kinds.slice(1).join(", ")]] : []), ...(forms.length ? [["Form", forms.join(", ")]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "nein"]]), ...(v.src ? [["Quelle", {h:`<a href="${v.src[1]}" target="_blank" rel="noopener">${v.src[0]}</a>`}]] : [])]; },
     note:`<p class="svn"><b>Die häufigsten Pfeiltafeln in Kurven</b></p><ul class="key"><li><i style="background:hsl(47 92% 62%)"></i>Gelb und schwarz</li><li><i style="background:hsl(352 72% 62%)"></i>Rot und weiß</li><li><i style="background:hsl(212 58% 62%)"></i>Andere Farben</li><li><i style="background:hsl(215 7% 62%)"></i>Nicht abgefragt</li></ul>`
   }],
   introTitle:"Die Pfeile in der Kurve",
@@ -130,7 +130,7 @@ window.LEARN = {
   for (const l of C.layers) { l.marks = {}; for (const [k, v] of Object.entries(D[l.id].items)) if (v.img && !v.skip) [v.img, ...(v.pics || [])].forEach((u, n) => { l.marks[n ? `${k}/${n + 1}` : k] = marks(u); }); }
 }
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=346deb"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=aecf23"></script><script src="learn/sync.js?v=c947cd"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=add872"></script><script src="learn/party.js?v=fe2e4b"></script><script src="learn/history.js?v=b39d0a"></script>
-<script src="learn/cosmetics.js?v=86b989"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=d7b7d7"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=d65ba5"></script><script src="../learn/places/world-chevrons.js?v=1"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=79b8e1"></script><script src="learn/look.js?v=59f10d"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=44317b"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=aecf23"></script><script src="learn/sync.js?v=c947cd"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=add872"></script><script src="learn/party.js?v=fe2e4b"></script><script src="learn/history.js?v=3cc212"></script>
+<script src="learn/cosmetics.js?v=86b989"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=14caad"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=977157"></script><script src="../learn/places/world-chevrons.js?v=1"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=4abe82"></script><script src="learn/look.js?v=59f10d"></script>
 </body></html>
