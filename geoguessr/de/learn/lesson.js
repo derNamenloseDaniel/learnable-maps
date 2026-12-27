@@ -188,5 +188,7 @@ if (C.lesson) (() => {
     blind = before.blind; if (before.mode !== mode) setMode(before.mode); setRoad(before.road); recolour(); show(null); chips(); fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) lesson.resize(); });
+  /* for the result of a round (picker.ways): is there something left to learn for this view, and the way there */
+  window.Lesson = {left:m => S.some((s, n) => !info(s) && (n >= three) === (+m === 3) && !doneOf(s)), start(m) { store.set("step", +m === 3 ? three : two); button(); open(); }};
   $("#learn").onclick = open; button(); setTimeout(() => HIST.learned(C.id, "steps", starsOf(S))); /* completed before lessons had points */ if (url.has("teach")) open();
 })();

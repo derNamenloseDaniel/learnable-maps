@@ -177,5 +177,7 @@ if (C.lesson) (() => {
     const stay = before.mode !== mode && before.i !== i; type = before.type; /* the layer of the last slide stays open, unless the lesson was only looked at */ if (before.mode !== mode && !stay) setLayer(before.mode); else { if (stay) { showTypes(); fillSets(); before.chosen = null; before.text = ""; } use(mode); } if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) { place(); room = {}; } });
+  /* for the result of a round (picker.ways): is there something left to learn for this view, and the way there */
+  { const of = m => S.map((s, n) => n).filter(n => !info(S[n]) && String(layerOf(S[n]).id) === String(m)); window.Lesson = {left:m => of(m).some(n => !doneOf(S[n])), start(m) { store.set(STEP, of(m).find(n => !doneOf(S[n])) ?? of(m)[0] ?? 0); button(); open(); }}; }
   $("#learn").onclick = open; button(); setTimeout(() => HIST.learned(C.id, "lesson", starsOf(S))); /* completed before lessons had points */ if (url.has("teach")) open();
 })();

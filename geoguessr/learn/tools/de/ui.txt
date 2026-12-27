@@ -4430,6 +4430,8 @@ More quizzes
 = Weitere Quizze
 All countries and topics
 = Alle Länder und Themen
+Learn: {0}
+= Lernen: {0}
 You are here
 = Du bist hier
 Playing now

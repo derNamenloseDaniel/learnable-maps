@@ -135,6 +135,8 @@ window.quizPicker = api => {
     ways(q, miss, begin) { // q: the round that is over
       const retry = q.set === "retry", from = retry ? q.from : q.set, all = api.sets(), of = id => all.find(s => s.id === id), src = of(from), whole = of("all"), name = s => Round.part(s.n) ? Round.many(Round.part(s.n)) : s.id === "all" || !s.group ? s.label : `${s.label} (${s.n})`, l = [], add = (id, t, go) => l.push({id, t, go}), set = (s, row) => () => { api.setSet(s.id); begin(undefined, row); };
       if (q.rival) add("rematch", q.rival.team ? "Nochmal zusammen" : "Revanche", () => { if (q.rival.live) return Live.rematch(); Duel.against(q.rival); begin(undefined, q.row); });
+      const key = window.LEARN.key, at = Duel.kit.at().split(",")[0], hard = miss.length > 2 && !retry && !q.rival && q.set !== "due"; // more than two mistakes: first learn it, unless the lesson of this view is done, or try it all again
+      if (hard) { const o = window.LEARN_CATALOG.maps.find(m => m.key === key)?.modes.find(o => String(o.id) === at); if (o && window.Lesson?.left(o.id)) add("teachthis", `Lernen: ${o.label}`, () => Lesson.start(o.id)); add("next", "Noch mal versuchen", () => begin(undefined, q.row)); }
       if (miss.length) add("again", "Fehler wiederholen", () => begin(miss, q.row, from));
       if (q.set === "due") l.push({id:"maps", t:"Alle Karten", href:"learnable-overview.html"});
       else {
@@ -142,12 +144,12 @@ window.quizPicker = api => {
         if (q.some && !q.rival && src) add("full", src.id === "all" || !src.group ? src.label : `${src.label} (${src.n})`, () => { Round.some = 0; begin(undefined, q.row); }); // some of them are done: now everything
         else if (!miss.length && !retry) { if (q.row) add("mix", "Jetzt gemischt", set(src || whole, false)); else if (src?.group && open) add("onward", `Weiter: ${name(open)}`, set(open, false)); else if (from !== "all") add("all", name(whole), set(whole, false)); }
         if (retry && src) add("whole", name(src), set(src, q.row));
-        if (!retry || miss.length < q.keys.length) add("next", "Noch mal", () => retry ? begin(q.keys, q.row, from) : begin(undefined, q.row));
+        if (!hard && (!retry || miss.length < q.keys.length)) add("next", "Noch mal", () => retry ? begin(q.keys, q.row, from) : begin(undefined, q.row));
         if (from !== "all" && !q.some && !l.some(w => w.id === "all")) add("all", name(whole), set(whole, q.row));
       }
       if (l.length < 4) { const duel = q.rival?.live && Live.within, w = {id:"other", t:duel && Live.guest ? "Quiz vorschlagen" : "Anderes Quiz", go:duel ? Live.choose : p.open}; if (miss.length || retry || q.row || q.some || from !== "all") l.push(w); else { // everything is right: something new, and by name. The next view of this map, then the next map
-        const key = window.LEARN.key, at = Duel.kit.at().split(",")[0], v = !q.rival && window.nextView?.(key, at), b = v && document.querySelector(`[data-layer="${v.o.id}"],#m${v.o.id}`), m = !q.rival && !b && window.nextMap?.(key, at, true);
-        if (b) l.unshift({id:"upnext", t:v.name, go() { b.click(); p.open(); }}); else if (m) l.unshift({id:"upnext", t:m.name, href:m.href}); b || m ? l.push(w) : l.unshift(w);
+        const v = !q.rival && window.nextView?.(key, at), b = v && document.querySelector(`[data-layer="${v.o.id}"],#m${v.o.id}`), m = !q.rival && !b && window.nextMap?.(key, at, true);
+        if (b) { const teach = window.Lesson?.left(v.o.id); l.unshift(...teach ? [{id:"teachnext", t:`Lernen: ${v.o.label}`, go() { b.click(); Lesson.start(v.o.id); }}] : [], {id:"upnext", t:teach ? `Quiz: ${v.o.label}` : v.name, go() { b.click(); p.open(); }}); } else if (m) l.unshift({id:"upnext", t:m.name, href:m.href}); b || m ? l.push(w) : l.unshift(w);
       } }
       return {html:l.map((w, i) => { const c = `btn${i ? "" : " main"}${i || miss.length ? "" : " nudge"}`; return w.href ? `<a class="${c}" id="${w.id}" href="${w.href}">${w.t}</a>` : `<button class="${c}" id="${w.id}">${esc(w.t)}</button>`; }).join(""), wire() { for (const w of l) if (w.go) document.getElementById(w.id).onclick = () => w.go(); }};
     },
