@@ -43,7 +43,7 @@ window.Live = (() => {
   const farewell = t => { if (out()) { drop(); bye = t; tag(); setTimeout(() => { if (bye === t) { bye = ""; tag(); } }, 9000); } else fail(t); };
 
   /* ---- the connection. It comes back by itself, the store tells everything once more ---- */
-  const dress = () => { const k = Cosmetics.dressed(), u = Cosmetics.gift("title:" + k?.t)?.honor ? Sync.load("learn.user", null) : null; send({t:"look", ...(u ? {u:[u[0], u[1]]} : {}), ...(k ? {k} : {}), s:(t => [Math.round(t.points), t.stars])(HIST.tally())}); }; // what the others see of me: my picture and what I have chosen in the collection. An older store does not know this and ignores it
+  const dress = () => { const k = Cosmetics.dressed(), u = Cosmetics.gift("title:" + k?.t)?.honor || k?.b?.some(b => /^(daily|platinum)\./.test(b)) ? Sync.load("learn.user", null) : null; send({t:"look", ...(u ? {u:[u[0], u[1]]} : {}), ...(k ? {k} : {}), s:(t => [Math.round(t.points), t.stars])(HIST.tally())}); }; // what the others see of me: my picture and what I have chosen in the collection. An older store does not know this and ignores it
   const send = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
   function connect() {
     try { const v = JSON.parse(sessionStorage.getItem("learn.due")); if (v && v.code === code && Date.now() - v.at < 20000) due = v; } catch {}

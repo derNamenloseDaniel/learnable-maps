@@ -4870,3 +4870,35 @@ Quiz of the day: 10 clues, the same for everybody, new at midnight in Berlin. Wi
 = Quiz des Tages: 10 Hinweise, für alle gleich, neu um Mitternacht deutscher Zeit. Mit Medaillen, Tagen in Folge, Üben deiner Fehler und einem Ergebnis zum Teilen.
 The quiz button no longer jumps when you switch between views of a map.
 = Der Quiz-Knopf springt nicht mehr, wenn du die Ansicht einer Karte wechselst.
+Every day
+= Jeden Tag
+The quiz of the day {0} days in a row
+= Das Quiz des Tages {0} Tage am Stück
+All 30 points in the quiz of the day
+= Alle 30 Punkte im Quiz des Tages
+Who knows more today? Invite your friends and compare.
+= Wer weiß heute mehr? Lade Freunde ein und vergleicht euch.
+Invite friends
+= Freunde einladen
+The results of your friends are not here yet.
+= Die Ergebnisse deiner Freunde sind noch nicht da.
+You are ahead of {0} and {1} more
+= Du liegst vor {0} und {1} weiteren
+You are ahead of {0}
+= Du liegst vor {0}
+{0} is ahead of you
+= {0} liegt vor dir
+You are the first today
+= Du bist heute zuerst fertig
+1 friend has not played yet
+= 1 Freund hat noch nicht gespielt
+{0} friends have not played yet
+= {0} Freunde haben noch nicht gespielt
+Friends: place {0} of {1}
+= Freunde: Platz {0} von {1}
+{0} is ahead of you
+= {0} liegt vor dir
+{0} of 30 in the quiz of the day
+= {0} von 30 im Quiz des Tages
+Profile, a friend is ahead of you
+= Profil, ein Freund liegt vor dir

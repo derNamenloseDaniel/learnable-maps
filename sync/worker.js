@@ -16,16 +16,20 @@ const same = (a, b) => typeof a === "string" && typeof b === "string" && a.lengt
 /* What a friend sees, short: n name, f picture, p points, s stars, l completed quizzes of the four levels, c the countries with their light 1 to 9 ("DE9FR3"), w [week, points in it], k the look that was chosen, b the best round of every whole quiz {"store|quiz": [right, of]}. b is only given out for one map at a time, see "bests" */
 const NO = /^[1-9]\d{5,30}$/, WEEK = 7 * 864e5, OPEN = 30 * 6e4, MONTH = 30 * 864e5, TALK = 100, SAY = 200, FRIENDS = 50, ASKED = 20, num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const pairOk = (v, max) => Array.isArray(v) && v.length === 2 && v.every(n => num(n, max)), bestOk = b => typeof b === "object" && !Array.isArray(b) && Object.keys(b).length <= 500 && Object.entries(b).every(([k, v]) => /^[a-z]+\|[\w:.-]{1,60}$/.test(k) && pairOk(v, 5000));
-const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c) && pairOk(c.w || [0, 0], 1e5) && bestOk(c.b || {}), cardOf = ({ n, f, p, s, l, c, w = [0, 0], b = {}, k }, honor) => ({ n, f, p, s, l, c, w, b, ...(lookOf(k, false, honor) ? { k: lookOf(k, false, honor) } : {}) }), short = ({ b, ...c }) => c;
+const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c) && pairOk(c.w || [0, 0], 1e5) && bestOk(c.b || {}), cardOf = ({ n, f, p, s, l, c, w = [0, 0], b = {}, k }, me) => ({ n, f, p, s, l, c, w, b, ...(lookOf(k, false, me) ? { k: lookOf(k, false, me) } : {}) }), short = ({ b, ...c }) => c;
 /* The look of a player (geoguessr/learn/cosmetics.js): f frame, t title, n name color, b up to three badges as "id.grade", a title or badge "l-JP" is for a country. In a duel also p, the picture. Only what is on this list gets through, everything else is left out and the rest still holds */
 const LOOK = { f: "ring1 ring2 ring3 pencil contour stars crown compass globe city bollard road dial amber laurel flame bolt swords links".split(" "),
   t: "professor explorer atlas stars pro daredevil written africa asia europe northam southam oceania world cities bollards poles plates lines roads phone writing pairs memory proofs days run rush duel wins friend tough close trip slow".split(" "),
   n: "sea leaf fire royal gold".split(" "),
-  b: "perfect school areas stars quizzes pro hard written lands world cities bollards poles plates lines roads phone writing pairs memory proofs evergreen days run rush duel wins team friend tough close trip slow africa asia europe northam southam oceania".split(" ") }, LAND = /^l-[A-Z]{2}$/;
+  b: "perfect school areas stars quizzes pro hard written lands world cities bollards poles plates lines roads phone writing pairs memory proofs evergreen days run rush duel wins team friend tough close trip slow africa asia europe northam southam oceania daily platinum".split(" ") }, LAND = /^l-[A-Z]{2}$/;
 /* Titles that only one person has. Who: the secret HONORS, "<number>=founder,<number>=chief" (npx wrangler secret put HONORS). It is not in here, because this repository is public */
 const HONOR = "founder chief".split(" "), honorOf = (env, no) => { const t = no && String(env.HONORS || "").split(",").map(s => s.trim().split("=")).find(([n]) => n === no)?.[1]; return HONOR.includes(t) ? t : ""; };
 /* Quiz of the day (geoguessr/learn/daily.js): the right answers come from the file of the day on the site itself, so the store needs no list of its own. SITE: for tests, an address on this computer */
-const SITES = ["https://learnablemaps.com/", "https://dernamenlosedaniel.github.io/random/geoguessr/"], DAYS = new Map(), today = () => Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()) + "T00:00Z") / 864e5;
+const SITES = ["https://learnablemaps.com/", "https://dernamenlosedaniel.github.io/random/geoguessr/"], DAYS = new Map(), dayAt = ms => Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(ms) + "T00:00Z") / 864e5, today = () => dayAt(Date.now()), begins = d => [2, 1].map(h => d * 864e5 - h * 36e5).find(t => dayAt(t) === d && dayAt(t - 1) === d - 1);
+/* days in a row, as in daily.js: every seven give a protection, at most two are kept, a missed day uses one up. What arrived later than the day after (l) does not count, so nobody can hand in a week at once */
+function rowOf(all, now) { const l = Object.keys(all).filter(d => !all[d].l).map(Number); let n = 0, extra = 0, best = 0; if (l.length) for (let d = Math.min(...l); d <= now; d++) if (all[d] && !all[d].l) { best = Math.max(best, ++n); if (n % 7 === 0) extra = Math.min(2, extra + 1); } else if (d < now) { if (extra) extra--; else n = 0; } return { n, best }; }
+const sumOf = m => [...m].reduce((s, c) => s + +c, 0), before = (a, b) => a[0] > b[0] || a[0] === b[0] && a[1] < b[1]; // [points, ms, days in a row]: more points first, then less time
+const PROVED = { daily: (g, me) => me.best >= [7, 30, 100][g - 1], platinum: (g, me) => me.plat && g === "1" }; // badges only the store can give: it has counted the days itself
 async function answersOf(d, env) { // ten lists of countries. null: this day is not there, or not reachable now
   if (!DAYS.has(d)) for (const site of env.SITE ? [env.SITE] : env.LOCAL ? [] : SITES) try {
     const r = await fetch(`${site}learn/daily/${new Date(d * 864e5).toISOString().slice(0, 10)}.js`, { signal: AbortSignal.timeout(5000) }), t = r.ok ? await r.text() : "", at = t.indexOf(`[${d}] = {`); if (at < 0) continue;
@@ -33,9 +37,9 @@ async function answersOf(d, env) { // ten lists of countries. null: this day is 
   } catch {}
   return DAYS.get(d) || null;
 }
-function lookOf(k, pic, honor) {
-  if (!k || typeof k !== "object") return; const o = {}; if (pic && typeof k.p === "string" && /^[a-z-]{1,20}$/.test(k.p)) o.p = k.p; for (const x of ["f", "t", "n"]) if (typeof k[x] === "string" && (LOOK[x].includes(k[x]) || x === "t" && (LAND.test(k.t) || honor && k.t === honor))) o[x] = k[x];
-  const b = (Array.isArray(k.b) ? k.b.slice(0, 9) : []).filter((v, i, a) => { const [id, g, more] = typeof v === "string" ? v.split(".") : []; return more === undefined && /^[123]$/.test(g) && (LOOK.b.includes(id) || LAND.test(id)) && a.indexOf(v) === i; }).slice(0, 3); if (b.length) o.b = b; return Object.keys(o).length ? o : undefined;
+function lookOf(k, pic, me = {}) { // me: what the store knows about this player, see "proof"
+  if (!k || typeof k !== "object") return; const o = {}; if (pic && typeof k.p === "string" && /^[a-z-]{1,20}$/.test(k.p)) o.p = k.p; for (const x of ["f", "t", "n"]) if (typeof k[x] === "string" && (LOOK[x].includes(k[x]) || x === "t" && (LAND.test(k.t) || me.honor && k.t === me.honor))) o[x] = k[x];
+  const b = (Array.isArray(k.b) ? k.b.slice(0, 9) : []).filter((v, i, a) => { const [id, g, more] = typeof v === "string" ? v.split(".") : []; return more === undefined && /^[123]$/.test(g) && (LOOK.b.includes(id) || LAND.test(id)) && (!PROVED[id] || PROVED[id](g, me)) && a.indexOf(v) === i; }).slice(0, 3); if (b.length) o.b = b; return Object.keys(o).length ? o : undefined;
 }
 const faceOf = c => ({ n: c?.n || "", f: c?.f || "none" }); // for somebody who is no friend yet
 
@@ -79,12 +83,13 @@ export class Store extends DurableObject {
      off    {number: name} blocked            link  {k, until} whoever has k becomes a friend at once
      inbox  [{id, no, t: "vs" a round to beat | "duel" a lobby, at, q: the quiz, ...}], the round itself is in "v:<id>"     sent  {number: {id, code, at, s}} my open invitations and what came back
      here   where I am, as long as a page is open      on  {number: where that friend is}
+     day    {number: {day: [points, ms, days in a row]}} how friends did in the quiz of the day, today and the two days before. Only given out for days I have finished myself, see "quiz"
      t:<number>  the messages with a friend, see "messages"      chats  {number: {n: unread, r: read until, m: 1 muted}}      mute  1: friends may not write to me
      A change is told to the objects of the friends, and each one tells its open pages. Nobody has to ask again and again ---- */
   other(no) { const e = this.env.LOCAL ? this.env.STORE : this.env.STORE.jurisdiction("eu"); return e.get(e.idFromName("u:" + no)); }
   pals() { return this.kv.get("pals") || {}; }
   pal(no, state, card) { // no state: not any more. Always read again: something else may have happened while another object was asked
-    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); if (no in on) { delete on[no]; this.kv.put("on", on); } for (const x of this.inbox()) if (x.no === no) this.lose(x.id); this.kv.put("sent", { ...this.sent(), [no]: undefined }); const c = this.chats(); this.kv.delete("t:" + no); if (c[no]) { delete c[no]; this.kv.put("chats", c); } } this.kv.put("pals", l);
+    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); this.unday(no); if (no in on) { delete on[no]; this.kv.put("on", on); } for (const x of this.inbox()) if (x.no === no) this.lose(x.id); this.kv.put("sent", { ...this.sent(), [no]: undefined }); const c = this.chats(); this.kv.delete("t:" + no); if (c[no]) { delete c[no]; this.kv.put("chats", c); } } this.kv.put("pals", l);
   }
   inbox() { return (this.kv.get("inbox") || []).filter(x => x.t !== "duel" || Date.now() - x.at < OPEN); } // an invitation is valid as long as a lobby
   sent() { return Object.fromEntries(Object.entries(this.kv.get("sent") || {}).filter(([, x]) => x && Date.now() - x.at < OPEN)); }
@@ -92,18 +97,19 @@ export class Store extends DurableObject {
   friends() { return Object.entries(this.pals()).filter(([, p]) => p[0] === "ok").map(([no]) => no); }
   each(list, f) { this.ctx.waitUntil(Promise.allSettled(list.map(no => f(this.other(no), no)))); }
   tell(o) { const s = JSON.stringify(o); for (const ws of this.ctx.getWebSockets()) try { ws.send(s); } catch {} }
-  honor(auth) { const u = this.kv.get("user"); return u && same(u.auth, auth) ? honorOf(this.env, u.no) : ""; } // for a duel: is it really this player
-  all() { const on = this.kv.get("on") || {}, honor = honorOf(this.env, this.kv.get("user")?.no); return { t: "all", ...(honor ? { honor } : {}), pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: short(this.kv.get("c:" + no) || {}), ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {}, inbox: this.inbox(), sent: this.sent(), chat: this.news() }; }
+  proven() { return { honor: honorOf(this.env, this.kv.get("user")?.no), ...(this.kv.get("proof") || {}) }; }
+  proof(auth) { const u = this.kv.get("user"); return u && same(u.auth, auth) ? this.proven() : {}; } // for a duel: is it really this player, and what may they wear
+  all() { const on = this.kv.get("on") || {}, honor = honorOf(this.env, this.kv.get("user")?.no); return { t: "all", ...(honor ? { honor } : {}), pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: short(this.kv.get("c:" + no) || {}), ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {}, inbox: this.inbox(), sent: this.sent(), chat: this.news(), quiz: this.quiz() }; }
   done(o) { const a = this.all(); this.tell(a); return { ...a, ...o }; } // what I asked for has changed something: all my pages show it
 
   async mine(no, auth, b) { // what the owner of the number wants. b.t: what. Everything that shows me to somebody brings my card along
     const u = this.kv.get("user"); if (!u || !same(u.auth, auth)) return { error: "denied" }; if (!u.no) this.kv.put("user", { ...u, no });
-    if (b.card !== undefined) { if (!cardOk(b.card)) return { error: "bad" }; const c = cardOf(b.card, honorOf(this.env, no)), changed = JSON.stringify(c) !== JSON.stringify(this.kv.get("card")); if (changed) { this.kv.put("card", c); this.each(this.friends(), o => o.carded(no, c)); } }
+    if (b.card !== undefined) { if (!cardOk(b.card)) return { error: "bad" }; const c = cardOf(b.card, this.proven()), changed = JSON.stringify(c) !== JSON.stringify(this.kv.get("card")); if (changed) { this.kv.put("card", c); this.each(this.friends(), o => o.carded(no, c)); } }
     const { t } = b, to = b.no, card = this.kv.get("card"), p = this.pals()[to]?.[0], open = this.friends().length < FRIENDS;
     if (t === "get" || t === "card") return this.all();
     if (t === "bests") return { b: Object.fromEntries(this.friends().map(n => [n, Object.fromEntries(Object.entries(this.kv.get("c:" + n)?.b || {}).filter(([k]) => k.split("|")[0] === b.s))]).filter(([, v]) => Object.keys(v).length)) }; // how good my friends are on one map
     if (t === "link") { let l = this.kv.get("link"); if (!card) return { error: "bad" }; if (b.fresh || !l || l.until - Date.now() < WEEK / 7) this.kv.put("link", l = { k: Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, "0")).join(""), until: Date.now() + WEEK }); return { link: l }; }
-    if (t === "daily") return this.daily(b);
+    if (t === "daily") return this.daily(no, b); if (t === "day") return this.opened(no);
     if (t === "erase") { const l = Object.keys(this.pals()); await Promise.allSettled(l.map(n => this.other(n).parted(no, true))); for (const ws of this.ctx.getWebSockets()) try { ws.close(4004, "erased"); } catch {} await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); return {}; }
     if (t === "read") { const v = text(b.id, 20) && this.kv.get("v:" + b.id); return v ? { v } : { error: "gone" }; }
     if (t === "reply" || t === "done") { // s: "yes" coming, "later" after this round, "no". done: a challenge was begun or put away
@@ -118,8 +124,8 @@ export class Store extends DurableObject {
       if (!card) return { error: "bad" }; if (p === "ok") return this.done({ s: "ok" }); if (t === "yes" && p !== "in") return { error: "gone" }; if (!open || !p && Object.values(this.pals()).filter(q => q[0] === "out").length >= ASKED) return { error: "full" };
       const off = this.kv.get("off") || {}; if (off[to] !== undefined) { delete off[to]; this.kv.put("off", off); }
       this.pal(to, "out"); // before the question: if both ask at the same moment, both find it
-      const r = await this.other(to).wished(no, card, this.at(), text(b.k, 40) ? b.k : ""); if (r.error) { if (this.pals()[to]?.[0] === "out") this.pal(to, r.error === "gone" && !b.k ? "" : p); if (p) this.done(); return r; }
-      if (this.pals()[to]?.[0] !== "ok") this.pal(to, r.s, r.card); if (r.s === "ok") this.seen(to, r.at); return this.done({ s: r.s });
+      const r = await this.other(to).wished(no, card, this.at(), text(b.k, 40) ? b.k : "", this.recent()); if (r.error) { if (this.pals()[to]?.[0] === "out") this.pal(to, r.error === "gone" && !b.k ? "" : p); if (p) this.done(); return r; }
+      if (this.pals()[to]?.[0] !== "ok") this.pal(to, r.s, r.card); if (r.s === "ok") { this.seen(to, r.at); this.put(to, r.day); } return this.done({ s: r.s });
     }
     if (t === "no") { this.pal(to); if (p === "ok" || p === "out") this.each([to], o => o.parted(no)); return this.done(); } // removed, taken back, or declined: who asked is not told
     if (t === "block") { const off = this.kv.get("off") || {}, name = this.kv.get("c:" + to)?.n || ""; if (Object.keys(off).length >= 200) return { error: "full" }; this.kv.put("off", { ...off, [to]: name }); this.pal(to); this.each([to], o => o.parted(no)); return this.done(); }
@@ -134,17 +140,34 @@ export class Store extends DurableObject {
     return { error: "bad" };
   }
   /* the quiz of the day. The first attempt that arrives stays, and every later one gets it back. daily: {day: {m: points of each question, t: when, s: ms, a: the clicked countries, two weeks}}, the last 400 days.
-     The points are counted here: a wrong country is worth nothing, whatever the page says. Only how many hints it took is the word of the page. Step 2, the results of friends, can go along with the answer */
-  daily({ d, a, m, s, right }) {
-    const all = this.kv.get("daily") || {}, now = today(); if (!num(d, 1e5) || d < now - 7) return { error: "bad" }; if (all[d]) return { daily: all[d] }; if (d > now) return { error: "later" };
+     The points are counted here: a wrong country is worth nothing, whatever the page says. Only how many hints it took is the word of the page. l: it came later than the day after, so it does not count as a day in a row */
+  async daily(no, { d, a, m, s, right }) {
+    const all = this.kv.get("daily") || {}, now = today(); if (!num(d, 1e5) || d < now - 7) return { error: "bad" }; if (all[d]) return { daily: all[d], quiz: this.quiz() }; if (d > now) return { error: "later" };
     if (!Array.isArray(a) || a.length !== 10 || !a.every(c => c === "" || typeof c === "string" && /^[A-Z]{2}$/.test(c)) || typeof m !== "string" || !/^[0-3]{10}$/.test(m)) return { error: "bad" }; if (!right) return { error: "later" };
-    all[d] = { m: a.map((c, i) => right[i].includes(c) ? Math.max(1, +m[i]) : 0).join(""), t: Date.now(), s: num(s, 1e8) ? s : 0, a }; for (const k in all) { if (k < d - 14) delete all[k].a; if (k < d - 400) delete all[k]; } this.kv.put("daily", all); return { daily: all[d] };
+    all[d] = { m: a.map((c, i) => right[i].includes(c) ? Math.max(1, +m[i]) : 0).join(""), t: Date.now(), s: num(s, 1e8) ? s : 0, a, ...(d < now - 1 ? { l: 1 } : {}) }; for (const k in all) { if (k < d - 14) delete all[k].a; if (k < d - 400) delete all[k]; } this.kv.put("daily", all);
+    const was = this.kv.get("proof") || {}, best = Math.max(was.best || 0, rowOf(all, now).best), plat = was.plat || sumOf(all[d].m) === 30 ? 1 : 0; if (best !== was.best || plat !== was.plat) this.kv.put("proof", { best, plat }); if (d >= now - 1) await this.swap(no, this.friends()); this.tell({ t: "day", quiz: this.quiz() }); return { daily: all[d], quiz: this.quiz() };
+  }
+  /* how friends did. Every result is told to all friends once, and theirs come back with it. It waits in "day" until I have finished that day myself: before that nobody gets to see anything */
+  recent() { const all = this.kv.get("daily") || {}, now = today(); return Object.fromEntries([now - 1, now].filter(d => all[d]).map(d => [d, [sumOf(all[d].m), all[d].s, rowOf(all, d).n]])); }
+  put(no, l) { const day = this.kv.get("day") || {}, now = today(); if (!l || !Object.keys(l).length) return; day[no] = { ...day[no], ...l }; for (const n in day) { for (const d in day[n]) if (d < now - 2) delete day[n][d]; if (!Object.keys(day[n]).length) delete day[n]; } this.kv.put("day", day); }
+  unday(no) { const day = this.kv.get("day"), o = this.kv.get("over"); if (day?.[no]) { delete day[no]; this.kv.put("day", day); } if (o?.no === no) this.kv.put("over", { ...o, no: "" }); }
+  async swap(no, list) { const mine = this.recent(), r = await Promise.allSettled(list.map(n => this.other(n).dayed(no, mine))); list.forEach((n, i) => { if (this.pals()[n]?.[0] === "ok") this.put(n, r[i].value); }); }
+  async dayed(from, l) { // a friend has finished. Who is ahead of me now is told, once a day and without a sound
+    if (this.pals()[from]?.[0] !== "ok") return null; const now = today(), knew = this.kv.get("day")?.[from]?.[now]; this.put(from, l); const all = this.kv.get("daily") || {}, mine = this.recent()[now];
+    if (mine && l[now] && !knew && before(l[now], mine) && this.kv.get("over")?.d !== now && !this.chats()[from]?.m) this.kv.put("over", { d: now, no: from, p: l[now][0] });
+    if (l[now] && !knew && all[now] || l[now - 1] && all[now - 1]) this.tell({ t: "day", quiz: this.quiz() }); return this.recent();
+  }
+  quiz() { // for my pages. days: {day: {number: [points, ms, days in a row]}}, only those I have finished
+    const all = this.kv.get("daily") || {}, day = this.kv.get("day") || {}, now = today(), o = this.kv.get("over"), ok = this.friends(); return { ...(this.kv.get("proof") || { best: 0, plat: 0 }), days: Object.fromEntries([now - 1, now].filter(d => all[d]).map(d => [d, Object.fromEntries(ok.filter(n => day[n]?.[d]).map(n => [n, day[n][d]]))])), ...(o?.d === now && o.no ? { over: { no: o.no, p: o.p, till: begins(now + 1) } } : {}) };
+  }
+  async opened(no) { // the result is in front of me: the message is read. Friends whose result is missing are asked, at most every ten minutes: they may have finished before their store could tell
+    const o = this.kv.get("over"), now = today(), day = this.kv.get("day") || {}; if (o?.no) this.kv.put("over", { ...o, no: "" }); const l = this.recent()[now] ? this.friends().filter(n => !day[n]?.[now]) : []; if (l.length && !(Date.now() - this.kv.get("dayask") < 6e5)) { this.kv.put("dayask", Date.now()); await this.swap(no, l); } this.tell({ t: "day", quiz: this.quiz() }); return { quiz: this.quiz() };
   }
   /* what the objects of other users say. from: their number, it was checked over there */
-  async wished(from, card, at, k) { // wants to be a friend
+  async wished(from, card, at, k, day) { // wants to be a friend
     if (!this.kv.get("user")) return { error: "gone" }; const p = this.pals()[from]?.[0], l = this.kv.get("link"), off = (this.kv.get("off") || {})[from] !== undefined, mine = this.kv.get("card");
     if (k && (off || !l || !same(l.k, k) || l.until < Date.now())) return { error: "gone" }; if (off) return { s: "out" }; // blocked: that is not told
-    if (p === "ok" || k || p === "out") { if (p !== "ok" && this.friends().length >= FRIENDS) return { error: "full" }; this.pal(from, "ok", card); this.seen(from, at); this.tell(this.all()); return { s: "ok", card: mine, at: this.at() }; }
+    if (p === "ok" || k || p === "out") { if (p !== "ok" && this.friends().length >= FRIENDS) return { error: "full" }; this.pal(from, "ok", card); this.seen(from, at); this.put(from, day); this.tell(this.all()); return { s: "ok", card: mine, at: this.at(), day: this.recent() }; }
     if (!p && Object.values(this.pals()).filter(q => q[0] === "in").length >= ASKED) return { error: "full" }; this.pal(from, "in", faceOf(card)); this.tell(this.all()); return { s: "out", card: {} };
   }
   async given(from, x, v) {
@@ -300,7 +323,7 @@ export class Match extends DurableObject {
     this.m = m; await this.stay(); await this.wake(m); this.tell(m); if (m.who[i].ms) this.ask(m, id); return new Response(null, { status: 101, webSocket: client });
   }
   user(no) { const e = this.env.LOCAL ? this.env.STORE : this.env.STORE.jurisdiction("eu"); return e.get(e.idFromName("u:" + no)); }
-  looks(ws, v, honor) { const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m) return; const k = lookOf(v.k, true, honor), n = pairOk(v.s, 1e6) ? v.s : undefined /* points and stars, for the card */, a = ws.deserializeAttachment() || {}, was = i < 0 ? a : m.who[i]; if (JSON.stringify([k, n]) === JSON.stringify([was.k, was.s])) return; if (i < 0) ws.serializeAttachment({ ...a, k, s: n }); else { m.who[i].k = k; m.who[i].s = n; this.m = m; } return this.tell(m); }
+  looks(ws, v, me) { const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m) return; const k = lookOf(v.k, true, me), n = pairOk(v.s, 1e6) ? v.s : undefined /* points and stars, for the card */, a = ws.deserializeAttachment() || {}, was = i < 0 ? a : m.who[i]; if (JSON.stringify([k, n]) === JSON.stringify([was.k, was.s])) return; if (i < 0) ws.serializeAttachment({ ...a, k, s: n }); else { m.who[i].k = k; m.who[i].s = n; this.m = m; } return this.tell(m); }
   async webSocketMessage(ws, msg) {
     let v; try { if (typeof msg !== "string" || msg.length > 60000) return; v = JSON.parse(msg); } catch { return; }
     const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m || !v) return;
@@ -317,8 +340,8 @@ export class Match extends DurableObject {
       if (!AT.includes(v.v) || v.p !== undefined && !/^learnable-[a-z-]{1,60}\.html$/.test(v.p)) return; ws.serializeAttachment({ ...(ws.deserializeAttachment() || {}), at: v.p ? [v.v, v.p] : [v.v] }); return this.tell(m);
     }
     if (v.t === "look") { // how I look: only if I have chosen something, else without k
-      const [no, pass] = Array.isArray(v.u) ? v.u : [], asks = HONOR.includes(v.k?.t) && NO.test(no) && text(pass, 200), honor = asks ? await this.user(no).honor(await hash(pass)) : ""; if (asks) { const { u, ...o } = v; return this.looks(ws, o, honor); }
-      return this.looks(ws, v, ""); }
+      const [no, pass] = Array.isArray(v.u) ? v.u : [], asks = (HONOR.includes(v.k?.t) || Array.isArray(v.k?.b) && v.k.b.some(x => PROVED[String(x).split(".")[0]])) && NO.test(no) && text(pass, 200), me = asks ? await this.user(no).proof(await hash(pass)) : {}; if (asks) { const { u, ...o } = v; return this.looks(ws, o, me); }
+      return this.looks(ws, v); }
     if (v.t === "sit") { if (i >= 0 || !many(m) || m.phase === "play" || !(ws.deserializeAttachment() || {}).v) return; this.sit(m, ws); this.m = m; return this.tell(m); } // who watches wants to play
     if (i < 0) return; const p = m.who[i], you = many(m) ? undefined : m.who[1 - i], now = m.phase === "play" && v.r === m.round && !p.ms && !p.out;
     if (v.t === "name") { p.name = String(v.v).slice(0, 20); this.m = m; return this.tell(m); }
