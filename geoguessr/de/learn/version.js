@@ -4,6 +4,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.05", at:"2026-12-27T23:16+01:00", list:[["new", "Party: fünf Schneebälle. Ein Schatten auf jedem geworfenen Ball zeigt, wann er wieder da ist."], ["better", "Emojis: höchstens zehn in fünf Sekunden, und weniger davon gleichzeitig auf dem Bildschirm."], ["better", "Party: Im Herbst fliegen Süßigkeiten statt Laub."], ["fixed", "Party: Ein Doppelklick auf einen Mitspieler markiert nicht mehr den Namen."]]},
+    {v:"2.04", at:"2026-12-27T23:07+01:00", list:[["fixed", "Party: Das X schließt das Spielerprofil wieder."]]},
     {v:"2.03", at:"2026-12-27T21:34+01:00", list:[["better", "Die Seitenleiste ist klarer geordnet: Fortschritt und Lesezeichen oben, beide Spielen-Knöpfe beieinander, und das Nützlichste zum Aufklappen steht zuerst."]]},
     {v:"2.02", at:"2026-12-27T21:03+01:00", list:[["new", "Schick ein Ergebnis, das Quiz des Tages oder jedes andere Quiz mit einem Tipp an einen Freund. Es kommt im Chat an und lässt sich dort sofort spielen."]]},
     {v:"2.01", at:"2026-12-27T19:36+01:00", list:[["fixed", "Musikmenü auf Handy und Tablet: Die Balken beim laufenden Song bleiben in ihrem Knopf."]]},
