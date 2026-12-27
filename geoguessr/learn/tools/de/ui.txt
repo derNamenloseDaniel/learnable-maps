@@ -2107,12 +2107,12 @@ Live duel
 = Live-Duell
 Both play at the same time, on two devices.
 = Beide spielen gleichzeitig, auf zwei Geräten.
-This duel is over. Open a new one.
-= Dieses Duell ist vorbei. Eröffne ein neues.
+This party is over. Open a new one.
+= Diese Party ist vorbei. Eröffne eine neue.
 This code is not valid. A lobby is open for 30 minutes.
 = Dieser Code gilt nicht. Eine Lobby ist 30 Minuten offen.
-This duel is full.
-= Dieses Duell ist voll.
+This party is full.
+= Diese Party ist voll.
 Against {0}
 = Gegen {0}
 Get ready
@@ -2139,8 +2139,8 @@ It starts when both are ready.
 = Es geht los, sobald beide bereit sind.
 You are ready.
 = Du bist bereit.
-Live duel: {0}.
-= Live-Duell: {0}.
+Party: {0}.
+= Party: {0}.
 Live duel
 = Live-Duell
 The two devices have different versions of this map. Please reload the page on both.
@@ -2153,8 +2153,8 @@ Join
 = Beitreten
 Duel
 = Duell
-Live duel: both play at the same time, on two devices
-= Live-Duell: Beide spielen gleichzeitig, auf zwei Geräten
+Party: everybody plays at the same time, each on their own device
+= Party: Alle spielen gleichzeitig, jeder auf seinem Gerät
 Live duel
 = Live-Duell
 Live duel on two devices: both press Ready, 3 seconds, go
@@ -2273,8 +2273,8 @@ Remove from the lobby
 = Aus der Lobby entfernen
 Take this quiz
 = Dieses Quiz nehmen
-Quiz for the duel
-= Quiz fürs Duell
+Quiz for the party
+= Quiz für die Party
 You can change your name in your profile
 = Deinen Namen kannst du im Profil ändern
 Your name {0}
@@ -2293,8 +2293,8 @@ You can come back with the code.
 = Mit der Nummer kannst du zurückkommen.
 Give up?
 = Aufgeben?
-The duel is running. {0}
-= Das Duell läuft. {0}
+The round is running. {0}
+= Die Runde läuft. {0}
 It ends for you then.
 = Für dich ist es dann vorbei.
 {0} wins then.
@@ -2547,8 +2547,8 @@ Back to the lobby
 = {0} schlägt vor: {1}
 Suggested: {0}
 = Vorgeschlagen: {0}
-This duel is open in another tab.
-= Dieses Duell ist in einem anderen Tab offen.
+This party is open in another tab.
+= Diese Party ist in einem anderen Tab offen.
 Put aside
 = Beiseitelegen
 Look around, the lobby stays open
@@ -2569,8 +2569,8 @@ Suggest this quiz
 = Dieses Quiz vorschlagen
 Suggest
 = Vorschlagen
-For the duel
-= Fürs Duell
+For the party
+= Für die Party
 Suggest this quiz to the host
 = Dem Host dieses Quiz vorschlagen
 Play this quiz in the lobby
@@ -2629,8 +2629,8 @@ Online
 = Online
 In a party
 = In einer Party
-Watching a duel
-= Sieht bei einem Duell zu
+Watching a party
+= Sieht bei einer Party zu
 wants to be your friend
 = möchte dein Freund sein
 Decline
@@ -3899,8 +3899,8 @@ Sound settings: the lists say that they are about songs.
 = Toneinstellungen: Bei den Auswahllisten steht jetzt, dass es um Musiktitel geht.
 Chat, {0} new
 = Chat, {0} neu
-Show messages during a duel
-= Nachrichten im Duell zeigen
+Show messages during a round
+= Nachrichten während der Runde zeigen
 The address in the browser follows what you choose. Copy it, and friends land exactly there, with the right picture.
 = Die Adresse im Browser folgt deiner Auswahl. Kopier sie, und Freunde landen genau dort, mit dem passenden Bild.
 Links to a duel work on the maps of the biggest cities and of the French departments, too.
@@ -3963,8 +3963,8 @@ Vietnam: more exact outlines of the provinces.
 = Vietnam: genauere Umrisse der Provinzen.
 A page with all sources and licenses.
 = Eine Seite mit allen Quellen und Lizenzen.
-Leave this page? The duel is still running.
-= Diese Seite verlassen? Das Duell läuft noch.
+Leave this page? The round is still running.
+= Diese Seite verlassen? Die Runde läuft noch.
 We are moving to learnablemaps.com. Your progress comes along.
 = Wir ziehen um auf learnablemaps.com. Dein Fortschritt kommt mit.
 Four answers to choose from: every button answers again.
@@ -4007,12 +4007,6 @@ Chevrons
 = Pfeiltafeln
 Internet endings
 = Internet-Endungen
-Duels
-= Duelle
-New duel
-= Neues Duell
-Choose a quiz, press “Duel”
-= Quiz wählen, auf „Duell“ drücken
 Enter a code
 = Code eingeben
 See who is playing, watch, chat
@@ -4165,8 +4159,8 @@ Search
 = Suchen
 Search your friends
 = Deine Freunde durchsuchen
-See who is online, write to each other and play duels.
-= Seht, wer online ist, schreibt euch und spielt Duelle.
+See who is online, write to each other and play in a party.
+= Seht, wer online ist, schreibt euch und spielt zusammen in einer Party.
 Nobody with this name.
 = Niemand mit diesem Namen.
 Saved
@@ -4896,3 +4890,5 @@ Start page on phones: the map shows the whole earth again, with the north of Can
 = Startseite auf dem Handy: Die Karte zeigt wieder die ganze Erde, mit dem Norden Kanadas und Grönland.
 German pages: the answer after asking somebody to be a friend is in German.
 = Deutsche Seiten: Die Antwort nach einer Freundschaftsanfrage ist auf Deutsch.
+What used to be called live duel is a party everywhere now: the button beside “Play”, the menu and the messages. Duel is one of the ways to play in it.
+= Was Live-Duell hieß, heißt jetzt überall Party: der Knopf neben „Spielen“, das Menü und die Meldungen. Duell ist eine der Spielarten darin.

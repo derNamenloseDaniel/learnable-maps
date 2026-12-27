@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.91", at:"2026-12-27T14:51+01:00", list:[["better", "Was Live-Duell hieß, heißt jetzt überall Party: der Knopf neben „Spielen“, das Menü und die Meldungen. Duell ist eine der Spielarten darin."]]},
     {v:"1.90", at:"2026-12-27T14:45+01:00", list:[["better", "Handy: Logo, Link, Nachrichten und Menü stehen in einer Zeile, der Titel hat seine eigene, und der Tonknopf sitzt im Footer."], ["better", "Handy: Der Knopf für die Versionshinweise ist größer."], ["better", "Partys haben ein eigenes Symbol, und in der Einladung steht Party."], ["fixed", "Quiz des Tages: Jede Frage sagt, was gesucht ist und was das Bild zeigt. Stehen zwei Länder zur Wahl, haben beide ihren Namen auf der Karte."], ["fixed", "Party: Titel und Abzeichen stehen mittig unter dem Namen, und niemand ist nach dem Zurückkommen doppelt da."], ["fixed", "Startseite auf dem Handy: Die Karte zeigt wieder die ganze Erde, mit dem Norden Kanadas und Grönland."], ["fixed", "Deutsche Seiten: Die Antwort nach einer Freundschaftsanfrage ist auf Deutsch."]]},
     {v:"1.89", at:"2026-12-27T14:04+01:00", list:[["better", "Die Rubrik Fernstraßen heißt jetzt Straßenkürzel: Nach welcher Logik sind sie angeordnet?"]]},
     {v:"1.88", at:"2026-12-27T13:41+01:00", list:[["new", "Quiz des Tages: 10 Hinweise, für alle gleich, neu um Mitternacht deutscher Zeit. Mit Medaillen, Tagen in Folge, Üben deiner Fehler und einem Ergebnis zum Teilen."], ["fixed", "Der Quiz-Knopf springt nicht mehr, wenn du die Ansicht einer Karte wechselst."]]},
