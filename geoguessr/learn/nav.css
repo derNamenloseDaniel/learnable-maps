@@ -7,7 +7,7 @@
 .nrow:focus-visible{outline-offset:-3px} .nrow[aria-current]{background:color-mix(in srgb,var(--accent) 24%,transparent)}
 .small .npic{width:26px;height:26px} .small .nrow b{font-size:15px;font-weight:800} .tight .npic{width:38px;height:38px} .tight .nrow{padding-block:6px} .tight .nrow b{font-size:15px}
 
-/* ---- the bar: from 1200 px, in the wide header of the start page. Below, the button does the same ---- */
+/* ---- the bar: from 821 px, in the header of the start page. What does not fit goes into "More", see fit() in nav.js. Below, the button does the same ---- */
 #nbar{display:none;align-items:center;gap:2px;flex:none;margin-right:auto} .nent{position:relative} .nent>button{position:relative;display:flex;align-items:center;gap:7px;height:44px;padding:0 11px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:18px;font-weight:900;font-style:italic;white-space:nowrap}
 .ntip{width:9px;height:7px;fill:currentColor;opacity:.75;transition:transform var(--t-fast) var(--ease-out)} [aria-expanded=true]>.ntip{transform:rotate(180deg);opacity:1}
 .nent>button::before,.nent>button::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity var(--t-fast),transform var(--t-fast) var(--ease-out)} .nent>button::after{left:9px;right:9px;bottom:-1px;height:4px;border-radius:4px;background:#8a68ff;transform:scaleX(.3)} .nent>button::before{z-index:-1;inset:-14px -12px;background:radial-gradient(closest-side,#7a58eeb3,#7a58ee00)}
@@ -16,11 +16,18 @@
 .ncard{position:absolute;z-index:var(--z-pop);left:-6px;top:calc(100% + 11px);width:340px;padding:8px;border:2px solid var(--rim);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);--from:40px 0;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain}
 .nent[data-g=clues] .ncard{width:440px} .ncard .tight{display:grid;grid-template-columns:1fr 1fr;column-gap:8px} .ncard .tight li:nth-child(2){border:0} .nent.less .ncard{width:250px}
 .nent:has(>.ncard:not([hidden]))::after{content:"";position:absolute;left:-6px;right:-30px;top:100%;height:13px} /* the way for the mouse */
-@media (min-width:1200px) and (min-height:501px){
-  .hasbar #nbar{display:flex} .hasbar #navb{display:none} .hasbar h1{margin-right:0} .hasbar .search{flex:1 1 150px}
+.nent[hidden],#sopen{display:none} .ncard h3{margin:8px 12px 2px;font-size:14px;font-weight:800;color:var(--soft)} .ncard hr{margin:6px 12px;border:0;border-top:2px solid #ffffff2e} .nent.less .ncard:has(h3){width:440px}
+@media (min-width:821px) and (min-height:501px){
+  .hasbar #nbar{display:flex} .hasbar #navb{display:none} .hasbar h1{margin-right:0;flex:none} .hasbar .search{flex:1 0 230px} .hasbar .me{flex:none}
   .hasbar h1:has(#home){position:relative;isolation:isolate;align-self:stretch;display:grid;align-items:center;margin-right:34px} .hasbar h1:has(#home)::before{content:"";position:absolute;z-index:-1;left:-60px;right:-20px;top:-9px;bottom:-10px;background:linear-gradient(#7a58ee,#4a2fc0);border-right:2px solid #a78fff;border-radius:0 0 30px 0;transform:skewX(-16deg)}
+  /* the magnifier. Open, the field lies above the tabs and nothing beside it moves */
+  .sfold .search{flex:none;width:44px;height:44px;margin-left:auto} .sfold #q{position:absolute;right:0;top:0;width:44px;height:44px;box-sizing:border-box;opacity:0;pointer-events:none} .sfold #q::-webkit-search-cancel-button{display:none}
+  .sfold #sopen{position:absolute;inset:0;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ink)} #sopen svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round} #sopen:hover{background:#ffffff14} .top:not(.seeking) #sopen svg+svg,.seeking #sopen svg:first-child{display:none}
+  .sfold.seeking .search{z-index:var(--z-pop)} .sfold.seeking #q{width:var(--sw,420px);padding-right:50px;opacity:1;pointer-events:auto} .sfold.seeking #hits{left:auto;right:0;width:var(--sw,420px)}
 }
-@media (min-width:1200px) and (max-width:1499px){.hasbar #views span{display:none} .hasbar #views button{padding:7px 10px} .hasbar h1:has(#home){font-size:21px}} @media (min-width:1200px) and (max-width:1365px){.hasbar .nent>button{padding:0 8px;gap:5px;font-size:16.5px} .hasbar .nent.less>button{font-size:14.5px} .hasbar h1:has(#home){margin-right:26px}} /* the search needs the room */
+@media (prefers-reduced-motion:no-preference){body:not(.still) .sfold.seeking #q{transform-origin:100% 50%;animation:nstretch var(--t-fast) var(--ease-out)} @keyframes nstretch{from{opacity:0;transform:scaleX(.12)}}}
+@media (min-width:821px) and (max-width:1020px) and (min-height:501px){.hasbar:has(#me) .lang{display:none}} /* the language is below the picture, too */
+@media (min-width:821px) and (max-width:1499px){.hasbar #views span{display:none} .hasbar #views button{padding:7px 10px} .hasbar h1:has(#home){font-size:21px}} @media (min-width:821px) and (max-width:1365px){.hasbar .nent>button{padding:0 8px;gap:5px;font-size:16.5px} .hasbar .nent.less>button{font-size:14.5px} .hasbar h1:has(#home){margin-right:26px}}
 
 /* ---- the button. Where there is little room it stands at the place of the flag, the language is in the menu then ---- */
 .navb{position:relative;flex:none;display:grid;place-items:center;width:44px;height:40px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);transition:opacity var(--t-fast)} .navb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round} .navb:hover{background:var(--bg)} .navb:disabled{opacity:.35;cursor:default;background:none}

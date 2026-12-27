@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.87", at:"2026-12-27T13:07+01:00", list:[["better", "Startseite in kleineren Fenstern: Das Menü bleibt oben in der Leiste. Die Suche wird zur Lupe und streckt sich beim Klick aus, und was nicht passt, steht unter Mehr."]]},
     {v:"1.86", at:"2026-12-27T12:57+01:00", list:[["new", "Alles auf einer Karte gelernt? Ein Knopf führt zum nächsten passenden Quiz: selbes Land, selbe Art oder selber Kontinent."], ["better", "Die Links zu Plonk It und anderen Guides stehen jetzt unter Über diese Karte."]]},
     {v:"1.85", at:"2026-12-27T12:45+01:00", list:[["new", "Jedes Quiz sagt in einem Satz, was es dir bringt: über dem Knopf, bei der Auswahl und auf der Startseite."]]},
     {v:"1.84", at:"2026-12-27T12:35+01:00", list:[["new", "Party für bis zu sechs: alle gegen alle oder Teams, Schneebälle beim Warten, Spielerkarten und Einstellungen für den Host."]]},
