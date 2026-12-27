@@ -68,7 +68,11 @@ Nothing in the interface lasts longer than half a second. Only a reward may, and
 
 ### What happens, what moves
 
-"Floats" is a short text that rises from the place it is about and fades, made by `Float.say()` in `float.js`. It is the only helper for that.
+"Floats" is a short text that rises from the place it is about and fades, made by `Float.say()` in `float.js`. It is the only helper for that. The pages do not call it themselves but `NAV.say(where, text, kind)` in `nav.js`, or `NAV.sayAll([[where, text, kind], …])` when several things happen at once: then one comes after the other. Without `float.js` on the page nothing happens. Kinds: `good` (green, something went well), `no` (red), `info`, `points` (gold). A fourth value `true` means that the page says it anyway, then it is not read aloud a second time. Several at one place take turns, and they keep away from the question, the answers, the clock and buttons as far as there is room. The text is always also somewhere else on the page: a float is never the only place that says it.
+
+After a round everything rises from the wheel, above its number, one after the other: there is no text to cover.
+
+To let something move once: `NAV.move(element or list, class)`. The class goes away by itself, so drawing the same thing again is calm.
 
 | What happens | What moves | Class or variable | Sound |
 | --- | --- | --- | --- |
@@ -86,6 +90,7 @@ Nothing in the interface lasts longer than half a second. Only a reward may, and
 | Badge, title or frame | turns in, one at a time | `.m-gain`, float | `milestone` |
 | **Friends** | | | |
 | Message or invitation | the red number jumps in | `.m-gain` | `chat`, `invite` |
+| Friends open (start page, from 1500 px) | the list comes from the right edge, its rows one after another | `.m-side`, `.m-list` | none |
 | Friend comes online | the green dot jumps in once. The list does not jump | `.m-gain` | none |
 | Waiting for somebody | three dots, slowly | `.m-wait` | none |
 | **Everywhere** | | | |
@@ -119,7 +124,7 @@ A movement and its sound start in the same moment. There is no sound without som
 2. At most one loud thing at a time: a reward waits until the last one is gone.
 3. Never in the way: nothing blocks a click, nothing has to be waited for. What goes away can already be clicked through.
 4. 60 frames on a weak computer. Endless movement only for one thing on a page, and it stops when it cannot be seen.
-5. All of it is off with "reduce motion" of the system and with the class `still` on `body` (every rule respects it, no option sets it yet). The end state is always the state without movement: nothing may be visible only because of an animation.
+5. All of it is off with "reduce motion" of the system and with the class `still` on `body` (menu, "Animations", or the option of the same name in a quiz). The end state is always the state without movement: nothing may be visible only because of an animation.
 6. A page never appears twice: the movement belongs to opening it, not to each redraw.
 
 All classes in `theme.css` keep to these limits. A new movement gets a name in this table first.

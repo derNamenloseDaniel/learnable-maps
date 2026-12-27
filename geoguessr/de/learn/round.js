@@ -33,14 +33,14 @@ window.Round = (() => {
   function write() {
     const Q = run; if (!Q || Q.over || !Q.keys?.length) return; const now = performance.now(), id = Q.f || Q.id, open = !Q.reveal && id && !Q.solved.has(id), r = Q.rival, live = r?.live ? r.keep() : null, dealt = {...Q.dealt}; if (open && dealt[id]) dealt[id]--;
     const o = {page:PAGE, lang, kit:Duel.kit.at(), sum, when:Date.now(), ms:Math.max(0, Q.lead ? Q.ran || 0 : now - Q.t0), past:open && !Q.lead ? Math.max(0, now - Q.at0) : 0, cur:open ? id : null, queue:Q.queue, solved:[...Q.solved], missed:[...Q.missed], hinted:open ? Q.hinted || 0 : 0, dealt, live, foe:r && !r.live ? r : null};
-    for (const k of ["some", "from", "row", "set", "label", "group", "keys", "seed", "asked", "good", "streak", "rush", "log", "link"]) o[k] = Q[k]; if (typeof Q.right === "number") o.right = Q.right; try { sessionStorage.setItem(RUN, JSON.stringify(o)); } catch {}
+    for (const k of ["some", "from", "row", "set", "label", "group", "keys", "seed", "asked", "good", "streak", "cheered", "rush", "log", "link"]) o[k] = Q[k]; if (typeof Q.right === "number") o.right = Q.right; try { sessionStorage.setItem(RUN, JSON.stringify(o)); } catch {}
   }
   const keep = Q => { run = Q; sum = Duel.check(Duel.kit.all()); write(); };
   addEventListener("pagehide", write); document.addEventListener("visibilitychange", () => { if (document.hidden) write(); });
   const again = (() => { let o = null; try { o = JSON.parse(sessionStorage.getItem(RUN)); } catch {} const n = performance.getEntriesByType?.("navigation")[0]; return o && o.page === PAGE && o.lang === lang && Date.now() - o.when < 12 * 3600e3 && (n?.type === "reload" || document.wasDiscarded) ? o : (forget(), null); /* another page, or here again by a link: a new start */ })();
   function saved(at) { const o = again; if (!o || !Duel.kit || o.kit !== Duel.kit.at() || o.sum !== Duel.check(Duel.kit.all())) return null; return at ? o.live?.code === at[0] && o.live.round === at[1] ? o : null : o.live ? null : o; }
   function goOn(Q, o) {
-    for (const k of ["some", "from", "row", "set", "label", "group", "seed", "asked", "good", "right", "streak", "rush", "log", "link", "queue", "dealt", "cur", "past"]) if (o[k] !== undefined) Q[k] = o[k]; Q.solved = new Set(o.solved); Q.missed = new Set(o.missed); Q.ran = o.ms + (o.live ? Date.now() - o.when : 0); if (o.live) Q.past += o.cur ? Date.now() - o.when : 0; Q.t0 = performance.now() - Q.ran; Q.shown = Duel.points(Q.log);
+    for (const k of ["some", "from", "row", "set", "label", "group", "seed", "asked", "good", "right", "streak", "cheered", "rush", "log", "link", "queue", "dealt", "cur", "past"]) if (o[k] !== undefined) Q[k] = o[k]; Q.solved = new Set(o.solved); Q.missed = new Set(o.missed); Q.ran = o.ms + (o.live ? Date.now() - o.when : 0); if (o.live) Q.past += o.cur ? Date.now() - o.when : 0; Q.t0 = performance.now() - Q.ran; Q.shown = Duel.points(Q.log);
   }
 
   const lead = Q => { Q.lead = 0; if (Q.rival?.live || !leads()) return; Q.lead = SHORT; Q.t0 = performance.now() + SHORT - (Q.ran || 0); }; // before the first question: the clock of the round starts after the countdown
@@ -88,7 +88,7 @@ window.Round = (() => {
   function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
     o.Q.rival?.done?.(o); if (Duel.beat(o) && o.miss) confetti(1); const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;
     const to = e => { const p = e?.closest?.("path[data-i]") || null; if (p === on) return; on?.classList.remove("on"); on = p; if (!p) { hub.classList.remove("told"); hub.innerHTML = home; return; } p.classList.add("on"); const l = o.Q.log[p.dataset.i]; hub.classList.add("told"); hub.innerHTML = `<span>${esc(o.name(l[0]))}</span><small class="${l[2]}">${l[2] === "late" ? "zu langsam" : secs(l[1])}</small>`; };
-    countUp($e("#hud .gain")); w.addEventListener("pointerover", e => to(e.target)); w.addEventListener("pointerleave", () => to(null)); w.addEventListener("click", e => to(e.target));
+    const g = $e("#hud .gain"), new_ = $e("#hud .mark-new"); const big = hub.querySelector("b"); NAV.sayAll([o.miss ? null : [big, "Perfekt!", "good", true], [big, g?.textContent, "points", true], o.rec ? [big, "Bestzeit", "good", true] : null, [big, new_?.querySelector("b")?.textContent, "good", true]]); /* all from the wheel, where no text lies, each when the last one is gone */ countUp(g); w.addEventListener("pointerover", e => to(e.target)); w.addEventListener("pointerleave", () => to(null)); w.addEventListener("click", e => to(e.target));
   }
   /* the map plays the round again: one area after the other gets its color back. ks: their keys, in the order of the questions */
   function replay(ks) {

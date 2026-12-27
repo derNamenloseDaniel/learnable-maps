@@ -53,7 +53,7 @@ Compared point by point on December 26, 2026. **How sure this is:** the pages of
 | Point | Source | In `privacy.html` |
 |---|---|---|
 | Name and contact of who is responsible | Art. 13 (1) a GDPR | yes, placeholders until the move |
-| Hosting and server logs: IP address, time, browser | e-recht24 "Server-Log-Dateien", texts made with datenschutz-generator.de, GitHub Docs "What is GitHub Pages?" | time and browser added |
+| Hosting (Cloudflare since 2026-12-27, the old address at GitHub) and server logs: IP address, time, browser | e-recht24 "Server-Log-Dateien", texts made with datenschutz-generator.de, GitHub Docs "What is GitHub Pages?" | time and browser added |
 | Cloudflare by name, contract for data processing | e-recht24 "Cloudflare", Cloudflare "GDPR FAQs" and DPA 6.4 | contract added |
 | Storage in the browser | § 25 (2) no. 2 TDDDG | yes, "local storage" added |
 | User number, connected devices, wrong codes, duels and chat | `sync/worker.js` | yes, how to delete the number added |
@@ -155,6 +155,15 @@ The forwarding is temporary, the owner decides when it ends. It costs nothing an
 Everything off can be taken back as long as the repository is there: the progress stays in the browsers, and is in reach again when a page answers at the old address. But browsers clean up, too: Safari deletes the data of a site after 7 days of use without a visit to it.
 
 "The biggest danger" above counts as long as the forwarding or the hand-over page is wanted.
+
+## Cloudflare instead of GitHub Pages (2026-12-27)
+
+learnablemaps.com is sent by Cloudflare (Workers static assets), the code stays at GitHub. `bash tools/cloudflare/publish.sh <folder>` in the repository `learnable-maps` builds and publishes it, with `trial` only at a workers.dev address of its own.
+- `worker.js` answers what is no file, as GitHub did: `/`, addresses without `.html`, 404. `www.js` leads www to the address without www.
+- Every file allows other sites to read it (`Access-Control-Allow-Origin`): the portfolio reads the catalog.
+- "Publish pages" in `learnable-maps` keeps running: GitHub Pages is the way back.
+- The DNS entries are still those of GitHub, only switched to "Proxied": the routes `learnablemaps.com/*` and `www.learnablemaps.com/*` answer before GitHub is asked.
+- Back to GitHub: switch the nine entries to "DNS only". Takes effect within minutes.
 
 ## Going back
 
