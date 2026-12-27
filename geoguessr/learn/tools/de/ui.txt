@@ -1649,6 +1649,36 @@ Challenge
 = Herausforderung
 Challenges
 = Herausforderungen
+a rival
+= jemanden
+Rival
+= Gegner
+Me
+= Ich
+Draw with {0}
+= Unentschieden gegen {0}
+Won against {0}
+= Gewonnen gegen {0}
+Lost to {0}
+= Verloren gegen {0}
+Can you beat us both?
+= Schlägst du uns beide?
+Can you beat me?
+= Schlägst du mich?
+Can you beat {0}?
+= Schlägst du {0}?
+Can you do better?
+= Kannst du es besser?
+A draw with {0}, {1} points each.
+= Unentschieden gegen {0}, beide {1} Punkte.
+I won against {0} on time, {1} to {2}.
+= Ich habe gegen {0} nach Zeit gewonnen, {1} zu {2}.
+I won against {0}, {1} to {2} points.
+= Ich habe gegen {0} gewonnen, {1} zu {2} Punkte.
+I lost to {0} on time, {1} to {2}.
+= Ich habe gegen {0} nach Zeit verloren, {1} zu {2}.
+I lost to {0}, {1} to {2} points.
+= Ich habe gegen {0} verloren, {1} zu {2} Punkte.
 Ranking this week
 = Rangliste dieser Woche
 Perfect
@@ -4085,3 +4115,5 @@ Friends: challenges have their own place in the profile, “Accept” starts at 
 = Freunde: Herausforderungen haben im Profil einen eigenen Platz, „Annehmen“ startet sofort.
 Tooltips appear beside what they belong to.
 = Tooltips erscheinen neben dem, wozu sie gehören.
+Sharing after a duel: picture and text say whether you won, lost or drew, with both scores.
+= Teilen nach einem Duell: Bild und Text sagen, ob du gewonnen, verloren oder unentschieden gespielt hast, mit beiden Ergebnissen.
