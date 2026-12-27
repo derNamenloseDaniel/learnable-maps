@@ -46,7 +46,7 @@ window.NAV = (() => {
   /* Party: is there on every page. live.js opens it (Live.party, Live.join without a number); where that is not loaded, or not yet, the row leads to the start page */
   const party = () => typeof window.Live?.party === "function";
   const GROUPS = () => [ // in: only in the "bar" or only in the "menu" of the button
-    {id:"play", name:"Solo", rows:[
+    {id:"play", name:"Solo", full:"Play" /* the menu has the party in it */, rows:[
       ["daily", "Quiz of the day", "10 questions, new every day", "learnable-daily.html"],
       ["world", "World quiz", "All countries on one map", "learnable-world.html"],
       ["maps", "All maps", "By topic and country", at("maps"), act("maps")],
@@ -146,7 +146,7 @@ window.NAV = (() => {
   const narrow = matchMedia("(max-width:820px),(max-height:500px)"); let win = null, kept = null, after = null, shutter = null, lag = 0; // kept: the window whose history has one entry more, so that "back" closes the sheet
   function open() {
     if (win?.open || resting()) return; const b = $e("#navb"), sheet = narrow.matches; win?.remove(); win = document.createElement("dialog"); win.id = "nmenu"; win.setAttribute("aria-label", "Menu"); win.className = sheet ? "m-sheet" : "m-pop";
-    win.innerHTML = `<div class="nbody">${fits(GROUPS(), "menu").map(g => `<section data-g="${g.id}"><h2>${g.name}</h2>${list(g, "menu")}</section>`).join("")}${GROUPS().map(foot).join("")}</div><button type="button" class="nx" aria-label="Close" title="Close">×</button>`;
+    win.innerHTML = `<div class="nbody">${fits(GROUPS(), "menu").map(g => `<section data-g="${g.id}"><h2>${g.full || g.name}</h2>${list(g, "menu")}</section>`).join("")}${GROUPS().map(foot).join("")}</div><button type="button" class="nx" aria-label="Close" title="Close">×</button>`;
     b.closest("header").append(win); b.setAttribute("aria-expanded", true); win.onclose = closed; win.onclick = v => { if (v.target.closest(".nx") || v.target === win && beside(v)) shut(); }; win.onkeydown = keys; swipe(win);
     win.showModal(); if (sheet) keep(() => win?.close()); rows(win)[0]?.focus({preventScroll:true}); if (!b.matches(":focus-visible")) win.classList.add("quiet");
   }
