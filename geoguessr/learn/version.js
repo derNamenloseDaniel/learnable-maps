@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.91", at:"2026-12-27T14:51+01:00", list:[["better", "What used to be called live duel is a party everywhere now: the button beside “Play”, the menu and the messages. Duel is one of the ways to play in it."]]},
     {v:"1.90", at:"2026-12-27T14:45+01:00", list:[["better", "Phones: logo, link, messages and menu stand in one line, the title has its own line, and the sound button is in the footer."], ["better", "Phones: the button for the patch notes is larger."], ["better", "Parties have their own symbol, and an invitation says party."], ["fixed", "Quiz of the day: every question says what is asked and what the picture shows. With two countries to choose from, both have their name on the map."], ["fixed", "Party: title and badges stand below the name, in the middle, and nobody is there twice after coming back."], ["fixed", "Start page on phones: the map shows the whole earth again, with the north of Canada and Greenland."], ["fixed", "German pages: the answer after asking somebody to be a friend is in German."]]},
     {v:"1.89", at:"2026-12-27T14:04+01:00", list:[["better", "The category Highways is now called Road codes: What logic do they follow?"]]},
     {v:"1.88", at:"2026-12-27T13:41+01:00", list:[["new", "Quiz of the day: 10 clues, the same for everybody, new at midnight in Berlin. With medals, days in a row, practice of your mistakes and a result to share."], ["fixed", "The quiz button no longer jumps when you switch between views of a map."]]},
