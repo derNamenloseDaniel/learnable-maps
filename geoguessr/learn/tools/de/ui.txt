@@ -354,8 +354,6 @@ is {0} capital of
 = , gelb markiert
 This is
 = Das ist
-{0}{1}: {2}. Click {3} to go on.{4}
-= {0}{1}: {2}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.{4}
 {0} is not right.
 = {0} stimmt nicht.
 {0}{1}. Click the right answer to go on.
@@ -5287,3 +5285,39 @@ Shorter address: the start page is now learnablemaps.com.
 = Kürzere Adresse: Die Startseite ist jetzt learnablemaps.com/de/.
 Sharing your result of the day is now a real challenge, to match how you did.
 = Dein Ergebnis des Tages zu teilen ist jetzt eine echte Kampfansage, passend zu deiner Leistung.
+The map is loading …
+= Die Karte lädt …
+The map did not load. Your answers are saved.
+= Die Karte wurde nicht geladen. Deine Antworten sind gespeichert.
+Where is this phone number from? Click the area.
+= Woher kommt diese Telefonnummer? Klick auf das Gebiet.
+Where is this road? The first digit tells it.
+= Wo ist diese Straße? Die erste Ziffer verrät es.
+Where is this highway sign? Click it on the map.
+= Wo steht dieses Straßenschild? Klick es auf der Karte an.
+Where do signs look like this? Click the area.
+= Wo sehen Schilder so aus? Klick auf das Gebiet.
+Where is this plate on the poles? Click the area.
+= Wo hängt dieses Schild an den Masten? Klick auf das Gebiet.
+Where is it? Click it on the map.
+= Wo liegt das? Klick es auf der Karte an.
+Phone number
+= Telefonnummer
+Road number
+= Straßennummer
+Highway sign
+= Straßenschild
+Plate on a pole
+= Schild am Mast
+State or province
+= Bundesstaat oder Provinz
+The map is loading …
+= Die Karte lädt …
+The map did not load.
+= Die Karte wurde nicht geladen.
+Check your connection and try again. Your answers are saved.
+= Prüf deine Verbindung und versuch es noch einmal. Deine Antworten sind gespeichert.
+You clicked:
+= Angeklickt:
+{0}{1}. Click {2} to go on.{3}
+= {0}{1}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.{3}

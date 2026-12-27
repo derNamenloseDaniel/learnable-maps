@@ -359,7 +359,9 @@ written
 
 ## daily-page.js
 add
+data:image/svg+xml,
 day/q
+2x europe
 learn/
 
 ## daily.js
