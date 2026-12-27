@@ -129,7 +129,7 @@ window.Friends = (() => {
   const began = v => { let w = null; try { w = JSON.parse(sessionStorage.getItem("learn.vs")); sessionStorage.removeItem("learn.vs"); } catch {} if (w?.v === v) act("done", {id:w.id}); };
 
   /* ---- the windows: one friend, and how to add one ---- */
-  let d = null, link = null, from = null, typed = ""; const WEB = () => `${root}learnable-overview.html#friend=${mine()}.${link.k}`;
+  let d = null, link = null, from = null, typed = ""; const WEB = () => `${root}go/${document.documentElement.lang === "en" ? "" : document.documentElement.lang + "/"}friend.html#friend=${mine()}.${link.k}`; /* a page with a preview of its own, it leads to the overview (tools/previews.js) */
   function open(cls, label) { d?.close(); const e = d = document.createElement("dialog"), back = document.activeElement; e.className = "fwin " + cls; e.setAttribute("aria-label", label); document.body.append(e); e.onclose = () => { e.remove(); if (d === e) d = null; note = ""; paint(); back?.focus?.({preventScroll:true}); }; e.onkeydown = v => v.stopPropagation(); e.onclick = v => { if (clickedBeside(e, v)) return e.close(); const b = v.target.closest("[data-f]"); if (b) press(b); }; return e; }
   const head = t => `<header><h2>${t}</h2><button type="button" class="x" data-f="close" aria-label="Close">×</button></header>`;
   const top = p => `<span class="fface">${face(p.card)}${dot(p)}</span><span class="what">${named(p)}${Cosmetics.titleOf(p.card?.k)}<small>${at(p)}</small><small>user#${p.no}</small></span>${Cosmetics.pins(p.card?.k)}`;
