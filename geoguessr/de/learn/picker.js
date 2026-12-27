@@ -201,7 +201,7 @@ window.goHTML = `${window.LEARN_HEAD || ""}<span class="wide">Quiz spielen</span
 window.seatGo = () => {
   const $ = s => document.querySelector(s), g = $("#go"), panel = $("#panel"), box = $("#gobox"), head = $("header"), next = g.nextElementSibling;
   const put = () => { const to = g.classList.contains("main") && !panel.hidden && !document.body.matches(".quiz,.teach,.result,.folded") ? box : head; if (g.parentNode === to) return; const had = document.activeElement === g; if (to === head) head.insertBefore(g, next?.parentNode === head ? next : null); else to.append(g); if (had) g.focus({preventScroll:true}); };
-  const o = new MutationObserver(put), see = (e, a) => o.observe(e, {attributes:true, attributeFilter:[a]}); see(document.body, "class"); see(g, "class"); see(panel, "hidden"); put();
+  const o = new MutationObserver(put), see = (e, a) => o.observe(e, {attributes:true, attributeFilter:[a]}); see(document.body, "class"); see(g, "class"); see(panel, "hidden"); put(); seatGo.put = put;
 };
 
 /* ---- lesson: an area with lines is asked in two parts, first in order, then mixed. Each has its own result and can be repeated on its own ---- */
@@ -258,7 +258,7 @@ window.tie = (row, sec) => {
 
 /* Phones: the map gets what the question and the bar below it leave of the screen. If that is little, the header scrolls away */
 window.mapRoom = () => {
-  const own = document.querySelector("#hud").offsetHeight, head = document.querySelector("header").offsetHeight, top = head + own + 356 > innerHeight; document.body.style.setProperty("--used", own + (top ? 0 : head) + "px");
+  seatGo.put?.(); /* "Stop" can give the header another row, so it goes there before it is measured */ const own = document.querySelector("#hud").offsetHeight, head = document.querySelector("header").offsetHeight, top = head + own + 356 > innerHeight; document.body.style.setProperty("--used", own + (top ? 0 : head) + "px");
   if (top) document.querySelector("#stage").scrollIntoView({block:"start"}); else scrollTo(0, 0);
 };
 
