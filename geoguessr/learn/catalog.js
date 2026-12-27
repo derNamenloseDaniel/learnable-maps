@@ -17,7 +17,7 @@ window.LEARN_CATALOG = {
     {id:"poles", words:"pole poles post posts utility electricity power", title:"Poles", what:"Tell the country or the region from a utility pole",
       why:"Poles stand along almost every road, and power companies build them in their own way. Often one look up is enough.",
       steps:["Learn what to look at: the crossbar, the plate, the paint.", "Start with the easy poles of the world, then the regions of one country.", "Then all of them mixed. In the game check two or three poles."]},
-    {id:"highways", words:"highway highways road roads interstate interstates route routes freeway", title:"Highways", what:"Find a road by its number",
+    {id:"highways", words:"highway highways road roads interstate interstates route routes freeway code codes", title:"Road codes", what:"What logic do they follow?",
       why:"The numbers follow a system. Knowing it, and the long roads, turns a road number into a line on the map.",
       steps:["Read how the numbers work. It takes a minute.", "Start where one digit is enough, such as Thailand and Ireland, then the main roads of the USA and South Africa.", "Then add the smaller ones."]},
     {id:"clues", words:"clue clues meta metas regional", title:"Regional clues", what:"Roofs, fences, poles and plants of one region",
