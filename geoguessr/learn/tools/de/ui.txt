@@ -2265,12 +2265,6 @@ Remove from the lobby
 = Aus der Lobby entfernen
 Locked
 = Gesperrt
-Open
-= Offen
-Nobody else can join
-= Niemand sonst kann beitreten
-Everybody with the code can join
-= Mit der Nummer kann jeder beitreten
 Guest
 = Gast
 Let them play
@@ -4323,3 +4317,19 @@ The world quiz In GeoGuessr? now says what it asks.
 = Das Welt-Quiz In GeoGuessr? sagt jetzt, was gefragt wird.
 Party is now a tab at the top of the start page.
 = Die Party ist jetzt ein Tab oben auf der Startseite.
+Settings
+= Einstellungen
+Only the host can change this.
+= Nur der Host kann das ändern.
+Lock: nobody else can join
+= Schließen: niemand kann mehr dazukommen
+Throw snowballs
+= Schneebälle werfen
+Throw blossoms
+= Blüten werfen
+Throw water balloons
+= Wasserbomben werfen
+Throw leaves
+= Blätter werfen
+Click on somebody.
+= Klick jemanden an.

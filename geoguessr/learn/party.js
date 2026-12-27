@@ -3,7 +3,13 @@
 "use strict";
 window.Party = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), $e = s => document.querySelector(s), HALL = "learnable-party.html", here = LEARN_PAGE === HALL, hall = q => q?.page === HALL;
-  const day = new Date(window.LEARN_DAY || Date.now()), snowy = [11, 0, 1].includes(day.getMonth());
+  const day = new Date(window.LEARN_DAY || Date.now()), season = Math.floor((day.getMonth() + 1) % 12 / 3), snowy = !season;
+  /* what is thrown while waiting: snow, blossoms, water, leaves. [name, picture, colors of the pieces] */
+  const petals = (n, d, c) => Array.from({length:n}, (_, i) => `<path d="${d}" fill="${c}" transform="rotate(${360 / n * i} 16 16)"/>`).join(""), BALL = [
+    ["Throw snowballs", '<circle cx="16" cy="16" r="13" fill="#fff"/><path d="M4.500 21a13 13 0 0 0 24-7q-3 9-12 9.500-7 .5-12-2.500z" fill="#b9d3f5"/><circle cx="11" cy="11" r="1.600" fill="#dbe8fb"/><circle cx="18" cy="15" r="1.300" fill="#dbe8fb"/>', ["#fff", "#dcebff", "#b9d3f5"]],
+    ["Throw blossoms", `${petals(5, "M16 16C8 11 11 2 16 3c5-1 8 8 0 13z", "#ff9ec7")}<circle cx="16" cy="16" r="4" fill="#ffd84d"/>`, ["#ff9ec7", "#ffc4dd", "#ffd84d"]],
+    ["Throw water balloons", '<path d="M16 3c7 0 11 6 11 12 0 7-5 11-11 11S5 22 5 15C5 9 9 3 16 3z" fill="#37b6ff"/><path d="M13 25l3-2 3 2-1 5h-4z" fill="#1d86d8"/><path d="M10 8q3-3 6-2-5 1-7 7-1-3 1-5z" fill="#d4f1ff"/>', ["#37b6ff", "#8fdcff", "#d4f1ff"]],
+    ["Throw leaves", '<path d="M16 2l3 6 5-2-1 6 6 1-4 5 2 4-9 1-2 7-2-7-9-1 2-4-4-5 6-1-1-6 5 2z" fill="#f0852d"/><path d="M16 8v20M16 17l6-5M16 17l-6-5" stroke="#a84b12" stroke-width="1.600" fill="none" stroke-linecap="round"/>', ["#f0852d", "#ffc04d", "#c8501e"]]][season], ball = `<svg viewBox="0 0 32 32" aria-hidden="true">${BALL[1]}</svg>`;
 
   /* ---- the scene ---- */
   /* a globe of provinces: six-sided areas whose corners are pushed around, always the same ones. Where the waves are low there is sea */
@@ -35,11 +41,26 @@ window.Party = (() => {
     }
   }
   const again = (e, c) => { if (!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); setTimeout(() => e.classList.remove(c), 900); };
+  /* ---- something small to do while waiting: throw a ball at somebody. Only transform and opacity, and nothing the others need is covered for long ---- */
+  const find = (d, no) => no === undefined ? null : [...d.querySelectorAll(`[data-who="${no}"]`)].find(e => e.offsetWidth && !e.closest(".ptcardw"))?.closest(".seat,.slot,.wchip"), calm = () => document.body.classList.contains("still") || matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let heard = 0; const noise = (k, own) => { const t = performance.now(); if (!own && t - heard < 110) return; heard = t; window.Sound?.play(k, {soft:!own}); };
+  function toss(d, from, to, own) { // numbers of two players
+    const a = find(d, from), b = find(d, to); if (document.hidden || !b) return; let air = d.querySelector(".ptair"); if (!air) { air = document.createElement("div"); air.className = "ptair"; air.setAttribute("aria-hidden", "true"); d.append(air); } if (air.childElementCount > 60) return;
+    const head = e => { const r = e.querySelector(".ptfig").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .36, r.width]; }, [x1, y1, w] = head(b), [x0, y0] = a ? head(a) : [innerWidth / 2, innerHeight], px = Math.max(15, Math.min(34, w * .26));
+    const splash = () => {
+      noise("splat", own); if (calm()) { const e = document.createElement("i"); e.className = "ptball"; e.innerHTML = ball; e.style.cssText = `width:${px}px;left:${x1 - px / 2}px;top:${y1 - px / 2}px`; air.append(e); e.animate([{opacity:1}, {opacity:1, offset:.6}, {opacity:0}], 800).onfinish = () => e.remove(); return; }
+      if (b.isConnected) { b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 420); }
+      for (let i = 0; i < 9; i++) { const e = document.createElement("i"), t = Math.PI * 2 * i / 9 + Math.random() * .5, r = w * (.28 + Math.random() * .3), s = px * (.2 + Math.random() * .22); e.className = "ptbit"; e.style.cssText = `width:${s}px;height:${s}px;left:${x1 - s / 2}px;top:${y1 - s / 2}px;background:${BALL[2][i % 3]}`; air.append(e); e.animate([{transform:"none", opacity:1, easing:"cubic-bezier(.1,.7,.4,1)"}, {transform:`translate(${Math.cos(t) * r}px,${Math.sin(t) * r}px)`, opacity:1, offset:.45, easing:"ease-in"}, {transform:`translate(${Math.cos(t) * r * 1.15}px,${Math.sin(t) * r + w * .4}px) scale(.4)`, opacity:0}], 560 + Math.random() * 160).onfinish = () => e.remove(); }
+    };
+    noise("toss", own); if (calm()) return splash(); if (a) again(a, "throw"); const far = Math.hypot(x1 - x0, y1 - y0), ms = Math.min(720, 380 + far * .45), e = document.createElement("i"); e.className = "ptball"; e.innerHTML = `<i>${ball}</i>`; e.style.cssText = `width:${px}px;left:${-px / 2}px;top:${-px / 2}px`; air.append(e);
+    e.firstChild.animate([{transform:"none", easing:"cubic-bezier(.2,.6,.6,1)"}, {transform:`translate(0,${-Math.min(150, 40 + far * .3)}px) rotate(200deg)`, easing:"cubic-bezier(.4,0,.8,.4)"}, {transform:"rotate(420deg)"}], ms); e.animate([{transform:`translate(${x0}px,${y0}px)`}, {transform:`translate(${x1}px,${y1}px)`}], ms).onfinish = () => { e.remove(); splash(); };
+  }
+
   let known = null; // who has already been seen in this lobby, so that nobody hops twice
   function draw(d, st, code, doing) { // after every change, from draw() in live.js
     const who = st?.all || st?.who || [st?.me, st?.you], boss = who.find(p => p?.host), seats = [...d.querySelectorAll(".seat")], all = who.filter(Boolean).length + (st?.crowd?.length || 0), t = boss ? `${boss.name}'s party` : "Party", h = d.querySelector("h2 span"); if (h.textContent !== t) h.textContent = t; if (st?.many) drawSix(d, st, doing); d.querySelector(".ptn b").textContent = all || 1;
-    seats.forEach((e, i) => { const p = who[i], pic = e.querySelector(".cpic"); e.classList.toggle("isready", !!p?.ready); e.classList.toggle("away", !!p && !p.on); if (!p?.k?.p || p.k.p === "none") pic.hidden = true; });
-    const cw = d.querySelector(".ptcardw[data-no]"); if (cw && !(st?.crowd || []).concat(st?.all || []).some(c => c.no === +cw.dataset.no)) cw.remove(); // they have left
+    seats.forEach((e, i) => { const p = who[i], pic = e.querySelector(".cpic"); e.classList.toggle("isready", !!p?.ready); e.classList.toggle("away", !!p && !p.on); const tap = e.querySelector(".pttap"); tap.disabled = p?.no === undefined; if (tap.disabled) delete tap.dataset.who; else { tap.dataset.who = p.no; tap.setAttribute("aria-label", p.name || "Guest"); tap.classList.toggle("mine", p === st.me); } if (!p?.k?.p || p.k.p === "none") pic.hidden = true; });
+    const cw = d.querySelector(".ptcardw[data-no]"); if (cw && !(st?.crowd || []).concat(who.filter(Boolean)).some(c => c.no === +cw.dataset.no)) cw.remove(); // they have left
     const now = {code, l:[...who.filter(p => p?.on).map(p => p.name), ...(st?.crowd || []).map(c => "w" + c.no)]}; if (known?.code === code && st && !st.kept) for (const [i, p] of who.entries()) if (p?.on && !known.l.includes(p.name)) again(st.many ? slot(d, p.no) : seats[i], "new"); if (st && !st.kept) known = now;
   }
   const act = (d, s, st) => again(st?.many ? slot(d, s === "me" ? s : st.all[s]?.no) : s === "me" ? d.querySelector(".seat") : d.querySelectorAll(".seat")[s], "wave");
@@ -51,14 +72,14 @@ window.Party = (() => {
   }, show = (d, code, qr) => plate(d, `<div class="cqr">${qr}</div><p class="ccode">${tiles(code)}</p>`, ".ccode"); // to be scanned from this screen
   const shut = d => d.querySelector(".ptcardw")?.remove();
   function card(d, st, no) {
-    const w = st?.crowd?.find(c => c.no === +no), c = w || st?.all?.find(p => p.no === +no), n = c && esc(c.name || "Guest"); if (!c) return; const kick = `<button type="button" class="btn kick" data-kick="${c.no}" title="Remove from the lobby"></button>`, idle = st.phase !== "play", tools = !st.me?.host || c.no === st.me.no ? "" : w ? (st.many && c.old ? "<p>They have to load the page again to play along.</p>" : st.many && (st.all.length > 5 || !idle) ? "" : `<button type="button" class="btn main" data-swap="${c.no}">Let them play</button>`) + kick : (idle && st.mode === "sides" && st.all.filter(p => p.side !== c.side).length < 3 ? `<button type="button" class="btn" data-side="${c.no}">To the other team</button>` : "") + (idle ? `<button type="button" class="btn" data-stand="${c.no}">Let them watch</button>` : "") + kick;
-    plate(d, `<div class="ptwho">${disc}${figure(w ? hash(c.name) : st.mode === "sides" ? c.side : d.at?.[c.no] || 0, c.k)}<b class="${Cosmetics.tint(c.k)}">${n}</b><div class="cworn">${Cosmetics.worn(c.k)}</div></div>${tools ? `<div class="row">${tools}</div>` : ""}`, `[data-who="${no}"]`).dataset.no = no;
+    const w = st?.crowd?.find(c => c.no === +no), two = !st?.many && (st?.who || [st?.me, st?.you]), c = w || (two || st.all).find(p => p?.no === +no), n = c && esc(c.name || "Guest"); if (!c) return; const kick = `<button type="button" class="btn kick" data-kick="${c.no}" title="Remove from the lobby"></button>`, idle = st.phase !== "play", tools = !st.me?.host || c.no === st.me.no || two && !w ? "" : w ? (st.many && c.old ? "<p>They have to load the page again to play along.</p>" : st.many && (st.all.length > 5 || !idle) ? "" : `<button type="button" class="btn main" data-swap="${c.no}">Let them play</button>`) + kick : (idle && st.mode === "sides" && st.all.filter(p => p.side !== c.side).length < 3 ? `<button type="button" class="btn" data-side="${c.no}">To the other team</button>` : "") + (idle ? `<button type="button" class="btn" data-stand="${c.no}">Let them watch</button>` : "") + kick;
+    plate(d, `<div class="ptwho">${disc}${figure(w ? hash(c.name) : two ? two.indexOf(c) : st.mode === "sides" ? c.side : d.at?.[c.no] || 0, c.k)}<b class="${Cosmetics.tint(c.k)}">${n}</b><div class="cworn">${Cosmetics.worn(c.k)}</div></div>${tools ? `<div class="row">${tools}</div>` : ""}`, `[data-who="${no}"]`).dataset.no = no;
   }
 
   /* ---- a quiz has to be chosen, and this page has none: the list of all maps ---- */
   function maps(d, go) {
     const {maps, categories} = LEARN_CATALOG, by = {}; for (const m of maps) if (/^learnable-/.test(m.page)) (by[categories.find(c => c.id === m.cat)?.title || m.topic] ||= []).push(m);
-    d.querySelector(".ptmaps")?.remove(); const e = document.createElement("div"); e.className = "ptmaps"; e.innerHTML = `<div><button type="button" class="x" aria-label="Close">×</button><h3>Choose a map</h3><input type="search" autocomplete="off" placeholder="Search" aria-label="Search"><div class="ptlist">${Object.entries(by).map(([t, l]) => `<section><h4>${esc(t)}</h4>${l.map(m => `<button type="button" data-map="${m.page}">${esc(HIST.nameOf(m))}</button>`).join("")}</section>`).join("")}</div></div>`; d.append(e);
+    d.querySelector(".ptmaps:not(.ptset)")?.remove(); const e = document.createElement("div"); e.className = "ptmaps"; e.innerHTML = `<div><button type="button" class="x" aria-label="Close">×</button><h3>Choose a map</h3><input type="search" autocomplete="off" placeholder="Search" aria-label="Search"><div class="ptlist">${Object.entries(by).map(([t, l]) => `<section><h4>${esc(t)}</h4>${l.map(m => `<button type="button" data-map="${m.page}">${esc(HIST.nameOf(m))}</button>`).join("")}</section>`).join("")}</div></div>`; d.append(e);
     const f = e.querySelector("input"), end = () => { e.remove(); d.querySelector("[data-l=quiz]")?.focus(); }; f.oninput = () => { const v = f.value.trim().toLowerCase(); e.querySelectorAll("[data-map]").forEach(b => { b.hidden = !b.textContent.toLowerCase().includes(v); }); e.querySelectorAll("section").forEach(s => { s.hidden = !s.querySelector("[data-map]:not([hidden])"); }); };
     e.onclick = v => { const b = v.target.closest("[data-map]"); if (b) go(b.dataset.map); else if (v.target === e || v.target.closest(".x")) end(); }; e.onkeydown = v => { if (v.key === "Escape") { v.preventDefault(); v.stopPropagation(); end(); } }; if (matchMedia("(pointer:fine)").matches) f.focus(); else e.querySelector(".x").focus();
   }
@@ -73,5 +94,5 @@ window.Party = (() => {
       $e("#pthost").onclick = () => Live.party(); const q = new URLSearchParams(location.search); if (q.has("host") || q.has("join")) history.replaceState(history.state, "", location.pathname + location.hash); if (q.has("host")) Live.party(); else if (q.has("join")) f.focus();
     }; if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
   }
-  return {six, slot, HALL, here, hall, sky, figure, disc, tiles, draw, act, maps, card, shut, show, say, hash, get quiz() { return {page:HALL, query:"", title:"Party", what:[], n:1, check:Duel.check(["-"])}; }};
+  return {six, slot, ball, throws:BALL[0], toss, find, HALL, here, hall, sky, figure, disc, tiles, draw, act, maps, card, shut, show, say, hash, get quiz() { return {page:HALL, query:"", title:"Party", what:[], n:1, check:Duel.check(["-"])}; }};
 })();

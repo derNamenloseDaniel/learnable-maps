@@ -75,6 +75,7 @@ window.Sound = (() => {
     star(b, t, {n = 1} = {}) { row(b, t, [76, 79, 84].slice(0, n), .17, {v:.14, d:.5, wet:.35}); },
     points(b, t) { row(b, t, [84, 88, 84, 91], .065, {v:.075, d:.28, wet:.25}); },
     milestone(b, t) { row(b, t, [67, 72, 76], .1, {v:.17, d:.35}); chord(b, t + .32, [67, 72, 76, 84], {v:.13, d:1.6, wet:.5}); },
+    toss(b, t, {soft} = {}) { const v = soft ? .5 : 1; brush(b, t, .09 * v, 1500); pop(b, t, 300, 620, .09, .05 * v); }, splat(b, t, {soft} = {}) { const v = soft ? .5 : 1; brush(b, t, .2 * v, 900); pop(b, t, 260, 110, .07, .16 * v); }, // a snowball flies and lands
     chat(b, t) { pop(b, t, 520, 760, .05, .17); pop(b, t + .085, 640, 980, .05, .14); }, emote(b, t, {many = 0} = {}) { const f = rnd(380, 560), v = 1 / (1 + many * .7); pop(b, t, f, f * 1.8, .08, .17 * v); }, like(b, t) { pop(b, t, 560, 1150, .07, .14); ping(b, t + .09, 88, {v:.07, d:.5, wet:.4}); },
     join(b, t) { row(b, t, [67, 72, 76], .1, {v:.2, d:.45, wet:.3}); }, ready(b, t) { ping(b, t, 72, {v:.16, d:.2}); ping(b, t + .08, 79, {v:.18, d:.4}); }, taken(b, t) { row(b, t, [72, 76, 84], .08, {v:.13, d:.4, wet:.3}); }, declined(b, t) { [64, 60].forEach((m, i) => mellow(b, t + i * .11, m, {v:.14, d:.2, cut:700})); }, knock(b, t) { [0, .16].forEach(k => { wood(b, t + k, 57, .34); wood(b, t + k, 69, .1); }); },
     match(b, t) { row(b, t, [60, 67, 72, 79], .1, {v:.24, d:.5, wet:.3}); }, invite(b, t) { [0, .62].forEach(k => row(b, t + k, [76, 72, 79], .11, {v:.2, d:.6, wet:.35})); }, // invite: for invitations that come later

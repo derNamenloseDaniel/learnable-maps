@@ -209,6 +209,8 @@ export class Store extends DurableObject {
 const HALL = "learnable-party.html"; // the "quiz" of a party that has not chosen one yet
 const SIX = 6, LATE = 15000, any = () => crypto.getRandomValues(new Uint32Array(1))[0] % 1e6, many = m => m.mode === "all" || m.mode === "sides", sum = p => p.log.reduce((s, l) => s + (WORTH[l[2]] || 0), 0); // many: up to six play, everybody against everybody or two teams
 const AT = ["lobby", "tab", "pick", "learn", "quiz", "map", "home", "over", "play", "watch"], HOW = ["ok", "hint", "hint2", "no", "late"], WORTH = { ok: 3, hint: 2, hint2: 1 }, LEFT = 3400, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+const fling = (a, t) => { // snowballs of one connection: 300 ms apart (240 here), at most 12 in 8 seconds. a.g, a.h: as a.e, a.f below
+  const l = [0, ...(a.h || [])].map(d => (a.g || 0) - d).filter(x => t - x < 8000); if (l.length >= 12 || t - (a.g || 0) < 240) return false; a.g = t; a.h = l.map(x => t - x); return true; };
 const quick = (a, t) => { // emotes of one connection: 150 ms apart (120 here, messages arrive unevenly), at most 20 in 5 seconds. a.e: when the newest one was, a.f: how much older the ones before are
   const l = [0, ...(a.f || [])].map(d => (a.e || 0) - d).filter(x => t - x < 5000); if (l.length >= 20 || t - (a.e || 0) < 120) return false; a.e = t; a.f = l.map(x => t - x); return true; };
 const quizOk = q => !!q && /^learnable-[a-z-]{1,60}\.html$/.test(q.page) && text(q.query, 400, 0) && text(q.title, 80) && Array.isArray(q.what) && q.what.length <= 8 && q.what.every(t => text(t, 80)) && whole(q.n, 5000) && q.n > 0 && text(q.check, 12), quizOf = ({ page, query, title, what, n, check }) => ({ page, query, title, what, n, check }), fresh = (id, name, u) => ({ id, name, no: any(), ...(u ? { u } : {}), ready: false, on: true, out: false, log: [], got: [], ms: 0 });
@@ -252,7 +254,7 @@ export class Match extends DurableObject {
     const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { no: p.no, side: p.side, at: at(live(p)), tip: p.tip, name: p.name, k: p.k, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, k: a.k, at: a.at, old: a.v ? undefined : 1 }; }), six = many(m);
     for (const ws of this.ctx.getWebSockets()) {
       const [id, watch] = this.ctx.getTags(ws), i = watch ? -1 : m.who.findIndex(p => p.id === id); if (ws === gone || i < 0 && !watch) continue;
-      try { ws.send(JSON.stringify({ t: "state", multi: 1, mode: m.mode || (m.team ? "team" : "duel"), look: 1, chat: 640, emo: 150, said: m.said ? { ...m.said, at: undefined, ago: Date.now() - m.said.at } : null, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), ...(six ? { seats: m.who.map((p, j) => j === i ? { ...side(p), log: [] } : { ...side(p), u: p.u }) } : { you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) }) })); } catch {}
+      try { ws.send(JSON.stringify({ t: "state", multi: 1, mode: m.mode || (m.team ? "team" : "duel"), look: 1, chat: 640, emo: 150, fun: m.calm ? 0 : 1, said: m.said ? { ...m.said, at: undefined, ago: Date.now() - m.said.at } : null, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), ...(six ? { seats: m.who.map((p, j) => j === i ? { ...side(p), log: [] } : { ...side(p), u: p.u }) } : { you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) }) })); } catch {}
     }
   }
   /* ---- up to six: who sits where ---- */
@@ -286,6 +288,10 @@ export class Match extends DurableObject {
     let v; try { if (typeof msg !== "string" || msg.length > 60000) return; v = JSON.parse(msg); } catch { return; }
     const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m || !v) return;
     if (v.t === "emo") { const a = ws.deserializeAttachment() || {}, t = Date.now(); if (!whole(v.v, 9) /* six for everybody, the others are earned */ || !quick(a, t)) return; ws.serializeAttachment(a); const s = JSON.stringify({ t: "emo", v: v.v, s: i, name: i < 0 ? a.name : m.who[i].name }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return; }
+    if (v.t === "toss") { // a snowball at w, only for fun and only in the lobby. The host can turn it off
+      const a = ws.deserializeAttachment() || {}, no = i < 0 ? a.no : m.who[i].no; if (m.calm || m.phase === "play" || !whole(v.w, 1e6) || v.w === no || !m.who.some(p => p.no === v.w) && !this.eyes().some(s => s.deserializeAttachment()?.no === v.w) || !fling(a, Date.now())) return;
+      ws.serializeAttachment(a); const s = JSON.stringify({ t: "toss", n: no, w: v.w }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
+    }
     if (v.t === "chat") { // only passed on, never stored
       const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = plain(v.v); if (!spoken(v1) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
       const s = JSON.stringify({ t: "chat", v: v1, s: i, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
@@ -299,11 +305,12 @@ export class Match extends DurableObject {
     if (v.t === "sit") { if (i >= 0 || !many(m) || m.phase === "play" || !(ws.deserializeAttachment() || {}).v) return; this.sit(m, ws); this.m = m; return this.tell(m); } // who watches wants to play
     if (i < 0) return; const p = m.who[i], you = many(m) ? undefined : m.who[1 - i], now = m.phase === "play" && v.r === m.round && !p.ms && !p.out;
     if (v.t === "name") { p.name = String(v.v).slice(0, 20); this.m = m; return this.tell(m); }
-    if (["team", "mode", "stand", "lock", "kick", "swap", "pick", "asks", "let", "back", "hide"].includes(v.t)) { if (p.id !== m.host) return; } // only who opened the lobby
+    if (["team", "mode", "stand", "set", "lock", "kick", "swap", "pick", "asks", "let", "back", "hide"].includes(v.t)) { if (p.id !== m.host) return; } // only who opened the lobby
     if (v.t === "tip") { // a guest suggests a quiz, without q: taken back. The host says no: v 0. Yes is "pick"
       if (p.id === m.host) { const o = m.who.find(o => o !== p && o.tip && (v.w === undefined || o.no === v.w)); if (!o) return; this.said(m, o, "no"); delete o.tip; } else if (v.q) { if (!quizOk(v.q)) return; p.tip = { ...quizOf(v.q), lang: text(v.q.lang, 5) ? v.q.lang : "" }; this.said(m, p, "new"); } else { if (!p.tip) return; this.said(m, p, "back"); delete p.tip; } this.m = m; return this.tell(m);
     }
     if (v.t === "lock") { m.lock = !!v.v; if (!m.lock) { m.asks = false; m.wait = []; } this.m = m; return this.tell(m); }
+    if (v.t === "set") { if (v.k !== "fun") return; m.calm = !v.v; this.m = m; return this.tell(m); } // the settings of the party
     if (v.t === "asks") { m.asks = !!v.v && m.lock; if (!m.asks) m.wait = []; this.m = m; return this.tell(m); }
     if (v.t === "back") { const o = m.off?.find(o => o.no === v.w); if (!o) return; m.off = m.off.filter(x => x !== o); m.no = (m.no || []).filter(x => x !== o.id); this.m = m; return this.tell(m); } // ignored or removed: taken back
     if (v.t === "let") { // v: 1 may come in, 0 not now, -1 ignored: this one and its address cannot ask here again
