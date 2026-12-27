@@ -1677,8 +1677,8 @@ I lost to {0} on time, {1} to {2}.
 = Ich habe gegen {0} nach Zeit verloren, {1} zu {2}.
 I lost to {0}, {1} to {2} points.
 = Ich habe gegen {0} verloren, {1} zu {2} Punkte.
-Ranking this week
-= Rangliste dieser Woche
+Points since Monday
+= Punkte seit Montag
 Perfect
 = Perfekt
 Days
@@ -4860,6 +4860,38 @@ Quiz of the day: 10 clues, the same for everybody, new at midnight in Berlin. Wi
 = Quiz des Tages: 10 Hinweise, für alle gleich, neu um Mitternacht deutscher Zeit. Mit Medaillen, Tagen in Folge, Üben deiner Fehler und einem Ergebnis zum Teilen.
 The quiz button no longer jumps when you switch between views of a map.
 = Der Quiz-Knopf springt nicht mehr, wenn du die Ansicht einer Karte wechselst.
+Every day
+= Jeden Tag
+The quiz of the day {0} days in a row
+= Das Quiz des Tages {0} Tage am Stück
+All 30 points in the quiz of the day
+= Alle 30 Punkte im Quiz des Tages
+Who knows more today? Invite your friends and compare.
+= Wer weiß heute mehr? Lade Freunde ein und vergleicht euch.
+Invite friends
+= Freunde einladen
+The results of your friends are not here yet.
+= Die Ergebnisse deiner Freunde sind noch nicht da.
+You are ahead of {0} and {1} more
+= Du liegst vor {0} und {1} weiteren
+You are ahead of {0}
+= Du liegst vor {0}
+{0} is ahead of you
+= {0} liegt vor dir
+You are the first today
+= Du bist heute zuerst fertig
+1 friend has not played yet
+= 1 Freund hat noch nicht gespielt
+{0} friends have not played yet
+= {0} Freunde haben noch nicht gespielt
+Friends: place {0} of {1}
+= Freunde: Platz {0} von {1}
+{0} is ahead of you
+= {0} liegt vor dir
+{0} of 30 in the quiz of the day
+= {0} von 30 im Quiz des Tages
+Profile, a friend is ahead of you
+= Profil, ein Freund liegt vor dir
 The category Highways is now called Road codes: What logic do they follow?
 = Die Rubrik Fernstraßen heißt jetzt Straßenkürzel: Nach welcher Logik sind sie angeordnet?
 Phones: logo, link, messages and menu stand in one line, the title has its own line, and the sound button is in the footer.
@@ -4892,3 +4924,11 @@ German pages: the answer after asking somebody to be a friend is in German.
 = Deutsche Seiten: Die Antwort nach einer Freundschaftsanfrage ist auf Deutsch.
 What used to be called live duel is a party everywhere now: the button beside “Play”, the menu and the messages. Duel is one of the ways to play in it.
 = Was Live-Duell hieß, heißt jetzt überall Party: der Knopf neben „Spielen“, das Menü und die Meldungen. Duell ist eine der Spielarten darin.
+Quiz of the day: see the results of your friends, a quiet message when one of them does better, and badges for 7, 30 and 100 days in a row.
+= Quiz des Tages: Du siehst die Ergebnisse deiner Freunde, bekommst eine leise Nachricht, wenn jemand besser ist, und Abzeichen für 7, 30 und 100 Tage am Stück.
+Party: a friend who is here is no longer shown as coming, and who left or was removed can be invited again.
+= Party: Wer schon da ist, steht nicht mehr als „Kommt gleich“ da, und wer gegangen ist oder entfernt wurde, lässt sich wieder einladen.
+Friends: the ranking says what it counts, the points since Monday.
+= Freunde: Die Rangliste sagt, was sie zählt, nämlich die Punkte seit Montag.
+Party: the card of a friend no longer offers to add them as a friend again.
+= Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“.

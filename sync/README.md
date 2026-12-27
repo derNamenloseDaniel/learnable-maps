@@ -77,7 +77,10 @@ The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to
 - Kept in the object of the player as `daily`: the clicked countries for two weeks after the last day played, the rest for 400 days. `erase` deletes it.
 - A store without it answers `bad`, the page keeps the result and asks again later. Pages that do not know it send nothing.
 - `--var SITE:<address>` for tests. On this computer (`LOCAL`) without `SITE` the store never asks the real site.
-- Step 2, not built: the results of friends can go along with the answer.
+- **Friends:** a stored attempt is told to all friends once, `[points, ms, days in a row]` without the answers, and theirs come back (`swap`, `dayed`). They wait in `day` for three days at most (`sweep`). `quiz()` gives them out only for days this player has finished: with the answer to `daily`, in `all` as `quiz`, and live as `{t: "day", quiz}`. Whoever becomes a friend later brings today and yesterday along. Removed, blocked or erased: gone on both sides.
+- **"Mia is ahead of you":** `over`, set when a friend passes me after I have finished, one a day, not from somebody whose messages are muted. `t: "day"` (the page shows the result) marks it as read and asks friends whose result is missing, every ten minutes at most.
+- **Badges** `daily` and `platinum`: `proof` holds the most days in a row and the first platinum, counted from `daily`. A day that came in later than the day after (`l`) does not count. `lookOf()` throws these two away when the store has not counted them, also in a duel.
+- An older page ignores `quiz`, `day` and `over`. A newer page with an older store shows no friends and gives no badges.
 
 ## Messages
 
@@ -96,9 +99,9 @@ Friends can write to each other without a duel. The browser part is `geoguessr/l
     npx wrangler dev --var LOCAL:1      on this computer
     npx wrangler deploy                 publish worker.js
     node tests/run.js live              a live duel in two browsers
-    node tests/run.js friends           friends in several browsers
+    node tests/run.js friends_1 friends_2   friends in several browsers
     node tests/run.js chat              messages between friends
-    node tests/run.js daily             the quiz of the day
+    node tests/run.js daily_1 daily_2 daily_3   the quiz of the day, 3 is about friends
     node tests/run.js sync              several devices in one browser, starts the store by itself
 
 Limits of the free plan: https://developers.cloudflare.com/durable-objects/platform/pricing/
