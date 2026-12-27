@@ -4644,7 +4644,7 @@ Small differences give the country away: Is this Bengali from India or Banglades
 = Kleine Unterschiede verraten das Land: Ist das Bengalisch aus Indien oder Bangladesch?
 
 Even Interstates run east to west, odd ones north to south: Where is I-80?
-= Gerade Interstates führen von Ost nach West, ungerade von Nord nach Süd: Wo verläuft die I-80?
+= Gerade Interstates führen nach Ost und West, ungerade nach Nord und Süd: Wo ist die I-80?
 
 US highway numbers grow from east to west and from north to south: Where is US 61?
 = US-Highways zählen von Ost nach West und von Nord nach Süd hoch: Wo verläuft der US 61?
@@ -4866,3 +4866,7 @@ The links to Plonk It and other guides are now under About this map.
 = Die Links zu Plonk It und anderen Guides stehen jetzt unter Über diese Karte.
 Start page on smaller windows: the menu stays in the bar. The search becomes a magnifier that stretches out with a click, and what does not fit moves into More.
 = Startseite in kleineren Fenstern: Das Menü bleibt oben in der Leiste. Die Suche wird zur Lupe und streckt sich beim Klick aus, und was nicht passt, steht unter Mehr.
+Quiz of the day: 10 clues, the same for everybody, new at midnight in Berlin. With medals, days in a row, practice of your mistakes and a result to share.
+= Quiz des Tages: 10 Hinweise, für alle gleich, neu um Mitternacht deutscher Zeit. Mit Medaillen, Tagen in Folge, Üben deiner Fehler und einem Ergebnis zum Teilen.
+The quiz button no longer jumps when you switch between views of a map.
+= Der Quiz-Knopf springt nicht mehr, wenn du die Ansicht einer Karte wechselst.

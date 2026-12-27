@@ -42,9 +42,9 @@ document.body.innerHTML = `
   <aside id="panel">
     <section id="lookup">${C.filter ? `<label for="find">Filter roads</label>` : ""}<div id="fbox"><input id="find" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" ${C.filter ? `aria-describedby="fhelp"` : `aria-label="Look up a place"`} placeholder="${esc(C.placeholder)}">${C.filter ? `<button id="fx" aria-label="Clear the filter" title="Clear (Esc)" hidden>×</button>` : ""}</div>${C.filter ? filterHelp() : ""}<ul id="hits" role="listbox" aria-label="Matches" hidden></ul><p class="small soft" id="found" aria-live="polite"></p></section>
     ${C.layers.some(l => l.scope) ? `<div id="svsw" role="group" aria-label="Countries on the map"><button type="button" data-sv="">All countries</button><button type="button" data-sv="1">Only in GeoGuessr</button></div>` : ""}
+    <p id="say"></p><div id="gobox"></div>
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div></section>
-    <p id="say"></p><div id="gobox"></div>
     <section id="do">${playBtn}</section>
     ${C.layers.some(l => l.mapFilter) ? `<section id="mfil"><details><summary><span>Map filter<em></em></span></summary><div></div></details></section>` : ""}
     <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft" id="cnote"></p></details>${window.relatedHTML?.(C.key) || ""}
@@ -974,7 +974,7 @@ picker = quizPicker({
 });
 
 /* ---- switches ---- */
-const tall = () => document.body.style.setProperty("--tall", ((VIEW[3] - VIEW[1]) / (VIEW[2] - VIEW[0])).toFixed(3)); // phones: the map is as high as the country needs
+const tall = () => document.body.style.setProperty("--tall", Math.max(...C.layers.map(l => D.layers[l.id].fit || D.fit).map(v => (v[3] - v[1]) / (v[2] - v[0]))).toFixed(3)); // phones: the map is as high as the tallest view needs, so the button below stays where it is
 let wanted = url.get("type") || (url.has("set") ? "find" : store.get("type", "find")); // the type that was picked last. A layer without it uses its first one
 function setLayer(m) {
   if (m === mode) return; const on = live(), row = Q?.row; if (Q) stop(); mode = m; store.set("mode", m); HIST.headed(m); $("#say").textContent = pitchOf(m); least = null; L = C.layers.find(l => l.id === m); const was = VIEW; VIEW = D.layers[m].fit || D.fit; tall(); shown = pinned = null; type = wanted; showTypes(); use(m); choosable();
