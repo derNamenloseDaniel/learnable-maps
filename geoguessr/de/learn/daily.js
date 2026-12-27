@@ -32,14 +32,13 @@ window.Daily = (() => {
     return {n, extra, best, safe, on};
   }
 
-  /* ---- the store remembers the first attempt of who has a number, and counts the points itself. A store that does not know this yet answers "bad", and it is asked again another day. Nobody gets a number for this ----
-     Here is room for step 2: its answer can bring the results of friends along */
-  const WAIT = "learn.dailywait"; let busy = false; async function send(now) { // now: something was just finished. Else not again and again when the store could not take it
-    if (busy || !window.Sync?.call || !window.User?.id?.() || navigator.webdriver && !window.SYNC_API || !now && load(WAIT, 0) > Date.now()) return; busy = true;
+  /* ---- the store remembers the first attempt of who has a number, and counts the points itself. A store that does not know this yet answers "bad", and it is asked again another day. Nobody gets a number for this. Its answer brings the results of the friends along, see friends.js ---- */
+  const WAIT = "learn.dailywait"; let job = null; const send = now => job ||= sends(now).finally(() => { job = null; }); async function sends(now) { // now: something was just finished. Else not again and again when the store could not take it
+    if (!window.Sync?.call || !window.User?.id?.() || navigator.webdriver && !window.SYNC_API || !now && load(WAIT, 0) > Date.now()) return;
     try { for (const [d, r] of Object.entries(all().d)) if (!r.k && r.a && d >= today() - 7) {
       let got; try { got = await Sync.call("POST", "/u/" + User.id(), load("learn.user", [])[1], {t:"daily", d:+d, a:r.a, m:r.m, s:r.s}); } catch { got = {error:"net"}; } if (!got.daily) { save(WAIT, Date.now() + (got.error === "bad" ? 6 : .2) * H); break; } const o = all(); if (!o.d[d]) continue;
-      const same = got.daily.m === r.m; o.d[d] = {...r, ...got.daily, k:1}; save(KEY, o); Sync.touch(true); if (!same) dispatchEvent(new Event("daily")); // another device was earlier
-    } } catch {} busy = false;
+      const same = got.daily.m === r.m; o.d[d] = {...r, ...got.daily, k:1}; save(KEY, o); Sync.touch(true); window.Friends?.quiz(got.quiz); if (!same) dispatchEvent(new Event("daily")); // another device was earlier
+    } } catch {}
   }
   const forget = () => { try { localStorage.removeItem(RUN); } catch {} save(KEY, {d:{}, x:Date.now()}); };
 
@@ -53,6 +52,8 @@ window.Daily = (() => {
     const s = streak(), now = today(), from = now - (now + 3) % 7, name = (d, w) => new Date(d * 864e5).toLocaleDateString(lang, {weekday:w, timeZone:"UTC"});
     return `<div class="dstreak"><p title="Spiel jeden Tag. Das Ergebnis ist egal.">${FIRE}<b>${s.n}</b><span>${s.n === 1 ? "Tag am Stück" : "Tage am Stück"}</span>${s.extra ? `<i title="${kept(s.extra)}">${SHIELD.repeat(s.extra)}</i>` : ""}</p><ol>${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = from + i, st = s.on(d) ? "on" : s.safe.has(d) ? "safe" : d === now ? "now" : d < now ? "gone" : ""; return `<li class="${st}${d === now ? " today" : ""}"><small>${esc(name(d, "short").replace(".", "").slice(0, 2))}</small><span role="img" aria-label="${esc(name(d, "long"))}: ${st === "on" ? "Gespielt" : st === "safe" ? "Geschützt" : "Nicht gespielt"}">${st === "on" ? TICK : st === "safe" ? SHIELD : ""}</span></li>`; }).join("")}</ol></div>`;
   }
+  /* among the friends who have finished, too. What the store said last is in learn.friends (friends.js), so it is there at once. Before I have finished it says nothing */
+  function place(d, r) { const f = load("learn.friends", null), q = f && f.me === load("learn.user", [])[0] && f.quiz?.days?.[d]; if (!q) return ""; const p = points(r.m), l = (f.pals || []).filter(x => x.s === "ok" && q[x.no]).map(x => q[x.no]), n = l.filter(v => v[0] > p || v[0] === p && v[1] < (r.s || 0)).length + 1; return l.length ? `Freunde: Platz ${n} von ${l.length + 1}` : ""; }
   const next = () => `<span class="dnext">Das nächste in <b role="timer">${left()}</b></span>`;
   /* the time runs, and at midnight what shows it is drawn again */
   function clock(again) { let d = today(); const t = setInterval(() => { if (today() !== d) { d = today(); again(); } const s = left(); for (const e of document.querySelectorAll(".dnext b")) if (e.textContent !== s) e.textContent = s; }, 500); return t; }
@@ -64,14 +65,14 @@ window.Daily = (() => {
 
   /* ---- the card at the top of the start page. Its height is fixed in daily.css, so nothing moves when it is drawn ---- */
   function card(e) {
-    const draw = () => {
-      const run = open(), d = run ? run.d : today(), r = of(d), p = r && points(r.m), old = d < today(), go = `${PAGE}?start`; e.className = r ? "done" : "";
-      e.innerHTML = `<div class="dcard">${r ? badge(p) : CAL}<div class="dsay"><h2>${r ? `${p >= 12 ? `${medal(p)[2]}: ` : ""}${p} von 30 Punkten` : "Quiz des Tages"}</h2><p>${r ? next() : run ? `<span>${old ? "Das Quiz von gestern ist noch offen." : `Frage ${Math.min(10, run.log.length + 1)} von 10 wartet.`}</span>` : `<span>10 Hinweise, für alle dieselben.</span> ${next()}`}</p></div>${week()}<div class="dbtns">${r ? `<button class="btn" id="dshare">${HIST_ICON}Teilen</button>${missed(r).length ? `<a class="btn main" href="${PAGE}?practice">Fehler üben</a>` : `<a class="btn main" href="${PAGE}">Antworten ansehen</a>`}` : `<a class="btn main dplay" href="${go}">${run ? "Weiter" : "Spielen"}</a>`}</div></div>`;
-      const b = e.querySelector("#dshare"); if (b) b.onclick = () => share(d);
+    let rank = () => {}; const draw = () => {
+      const run = open(), d = run ? run.d : today(), r = of(d), p = r && points(r.m), old = d < today(), go = `${PAGE}?start`; e.className = r ? `done${(load("learn.friends", {}).pals || []).some(x => x.s === "ok") ? " pals" : ""}` : ""; /* with friends their line has its place from the beginning */
+      e.innerHTML = `<div class="dcard">${r ? badge(p) : CAL}<div class="dsay"><h2>${r ? `${p >= 12 ? `<span class="dmn">${medal(p)[2]}: </span>` : ""}${p} von 30 Punkten` : "Quiz des Tages"}</h2><p>${r ? `<span class="dnext">${next()}</span> <a class="drank" href="${PAGE}"></a>` : run ? `<span>${old ? "Das Quiz von gestern ist noch offen." : `Frage ${Math.min(10, run.log.length + 1)} von 10 wartet.`}</span>` : `<span>10 Hinweise, für alle dieselben.</span> ${next()}`}</p></div>${week()}<div class="dbtns">${r ? `<button class="btn" id="dshare">${HIST_ICON}Teilen</button>${missed(r).length ? `<a class="btn main" href="${PAGE}?practice">Fehler üben</a>` : `<a class="btn main" href="${PAGE}">Antworten ansehen</a>`}` : `<a class="btn main dplay" href="${go}">${run ? "Weiter" : "Spielen"}</a>`}</div></div>`;
+      rank = () => { const a = e.querySelector(".drank"), t = r ? place(d, r) : ""; if (a && a.textContent !== t) a.textContent = t; }; rank(); const b = e.querySelector("#dshare"); if (b) b.onclick = () => share(d);
     };
-    draw(); clock(draw); for (const t of ["daily", "synced"]) addEventListener(t, draw); addEventListener("storage", v => { if (v.key === KEY || v.key === RUN) draw(); }); addEventListener("pageshow", v => { if (v.persisted) draw(); }); addEventListener("load", () => { window.Sync?.on?.(draw); send(); }); return draw;
+    draw(); clock(draw); for (const t of ["daily", "synced"]) addEventListener(t, draw); addEventListener("friends", () => rank()); addEventListener("storage", v => { if (v.key === KEY || v.key === RUN) draw(); }); addEventListener("pageshow", v => { if (v.persisted) draw(); }); addEventListener("load", () => { window.Sync?.on?.(draw); send(); }); return draw;
   }
   const HIST_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7.500 7.500 12 3l4.500 4.500M5 13v6.500h14V13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  return {FIRST, RUN, PAGE, KEEP, today, begins, file, number, left, all, of, points, medal, missed, settle, open, sum, streak, send, forget, badge, week, next, clock, squares, words, share, card, inRow, load, save, esc, lang, CAL, ICON:HIST_ICON};
+  return {FIRST, RUN, PAGE, KEEP, today, begins, file, number, left, all, of, points, medal, missed, settle, open, sum, streak, send, forget, badge, week, next, clock, squares, words, share, card, inRow, load, save, esc, lang, CAL, FIRE, ICON:HIST_ICON};
 })();
