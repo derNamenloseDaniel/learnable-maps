@@ -4428,6 +4428,8 @@ More quizzes
 = Weitere Quizze
 All countries and topics
 = Alle Länder und Themen
+Goes on with: {0}
+= Weiter mit: {0}
 All done.
 = Alles geschafft.
 You have done everything in this combination. Now try the others.
