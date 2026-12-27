@@ -363,6 +363,8 @@ data:image/svg+xml,
 day/q
 2x europe
 learn/
+world-{0}
+{0}?mode={1}&view=code
 
 ## daily.js
 2x 2-digit

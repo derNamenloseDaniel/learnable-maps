@@ -4422,8 +4422,6 @@ Check your connection and try again.
 = Prüf deine Verbindung und versuch es noch einmal.
 Quiz of the day #{0}
 = Quiz des Tages #{0}
-10 clues from all over the world, the same for everybody. Click the country on the map.
-= 10 Hinweise aus aller Welt, für alle dieselben. Klick auf der Karte auf das Land.
 Perfect! 30 of 30 in the quiz of the day, not one mistake.
 = Perfekt! 30 von 30 im Quiz des Tages, kein einziger Fehler.
 Can you match that?
@@ -5294,7 +5292,7 @@ Where is this phone number from? Click the area.
 Where is this road? The first digit tells it.
 = Wo ist diese Straße? Die erste Ziffer verrät es.
 Where is this highway sign? Click it on the map.
-= Wo steht dieses Straßenschild? Klick es auf der Karte an.
+= Wo steht dieses Highway-Schild? Klick es auf der Karte an.
 Where do signs look like this? Click the area.
 = Wo sehen Schilder so aus? Klick auf das Gebiet.
 Where is this plate on the poles? Click the area.
@@ -5306,7 +5304,7 @@ Phone number
 Road number
 = Straßennummer
 Highway sign
-= Straßenschild
+= Highway-Schild
 Plate on a pole
 = Schild am Mast
 State or province
@@ -5321,3 +5319,8 @@ You clicked:
 = Angeklickt:
 {0}{1}. Click {2} to go on.{3}
 = {0}{1}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.{3}
+10 questions from all quizzes, the same for everybody. Click the right place on the map.
+= 10 Fragen aus allen Quizzen, für alle gleich. Klick auf der Karte auf die richtige Stelle.
+## catalog.js
+Letters
+= Buchstaben
