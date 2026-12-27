@@ -5357,3 +5357,17 @@ Nothing here yet. The bookmark on a quiz page puts a quiz on this list.
 = 1 Quiz
 {0} quizzes
 = {0} Quizze
+A tidier start page: one suggestion, the world quiz and “More quizzes”. The quiz of the day is only a thin line now.
+= Aufgeräumte Startseite: ein Vorschlag, das Welt-Quiz und „Weitere Quizze“. Das Quiz des Tages ist nur noch eine schmale Zeile.
+The music menu shows where you are and which song is playing.
+= Das Musikmenü zeigt, wo du gerade bist und welcher Song läuft.
+The music of the map goes on at the result, also after a duel.
+= Beim Ergebnis läuft die Musik der Karte weiter, auch nach einem Duell.
+The result suggests what makes sense next: learn it first after many mistakes, the next step by name after a perfect round, for example “Russia: 3 digits”.
+= Das Ergebnis schlägt vor, was als Nächstes sinnvoll ist: nach vielen Fehlern erst lernen, nach einer perfekten Runde die nächste Stufe, zum Beispiel „Russland: 3 Ziffern“.
+Choosing a quiz: “18 of 72 right” sounded like mistakes. Now it says that this combination is done and that there are others.
+= Quizauswahl: „18 von 72 richtig“ klang nach Fehlern. Jetzt steht dort, dass diese Kombination geschafft ist und es noch andere gibt.
+A watch list: save any quiz for later with the bookmark, it waits on the start page and in the menu, on all your devices.
+= Eine Merkliste: Merk dir jedes Quiz mit dem Lesezeichen, es wartet auf der Startseite und im Menü, auf all deinen Geräten.
+The quiz of the day mixes our quizzes, also inside a country, and shows which quiz every question comes from.
+= Das Quiz des Tages mischt unsere Quizze, auch innerhalb eines Landes, und zeigt, aus welchem Quiz jede Frage kommt.
