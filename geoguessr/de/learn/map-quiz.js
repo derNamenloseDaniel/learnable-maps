@@ -671,7 +671,7 @@ function finish() {
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys.map(areaOf)), no = new Set(miss.map(areaOf)), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), duel = Duel.tale(q, ms), say = duel ? `${duel.say} ${title}, ${what}. ${duel.ask}` : `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms) + (q.rush ? ", " + Round.tag(q.rush) : "")}. Schwierigkeit ${q.hard} von 10 ${HIST.meterText(q.hard)} ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;
   return HIST.share(HIST.quizCard({title, tags:[`${mode}-stellig`, q.type !== "find" && TYPES[q.type], what, q.row && "Der Reihe nach", q.road && "Straßenkarte", Round.many(q.some), Round.tag(q.rush)].filter(Boolean), med:h.med, log:q.log, n:q.keys.length, missed:miss.length, ms, kept:h.kept, hard:q.hard, duel, map:{fit:D.fit, near:[...mine].map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
-    linkTo(q));
+    linkTo(q), {right:q.keys.length - miss.length, n:q.keys.length, ms});
 }
 const someNow = () => Round.part(asked(keysFor(setId), kind()).length); // how many questions are chosen, 0: all
 const linkTo = q => LEARN_PAGE + HIST.link({mode, set:q.set, type:q.type === "find" ? "" : q.type, row:q.row, road:q.road, rush:q.rush, some:q.some, show:q.show}, true), everything = t => asked(Object.keys(REG[mode]), t); // everything: what a challenge counts its questions by

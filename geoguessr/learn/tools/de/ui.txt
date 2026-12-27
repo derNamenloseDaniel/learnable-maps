@@ -5373,3 +5373,27 @@ The quiz of the day mixes our quizzes, also inside a country, and shows which qu
 = Das Quiz des Tages mischt unsere Quizze, auch innerhalb eines Landes, und zeigt, aus welchem Quiz jede Frage kommt.
 Music menu on phones and tablets: the bars at the playing song stay inside their button.
 = Musikmenü auf Handy und Tablet: Die Balken beim laufenden Song bleiben in ihrem Knopf.
+{0} of 30 points
+= {0} von 30 Punkten
+{0} of {1} right{2}
+= {0} von {1} richtig{2}
+Beat it
+= Überbieten
+To a friend
+= An einen Freund
+Send this quiz
+= Dieses Quiz schicken
+The link is copied, too.
+= Der Link ist auch kopiert.
+Part of the map
+= Ein Teil der Karte
+Quiz of the day: {0} of 30 points
+= Quiz des Tages: {0} von 30 Punkten
+{0}: {1} of {2} right
+= {0}: {1} von {2} richtig
+Quiz of the day{0}
+= Quiz des Tages{0}
+Not sent
+= Nicht gesendet
+Send a result, the quiz of the day or any quiz to a friend with one tap. It arrives in the chat, ready to play.
+= Schick ein Ergebnis, das Quiz des Tages oder jedes andere Quiz mit einem Tipp an einen Freund. Es kommt im Chat an und lässt sich dort sofort spielen.

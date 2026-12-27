@@ -39,11 +39,18 @@ window.Chat = K => {
     if (K.off()) q(".fcfield").innerHTML = `<p class="small">Du hast Nachrichten ausgeschaltet.</p><button type="button" class="btn" data-c="on">Einschalten</button>`; else field(q(".fcfield"), drafts[no] || "", v => send(to, v), v => drafts[to] = v)[small() ? "off" : "focus"]?.(); again();
   }
   async function again() { // ask the store: when it is opened, and after a break of the connection
-    if (!e || !no) return; const to = no, w = e; asked = to; late = []; const r = await act("talk", {no:to}); if (asked === to) asked = ""; if (!r.l) { if (e === w && no === to && !talks[to]) say(K.why(r)); return; }
+    if (!e || !no) return; const to = no, w = e; asked = to; late = []; const r = await act("talk", {no:to}); if (asked === to) asked = ""; if (!r.l) { if (e === w && no === to && !talks[to]) say(K.lost(r, to)); return; }
     const mine = [...(talks[to] || []).filter(m => m.wait || m.bad), ...late].filter((m, i, l) => !r.l.some(x => x.i === m.i) && l.indexOf(m) === i); talks[to] = [...r.l, ...mine]; asks[to] = r.p || []; K.seen(to); free(); if (e === w && no === to) { log(); bottom(); }
   }
   const worded = v => { const h = esc(v); if (!/\p{Regional_Indicator}{2}/u.test(v)) return h; if (window.Emoji) return Emoji.show(h); Live.emojis().then(() => { if (e && no) log(); }, () => {}); return h; }; // flags are pictures: Windows has only letters for them
-  const text = m => `<p class="fm${m.o ? " own" : ""}${m.wait ? " wait" : ""}${m.bad ? " bad" : ""}">${m.o && !m.wait ? `<button type="button" class="fmx" data-c="del" data-i="${m.i}" aria-label="Nachricht löschen" title="Nachricht löschen">×</button>` : ""}<span><span${Live.big(m.v)}>${worded(m.v)}</span><small>${m.bad ? `<button type="button" class="link" data-c="retry" data-i="${m.i}">Nicht gesendet. Nochmal versuchen</button>` : time(m.at)}</small></span></p>`;
+  const cross = m => m.o && !m.wait ? `<button type="button" class="fmx" data-c="del" data-i="${m.i}" aria-label="Nachricht löschen" title="Nachricht löschen">×</button>` : "", when = m => m.bad ? `<button type="button" class="link" data-c="retry" data-i="${m.i}">Nicht gesendet. Nochmal versuchen</button>` : time(m.at);
+  /* a quiz or a result (send.js), as quiet as an invitation, on both sides. Everything in it comes from the catalog or is a number that was checked */
+  function sent(m, x) {
+    const from = m.o ? "Du" : esc(nameOf(pal(no) || {})), day = x.day && !x.today ? new Date(x.day).toLocaleDateString(lang, {day:"numeric", month:"short", timeZone:"UTC"}) : ""; if (!x.day && x.q.set !== "all" && !window.LEARN_PARTS) Send.parts().then(() => { if (e && no) log(); }, () => {});
+    const what = x.day ? `<b>Quiz des Tages${day ? `, ${day}` : ""}</b>` : `<b>${esc(x.name)}</b>${Send.chips(x)}`, won = x.day ? x.p === null ? "" : `${x.p} von 30 Punkten` : x.won ? `${x.won.right} von ${x.won.n} richtig${x.won.s === null ? "" : `, ${HIST.time(x.won.s * 1000)}`}` : "";
+    return `<div class="fi fs${m.o ? " own" : ""}${m.wait ? " wait" : ""}"><span>${what}${won ? `<strong>${won}</strong>` : ""}<small>${from} · ${when(m)}</small></span>${m.o ? cross(m) : x.href ? `<a class="btn" href="${esc(x.href)}">${x.played ? "Ergebnis" : won ? "Überbieten" : "Spielen"}</a>` : ""}</div>`;
+  }
+  const text = m => `<p class="fm${m.o ? " own" : ""}${m.wait ? " wait" : ""}${m.bad ? " bad" : ""}">${cross(m)}<span><span${Live.big(m.v)}>${worded(m.v)}</span><small>${when(m)}</small></span></p>`;
   /* an invitation to a party: one quiet line at its time, on both sides (asks: who with, the list of the store). Join as long as there is room, also after "Not now". Whether there is room is asked while the conversation is in sight; the store keeps what is over, so it is asked only once more */
   let seatT = 0; const mineOf = c => !!c && window.Live?.code === c;
   function free() {
@@ -60,14 +67,15 @@ window.Chat = K => {
     const say = x.s === "yes" || !x.o && mineOf(x.code) ? "Dabei" : x.o && x.s === "no" ? "Kann gerade nicht" : END[s] || (x.o ? x.s === "later" ? "Nach der Runde" : "Noch keine Antwort" : "");
     return `<div class="fi"><span>${x.o ? `Du hast ${n} zu einer Party eingeladen` : `${n} lädt dich zu einer Party ein`}<small title="${K.quizOf(x.q)}">${time(x.at)} · ${K.quizOf(x.q)}</small></span>${say ? `<em>${say}</em>` : s === "ok" ? `<button type="button" class="btn" data-c="join" data-i="${x.i}">Beitreten</button>` : ""}</div>`;
   }
-  function log() { let day = ""; const l = talks[no], p = [...asks[no] || []], under = at => { const d = dayOf(at), h = d === day ? "" : `<p class="fcday">${d}</p>`; day = d; return h; }, lines = t => { let h = ""; while (p.length && p[0].at <= t) { const x = p.shift(); h += under(x.at) + line(x); } return h; }; put(".fclog", !l ? "" : !l.length && !p.length ? `<p class="fcno">Noch keine Nachrichten. Sie werden nach 30 Tagen gelöscht.</p>` : l.map(m => lines(m.at) + under(m.at) + text(m)).join("") + lines(Infinity)); }
+  const one = m => { const x = window.Send?.read(m.v); return x ? sent(m, x) : text(m); };
+  function log() { let day = ""; const l = talks[no], p = [...asks[no] || []], under = at => { const d = dayOf(at), h = d === day ? "" : `<p class="fcday">${d}</p>`; day = d; return h; }, lines = t => { let h = ""; while (p.length && p[0].at <= t) { const x = p.shift(); h += under(x.at) + line(x); } return h; }; put(".fclog", !l ? "" : !l.length && !p.length ? `<p class="fcno">Noch keine Nachrichten. Sie werden nach 30 Tagen gelöscht.</p>` : l.map(m => lines(m.at) + under(m.at) + one(m)).join("") + lines(Infinity)); }
   const bottom = () => { const l = q(".fclog"); if (l) l.scrollTop = 1e7; }, low = () => { const l = q(".fclog"); return !l || l.scrollHeight - l.scrollTop - l.clientHeight < 60; };
   function say(t) { note = t; clearTimeout(noteT); if (t) noteT = setTimeout(() => say(""), 7000); const x = q(".fcnote"); if (x) x.textContent = t; }
 
   /* ---- writing ---- */
   function send(to, v) { const l = talks[to] ||= []; if (l.some(m => m.wait)) return false; const m = {i:Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, "0")).join(""), v, at:Date.now(), o:1, wait:1}; l.push(m); say(""); log(); bottom(); give(to, m); return true; } // one after the other, so the order stays
   async function give(to, m) {
-    const r = await act("write", {no:to, i:m.i, v:m.v}); delete m.wait; if (r.m) { delete m.bad; Object.assign(m, r.m); } else { m.bad = 1; if (no === to) say(r.error === "shut" ? `${nameOf(pal(to) || {})} möchte gerade keine Nachrichten.` : r.error === "many" ? "Das war viel auf einmal. Bitte warte eine Minute." : r.error === "day" ? "Für heute reicht es. Bitte schreib morgen weiter." : K.why(r)); } if (no === to) { log(); if (low()) bottom(); }
+    const r = await act("write", {no:to, i:m.i, v:m.v}); delete m.wait; if (r.m) { delete m.bad; Object.assign(m, r.m); } else { m.bad = 1; if (no === to) say(K.lost(r, to)); } if (no === to) { log(); if (low()) bottom(); }
   }
   /* something has happened in the store. True: I see it, so it is read */
   function got(m) {
@@ -79,9 +87,9 @@ window.Chat = K => {
     if (c === "join") { const x = asks[to]?.find(x => x.i === i); if (!x?.code) return; b.disabled = true; const s = await look(to, x); if (s !== "ok") { if (b.isConnected) b.disabled = false; return; } await act("reply", {id:i, s:"yes"}); close(true); return K.join(x); } // the last seat may be taken since
     if (c === "menu") { menu = !menu; head(); q("[data-c=menu]").focus(); return; } if (c === "on") { await act("mail", {v:true}); if (no === to && e) talk(); return; }
     if (c === "retry") { const m = talks[to]?.find(m => m.i === i); if (m && !talks[to].some(m => m.wait)) { delete m.bad; m.wait = 1; m.at = Date.now(); say(""); log(); give(to, m); } return; }
-    if (c === "del") { const m = talks[to]?.find(m => m.i === i && m.o); if (!m) return; if (m.bad) { talks[to] = talks[to].filter(x => x !== m); return log(); } if (!confirm("Diese Nachricht für euch beide löschen?")) return; const r = await act("unwrite", {no:to, i}); if (r.error) return say(K.why(r)); got({no:to, x:i}); return q("input[type=text]")?.focus(); }
+    if (c === "del") { const m = talks[to]?.find(m => m.i === i && m.o); if (!m) return; if (m.bad) { talks[to] = talks[to].filter(x => x !== m); return log(); } if (!confirm("Diese Nachricht für euch beide löschen?")) return; const r = await act("unwrite", {no:to, i}); if (r.error) return say(K.lost(r, to)); got({no:to, x:i}); return q("input[type=text]")?.focus(); }
     if (c === "mute") { menu = false; await act("mute", {no:to, v:!K.muted(to)}); if (e && no === to) { head(); q("[data-c=menu]").focus(); } return; }
-    if (c === "clear") { if (!confirm(`Unterhaltung mit ${nameOf(p)} löschen? Nur bei dir, ${nameOf(p)} behält sie.`)) return; menu = false; const r = await act("clear", {no:to}); if (r.error) return say(K.why(r)); got({no:to, x:"all"}); return e && head(); }
+    if (c === "clear") { if (!confirm(`Unterhaltung mit ${nameOf(p)} löschen? Nur bei dir, ${nameOf(p)} behält sie.`)) return; menu = false; const r = await act("clear", {no:to}); if (r.error) return say(K.lost(r, to)); got({no:to, x:"all"}); return e && head(); }
     if (c === "block") K.block(to);
   }
   function paint() { // the friends have changed

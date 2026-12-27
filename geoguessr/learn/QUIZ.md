@@ -209,6 +209,14 @@ Quizzes somebody wants to learn later ("Watch list", "Merkliste"). It is no like
 - **The button** stands below the bar of the progress on a map page and beside the heart in the result. Both words lie on each other, so pressing it moves nothing.
 - **The list** is an area of the start page above the topics (`drawLater` in overview.js), only while something is on it. From the menu ("You") it also opens empty and says how to fill it. The world map has one line for it. What is learned completely stays, with a tick, until it is taken off.
 
+## A quiz or a result to a friend
+In two taps from the window for sharing (result, quiz of the day, medal), or from the button with the link in the header: with friends it copies the link as before and opens a small window with them.
+- **It is an ordinary message** with nothing but a link of this site, made and read by `window.Send` (send.js). The store knows nothing about it, limits, muting, notice and numbers are those of the chat. A page from before shows the link.
+- **`&got=18.18.42`** = right, of, seconds. The quiz of the day has `?day=2026-12-28&got=25`, only the points. `HIST.share(..., got)` hands it over.
+- **Nothing in it is believed.** Only an address of ours that names a view of `catalog.js` becomes a card (`sent` in chat.js), numbers that cannot be are left out, unknown settings too, and the link of the button is made anew from what was checked. Names come from the catalog, so everybody reads them in the own language.
+- **What was due** or was missed often (`set=due`, `set=short`): what only one player has to repeat is sent as the whole quiz, without the result.
+- **The friends to choose from** (`mail` in friends.js): online first, four and then "more". The order is settled when the window opens. One tap sends, a message that is sent cannot go out again from the same page.
+
 ## The way on
 
 Everything on a map is learned, in every view: `seatNext` (related.js) puts a button under "Play a quiz". It leads to the first of these with something open: the same country, the same category, the same continent; in it most useful for GeoGuessr, then the nearest country, then the easiest view. Nothing open: a perfect round that is due again, in the same order. Else there is no button. The small line says why this one. It needs the number of questions of every view, `n` at the end of `catalog.js`; `data_check.js` counts them again.
