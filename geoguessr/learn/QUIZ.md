@@ -202,6 +202,13 @@ Every view has one sentence, `say`, at the end of `catalog.js`, German in `tools
 - **The order** comes only from these values, never from the progress. So nothing a player knows moves after a round. Same value: the order of `catalog.js`. Used in the list of a country, on the cards of a topic, under "More maps" and for "The way on". The views on one card stay from easy to hard, they build on each other.
 - **For new visitors:** `CAT.start` is `"<map>/<view>"`, the first three different maps from the plan. `HIST.starts()` reads it.
 
+## The watch list
+Quizzes somebody wants to learn later ("Watch list", "Merkliste"). It is no like: a like says "I enjoy this" and belongs to a way of playing, the watch list holds a view (`france-phone/1`, as in `use.js`).
+- **One place for it:** `window.Later` (later.js): `has(view)`, `toggle(view)`, `list()` (newest first), `button(view)` or `button(view, true)` with words, and the event `later` on `window` after every change, also from another tab or device. Clicks are handled there, a page only puts the button somewhere. Name, picture and address come from `catalog.js`.
+- **Storage:** `learn.later` = `{view: [changed, 1 or 0]}`. What was taken off stays in there with 0, so the other devices hear of it. In `sync.js` the last click on each view counts; what is missing on one side never deletes anything, an older version of the site does not know the list.
+- **The button** stands below the bar of the progress on a map page and beside the heart in the result. Both words lie on each other, so pressing it moves nothing.
+- **The list** is an area of the start page above the topics (`drawLater` in overview.js), only while something is on it. From the menu ("You") it also opens empty and says how to fill it. The world map has one line for it. What is learned completely stays, with a tick, until it is taken off.
+
 ## The way on
 
 Everything on a map is learned, in every view: `seatNext` (related.js) puts a button under "Play a quiz". It leads to the first of these with something open: the same country, the same category, the same continent; in it most useful for GeoGuessr, then the nearest country, then the easiest view. Nothing open: a perfect round that is due again, in the same order. Else there is no button. The small line says why this one. It needs the number of questions of every view, `n` at the end of `catalog.js`; `data_check.js` counts them again.

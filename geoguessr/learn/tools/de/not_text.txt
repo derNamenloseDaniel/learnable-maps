@@ -22,6 +22,7 @@ color-mix(in oklab,var(--full) {0}%,var(--some))
 data-gain="{0}"
 2x done
 fresh
+later
 lines
 new
 pairs
@@ -541,6 +542,12 @@ The page did not load completely.
 new
 old
 
+## later.js
+pageshow
+pop
+storage
+synced
+
 ## lesson.js
 #ask
 #ask .flame
@@ -816,6 +823,7 @@ discord
 imprint.html
 join
 2x lang
+3x later
 learn.last
 learn.path
 learnable-bollards-world.html
@@ -874,7 +882,7 @@ due
 hsl({0} {1}% {2}%)
 3x is
 learnable-overview.html
-list
+2x list
 m-list
 m-rise
 map

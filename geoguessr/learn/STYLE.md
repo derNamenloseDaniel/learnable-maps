@@ -98,6 +98,7 @@ To let something move once: `NAV.move(element or list, class)`. The class goes a
 | Press | the button goes down onto its edge | `.btn`, `.m-press` | `tap`, only where nothing else sounds |
 | Copied | the button says "Copied" and pops | pop | `tap` |
 | Saved | "Saved" floats from the place | float | `tap` |
+| Bookmark of the watch list, on | the bookmark pops, as the heart does | pop | none |
 | Menu opens | grows out of its button, from 96 % | `.m-pop` | none |
 | Window opens | 10 px up, out of nothing | `.m-rise` | none |
 | Drawer or sheet opens | comes from its edge | `.m-side`, `.m-sheet` | none |

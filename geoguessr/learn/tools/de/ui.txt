@@ -9,6 +9,9 @@ to
 ## map-quiz.js
 parts
 = Teile
+## later.js
+Saved
+= Gemerkt
 ## teach.js
 is
 = ist
@@ -5287,3 +5290,21 @@ Shorter address: the start page is now learnablemaps.com.
 = Kürzere Adresse: Die Startseite ist jetzt learnablemaps.com/de/.
 Sharing your result of the day is now a real challenge, to match how you did.
 = Dein Ergebnis des Tages zu teilen ist jetzt eine echte Kampfansage, passend zu deiner Leistung.
+Save for later
+= Merken
+Watch list
+= Merkliste
+Remove from the watch list
+= Von der Merkliste nehmen
+Remove from the watch list: {0}
+= Von der Merkliste nehmen: {0}
+Quizzes to learn later
+= Quizze für später
+Nothing here yet. The bookmark on a quiz page puts a quiz on this list.
+= Noch leer. Mit „Merken“ auf der Seite eines Quiz kommt es auf diese Liste.
+✓ Learned
+= ✓ Gelernt
+1 quiz
+= 1 Quiz
+{0} quizzes
+= {0} Quizze
