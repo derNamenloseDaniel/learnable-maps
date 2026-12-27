@@ -80,6 +80,6 @@ async function draw(o) {
   if (wide) { const over = () => { const r = site.getBoundingClientRect(); for (let x = r.left - 6; x < r.right + 6; x += 6) for (let y = r.top - 4; y < r.bottom + 4; y += 6) if (document.elementsFromPoint(x, y).some(e => e.matches(".item,.road,.shield,.shield *"))) return true; return false; }; if (over()) { site.style.left = "auto"; site.style.right = "44px"; if (over()) site.style.bottom = "8px"; if (over()) console.log("the name of the site lies on the map: " + o.title); } }
   if (pics && o.look === "free") for (const i of document.querySelectorAll(".pics img")) { const d = i.parentNode, a = i.naturalWidth / i.naturalHeight || 1, w = Math.min(d.clientWidth, d.clientHeight * a); Object.assign(i.style, {width:w + "px", height:w / a + "px"}); } // as large as its place, so that the corners are round
   if (wide && [...svg.querySelectorAll(".item,.road")].some(e => { const r = e.getBoundingClientRect(); return r.top < low.y - 4 || r.bottom > 626 || r.left < 4 || r.right > 1196; })) console.log("the map is cut: " + o.title);
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 600); }); // a tab in the background may get no frames
 }
 </script></body></html>

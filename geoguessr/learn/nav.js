@@ -104,7 +104,7 @@ window.NAV = (() => {
     return `<li>${url ? `<a class="nrow" href="${url}"${o.act ? ` data-nav="${o.act}"` : ""}${o.out ? ' target="_blank" rel="noopener"' : ""}${isHere(url) ? ' aria-current="page"' : ""}>${t}</a>` : `<button type="button" class="nrow" data-nav="${o.act}">${t}</button>`}</li>`;
   }
   const words = () => `<ul class="nlist nwords">${GROUPS().find(g => g.id === "you").rows.map(row).join("")}</ul>`; /* below the picture on the right, only the words */ const list = g => `<ul class="nlist m-list${g.tight ? " tight" : ""}${g.small ? " small" : ""}">${g.rows.map(row).join("")}</ul>`;
-  const areaOf = gs => gs.find(g => g.rows.some(r => isHere(r[3])))?.id || (/^learnable-/.test(page()) ? "play" : "more"); // where I am
+  const areaOf = gs => gs.find(g => g.rows.some(r => isHere(r[3])))?.id || (party() && where() === "party" ? "party" : /^learnable-/.test(page()) ? "play" : "more"); // where I am
 
   /* ================ the bar: a name for each group, its card below. It opens with a click, with the pointer and with the arrow keys ================ */
   let bar = null, now = null, timer = 0, byHand = false; const hover = matchMedia("(hover:hover)");

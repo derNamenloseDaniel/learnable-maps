@@ -13629,3 +13629,26 @@ Spain phone codes: provinces
 = Vorwahlen Spanien: Provinzen
 A phone number on a shop is enough: its first digits lead you to one of {n} provinces of Spain.
 = Eine Nummer an einem Laden reicht: Ihre ersten Ziffern führen dich zu einer von {n} Provinzen Spaniens.
+## party
+Party on the learnable maps
+= Party auf den Lernkarten
+Open a party, send the link to your friends and play the quizzes of the learnable maps against each other or together.
+= Eröffne eine Party, schick den Link an deine Freunde und spielt die Quizze der Lernkarten gegeneinander oder zusammen.
+Welcome to the party!
+= Willkommen zur Party!
+Everybody can join for free, no account needed.
+= Alle können kostenlos mitspielen, ohne Konto.
+Host
+= Eröffnen
+Open a party, invite others and choose what you play.
+= Eröffne eine Party, lade andere ein und wähle, was ihr spielt.
+Create a party
+= Party eröffnen
+Join
+= Beitreten
+Type the code of a party.
+= Gib den Code einer Party ein.
+Code
+= Code
+Join the party
+= Party beitreten

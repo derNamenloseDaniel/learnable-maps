@@ -2097,8 +2097,6 @@ Rematch
 = Revanche
 Challenge a friend: the same questions by link, against your round
 = Jemanden herausfordern: dieselben Fragen per Link, gegen deine Runde
-Join a duel
-= Einem Duell beitreten
 {0} has left
 = {0} ist gegangen
 Still playing
@@ -2143,28 +2141,20 @@ It starts when both are ready.
 = Es geht los, sobald beide bereit sind.
 You are ready.
 = Du bist bereit.
-Scan it with the other device, or type this code on the start page:
-= Scanne den Code mit dem anderen Gerät oder tippe ihn auf der Startseite ein:
 Live duel: {0}.
 = Live-Duell: {0}.
 Live duel
 = Live-Duell
 The two devices have different versions of this map. Please reload the page on both.
 = Die beiden Geräte haben verschiedene Versionen dieser Karte. Bitte lade die Seite auf beiden neu.
-Join a duel
-= Einem Duell beitreten
-Type the six digits from the other device.
-= Tippe die sechs Ziffern vom anderen Gerät ein.
+Type the code of a party.
+= Gib den Code einer Party ein.
 Code
 = Code
 Join
 = Beitreten
-To open a duel: choose a quiz and press “Duel”.
-= Duell eröffnen: Quiz wählen und „Duell“ drücken.
 Duel
 = Duell
-Join a duel
-= Einem Duell beitreten
 Live duel: both play at the same time, on two devices
 = Live-Duell: Beide spielen gleichzeitig, auf zwei Geräten
 Live duel
@@ -2287,8 +2277,6 @@ Guest
 = Gast
 Let them play
 = Mitspielen lassen
-Play
-= Mitspielen
 Remove from the lobby
 = Aus der Lobby entfernen
 Take this quiz
@@ -4141,6 +4129,34 @@ Pictures of clues have a title. After a right answer, point at the name to see t
 = Bilder von Hinweisen haben einen Titel. Zeig nach einer richtigen Antwort auf den Namen, um das Bild noch einmal zu sehen.
 Duel: a suggested quiz was announced in English on the German page.
 = Duell: Ein vorgeschlagenes Quiz wurde auf der deutschen Seite auf Englisch angekündigt.
+No quiz yet
+= Noch kein Quiz
+Players
+= Spieler
+Play with me on the learnable maps:
+= Spiel mit mir auf den Lernkarten:
+Choose
+= Wählen
+Player 2
+= Spieler 2
+Choose a quiz, then it can start.
+= Wähle ein Quiz, dann kann es losgehen.
+{0} chooses the quiz.
+= {0} wählt das Quiz.
+You are watching. It starts when both are ready.
+= Du siehst zu. Es beginnt, wenn beide bereit sind.
+{0}'s party
+= Party von {0}
+Choose a map
+= Karte wählen
+Search
+= Suchen
+Search
+= Suchen
+Looking for the party…
+= Party wird gesucht …
+The code has six digits.
+= Der Code hat sechs Ziffern.
 Animations: on
 = Animationen: an
 Animations: off
@@ -4183,6 +4199,8 @@ Two clues together: point at each clue in the answer to see its areas on the map
 = Zwei Hinweise zusammen: Zeig in der Antwort auf einen Hinweis, um seine Gebiete auf der Karte zu sehen.
 Hints no longer give the answer away, on about 20 maps.
 = Tipps verraten die Antwort nicht mehr, auf rund 20 Karten.
+Show the QR code
+= QR-Code zeigen
 Phones: a place you tap in a text stays lit while the page scrolls to the map.
 = Handy: Ein angetippter Ort im Text bleibt markiert, während die Seite zur Karte scrollt.
 The sound button no longer covers a part of the map, and the last button of a result can be reached on phones.
@@ -4231,3 +4249,9 @@ Perfect {0}.
 = Zuletzt fehlerfrei: {0}.
 Discord has its own logo in the menu and at the bottom of the start page.
 = Discord hat im Menü und unten auf der Startseite sein eigenes Logo.
+Party: open a lobby, invite your friends and choose the quiz together. The group stays together over several quizzes.
+= Party: Lobby eröffnen, Freunde einladen und zusammen das Quiz wählen. Die Gruppe bleibt über mehrere Quizze zusammen.
+The lobby is a scene under the stars: every player stands on a disc, waves with emotes and raises the arms when ready.
+= Die Lobby ist eine Szene unter Sternen: Jeder steht auf einer Scheibe, winkt bei Emotes und hebt die Arme, wenn er bereit ist.
+After reloading you are back in the lobby or in the round, also when you only watch.
+= Nach dem Neuladen bist du wieder in der Lobby oder in der Runde, auch als Zuschauer.
