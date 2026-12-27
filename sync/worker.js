@@ -149,7 +149,9 @@ export class Store extends DurableObject {
   }
   /* how friends did. Every result is told to all friends once, and theirs come back with it. It waits in "day" until I have finished that day myself: before that nobody gets to see anything */
   recent() { const all = this.kv.get("daily") || {}, now = today(); return Object.fromEntries([now - 1, now].filter(d => all[d]).map(d => [d, [sumOf(all[d].m), all[d].s, rowOf(all, d).n]])); }
-  put(no, l) { const day = this.kv.get("day") || {}, now = today(); if (!l || !Object.keys(l).length) return; day[no] = { ...day[no], ...l }; for (const n in day) { for (const d in day[n]) if (d < now - 2) delete day[n][d]; if (!Object.keys(day[n]).length) delete day[n]; } this.kv.put("day", day); }
+  put(no, l) { const day = this.kv.get("day") || {}; if (!l || !Object.keys(l).length) return; day[no] = { ...day[no], ...l }; this.kv.put("day", this.fresh(day)); this.later(Date.now() + 3 * 864e5); }
+  fresh(day) { const now = today(); for (const n in day) { for (const d in day[n]) if (d < now - 2) delete day[n][d]; if (!Object.keys(day[n]).length) delete day[n]; } return day; }
+  async later(t) { const s = this.kv.get("sweep"); if (!s || s > t) this.kv.put("sweep", t); const a = await this.ctx.storage.getAlarm(); if (a === null || a > t) await this.ctx.storage.setAlarm(t); } // results of friends are thrown away after some days, also when nobody comes any more
   unday(no) { const day = this.kv.get("day"), o = this.kv.get("over"); if (day?.[no]) { delete day[no]; this.kv.put("day", day); } if (o?.no === no) this.kv.put("over", { ...o, no: "" }); }
   async swap(no, list) { const mine = this.recent(), r = await Promise.allSettled(list.map(n => this.other(n).dayed(no, mine))); list.forEach((n, i) => { if (this.pals()[n]?.[0] === "ok") this.put(n, r[i].value); }); }
   async dayed(from, l) { // a friend has finished. Who is ahead of me now is told, once a day and without a sound
@@ -196,7 +198,8 @@ export class Store extends DurableObject {
   async rest() { const t = this.kv.get("sweep"); if (t) await this.ctx.storage.setAlarm(Math.max(t, Date.now() + 1000)); else await this.ctx.storage.deleteAlarm(); } // nobody is here: the next thing to do is to throw old messages away
   sweep() {
     if (!(this.kv.get("sweep") <= Date.now())) return; let first = 0; for (const no of this.friends()) { const was = this.kv.get("t:" + no); if (!was) continue; const l = this.talk(no); if (l.length < was.length) this.tell({ t: "talk", no, n: this.hold(no, l), x: "old" }); if (l.length) first = Math.min(first || Infinity, l[0].at); }
-    if (first) this.kv.put("sweep", Math.max(first + MONTH, Date.now() + 864e5)); else this.kv.delete("sweep");
+    const day = this.fresh(this.kv.get("day") || {}), some = Object.keys(day).length; if (some) this.kv.put("day", day); else { this.kv.delete("day"); this.kv.delete("over"); }
+    if (first || some) this.kv.put("sweep", Math.max(Math.min(first ? first + MONTH : Infinity, some ? 0 : Infinity), Date.now() + 864e5)); else this.kv.delete("sweep");
   }
   flood() { // fifteen in a minute, three hundred a day, to all friends together
     const t = Date.now(), f = this.kv.get("said") || {}, m = t - f.m > MIN || !f.m ? { m: t, a: 0 } : { m: f.m, a: f.a }, d = t - f.d > 864e5 || !f.d ? { d: t, b: 0 } : { d: f.d, b: f.b }; if (m.a >= 15) return "many"; if (d.b >= 300) return "day"; this.kv.put("said", { ...m, ...d, a: m.a + 1, b: d.b + 1 }); return "";

@@ -1,9 +1,9 @@
 // Friends: by link, by number, after a live duel. Several browsers against the store of sync/, started on this computer (npx wrangler).
-// node friends_test.js <puppeteer> <base url> <outdir> [address of the store]     ONLY=<text in a job, or 0,3> SLOW=<factor>
-const [, , lib, from, out, given] = process.argv, pp = require(lib), path = require("path"), fs = require("fs"), os = require("os"), { spawn, execSync } = require("child_process"), { fileURLToPath } = require("url");
+// node friends_test.js <puppeteer> <base url> <outdir> [address of the store] [jobs: 0,2]     ONLY=<text in a job, or 0,3> SLOW=<factor>
+const [, , lib, from, out, ...rest_] = process.argv, part = rest_.find(a => /^[\d,]+$/.test(a)), given = rest_.find(a => a !== part), pp = require(lib), path = require("path"), fs = require("fs"), os = require("os"), { spawn, execSync } = require("child_process"), { fileURLToPath } = require("url");
 const z = ms => new Promise(r => setTimeout(r, ms)); let bad = 0, dir = "", server = null; const ok = (c, m) => { console.log((c ? "ok " : "FAIL ") + m); if (!c) bad++; };
 async function store() { // a free port, the data in a folder that is gone afterwards
-  if (given) return given; const port = 8900 + Math.floor(Math.random() * 90), at = `http://127.0.0.1:${port}`; dir = fs.mkdtempSync(path.join(os.tmpdir(), "friends-"));
+  if (given) return given; const port = 20000 + Math.floor(Math.random() * 9000), at = `http://127.0.0.1:${port}`; dir = fs.mkdtempSync(path.join(os.tmpdir(), "friends-"));
   server = spawn(`npx -y wrangler@4.177.0 dev --config "${path.join(__dirname, "../sync/wrangler.jsonc")}" --ip 127.0.0.1 --port ${port} --inspector-port ${port + 200} --persist-to "${dir}" --var LOCAL:1 --show-interactive-dev-session=false`, { shell: true, cwd: dir, detached: process.platform !== "win32", env: { ...process.env, WRANGLER_SEND_METRICS: "false", WRANGLER_HIDE_BANNER: "true", CI: "1" } });
   let log = ""; server.stdout.on("data", d => log += d); server.stderr.on("data", d => log += d); for (let i = 0; i < 180; i++) { try { if ((await (await fetch(at + "/x")).json()).error) return at; } catch {} await z(500); } throw Error("the store did not start: " + log.slice(-600));
 }
@@ -109,7 +109,7 @@ function end() { if (server) try { if (process.platform === "win32") execSync(`p
       await a.goto(base + "de/learnable-states-usa.html"); await a.evaluate(() => { picker.close(); begin(); }); ok(await there(a, ".fring"), n + ": small in a quiz: " + await text(a, ".fring")); await z(500); await shot(a, "small_de"); await a.evaluate(() => { document.querySelector("#go").click(); }); await there(a, ".fbell"); await a.goto(base + "de/learnable-states-germany.html?type=name"); await a.evaluate(() => { picker.open(); document.querySelector("#plive").click(); }); await see(a, "Bernadette", ".finv"); await z(400); await shot(a, "lobby_de"); ok(await wide(a, "#duel"), n + ": the lobby fits"); errors(n, a); await a.close();
     }
   ];
-  const only = process.env.ONLY, todo = jobs.filter((f, i) => !only || (/^[\d,]+$/.test(only) ? only.split(",").includes(String(i)) : String(f).includes(only))), lanes = process.env.GITHUB_ACTIONS ? 2 : 3; let k = 0;
+  const only = process.env.ONLY || part, todo = jobs.filter((f, i) => !only || (/^[\d,]+$/.test(only) ? only.split(",").includes(String(i)) : String(f).includes(only))), lanes = process.env.GITHUB_ACTIONS ? 2 : 3; let k = 0;
   await Promise.all([...Array(lanes)].map(async () => { while (k < todo.length) { const f = todo[k++]; try { await f(); } catch (e) { for (const [i, p] of all.entries()) if (!p.isClosed()) await shot(p, `stopped_${i}`).catch(() => {}); ok(false, `stopped: ${(e.stack || e).slice(0, 300)} ${all.flatMap(p => p.er).slice(0, 3)}`); } } }));
   { // the last one: this address is locked afterwards
     const a = await made("Ada"); let last; for (let i = 0; i < 12; i++) last = await call("POST", `/u/${a.no}/link`, "", { k: "1".repeat(24) }); ok(given || last.error === "wait", "store: who tries links has to wait");

@@ -351,7 +351,8 @@ Ten clues a day, the same for everybody, on the map of the world. `learnable-dai
 - **In `quiz.js`** everything different hangs on `C.daily` (`LEARN.daily`): every question once, a miss does not come again, at most two hints (3, 2, 1 points), nothing counts for the levels of a map, the log of the day only gets the number of answers.
 - **A day** is a number, days since 1970 by the date in Berlin (`Daily.today()`), number 1 is `Daily.FIRST`. An attempt can be finished until the end of the next day and counts for its own. After that it is closed as it is.
 - **Storage:** `learn.daily` (synced, the earlier attempt wins) and `learn.dailyrun` (the open attempt, only on this device).
-- **Test:** `node tests/run.js daily`, with a clock that is set.
+- **Friends:** the store decides what is given out, only for days I have finished (`sync/README.md`). `Friends.daily(day, mine)` puts the list in order (points, then time), `daily-page.js` draws it, the card has one line with my place. **Both keep their room before anything has arrived**, so nothing moves when friends come late. The message "is ahead of you" stands where new messages of friends stand, without a sound and never as a window. The badges `daily` and `platinum` count what the store says (`learn.friends`, `quiz`), not `learn.daily`.
+- **Test:** `node tests/run.js daily_1 daily_2 daily_3`, with a clock that is set. 3 is about friends.
 
 ## New countries in Street View
 

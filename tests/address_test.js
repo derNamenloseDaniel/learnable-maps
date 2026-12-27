@@ -10,7 +10,7 @@ const site = () => new Promise(done => { // s.html: the version of the pages it 
   }).listen(0, "127.0.0.1", () => { srv.unref(); s.base = `http://127.0.0.1:${srv.address().port}/`; done(s); });
 });
 let server = null, kept = null; async function store() {
-  const port = 8900 + Math.floor(Math.random() * 90), at = `http://127.0.0.1:${port}`; kept = fs.mkdtempSync(path.join(os.tmpdir(), "address-"));
+  const port = 20000 + Math.floor(Math.random() * 9000), at = `http://127.0.0.1:${port}`; kept = fs.mkdtempSync(path.join(os.tmpdir(), "address-"));
   server = spawn(`npx -y wrangler@4.177.0 dev --config "${path.join(__dirname, "../sync/wrangler.jsonc")}" --ip 127.0.0.1 --port ${port} --inspector-port ${port + 200} --persist-to "${kept}" --var LOCAL:1 --show-interactive-dev-session=false`, { shell: true, cwd: kept, detached: process.platform !== "win32", stdio: "ignore", env: { ...process.env, WRANGLER_SEND_METRICS: "false", WRANGLER_HIDE_BANNER: "true", CI: "1" } });
   for (let i = 0; i < 180; i++) { try { if ((await (await fetch(at + "/x")).json()).error) return at; } catch {} await z(500); } throw Error("the store did not start");
 }
