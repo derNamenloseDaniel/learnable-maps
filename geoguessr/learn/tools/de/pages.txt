@@ -3142,8 +3142,8 @@ All two digits
 = Alle zwei Ziffern
 xx
 =
-big
-= groß
+xxx
+=
 Two digits already give you the part of the country.
 = Schon zwei Ziffern verraten dir den Teil des Landes.
 you know the part of Russia from the first two digits
@@ -10815,8 +10815,6 @@ Cities with three digits of their own. You will see these most often.
 = 0{0}x: drei Ziffern
 0{0}xx
 = 0{0}xx
-all codes
-= alle Vorwahlen
 Banner of a learning center with the number 072-980-7890
 = Banner eines Lernzentrums mit der Nummer 072-980-7890
 near Osaka
@@ -13810,16 +13808,16 @@ Join the party
 ## daily
 Quiz of the day for GeoGuessr
 = Quiz des Tages für GeoGuessr
-10 clues from all over the world, new every day and the same for everybody. Click the country on the map.
-= 10 Hinweise aus aller Welt, jeden Tag neu und für alle dieselben. Klick auf der Karte auf das Land.
 Quiz of the day
 = Quiz des Tages
-10 clues from all over the world.
-= 10 Hinweise aus aller Welt.
 question
 = Frage
 questions
 = Fragen
+10 questions from all quizzes, new every day and the same for everybody. Click the right place on the map.
+= 10 Fragen aus allen Quizzen, jeden Tag neu und für alle gleich. Klick auf der Karte auf die richtige Stelle.
+10 questions from all quizzes.
+= 10 Fragen aus allen Quizzen.
 ## overview
 Quiz of the day
 = Quiz des Tages

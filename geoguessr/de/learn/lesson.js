@@ -124,7 +124,7 @@ if (C.lesson) (() => {
   /* the chapter is remembered, also when the tab is closed: basics (nothing on the button), 2 digits, 3 digits and beyond. The lesson then starts at its first slide */
   const two = S.findIndex(s => s.keys), three = S.findIndex(s => s.about || s.zones), first3 = () => store.get("about", 0) ? S.findIndex(s => s.zones) : three; // the introduction only as long as nobody went past it
   const chapter = () => { const n = +[].concat(store.get("step", 0))[0] || 0; return n >= three ? [first3(), 3] : n >= two ? [two, 2] : [0, ""]; };
-  function button() { const [, t] = chapter(), e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (t) e.insertAdjacentHTML("beforeend", `<small>(${t} Ziffern)</small>`); }
+  function button() { const [, t] = chapter(), e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (t) e.insertAdjacentHTML("beforeend", `<small>(${"x".repeat(t)})</small>`); }
   addEventListener("level", e => { if (store.get("step", null) === null) return; store.set("step", e.detail === 3 ? three : two); button(); }); // the switch 2-digit / 3-digit also chooses the chapter, once the lesson was opened
   const next = () => biteNow() && bite < bitesOf(zone).length - 1 ? goBite(bite + 1) : S[i].trail && sub < S[i].trail.length - 1 ? slide(i, sub + 1) : last() || slide(i + 1), prev = () => lesson.test ? (slide(i, sub), $("#ty")?.focus({preventScroll:true})) /* first ends the exercise, the slide stays */ : biteNow() && bite ? goBite(bite - 1) : sub ? slide(i, sub - 1) : i && slide(i - 1, S[i - 1].trail ? S[i - 1].trail.length - 1 : 0);
 
@@ -188,5 +188,7 @@ if (C.lesson) (() => {
     blind = before.blind; if (before.mode !== mode) setMode(before.mode); setRoad(before.road); recolour(); show(null); chips(); fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) lesson.resize(); });
+  /* for the result of a round (picker.ways): is there something left to learn for this view, and the way there */
+  window.Lesson = {left:m => S.some((s, n) => !info(s) && (n >= three) === (+m === 3) && !doneOf(s)), start(m) { store.set("step", +m === 3 ? three : two); button(); open(); }};
   $("#learn").onclick = open; button(); setTimeout(() => HIST.learned(C.id, "steps", starsOf(S))); /* completed before lessons had points */ if (url.has("teach")) open();
 })();

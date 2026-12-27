@@ -14,23 +14,15 @@
 #atlas
 #azoom
 2x #wquiz
-bollard
-chevron
-city
-code
 color-mix(in oklab,var(--full) {0}%,var(--some))
 data-gain="{0}"
 2x done
 fresh
-lines
+later
 new
-pairs
 part
-plate
 pointercancel
 pointerup
-pole
-script
 some
 touch
 tried
@@ -359,8 +351,12 @@ written
 
 ## daily-page.js
 add
+data:image/svg+xml,
 day/q
+2x europe
 learn/
+world-{0}
+{0}?mode={1}&view=code
 
 ## daily.js
 2x 2-digit
@@ -540,6 +536,12 @@ Sprache
 The page did not load completely.
 new
 old
+
+## later.js
+pageshow
+pop
+storage
+synced
 
 ## lesson.js
 #ask
@@ -816,6 +818,7 @@ discord
 imprint.html
 join
 2x lang
+3x later
 learn.last
 learn.path
 learnable-bollards-world.html
@@ -874,7 +877,7 @@ due
 hsl({0} {1}% {2}%)
 3x is
 learnable-overview.html
-list
+2x list
 m-list
 m-rise
 map

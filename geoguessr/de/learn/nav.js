@@ -42,6 +42,7 @@ window.NAV = (() => {
     shield:p(G, "M24 3l17 6v13c0 11-7 19-17 23C14 41 7 33 7 22V9z") + p("#4fa02c", "M24 3l17 6v13c0 11-7 19-17 23z") + l(W, 4.5, "M16 23l6 6 11-12"),
     me:c(V, 24, 24, 21) + c("#ffd9a8", 24, 19, 8.5) + p(Y, "M9 38.5C11 32 16 29.5 24 29.5S37 32 39 38.5A21 21 0 0 1 9 38.5z") + p(D, "M15.5 18c0-6 4-9.5 8.5-9.5s8.5 3.5 8.5 9.5c-3-1-5-2.5-6-4.5-2 3-6 4.5-11 4.5z"),
     medal:p(B, "M12 3h9l6 15-7 4z") + p(R, "M36 3h-9l-6 15 7 4z") + c("#c98a00", 24, 32, 13) + c(Y, 24, 31, 13) + p(W, "M24 22l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1-5.6 3.1 1.2-6.2-4.6-4.3 6.3-.8z"),
+    later:p(V, "M13 3h22a4 4 0 0 1 4 4v38L24 34.5 9 45V7a4 4 0 0 1 4-4z") + p("#9c80ff", "M13 3h11v31.500L9 45V7a4 4 0 0 1 4-4z") + l(W, 4, "M24 12v13M17.500 18.500h13"),
     device:b(L, 3, 8, 34, 24, 4) + b(D, 6, 11, 28, 18, 2) + b(S, 12, 33, 16, 4, 2) + b(W, 28, 17, 17, 27, 4) + b(V, 30.5, 20.5, 12, 18, 1.5) + c(S, 36.5, 41.3, 1.3),
     sound:p(V, "M4 18h8L24 7v34L12 30H4z") + p("#9c80ff", "M4 18h8L24 7v8L6 22z") + l(Y, 4, "M31 17c4 4 4 10 0 14M37 11c7 7 7 19 0 26"),
     move:p(Y, "M27 9l4.6 9.8 10.6 1.4-7.8 7.4 2 10.6L27 33l-9.4 5.2 2-10.6-7.8-7.4 10.6-1.4z") + l(V, 3.6, "M4 16h7M3 25h6M5 34h7"),
@@ -75,7 +76,7 @@ window.NAV = (() => {
     {id:"more", name:"Mehr", small:true, rows:[
       ["news", "Versionshinweise", "", "patch-notes.html", act("news")], ["discord", "Discord", "", DISCORD, {out:1}], ["book", "Quellen und Lizenzen", "", "sources.html"], ["who", "Impressum", "", "imprint.html", {own:1}], ["shield", "Datenschutz", "", "privacy.html", {own:1}]]},
     {id:"you", name:"Du", small:true, sheet:true, rows:[ // in the bar this is the picture on the right
-      ["me", "Profil", "", at("me"), act("me")], ["medal", "Sammlung", "", at("collection"), act("collection")], ["friends", "Freunde", "", at("friends"), act("friends")], ["device", "Geräte verbinden", "", at("devices"), act("devices")],
+      ["me", "Profil", "", at("me"), act("me")], ["medal", "Sammlung", "", at("collection"), act("collection")], ["later", "Merkliste", "", at("later"), act("later", {count:1})], ["friends", "Freunde", "", at("friends"), act("friends")], ["device", "Geräte verbinden", "", at("devices"), act("devices")],
       ...(window.Sound?.html ? [["sound", "Ton", "", "", act("sound")]] : []), ["move", moves() ? "Animationen: an" : "Animationen: aus", "", "", act("move")], ...(other() ? [["lang", other().textContent.trim(), "", "", act("lang", {lang:other().lang})]] : [])]}
   ];
 
@@ -87,7 +88,7 @@ window.NAV = (() => {
   /* a short text that floats up from a place: drawn by float.js, nothing where that is not loaded. where: an element, kind: good, no, info or points, mute: the page says it anyway, so it is not read aloud a second time. A list of them comes one after another, only as long as the place is still there */
   const say = (where, text, kind, mute = false) => { const e = typeof where === "string" ? $e(where) : where; if (e?.isConnected && text && window.Float?.say) Float.say(e, text, kind, {mute}); }, sayAll = l => l.filter(x => x && x[0]).forEach((x, i) => setTimeout(say, 450 + i * 650, ...x));
   const DO = {
-    maps:here(() => { setView("list", true); scrollTo(0, 0); }), next:here(() => { const x = onward(); if (x) location.assign(x.url); }), due:here(() => Profile.open()), me:here(() => Profile.open()), collection:here(() => Collection.open()), devices:here(() => Connect.show()),
+    maps:here(() => { setView("list", true); scrollTo(0, 0); }), next:here(() => { const x = onward(); if (x) location.assign(x.url); }), due:here(() => Profile.open()), me:here(() => Profile.open()), collection:here(() => Collection.open()), devices:here(() => Connect.show()), later:here(() => openLater()),
     friends:here(() => { Profile.open(); $e("#profile .friends")?.scrollIntoView({block:"start"}); }),
     code:() => { const f = party() ? window.Live.join : window.Live?.enter; if (!f || !home() && !party()) return false; f(); return true; }, party:() => party() && (window.Live.party(), true),
     news:() => { const v = $e("#ver"); if (!v || !v.checkVisibility()) return false; v.click(); return true; }, lang:() => (other().click(), true),
@@ -100,7 +101,7 @@ window.NAV = (() => {
   const old = () => root.dataset.site === "old", where = () => page().replace(/^learnable-/, "").replace(/\.html$/, ""), isHere = u => !!u && !u.includes("?") && !u.includes("#") && u.replace(/^learnable-/, "").replace(/\.html$/, "") === where();
   const hot = () => { try { return document.body.dataset.ready && window.Profile ? Profile.notes().list.length : 0; } catch { return 0; } };
   function row([k, name, say, url, o = {}]) {
-    if (o.own && old()) return ""; const n = o.hot && hot(), t = `${pic(k)}<span><b${o.lang ? ` lang="${o.lang}"` : ""}>${name}</b>${say ? `<small>${say}</small>` : ""}</span>${n ? `<i class="hot" aria-hidden="true">${n > 9 ? "9+" : n}</i>` : ""}`;
+    if (o.own && old()) return ""; const n = o.hot && hot(), c = o.count && window.Later?.list().length, t = `${pic(k)}<span><b${o.lang ? ` lang="${o.lang}"` : ""}>${name}</b>${say ? `<small>${say}</small>` : ""}</span>${n ? `<i class="hot" aria-hidden="true">${n > 9 ? "9+" : n}</i>` : ""}${c ? `<i class="ncount">${c}</i>` : ""}`;
     return `<li>${url ? `<a class="nrow" href="${url}"${o.act ? ` data-nav="${o.act}"` : ""}${o.out ? ' target="_blank" rel="noopener"' : ""}${isHere(url) ? ' aria-current="page"' : ""}>${t}</a>` : `<button type="button" class="nrow" data-nav="${o.act}">${t}</button>`}</li>`;
   }
   const words = () => `<ul class="nlist nwords">${GROUPS().find(g => g.id === "you").rows.map(row).join("")}</ul>`; /* below the picture on the right, only the words */ const list = g => `<ul class="nlist m-list${g.tight ? " tight" : ""}${g.small ? " small" : ""}">${g.rows.map(row).join("")}</ul>`;

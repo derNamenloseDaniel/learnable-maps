@@ -6,30 +6,63 @@ Daily.page = (() => {
   const D = Daily, esc = D.esc, asks = new URLSearchParams(location.search), $d = s => document.querySelector(s);
   const run = D.open(), day = run ? run.d : D.today(); // yesterday's open one comes first
   let Q0 = null, ms0 = 0, trial = null; // trial: practising, the numbers of the questions. ms0: what the round has taken
-  const src = u => "../learn/" + u;
+  const src = u => u.startsWith("data:") ? u : "../learn/" + u;
 
   /* ---- before quiz.js: the ten questions as items of its only layer ---- */
   const fetch = () => document.write(`<script src="${"../learn/" + "daily/" + D.file(day)}.js"><\/script>`); // while the page is read, so quiz.js finds them there
   const list = () => window.LEARN_DAILY?.[day]?.q || [];
+  const put = q => { const o = {...q, ...D.lang === "de" ? q.de : {}}; if (q.at) o.at = {...q.at, ...o.at}; if (o.t) o.img = tile(o.t); return o; }, ten = () => QS ||= list().map(put); let QS = null, WORLD = null; // at: the names of all areas, for the result
   function fill(C, data) {
-    const l = C.layers[0], items = data.layers.day.items; l.hints = {}; l.also = {}; for (const v of Object.values(items)) v.p = l.groups[v.g]?.n;
-    list().forEach((q, i) => { const o = {...q, ...D.lang === "de" ? q.de : {}}, k = "q" + i; items[k] = {n:o.n, on:o.on, img:o.img, g:items[o.on[0]].g, k:o.k, but:o.but, id:o.id, ...o.vs ? {vs:o.vs} : {}}; if (o.hint) l.hints[k] = o.hint; if (o.also) l.also[k] = o.also; });
+    const l = C.layers[0], items = data.layers.day.items; l.hints = {}; l.also = {}; for (const v of Object.values(items)) v.p = l.groups[v.g]?.n; WORLD = {fit:data.fit, base:{...data.base}, items};
+    ten().forEach((o, i) => { if (o.hint) l.hints["q" + i] = o.hint; if (o.also) l.also["q" + i] = o.also; }); data.layers.day.items = withTen(items, "");
     C.daily = hooks; return C;
+  }
+  /* what is written in the box instead of a picture: a number, the part in [ ] decides and is marked, or a name. Drawn, so it is as large as there is room and the box never changes */
+  const long = t => [...t].reduce((n, c) => n + (/\d/.test(c) ? .57 : /[ .,:;()'-]/.test(c) ? .32 : /[\u0e00-\u9fff]/.test(c) ? 1 : /[A-ZÄÖÜmwMW]/.test(c) ? .74 : .56), 0) * 40;
+  function tile(t) {
+    const lines = t.length > 15 && !/[[\d]/.test(t) && t.includes(" ") ? (w => { let n = 1; while (n < w.length - 1 && w.slice(0, n).join(" ").length < t.length / 2 - 2) n++; return [w.slice(0, n).join(" "), w.slice(n).join(" ")]; })(t.split(" ")) : [t], W = Math.max(210, ...lines.map(x => long(x.replace(/[[\]]/g, "")) + 44)), H = 56 + lines.length * 40;
+    const text = lines.map((x, i) => { const parts = x.split(/[[\]]/), all = parts.reduce((n, p) => n + long(p), 0); let at = (W - all) / 2; const y = 63 + i * 44 - (lines.length > 1 ? 4 : 0); return parts.map((p, j) => { const w = long(p), a = at; at += w; return p ? `${j % 2 ? `<rect x="${a - 3}" y="${y - 37}" width="${w + 6}" height="46" rx="7" fill="#ffd84d"/>` : ""}<text x="${a}" y="${y}" textLength="${w}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">${esc(p)}</text>` : ""; }).join(""); }).join("");
+    return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W * 2 | 0}" height="${H * 2}" viewBox="0 0 ${W} ${H}"><rect x="1.500" y="1.500" width="${W - 3}" height="${H - 3}" rx="14" fill="#fff" stroke="#26303a" stroke-width="3"/><g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" fill="#1a222b">${text}</g></svg>`);
+  }
+
+  /* where a question comes from: a view of the catalog, "france-phone/1". Days from before do not say it, but their questions are named after it */
+  const viewOf = q => q.view || `world-${q.id.split("/").slice(0, 2).join("/")}`;
+  function origin(q) { const [k, id] = viewOf(q).split("/"), m = window.LEARN_CATALOG?.maps.find(m => m.key === k), o = m?.modes.find(o => String(o.id) === id); return o && {name:`${m.country}: ${m.topic}${m.modes.length > 1 ? ` · ${o.label}` : ""}`, link:`${m.page}?mode=${encodeURIComponent(id)}&view=code`}; }
+
+  /* ---- the maps: the world is there from the beginning, a country is loaded when its question is near. A map is all of the layer: its areas and the ten questions, those of another map without a place ---- */
+  const inside = q => q?.at ? q.view : "", NONE = {on:[], d:" ", l:[[0, 0, 0]], b:[0, 0, 0, 0]}, PLACES = {}, LOADS = {}; let shown = ""; // shown: the view the map belongs to, "" = the world
+  const withTen = (areas, view) => ({...areas, ...Object.fromEntries(ten().map((o, i) => ["q" + i, {n:o.n, img:o.img, k:o.k, but:o.but, id:o.id, view:o.view, g:"europe", ...inside(o) === view ? {on:o.on, g:areas[o.on[0]].g, ...o.vs ? {vs:o.vs} : {}} : NONE}]))});
+  function mapOf(view) { // null: it is not here yet
+    if (PLACES[view]) return PLACES[view]; if (!view) return PLACES[""] = {...WORLD, items:withTen(WORLD.items, "")}; const m = window.LEARN_PLACES?.[view]; if (!m) return null; const de = D.lang === "de" ? m.de : {};
+    const items = Object.fromEntries(Object.entries(m.items).map(([k, v]) => [k, {...v, g:"europe", n:de.n?.[k] || v.n, p:de.p?.[k] || v.p}])); return PLACES[view] = {fit:m.fit, base:{...m.base, names:(m.base.names || []).map((v, i) => de.names?.[i] ? [de.names[i], ...v.slice(1)] : v)}, items:withTen(items, view)};
+  }
+  const need = view => mapOf(view) ? Promise.resolve() : LOADS[view] ||= new Promise((ok, no) => { const e = document.createElement("script"), bad = () => { clearTimeout(t); delete LOADS[view]; e.remove(); no(); }, t = setTimeout(bad, 15000); e.onload = () => { clearTimeout(t); mapOf(view) ? ok() : bad(); }; e.onerror = bad; e.src = "../learn/" + "daily-maps/" + view.replace("/", "-") + ".js"; document.head.append(e); });
+  const early = i => { for (const q of [ten()[i]]) if (q) need(inside(q)).catch(() => {}); };
+  /* before a question: is its map there? true: not yet, `go` is called when it is. The place that was just clicked stays green for a moment, then the map changes. The time stands still while it loads */
+  const from = i => { const e = $d("#which"), o = origin(ten()[i]); if (e && o) { e.innerHTML = `<span>${esc(o.name)}</span>${window.Later?.button(viewOf(ten()[i])) || ""}`; e.firstChild.title = o.name; } }; // which quiz it is, above the clock, with the button of the watch list
+  function hold(r, go) {
+    const at = i => +r.queue[i]?.slice(5), view = inside(ten()[at(0)]); if (view === shown) { from(at(0)); early(at(1)); return false; }
+    const change = () => { from(at(0)); shown = view; swapMap(mapOf(view)); early(at(1)); }; if (!r.begun && mapOf(view)) { change(); return false; }
+    r.hold = true; r.hinted = 0; r.reveal = false; hooks.keep(r); let since = 0; const mine = () => Q === r && live(), done = () => { $d("#dload")?.remove(); if (!mine()) return; if (since) r.t0 += performance.now() - since; r.hold = false; change(); go(); };
+    const box = html => { $d("#dload")?.remove(); const e = document.createElement("div"); e.id = "dload"; e.setAttribute("role", "alert"); e.innerHTML = html; $d("#stage").append(e); return e; }, load = () => { const slow = setTimeout(() => mine() && box("<p>Die Karte lädt …</p>"), 500); need(view).then(() => { clearTimeout(slow); done(); }, () => { clearTimeout(slow); if (!mine()) return; box('<p>Die Karte wurde nicht geladen. Deine Antworten sind gespeichert.</p><button type="button" class="btn main">Neuer Versuch</button>').querySelector("button").onclick = e => { e.currentTarget.disabled = true; load(); }; }); };
+    setTimeout(() => { if (!mine()) return; if (mapOf(view)) return done(); since = performance.now(); load(); }, 650); return true;
   }
 
   /* ---- during the round ---- */
   const ASK = {bollards:"Welches Land hat diesen Leitpfosten?", poles:"Welches Land hat diesen Strommast?", lines:"Wo sieht die Straße so aus?", chevrons:"Wo sieht der Pfeil in der Kurve so aus?", plates:"Welches Land hat dieses Kennzeichen?", writing:"Wo steht das auf Schildern?", codes:"Welches Land hat dieses Kürzel?", pairs:"Wo gibt es das?"};
   const CAP = {bollards:"Leitpfosten", poles:"Strommast", lines:"Straßenlinie", chevrons:"Pfeil in der Kurve", plates:"Kennzeichen", writing:"Schrift auf Schildern", pairs:"Ähnliche Länder"}, cap = v => v.k === "codes" ? /^\+/.test(v.n) ? "Vorwahl" : "Internet-Endung" : CAP[(/world-(\w+)/.exec(v.img) || [])[1]] || CAP[v.k]; // above the picture: what it shows. Never the answer
+  const ASKIN = {phone:"Woher kommt diese Nummer?", roads:"Wo ist die Straße? Die 1. Ziffer entscheidet.", signs:"Wo steht dieses Highway-Schild?", writing:"Wo sehen Schilder so aus?", poles:"Wo hängt dieses Schild an den Masten?", regions:"Wo liegt das? Klick es auf der Karte an."}, CAPIN = {phone:"Telefonnummer", roads:"Straßennummer", signs:"Highway-Schild", writing:"Schrift auf Schildern", poles:"Schild am Mast", regions:"Region"};
   const title = () => trial ? "Übung" : `Quiz des Tages #${D.number(day)}`;
   /* the picture of country q that is closest to the clue a, for "Mexico has this" after a miss: of the same kind, then with the most words in common, then the one found in the fewest places. LEARN_HAS: data/world-daily-has.js, [layer, picture, countries, words as numbers, the two countries of a pair] */
   function near(q, a) {
+    if (shown) { const h = I[q]?.h, u = h && (h[0] === "[" ? tile(h) : h); return u && u !== a.img ? u : null; } // inside a country every area has one of its own
     const l = window.LEARN_HAS?.[a.k] || [], at = a.id.split("/")[1], dir = u => u.slice(0, u.lastIndexOf("/")), said = l.find(x => x[0] === at && x[1] === a.img)?.[3] || [], alike = x => (x[0] === at ? 1.5 : 0) + x[3].filter(w => said.includes(w)).length;
     const fits = x => a.vs ? x[4]?.join() === a.vs.join() && dir(x[1]) === dir(a.img) : !x[4] && (x[0] === at || /^(bollards|poles)$/.test(a.k)); // easy, middle and hard are the same thing
     return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1];
   }
   const hooks = {
     near,
-    title, cap, task:v => v.vs ? `${esc(I[v.vs[0]].n)} oder ${esc(I[v.vs[1]].n)}? Klick auf das richtige Land.` : v.on.length > 1 ? `${ASK[v.k]} Klick auf eins, das passt.` : `${ASK[v.k]} Klick auf das Land.`,
+    hold, title, cap:v => shown ? CAPIN[v.k] : cap(v), task:v => shown ? ASKIN[v.k] : v.vs ? `${esc(I[v.vs[0]].n)} oder ${esc(I[v.vs[1]].n)}? Klick auf das richtige Land.` : v.on.length > 1 ? `${ASK[v.k]} Klick auf eins, das passt.` : `${ASK[v.k]} Klick auf das Land.`,
     said(Q, k) { (Q.said ||= [])[Q.log.length] = k ? I[k].t && Q.right.includes(I[k].t) ? I[k].t : k : ""; }, // Greenland counts for Denmark
     keep(Q) { // after every question and every hint. The tenth answer is the result, also when the page is closed before it is shown
       if (trial) return; const r = {d:day, log:Q.log.map(l => [l[0], Math.round(l[1]), l[2]]), a:Q.said || [], hinted:Q.reveal ? 0 : Q.hinted, ms:Math.max(0, Q.lead ? Q.ran || 0 : performance.now() - Q.t0)}; if (r.log.length < Q.keys.length) D.save(D.RUN, r); else if (!D.of(day)) D.settle(day, D.sum(r));
@@ -41,6 +74,9 @@ Daily.page = (() => {
   addEventListener("pagehide", () => { if (Q && !Q.over) hooks.keep(Q); }); document.addEventListener("visibilitychange", () => { if (document.hidden && Q && !Q.over) hooks.keep(Q); });
   const show = on => { document.body.classList.toggle("dlook", on); $d("#dpage").hidden = !on; }; // the page over the map, or the map
   function play(ks, r) { // ks: the numbers of the questions
+    const first = inside(ten()[ks[r?.log.length || 0]]); if (!mapOf(first)) { // the first map has to be there before the clock runs
+      const say = (h, t) => { show(true); $d("#dpage").innerHTML = `<div class="dbox">${D.CAL}<h2>${h}</h2>${t}</div>`; }; say("Die Karte lädt …", ""); return need(first).then(() => play(ks, r), () => { say("Die Karte wurde nicht geladen.", '<p>Prüf deine Verbindung und versuch es noch einmal. Deine Antworten sind gespeichert.</p><div class="dbtns"><button class="btn main" id="dagain">Neuer Versuch</button></div>'); $d("#dagain").onclick = () => play(ks, r); });
+    }
     trial = r === undefined ? ks : null; show(false); const h = $d("#hud"); h.hidden = false; begin(ks.map(i => "day/q" + i), undefined, undefined, r || undefined); document.activeElement?.blur?.();
   }
   const TEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -53,12 +89,13 @@ Daily.page = (() => {
     if (run) return play(TEN, run); if (!r) return asks.has("start") ? play(TEN, null) : before(); news(); if (list().length < 10) return result(); const no = D.missed(r); if (asks.has("practice") && no.length) play(no); else result();
   }
   function before() {
-    show(true); $d("#dpage").innerHTML = `<div class="dbox">${D.CAL}<h2>Quiz des Tages #${D.number(day)}</h2><p>10 Hinweise aus aller Welt, für alle dieselben. Klick auf der Karte auf das Land.</p><ul class="drules"><li><b>3</b> Punkte für eine richtige Antwort</li><li><b>−1</b> für jeden Tipp</li><li><b>1</b> Versuch zählt, danach kannst du üben</li></ul>${D.week()}<div class="dbtns"><button class="btn main dplay" id="dplay">Spielen</button></div><p>${D.next()}</p></div>`;
+    early(0);
+    show(true); $d("#dpage").innerHTML = `<div class="dbox">${D.CAL}<h2>Quiz des Tages #${D.number(day)}</h2><p>10 Fragen aus allen Quizzen, für alle gleich. Klick auf der Karte auf die richtige Stelle.</p><ul class="drules"><li><b>3</b> Punkte für eine richtige Antwort</li><li><b>−1</b> für jeden Tipp</li><li><b>1</b> Versuch zählt, danach kannst du üben</li></ul>${D.week()}<div class="dbtns"><button class="btn main dplay" id="dplay">Spielen</button></div><p>${D.next()}</p></div>`;
     $d("#dplay").onclick = () => play(TEN, null);
   }
-  const land = c => esc(I[c]?.n || c), lands = cs => cs.length > 4 ? `${cs.slice(0, 4).map(land).join(", ")} …` : cs.map(land).join(", ");
+  const landOf = (i, c) => esc(ten()[i].at?.[c] || WORLD.items[c]?.n || c), lands = (i, cs) => cs.length > 4 ? `${cs.slice(0, 4).map(c => landOf(i, c)).join(", ")} …` : cs.map(c => landOf(i, c)).join(", ");
   function row(i, c, said) { // one question: the clue, what was clicked, what is right, how to recognize it
-    const v = I["q" + i], tip = L.hints["q" + i] || v.but || "", ok = c > 0; return `<li class="dq ${ok ? c > 2 ? "d3" : "d1" : "d0"}"><span class="dpic"><img src="${esc(src(v.img))}" alt="Hinweis ${i + 1}"></span><div><p class="dname"><small>${i + 1}</small><b>${esc(v.n)}</b><i>${c > 0 ? "+" + c : 0}</i></p>${ok ? `<p class="dyes">✓ ${lands(v.on)}</p>` : `<p class="dno">${said ? `✗ ${land(said)}` : "✗ Nicht beantwortet"}</p><p class="dyes">✓ ${lands(v.on)}</p>`}${tip ? `<p class="dtip">${esc(tip)}</p>` : ""}</div></li>`;
+    const v = ten()[i], tip = v.hint || v.but || "", ok = c > 0, o = origin(v); return `<li class="dq ${ok ? c > 2 ? "d3" : "d1" : "d0"}"><span class="dpic"><img src="${esc(src(v.img))}" alt="Hinweis ${i + 1}"></span><div><p class="dname"><small>${i + 1}</small><b>${esc(v.n)}</b><i>${c > 0 ? "+" + c : 0}</i></p>${ok ? `<p class="dyes">✓ ${lands(i, v.on)}</p>` : `<p class="dno">${said ? `✗ ${landOf(i, said)}` : "✗ Nicht beantwortet"}</p><p class="dyes">✓ ${lands(i, v.on)}</p>`}${tip ? `<p class="dtip">${esc(tip)}</p>` : ""}${o ? `<p class="dfrom"><a href="${esc(o.link)}">${esc(o.name)}</a>${window.Later?.button(viewOf(v)) || ""}</p>` : ""}</div></li>`;
   }
   /* ---- friends, only here after my own round: the store gives nothing out before. The place for them always has the same height, so nothing below moves when they come ---- */
   const wide = matchMedia("(min-width:721px)"), clock = ms => { const s = Math.round(ms / 1000); return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; }; let every = false; // every: "Show all" was pressed
