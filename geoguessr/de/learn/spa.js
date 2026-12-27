@@ -18,7 +18,7 @@ window.SPA = (() => {
   for (const t of [window, document]) { const add = t.addEventListener; t.addEventListener = (type, f, o) => { const more = typeof o === "object" && o || {capture:!!o}; add.call(t, type, f, {...more, signal:more.signal ? AbortSignal.any([more.signal, stopped.signal]) : stopped.signal}); }; }
   for (const k in {MutationObserver, ResizeObserver, IntersectionObserver}) window[k] = class extends window[k] { constructor(f, ...a) { super(alive(f), ...a); } };
   if (window.WebSocket) window.WebSocket = class extends window.WebSocket { constructor(...a) { if (dead) return {readyState:3, send() {}, close() {}, addEventListener() {}}; super(...a); socks.add(this); this.addEventListener("close", () => socks.delete(this)); } };
-  const leaves = () => { const e = new Event("beforeunload", {cancelable:true}); window.dispatchEvent(e); return !e.defaultPrevented || confirm("Diese Seite verlassen? Das Duell läuft noch."); }; // the browser asks this only when the whole tab goes on
+  const leaves = () => { const e = new Event("beforeunload", {cancelable:true}); window.dispatchEvent(e); return !e.defaultPrevented || confirm("Diese Seite verlassen? Die Runde läuft noch."); }; // the browser asks this only when the whole tab goes on
   function halt() { if (dead) return; dead = true; stopped.abort("left"); /* with a reason: else it is an error, whose stack keeps the pages of both windows in memory */ for (const s of socks) { s.onopen = s.onmessage = s.onerror = s.onclose = null; try { s.close(); } catch {} } socks.clear(); }
 
   /* ================ where a click or a script wants to go ================ */

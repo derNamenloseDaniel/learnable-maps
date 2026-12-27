@@ -19,9 +19,10 @@ Daily.page = (() => {
 
   /* ---- during the round ---- */
   const ASK = {bollards:"Welches Land hat diesen Leitpfosten?", poles:"Welches Land hat diesen Strommast?", lines:"Wo sieht die Straße so aus?", chevrons:"Wo sieht der Pfeil in der Kurve so aus?", plates:"Welches Land hat dieses Kennzeichen?", writing:"Wo steht das auf Schildern?", codes:"Welches Land hat dieses Kürzel?", pairs:"Wo gibt es das?"};
+  const CAP = {bollards:"Leitpfosten", poles:"Strommast", lines:"Straßenlinie", chevrons:"Pfeil in der Kurve", plates:"Kennzeichen", writing:"Schrift auf Schildern", pairs:"Ähnliche Länder"}, cap = v => v.k === "codes" ? /^\+/.test(v.n) ? "Vorwahl" : "Internet-Endung" : CAP[(/world-(\w+)/.exec(v.img) || [])[1]] || CAP[v.k]; // above the picture: what it shows. Never the answer
   const title = () => trial ? "Übung" : `Quiz des Tages #${D.number(day)}`;
   const hooks = {
-    title, task:v => v.vs ? `${esc(I[v.vs[0]].n)} oder ${esc(I[v.vs[1]].n)}? Klick auf das richtige Land.` : v.on.length > 1 ? `${ASK[v.k]} Klick auf eins, das passt.` : `${ASK[v.k]} Klick auf das Land.`,
+    title, cap, task:v => v.vs ? `${esc(I[v.vs[0]].n)} oder ${esc(I[v.vs[1]].n)}? Klick auf das richtige Land.` : v.on.length > 1 ? `${ASK[v.k]} Klick auf eins, das passt.` : `${ASK[v.k]} Klick auf das Land.`,
     said(Q, k) { (Q.said ||= [])[Q.log.length] = k ? I[k].t && Q.right.includes(I[k].t) ? I[k].t : k : ""; }, // Greenland counts for Denmark
     keep(Q) { // after every question and every hint. The tenth answer is the result, also when the page is closed before it is shown
       if (trial) return; const r = {d:day, log:Q.log.map(l => [l[0], Math.round(l[1]), l[2]]), a:Q.said || [], hinted:Q.reveal ? 0 : Q.hinted, ms:Math.max(0, Q.lead ? Q.ran || 0 : performance.now() - Q.t0)}; if (r.log.length < Q.keys.length) D.save(D.RUN, r); else if (!D.of(day)) D.settle(day, D.sum(r));
