@@ -4117,3 +4117,5 @@ Tooltips appear beside what they belong to.
 = Tooltips erscheinen neben dem, wozu sie gehören.
 Sharing after a duel: picture and text say whether you won, lost or drew, with both scores.
 = Teilen nach einem Duell: Bild und Text sagen, ob du gewonnen, verloren oder unentschieden gespielt hast, mit beiden Ergebnissen.
+A friend request that is shared as a link says so in its preview.
+= Eine Freundesanfrage als Link zeigt das jetzt auch in der Vorschau.
