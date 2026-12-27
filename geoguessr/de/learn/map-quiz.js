@@ -27,7 +27,7 @@ document.body.innerHTML = `
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Nummer oder Stadt suchen" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <p id="say"></p><div id="gobox"></div>
     <section id="info" aria-live="polite"></section>
-    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div></section>
+    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="pline"><div class="bar"><i id="pbar"></i></div><span id="plater"></span></div><div id="scale" hidden></div></section>
     <section id="do">${playBtn}${GEO ? '<button class="card" id="tour"><b>Grenztour</b><span class="small soft">Sieh, wo eine Vorwahl endet und die nächste beginnt</span></button>' : ""}</section>
     <section id="more"><details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.</p></details>${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="read"><summary>So liest du eine Nummer</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
@@ -558,7 +558,7 @@ $("#find").addEventListener("input", e => {
 addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!Q && !lesson) chips(); }); // progress came from another device (sync.js)
 function chips(missed = []) {
   const ov = overall(LV, RIGHT), lv = k => ov[k] || 0, ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
-  $("#ptext").textContent = `${done} von ${ks.length} gelernt`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; seatNext(C.key, mode, done >= ks.length); $("#csum").textContent = `Alle ${ks.length} Vorwahlen`;
+  $("#ptext").textContent = `${done} von ${ks.length} gelernt`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; Later.seat($("#plater"), C.key + "/" + mode); seatNext(C.key, mode, done >= ks.length); $("#csum").textContent = `Alle ${ks.length} Vorwahlen`;
   $("#chips").innerHTML = ks.map(k => `<button data-c="${k}" class="${missed.includes(k) ? "miss" : ""}" style="--lv:${Math.min(3, lv(k))}" ${live() ? "disabled" : ""} aria-label="${k}, ${Math.min(3, lv(k))} von 3">${k}</button>`).join("");
 }
 $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!k) return; if (guide) endGuide(); src = null; pinned = k; show(k); if (!panes[0].sees(...REG[mode][k].l[0])) fit(); });
@@ -660,7 +660,7 @@ function finish() {
   const fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? setId : Q.set === "due" ? "all" : Q.set);
   // a result is often shared as a picture: it says which quiz it was
   const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
-  const ways = picker.ways(over, miss, begin); const card = {rec:rec && !!old, like:HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>Vorwahlen: ${C.country}</b><div class="qrow">${chipsNow()}</div>${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `Neue Bestzeit. Vorher: ${fmt(old)}.` : "Erste Bestzeit gespeichert.") : `Bestzeit: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
+  const ways = picker.ways(over, miss, begin); const card = {rec:rec && !!old, like:Later.button(C.key + "/" + mode) + HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>Vorwahlen: ${C.country}</b><div class="qrow">${chipsNow()}</div>${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `Neue Bestzeit. Vorher: ${fmt(old)}.` : "Erste Bestzeit gespeichert.") : `Bestzeit: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
     buttons:ways.html, after:`${h ? HIST.button("hshare") + Duel.button(Q) : ""}${playBtn}`, name:areaOf, ref:id => `data-ref="k|${areaOf(id)}"`};
   $("#hud").innerHTML = Round.result(card); Round.wire(card);
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0); if ($("#dare")) $("#dare").onclick = () => Duel.send({Q:over, ms, all:everything(over.type), title:Duel.kit.title, what:tagsOf({...over, label:name0}), link:linkTo(over), live() { setId = over.set; Live.host(); }});
