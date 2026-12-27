@@ -1,0 +1,12 @@
+/* made by learn/tools/daily.js, do not edit */
+(window.LEARN_DAILY ||= {})[20862] = {"q":[
+{"id":"pairs/europe/sefiOwtwonames","k":"pairs","n":"Place names in two languages","on":["FI"],"vs":["SE","FI"],"img":"img/world-pairs/twonames.svg","hint":"Finnish and Swedish, on the coast in the south and west.","de":{"n":"Ortsnamen in zwei Sprachen","hint":"Finnisch und Schwedisch, an der Küste im Süden und Westen."}},
+{"id":"codes/end/lk","k":"codes","n":".lk","on":["LK"],"img":"img/world-codes/lk.svg","hint":""},
+{"id":"pairs/asia/thkhWrthai","k":"pairs","n":"Thai","on":["TH"],"vs":["TH","KH"],"img":"img/world-writing/script-thai.svg","hint":"Tiny circles in most letters.","de":{"hint":"Winzige Kreise in den meisten Buchstaben."}},
+{"id":"chevrons/easy/arred","k":"chevrons","n":"Tall, red arrow, dark border","on":["AR"],"img":"img/world-chevrons/tWRk.svg","hint":"The countries around it use yellow and black.","de":{"n":"Hoch, roter Pfeil, dunkler Rand","hint":"Die Länder ringsum haben Gelb und Schwarz."}},
+{"id":"plates/plate/twostrips","k":"plates","n":"Blue strips at both ends","on":["IT","FR","AL"],"also":["RE","MQ","SM"],"img":"img/world-plates/plate-twostrips.svg","hint":"In France the one on the right is smaller.","de":{"n":"Blaue Streifen an beiden Enden","hint":"In Frankreich ist der rechte kleiner."}},
+{"id":"codes/call/c595","k":"codes","n":"+595","on":["PY"],"img":"img/world-codes/c595.svg","hint":""},
+{"id":"writing/letter/de","k":"writing","n":"ß","on":["DE","AT"],"img":"img/world-writing/letter-de.svg","hint":"Switzerland and Liechtenstein write ss instead.","de":{"hint":"Die Schweiz und Liechtenstein schreiben stattdessen ss."}},
+{"id":"codes/call/c48","k":"codes","n":"+48","on":["PL"],"img":"img/world-codes/c48.svg","hint":""},
+{"id":"poles/hard/usca","k":"poles","n":"One insulator on top, two at the sides","on":["US","CA"],"img":"img/world-poles/usca.svg","hint":"Plain wood with a crossbar.","but":"Three yellow stripes near the foot: California.","de":{"n":"Ein Isolator oben, zwei an den Seiten","hint":"Schlichtes Holz mit einem Querbalken.","but":"Drei gelbe Streifen nahe am Fuß: Kalifornien."}},
+{"id":"bollards/hard/lt","k":"bollards","n":"Orange in front, white rectangle at the back","on":["LT"],"also":["SE"],"img":"img/world-bollards/lt.svg","hint":"Slanted at the top. The other two Baltic states have dots at the back.","de":{"n":"Vorne orange, hinten weißes Rechteck","hint":"Oben schräg. Die anderen beiden baltischen Staaten haben hinten Punkte."}}]};

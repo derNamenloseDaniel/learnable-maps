@@ -154,6 +154,14 @@
     foot(p); return cv;
   }
 
+  /* the quiz of the day: medal and points, nothing about the questions. o: {no, p: points, m: "3210…", medal: [least, id, name], row: days in a row} */
+  function dailyCard(o) {
+    const [cv, p] = sheet(), HUE = {platinum:"#bfe6ff", gold:C.gold, silver:"#cfd4e2", bronze:"#e0975a", none:C.plain}[o.medal[1]], g = p.g; p.box(36, 36, 488, H - 72, 26, C.card);
+    g.save(); g.translate(280, 285); g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(Math.sin(i * Math.PI / 3) * 170, -Math.cos(i * Math.PI / 3) * 180); g.closePath(); g.fillStyle = HUE; g.fill(); g.restore(); p.star(280, 290, 96, C.bg); p.text(o.medal[2], 280, 534, 44, HUE === C.plain ? C.soft : HUE, {w:800, align:"center", max:440});
+    p.text("Quiz des Tages", 560, 112, 54, C.ink, {w:800, max:592}); p.text(`Nr. ${o.no}`, 560, 156, 27, C.soft); const w = p.text(String(o.p), 560, 300, 130, C.good, {w:800}); p.text("von 30 Punkten", 560 + w + 22, 300, 34, C.soft);
+    [...o.m].forEach((c, i) => p.box(560 + i * 59, 350, 48, 48, 11, c === "3" ? C.good : c === "0" ? C.bad : C.gold)); if (o.row > 1) p.text(`${o.row} Tage am Stück`, 560, 462, 32, C.gold, {w:700}); p.text("Schaffst du mehr?", 560, 518, 27, C.ink, {w:600}); foot(p); return cv;
+  }
+
   /* what somebody knows, on a map of the world. o: {map, stats, face} */
   function journeyCard(o) {
     const [cv, p] = sheet(); p.box(36, 122, 780, 438, 26, C.card); p.map(o.map, 52, 138, 748, 406); p.text("Mein GeoGuessr-Weg", 48, 86, 46, C.ink, {w:800}); if (o.face) { p.g.save(); p.g.beginPath(); p.g.roundRect(W - 124, 22, 76, 76, 20); p.g.clip(); p.g.drawImage(o.face, W - 124, 22, 76, 76); p.g.restore(); }
@@ -198,7 +206,7 @@
     (navigator.clipboard ? navigator.clipboard.writeText(here()) : Promise.reject()).then(() => say("Kopiert", '<path d="m5 12.500 4.500 4.500L19 7.500"/>'), () => say("Hier nicht möglich", LINK));
   });
   function share(cv, text, url) {
-    $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Teilen"); const words = `${text} ${HOME}${address(url || "")}`;
+    $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Teilen"); const words = `${text}${/\s$/.test(text) ? "" : " "}${HOME}${address(url || "")}`;
     d.innerHTML = `<img alt="${esc(text)}"><p class="small soft">Das Bild entsteht in deinem Browser. Nichts wird hochgeladen.</p><div class="row"><button class="btn main" data-s="share" hidden>Teilen</button><button class="btn main" data-s="save">Bild speichern</button><button class="btn" data-s="copy" hidden>Bild kopieren</button><button class="btn" data-s="text">Text und Link kopieren</button><button class="btn" data-s="close">Schließen</button></div>`;
     document.body.append(d); const q = s => d.querySelector(`[data-s=${s}]`), say = (e, t) => { const w = e.textContent; e.textContent = t; NAV.move(e, "m-yes"); setTimeout(() => e.textContent = w, 1600); };
     const back = document.activeElement; d.onclose = () => { d.remove(); back?.focus?.({preventScroll:true}); }; d.onclick = e => { if (clickedBeside(d, e)) d.close(); }; d.onkeydown = e => e.stopPropagation(); q("close").onclick = () => d.close();
@@ -228,5 +236,5 @@
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
   const BRAND = `<a class="brand" href="learnable-overview.html" title="Alle Karten"><i aria-hidden="true">←</i>${LEARN_LOGO}</a>`; // logo and name at the top left of every page, leads to the start page
-  window.HIST = {BRAND, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, again, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  window.HIST = {BRAND, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, again, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

@@ -68,6 +68,17 @@ The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to
 - The object of a player tells the objects of the friends what has changed, and these tell their pages. Nobody polls.
 - Limits: 50 friends, 20 open requests in each direction, 200 blocked, 40 `at` a minute.
 
+## Quiz of the day
+
+`POST /u/<number>` with `t: "daily"`, `d` (days since 1970 by the date in Berlin), `a` (ten countries, `""` for none), `m` (points of each question, `"3210323330"`) and `s` (ms) keeps the first attempt of that day and gives it back: `{daily: {m, a, s, t}}`. Every later one gets the first one back. The browser part is `geoguessr/learn/daily.js`.
+
+- The store counts itself: it fetches the file of the day (`learn/daily/<date>.js`) from the site (`SITES`, the new address first) and gives 0 for a wrong country. How many hints it took is the word of the page. Nothing to deploy when new questions come.
+- `later`: the file was not reachable, or the day has not begun. The page tries again. Older than seven days: `bad`.
+- Kept in the object of the player as `daily`: the clicked countries for two weeks after the last day played, the rest for 400 days. `erase` deletes it.
+- A store without it answers `bad`, the page keeps the result and asks again later. Pages that do not know it send nothing.
+- `--var SITE:<address>` for tests. On this computer (`LOCAL`) without `SITE` the store never asks the real site.
+- Step 2, not built: the results of friends can go along with the answer.
+
 ## Messages
 
 Friends can write to each other without a duel. The browser part is `geoguessr/learn/chat.js` (the window) and `friends.js` (numbers, notice, button). The messages are **not encrypted end to end**: the store can read them, so they are never logged and are thrown away early.
@@ -87,6 +98,7 @@ Friends can write to each other without a duel. The browser part is `geoguessr/l
     node tests/run.js live              a live duel in two browsers
     node tests/run.js friends           friends in several browsers
     node tests/run.js chat              messages between friends
+    node tests/run.js daily             the quiz of the day
     node tests/run.js sync              several devices in one browser, starts the store by itself
 
 Limits of the free plan: https://developers.cloudflare.com/durable-objects/platform/pricing/

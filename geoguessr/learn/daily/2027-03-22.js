@@ -1,0 +1,12 @@
+/* made by learn/tools/daily.js, do not edit */
+(window.LEARN_DAILY ||= {})[20899] = {"q":[
+{"id":"codes/end/ru","k":"codes","n":".ru","on":["RU"],"img":"img/world-codes/ru.svg","hint":"The largest country. Serbia is .rs, Romania .ro.","de":{"hint":"Das größte Land. Serbien ist .rs, Rumänien .ro."}},
+{"id":"poles/easy/lk","k":"poles","n":"Large holes in the lower half","on":["LK"],"img":"img/world-poles/lk.svg","hint":"Concrete, the upper half is solid.","but":"Others are square, with tiny holes near the top.","de":{"n":"Große Löcher in der unteren Hälfte","hint":"Beton, die obere Hälfte ist massiv.","but":"Andere sind eckig, mit winzigen Löchern weit oben."}},
+{"id":"writing/street/soi","k":"writing","n":"thanon, soi","on":["TH"],"also":["LA"],"img":"img/world-writing/street-soi.svg","hint":"soi is a side street and often has a number.","de":{"hint":"soi ist eine Seitenstraße und hat oft eine Nummer."}},
+{"id":"pairs/asia/thlaOwright","k":"pairs","n":"They drive on the right","on":["LA"],"vs":["TH","LA"],"img":"img/world-pairs/right.svg","hint":"Look at the other cars and at the parked ones.","de":{"n":"Man fährt rechts","hint":"Achte auf die anderen Autos und auf die geparkten."}},
+{"id":"bollards/middle/vn","k":"bollards","n":"Small, square, red top","on":["VN"],"also":["KH"],"img":"img/world-bollards/vn.svg","hint":"Concrete, on almost every road.","de":{"n":"Klein, eckig, oben rot","hint":"Aus Beton, an fast jeder Straße."}},
+{"id":"codes/call/c371","k":"codes","n":"+371","on":["LV"],"img":"img/world-codes/c371.svg","hint":"+370, +371, +372: the Baltic states from south to north.","de":{"hint":"+370, +371, +372: die baltischen Staaten von Süden nach Norden."}},
+{"id":"lines/special/orange","k":"lines","n":"Orange-yellow line","on":["NO"],"also":["PH"],"img":"img/world-lines/orange.svg","hint":"The yellow has a clear touch of orange. On larger roads, small ones have no line in the middle.","de":{"n":"Orangegelbe Linie","hint":"Das Gelb geht deutlich ins Orange. Auf größeren Straßen, kleine haben keine Linie in der Mitte."}},
+{"id":"codes/call/c966","k":"codes","n":"+966","on":["SA"],"img":"img/world-codes/c966.svg","hint":""},
+{"id":"chevrons/pairs/eeltLTlWRr","k":"chevrons","n":"Red arrows on white, long, thin red border","on":["LT"],"vs":["LT","EE"],"img":"img/world-chevrons/lWRr.svg","hint":"","de":{"n":"Rote Pfeile auf Weiß, lang, dünner roter Rand"}},
+{"id":"codes/call/c686","k":"codes","n":"+686","on":["KI"],"img":"img/world-codes/c686.svg","hint":""}]};
