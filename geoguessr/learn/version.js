@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.87", at:"2026-12-27T13:07+01:00", list:[["better", "Start page on smaller windows: the menu stays in the bar. The search becomes a magnifier that stretches out with a click, and what does not fit moves into More."]]},
     {v:"1.86", at:"2026-12-27T12:57+01:00", list:[["new", "Everything on a map learned? A button leads to the next quiz that fits: same country, same kind or same continent."], ["better", "The links to Plonk It and other guides are now under About this map."]]},
     {v:"1.85", at:"2026-12-27T12:45+01:00", list:[["new", "Every quiz says in one sentence what it is good for: above the button, when choosing and on the start page."]]},
     {v:"1.84", at:"2026-12-27T12:35+01:00", list:[["new", "Party for up to six: free for all or teams, snowballs while you wait, player cards and settings for the host."]]},

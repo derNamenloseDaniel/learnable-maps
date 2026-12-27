@@ -110,7 +110,7 @@ window.NAV = (() => {
   const TIP = '<svg class="ntip" viewBox="0 0 10 7" aria-hidden="true"><path d="M5 6.500L.500.500h9z"/></svg>';
   function put(g, hand) { // g: the group whose card is open, null: none
     clearTimeout(timer); if (hand !== undefined) byHand = hand; if (now === g) return; const was = now; now = g;
-    for (const e of bar.children) { const on = e.dataset.g === g; if (!on && e.dataset.g !== was) continue; const b = e.firstElementChild; b.setAttribute("aria-expanded", on); e.lastElementChild.hidden = !on; if (on) { const x = GROUPS().find(x => x.id === g); e.lastElementChild.innerHTML = list(x); e.lastElementChild.classList.toggle("m-pop", !was); } } // from one to the next: at once, without growing again
+    for (const e of bar.children) { const on = e.dataset.g === g; if (!on && e.dataset.g !== was) continue; const b = e.firstElementChild; b.setAttribute("aria-expanded", on); e.lastElementChild.hidden = !on; if (on) { const x = GROUPS().find(x => x.id === g), more = g === "more" ? GROUPS().filter(o => away.includes(o.id)) : []; e.lastElementChild.innerHTML = more.map(o => `<h3>${o.name}</h3>${list(o)}`).join("") + (more.length ? "<hr>" : "") + list(x); { const c = e.lastElementChild; c.style.left = ""; const o = c.getBoundingClientRect().left + c.offsetWidth - (root.clientWidth - 12); if (c.offsetWidth && c.getBoundingClientRect().left + c.offsetWidth > root.clientWidth - 12) c.style.left = -6 - Math.ceil(o) + "px"; } /* never beyond the edge */ e.lastElementChild.classList.toggle("m-pop", !was); } } // from one to the next: at once, without growing again
     if (!g) byHand = false;
   }
   const later = (g, ms) => { clearTimeout(timer); timer = setTimeout(put, ms, g); }, rows = e => [...e.querySelectorAll(".nrow")].filter(x => x.checkVisibility()), step = (l, d) => { const i = l.indexOf(document.activeElement); l[(i + d + l.length) % l.length]?.focus(); };
@@ -124,13 +124,30 @@ window.NAV = (() => {
     }
     bar.addEventListener("focusout", v => { if (now && v.relatedTarget && !bar.contains(v.relatedTarget)) put(null); });
     bar.addEventListener("keydown", v => {
-      const e = v.target.closest(".nent"), top = v.target === e?.firstElementChild, i = [...bar.children].indexOf(e), n = bar.children.length; if (!e || v.ctrlKey || v.metaKey || v.altKey) return; let done = true;
-      if (v.key === "ArrowRight" || v.key === "ArrowLeft") { const open = !!now, t = bar.children[(i + (v.key === "ArrowRight" ? 1 : n - 1)) % n]; t.firstElementChild.focus(); if (open) put(t.dataset.g, true); }
+      const e = v.target.closest(".nent"), top = v.target === e?.firstElementChild, tabs = [...bar.children].filter(x => !x.hidden), i = tabs.indexOf(e), n = tabs.length; if (!e || v.ctrlKey || v.metaKey || v.altKey) return; let done = true;
+      if (v.key === "ArrowRight" || v.key === "ArrowLeft") { const open = !!now, t = tabs[(i + (v.key === "ArrowRight" ? 1 : n - 1)) % n]; t.firstElementChild.focus(); if (open) put(t.dataset.g, true); }
       else if (v.key === "ArrowDown" || v.key === "ArrowUp") { const d = v.key === "ArrowDown" ? 1 : -1; if (top) { put(e.dataset.g, true); rows(e).at(d > 0 ? 0 : -1)?.focus(); } else if (d < 0 && document.activeElement === rows(e)[0]) e.firstElementChild.focus(); else step(rows(e), d); }
       else if (!top && /^(Home|End)$/.test(v.key)) rows(e).at(/^H/.test(v.key) ? 0 : -1).focus(); else if (v.key === "Escape" && now) { put(null); e.firstElementChild.focus(); } else done = false;
       if (done) { v.preventDefault(); v.stopPropagation(); }
     });
     addEventListener("pointerdown", v => { if (now && !bar.contains(v.target)) put(null); }, true);
+  }
+
+  /* ---- does all of it fit? If not, the search becomes a magnifier, and a click stretches it out again. If that is not enough, the last tabs move into "More", as headings in its card. The widths decide, not the size of the window, so it is right in every language ---- */
+  const FOLD = ["clues", "party", "duel", "play"]; let away = [];
+  function fit(row) {
+    if (narrow.matches) return; const h1 = $e("h1", row), s = $e(".search", row), top = row.parentNode, late = s && !$e(".me", row) ? 64 : 0, right = row.getBoundingClientRect().right - late; // the picture comes a moment later: its place is kept
+    const set = (fold, n) => { top.classList.toggle("sfold", !!s && fold); for (const e of bar.children) e.hidden = FOLD.slice(0, n).includes(e.dataset.g); }, fits = () => Math.max(...[...row.children].filter(e => e.offsetWidth && getComputedStyle(e).position !== "absolute").map(e => e.getBoundingClientRect().right)) <= right + .5;
+    let n = 0; set(false, 0); if (!fits()) for (set(true, 0); n < FOLD.length && !fits();) set(true, ++n);
+    if (away.length !== n) { away = FOLD.slice(0, n); if (now) put(null); const a = areaOf(GROUPS().filter(g => !g.sheet)); for (const e of bar.children) e.classList.toggle("here", e.dataset.g === (away.includes(a) ? "more" : a)); }
+    if (s) top.style.setProperty("--sw", Math.min(520, Math.round(s.getBoundingClientRect().right - h1.getBoundingClientRect().right - 34)) + "px");
+  }
+  function finder(top, s) { // the magnifier. The field itself stays reachable with the keyboard: whoever gets there opens it
+    const q = $e("input", s), b = document.createElement("button"); b.type = "button"; b.id = "sopen"; b.tabIndex = -1; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'; s.append(b);
+    const name = on => { b.title = on ? "Close" : "Search"; b.setAttribute("aria-label", b.title); }, seek = on => { if (top.classList.contains("seeking") !== on) { top.classList.toggle("seeking", on); name(on); if (on) put(null); } }, off = () => { if (q.value) { q.value = ""; q.dispatchEvent(new Event("input", {bubbles:true})); } q.blur(); seek(false); }; name(false);
+    q.addEventListener("focus", () => seek(true)); b.onclick = () => { if (top.classList.contains("seeking")) off(); else q.focus(); }; // what was found stays marked on the map, so a field with words in it stays open
+    q.addEventListener("keydown", v => { if (v.key === "Escape" && top.classList.contains("sfold")) off(); }); s.addEventListener("focusout", v => { if (!q.value && !s.contains(v.relatedTarget)) seek(false); });
+    b.addEventListener("pointerdown", v => v.preventDefault()); b.addEventListener("mousedown", v => v.preventDefault()); // the field keeps the focus until the click
   }
 
   /* ================ the button and its window. narrow: a sheet from below with one group at a time, the names of the groups where the thumb is ================ */
@@ -174,7 +191,7 @@ window.NAV = (() => {
   function start() {
     const h = $e("body>header"); if (!h || h.dataset.nav) return; h.dataset.nav = 1; still(); const row = $e(":scope>div", h), top = h.classList.contains("top");
     if (!$e("#navb", h)) { const t = document.createElement("template"); t.innerHTML = button; (top && row || h).append(t.content); } const b = $e("#navb", h); b.onclick = open;
-    if (top) { h.classList.add("hasbar"); makeBar($e("h1", h)); } const look = () => { b.disabled = resting(); }; look(); new MutationObserver(look).observe(document.body, {attributes:true, attributeFilter:["class"]});
+    if (top) { h.classList.add("hasbar"); makeBar($e("h1", h)); const s = $e(".search", row), again = () => fit(row); if (s) finder(h, s); again(); new ResizeObserver(again).observe(row); new MutationObserver(again).observe(row, {childList:true}); document.fonts?.ready.then(again); } const look = () => { b.disabled = resting(); }; look(); new MutationObserver(look).observe(document.body, {attributes:true, attributeFilter:["class"]});
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
   return {button, move, say, sayAll, start, open, shut, words, groups:GROUPS, pic};
