@@ -633,7 +633,7 @@ afterend
 2x asks
 at
 3x back
-2x beforeend
+beforeend
 3x chat
 class
 class="jumbo{0}"
@@ -723,7 +723,9 @@ b-big
 3x b-big in
 b-dot
 4x bad
+bare
 bl
+blind
 data-ref="k|{0}"
 2x detail
 6x dim
@@ -749,7 +751,7 @@ lab on
 low
 6x middle
 3x missed
-oFour
+2x oFour
 oKeep
 oStates
 pointercancel
@@ -806,23 +808,21 @@ us
 #ffc628
 #ffd9a8
 #fff
-2x bollard
-book
+5x bar
+bollard
 chevron
 city
 class
 clues
 3x code
-2x collection
 daily
-device
-2x devices
 discord
 3x due
+fill-rule="evenodd"
 6x friends
+gear
 imprint.html
 join
-2x lang
 3x later
 learn.last
 learn.path
@@ -833,24 +833,20 @@ learnable-country-codes-world.html
 learnable-daily.html
 learnable-overview.html
 learnable-pairs-world.html
+learnable-party.html
 learnable-plates-world.html
 learnable-poles-world.html
 learnable-road-lines-world.html
 learnable-world.html
-learnable-world.html?mode=country&set=all&view=code&rush=5&quiz
-learnable-world.html?mode=country&set=short&view=code&quiz
-learnable-world.html?mode=view
-learnable-world.html?teach
 learnable-writing-world.html
 lines
 list
 3x maps
-4x me
-medal
+3x me
+4x menu
 more
-2x move
-3x news
-7x next
+2x news
+6x next
 opacity=".5"
 opacity=".9"
 pairs
@@ -860,16 +856,10 @@ plate
 2x play
 pole
 privacy.html
-rush
 script
-seen
-shield
-2x sound
+settings
+sound
 sources.html
-teach
-transform="rotate(45 39 11)"
-weak
-who
 world
 {0}#open={1}
 
@@ -920,7 +910,6 @@ toss
 ;color:#fff
 afterend
 all
-beforeend
 btn{0}{1}
 2x class
 class="on"
@@ -944,6 +933,7 @@ on
 pointercancel
 2x pointerdown
 pointerup
+quiz
 steps
 stroke:
 style="--c:{0};--w:{1}"
@@ -1003,7 +993,9 @@ b-riv
 b-road
 2x back
 3x bad
+bare
 2x beforeend
+blind
 4x cities
 class="own"
 class="told dot
@@ -1041,10 +1033,10 @@ no
 oCities
 oKeep
 oNames
-oOne
+2x oOne
 oPhotos
 oStates
-oTerr
+2x oTerr
 off
 once
 4x one
@@ -1135,6 +1127,17 @@ learnable-daily.html
 {0}&got={1}
 {0}{1}?day={2}
 
+## settings.js
+2x beforeend
+class
+game
+map
+maps
+next
+quiz
+seen
+2x sound
+view
 ## sound.js
 /learn/
 2x class

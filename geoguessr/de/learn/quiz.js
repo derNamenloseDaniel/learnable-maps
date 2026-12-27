@@ -51,21 +51,22 @@ document.body.innerHTML = `
     <section id="more">${/* what helps most comes first: how to read it, then the list, then more of the country */ ""}
       ${C.intro ? `<details name="more" id="read"><summary>${esc(C.introTitle || "Gut zu wissen")}</summary>${C.intro}</details>` : ""}
       <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft" id="cnote"></p><p class="small soft" id="shade" hidden>Je dunkler die Farbe, desto kleiner die letzte Ziffer. 0 ist am hellsten.</p></details>${window.relatedHTML?.(C.key) || ""}
-      <details name="more" id="opts"${C.openOptions ? " open" : ""}><summary><span>Kartenoptionen</span></summary>
-        <div id="barerow">${focusBtn}</div>
-        ${C.altStyle ? `<label class="ck" id="altrow"><input type="checkbox" id="alt"> Grenzen der ${_de.pl((C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")))} hervorheben</label>` : ""}
-        <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> <span>Vorwahlgebiete zeigen</span></label></details>
-      <details id="qopts"><summary><span>Quizoptionen</span></summary>
-        <label class="ck" id="photorow" hidden><input type="checkbox" id="oPhotos"> <span></span></label>
-        <label class="ck" id="namesrow" hidden><input type="checkbox" id="oNames"> <span></span></label>
-        <label class="ck" id="cityrow" hidden><input type="checkbox" id="oCities"> Große Städte zeigen</label>
-        <label class="ck" id="staterow" hidden><input type="checkbox" id="oStates"> Namen der ${_de.pl((C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")))} zeigen</label>
-        <label class="ck" id="onerow" hidden><input type="checkbox" id="oOne"> Nur eine Hauptstadt pro Land fragen</label>
-        <label class="ck" id="terrrow" hidden><input type="checkbox" id="oTerr"> Auch Gebiete wie Grönland oder Puerto Rico</label>
-        <label class="ck"><input type="checkbox" id="oKeep"> Gelöste auf der Karte lassen</label></details>
       <details name="more" id="about"><summary>Über diese Karte</summary>${window.linksHTML?.(C.links) || ""}<p class="small soft">${C.about} ${C.layers.some(l => l.ask === "number") ? "Die Nummern im Quiz sind zufällig. " : ""}Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.</p></details>
     </section>
   </aside>
+  ${/* every option of the map and of the quiz. They wait here until settings.js shows them in its window: a new one is a new line here */ ""}
+  <div id="opts" hidden>
+    <div id="barerow">${focusBtn}</div>
+    ${C.altStyle ? `<label class="ck" id="altrow"><input type="checkbox" id="alt"> Grenzen der ${_de.pl((C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")))} hervorheben</label>` : ""}
+    <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> <span>Vorwahlgebiete zeigen</span></label></div>
+  <div id="qopts" hidden>
+    <label class="ck" id="photorow" hidden><input type="checkbox" id="oPhotos"> <span></span></label>
+    <label class="ck" id="namesrow" hidden><input type="checkbox" id="oNames"> <span></span></label>
+    <label class="ck" id="cityrow" hidden><input type="checkbox" id="oCities"> Große Städte zeigen</label>
+    <label class="ck" id="staterow" hidden><input type="checkbox" id="oStates"> Namen der ${_de.pl((C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")))} zeigen</label>
+    <label class="ck" id="onerow" hidden><input type="checkbox" id="oOne"> Nur eine Hauptstadt pro Land fragen</label>
+    <label class="ck" id="terrrow" hidden><input type="checkbox" id="oTerr"> Auch Gebiete wie Grönland oder Puerto Rico</label>
+    <label class="ck"><input type="checkbox" id="oKeep"> Gelöste auf der Karte lassen</label></div>
 </main>`;
 
 /* ---- the open layer. An item is named by its key on the map and by its full id <layer>/<key> in the progress and in the quiz ---- */
@@ -660,7 +661,7 @@ function show(k) {
   box.setAttribute("aria-live", !k && filt ? "off" : "polite");
   if (!k) {
     if (filt && !live()) { details(true); box.innerHTML = listHTML(); return; }
-    box.innerHTML = isPure() ? `<h2>Fokusmodus</h2><p>Nur die ${esc(AREA()[1])} und ihre Beschriftung. Keine Städte, keine anderen Namen, und nichts leuchtet auf.</p><p>Schau dir die Karte an und merk dir, was wo liegt. Dann teste dich mit <b>Quiz</b>.</p><button class="btn" id="unbare" title="F">Fokusmodus beenden</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; else if (L.note && !live() && !lesson) box.innerHTML = noteNow(); return;
+    box.innerHTML = isPure() ? `<h2>Fokusmodus</h2><p>Nur die ${esc(AREA()[1])} und ihre Beschriftung. Keine Städte, keine anderen Namen, und nichts leuchtet auf.</p><p>Schau dir die Karte an und merk dir, was wo liegt. Dann teste dich mit <b>Quiz</b>.</p><button class="btn" id="unbare" title="F">Fokusmodus beenden</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#gear")?.focus(); }; else if (L.note && !live() && !lesson) box.innerHTML = noteNow(); return;
   }
   hideTip(); if (L.clues) return showClue(k, box); const v = I[k], g = G(k), t = codeOf(k), hint = hintOf(k), many = Object.keys(L.groups).length > 1, n = ofGroup(v.g).length;
   const two = v.of ? KS.concat(Object.keys(I).filter(q => I[q].on)).filter(q => I[q].of === v.of) : [], rows = [...(v.city && v.city[0] !== v.n ? [[cityWord(), v.city]] : []), ...(v.from && v.to ? [["From", v.from], ...(v.via?.length ? [["Via", v.via.join(", ")]] : []), ["To", v.to]] : []), ...(v.of ? [["Land", {h:refs.items([full(k)], v.of)}], ...(two.length > 1 ? [["Hauptstädte", {h:two.map(q => `${refs.town(I[q].city)}${I[q].role ? ` (${esc(I[q].role)})` : ""}`).join(", ")}]] : [])] : []), ...(v.aka ? [["Auch genannt", v.aka]] : []), ...(v.once ? [["Frühere Namen", v.once]] : []), ...(v.t ? [["Gehört zu", {h:refs.items([cur + "/" + v.t], ownerOf(k))}]] : []), ...(landsOf(k).length ? [[landsOf(k).length > 1 ? "Gebiete" : "Gebiet", {h:landsOf(k).length > 3 ? refs.items(landsOf(k).map(full), `Alle ${landsOf(k).length} Gebiete`) : landsOf(k).map(q => refs.items([full(q)], I[q].n)).join(", ")}]] : []), ...(L.facts?.(v) || []), ...(v.more || [])], image = v.img && (L.modes?.includes("flag") || L.ask === "image" || L.show === "image" || L.picture);
@@ -961,7 +962,7 @@ function openLink() {
   const s = linkTo({...q, road:onRoad(), show:undefined}).replace(/&quiz$/, "") + on + (!Q && !picking() && sought && sought === $("#find").value.trim() ? "&find=" + encodeURIComponent(sought) : "") + (Live.code ? "" : Q || picking() ? "&quiz" : ""); if (Q) Q.link = s; return s; // a duel comes back by itself after a reload
 }
 const goText = () => { const p = picking(); $("#go").innerHTML = goHTML; $("#go").classList.add("main"); $("#go").setAttribute("aria-expanded", p); HIST.follow(); };
-function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); hov = null; document.body.classList.remove("quiz"); $("#opts").open = !!C.openOptions; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); restyle(); foldSide(); }
+function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); hov = null; document.body.classList.remove("quiz"); $("#hud").hidden = true; $("#lookup").hidden = false; goText(); restyle(); foldSide(); }
 function stop() { if (C.daily) return; /* it is played to the end, or goes on later */ Q = null; idle(); shown = pinned = null; show(null); fillSets(setId); progress(); fit(home()); putBack(); }
 seatGo(); $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
 const nearBy = ks => { // phones: a small part comes closer, with some land around it
@@ -1012,8 +1013,8 @@ $("#unfold").onclick = () => { folded = !folded; if (folded && pinned) { clearFi
 $("#bare").onclick = () => setBare(!bare); $("#focus").onclick = () => setBare(false);
 const edged = () => alt && !onRoad() && !isPure() && !L.whole; // whole: one zone over several states, its own outline counts. Focus mode is about the areas alone
 function styles() { // which map, and which tiles belong to it
-  const r = onRoad(); if (r && base && !base.firstChild) roadMap(base); document.body.classList.toggle("road", r); document.body.classList.toggle("blind", r && (live() || !!lesson || blind && !picking())); document.body.classList.toggle("alt", edged()); document.body.classList.toggle("whole", !!L.whole); $("#barerow").hidden = r || live(); if (!GEO) return;
-  $("#vMap").hidden = roads; $("#vMap span").textContent = r ? AREAMAP : "Straßenkarte"; if ($("#alt")) $("#altrow").hidden = r || !!L.whole; $("#blindrow").hidden = !r || live(); $("#blind").checked = !blind;
+  const r = onRoad(); if (r && base && !base.firstChild) roadMap(base); document.body.classList.toggle("road", r); document.body.classList.toggle("blind", r && (live() || !!lesson || blind && !picking())); document.body.classList.toggle("alt", edged()); document.body.classList.toggle("whole", !!L.whole); $("#barerow").hidden = r; for (const id of ["bare", "blind", "oOne", "oTerr"]) $("#" + id).disabled = live(); /* not in the middle of a round */ if (!GEO) return;
+  $("#vMap").hidden = roads; $("#vMap span").textContent = r ? AREAMAP : "Straßenkarte"; if ($("#alt")) $("#altrow").hidden = r || !!L.whole; $("#blindrow").hidden = !r; $("#blind").checked = !blind;
 }
 function setRoad(v) { street = v; store.set("road", v); HIST.follow(); hl.d = null; helpers(); setBare(bare, !folded); restyle(); if (!live() && !shown) { shown = undefined; show(null); } lens.key = ""; refit(); frame(); picker?.refresh(); }
 if (GEO) {
