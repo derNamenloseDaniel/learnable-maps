@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.04", at:"2026-12-27T23:07+01:00", list:[["fixed", "Party: the X closes a player’s card again."]]},
     {v:"2.03", at:"2026-12-27T21:34+01:00", list:[["better", "The side panel in a clearer order: progress and bookmark at the top, both play buttons together, and the most useful part to open comes first."]]},
     {v:"2.02", at:"2026-12-27T21:03+01:00", list:[["new", "Send a result, the quiz of the day or any quiz to a friend with one tap. It arrives in the chat, ready to play."]]},
     {v:"2.01", at:"2026-12-27T19:36+01:00", list:[["fixed", "Music menu on phones and tablets: the bars at the playing song stay inside their button."]]},

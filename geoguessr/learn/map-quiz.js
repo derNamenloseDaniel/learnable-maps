@@ -26,8 +26,8 @@ document.body.innerHTML = `
     <section id="prog"><div class="prow"><span id="plater"></span><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div></section>
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Look up a number or city" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <p id="say"></p><div id="gobox"></div>
-    <section id="info" aria-live="polite"></section>
     <section id="do">${playBtn}</section>
+    <section id="info" aria-live="polite"></section>
     <section id="more">${/* what helps most comes first: how to read it, then the list, then more of the country */ ""}
       <details name="more" id="read"><summary>How to read a number</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned once you got it right, in any kind of quiz.</p><p class="small soft" id="shade" hidden>The darker the color, the lower the last digit. 0 is the lightest.</p>${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}</details>${window.relatedHTML?.(C.key) || ""}
@@ -704,8 +704,8 @@ function looks() { // which map style, and whether the phone code areas are visi
 }
 function setRoad(v) { road = v && !!GEO; if (!lesson) store.set("road", road); HIST.follow(); looks(); if (road && !lesson) simpleView(false); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; picker?.refresh(); }
 function setMode(m) {
-  if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); $("#say").textContent = pitchOf(m); shown = pinned = hov = null;
-  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); for (const d of [2, 3]) $("#m" + d).classList.toggle("due", !!HIST.again(C.id, d).length); $("#ph").textContent = `${m}-digit codes`; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
+  if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); pitchAt(m); shown = pinned = hov = null;
+  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); for (const d of [2, 3]) $("#m" + d).classList.toggle("due", !!HIST.again(C.id, d).length); $("#ph").textContent = "Phone codes"; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
   fillSets(); $("#shade").hidden = mode === 2; draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
 }
 const pickMode = m => { setMode(m); dispatchEvent(new CustomEvent("level", {detail:m})); }; $("#m2").onclick = () => pickMode(2); $("#m3").onclick = () => pickMode(3); /* the user chose it: the lesson follows */ if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);

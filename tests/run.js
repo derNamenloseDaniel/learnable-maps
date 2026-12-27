@@ -33,6 +33,7 @@ const SUITES = { // name: file, extra argument
   later: ["later_test.js"], // the watch list, starts the store too
   use: ["use_test.js"], // how useful each quiz is for GeoGuessr
   next: ["next_test.js"], // the button to the next map when everything is learned
+  panel: ["panel_test.js"], // the side panel: what stands in which order, and that nothing in it moves
   go: ["go_test.js"], // the button that starts a quiz, and "Only in GeoGuessr"
   party: ["party_test.js"], party_2: ["party_test.js", "waiting"], // the party: without a quiz, by code and link, up to six people. And the card, settings and snowballs
   cosmetics: ["cosmetics_test.js"], // badges, frames and titles, and how others see them
