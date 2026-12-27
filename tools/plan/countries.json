@@ -481,7 +481,7 @@
     "scores": {"often":[3,"At junctions and crossings"],"narrow":[3,"In this part of the world typical for Hong Kong"],"learn":[5,"One look"]},
     "have":["world-lines/mid"],"quiz":null,"noquiz":"One fact for the world view of bollards","data":[],"src":[{"u":"https://geometas.com/metas/countries/hong_kong/","read":"search"},{"u":"https://geotips.net/asia/","read":"search"}],"sure":"two" }
 ]},
-"IN": {"name":"India","continent":"asia","short":"Large, with much coverage since 2022. Languages, poles and small clues have maps already. Missing and strong: the two state letters on vehicles, the first digits of the PIN code, the zones of landline codes and the direction of road numbers.","best":"plates", "clues": [
+"IN": {"name":"India","continent":"asia","short":"Large, with much coverage since 2022. Languages, poles and small clues have maps already. Missing and strong: the two state letters on vehicles, the first digits of the PIN code, the zones of landline codes and the direction of road numbers.","best":"pin", "clues": [
   { "id": "plates", "kind": "plates", "title": "Two letters for the state on every vehicle", "narrows": "region",
     "tells": "The number starts with two letters for the state: MH Maharashtra, TN Tamil Nadu, KA Karnataka, UP Uttar Pradesh, WB West Bengal, RJ Rajasthan, OD Odisha (old OR), TG Telangana (old TS). Plates are blurred, but the number is often painted again on the sides of rickshaws, trucks and buses.",
     "scores": {"often":[3,"the plate is blurred; the second, painted number shows up every few rounds with traffic"],"narrow":[4,"one state or territory"],"learn":[2,"36 codes, most are the initials of the name"]},
@@ -633,7 +633,7 @@
     "scores": {"often":[5,"Nearly every road has paint"],"narrow":[2,"Many countries mix white and yellow"],"learn":[4,"Few cases"]},
     "have":["world-lines/mid","world-lines/special"],"quiz":null,"noquiz":"One fact, already in the world views of lines","data":[],"src":[{"u":"https://www.plonkit.net/argentina","read":"repo"}],"sure":"one" }
 ]},
-"JO": {"name":"Jordan","continent":"asia","short":"Arabic with English, white plates, dry hills, and a black Google car that is visible when one looks down (white in the Emirates). Inside the country three long roads and four phone zones are all that helps.","best":"car", "clues": [
+"JO": {"name":"Jordan","continent":"asia","short":"Arabic with English, white plates, dry hills, and a black Google car that is visible when one looks down (white in the Emirates). Inside the country three long roads and four phone zones are all that helps.","best":"phone", "clues": [
   { "id": "car", "kind": "car", "title": "Black Google car", "narrows": "country",
     "tells": "Look down: in Jordan the car is black. In the United Arab Emirates it is white and nearly always visible, in Qatar and Oman a white pickup. This is the fastest way to tell the Arabic desert countries apart.",
     "scores": {"often":[4,"visible in many rounds when one looks down"],"narrow":[3,"inside the group of Arabic countries it is Jordan"],"learn":[5,"one look"]},
@@ -3239,7 +3239,7 @@
     "scores": {"often":[3,"Most coverage of the main island hangs on this road"],"narrow":[3,"The marker names the island"],"learn":[5,"Three roads"]},
     "have":[],"quiz":null,"noquiz":"Only three roads on one small island.","data":[{"name":"Commons: American Samoa Highway 001.svg","url":"https://commons.wikimedia.org/wiki/File:American_Samoa_Highway_001.svg","license":"public domain"}],"src":[{"u":"https://en.wikipedia.org/wiki/List_of_highways_in_American_Samoa","read":"page"}],"sure":"one" }
 ]},
-"AU": {"name":"Australia","continent":"oceania","short":"Driving on the left, white lines, white posts with a red reflector. The country is huge, so clues for the state are worth more than anything else: colors of plates, letters and shields of roads, and the first two digits of phone numbers. None of this is on our site yet.","best":"phone", "clues": [
+"AU": {"name":"Australia","continent":"oceania","short":"Driving on the left, white lines, white posts with a red reflector. The country is huge, so clues for the state are worth more than anything else: colors of plates, letters and shields of roads, and the first two digits of phone numbers. None of this is on our site yet.","best":"plates", "clues": [
   { "id": "phone", "kind": "phone", "title": "Area code and first two digits", "narrows": "region",
     "tells": "Only four area codes: 02 New South Wales and Canberra, 03 Victoria and Tasmania, 07 Queensland, 08 the west, South Australia and the Northern Territory. The next two digits give the town: 02 49 Newcastle, 02 62 Canberra, 03 62 Hobart, 07 40 Cairns, 08 89 Darwin and Alice Springs, 08 9 mostly Perth. 04 is mobile, 13 and 1800 say nothing.",
     "scores": {"often":[3,"On shops, vans and for-sale boards, but many show 04, 13 or 1800"],"narrow":[5,"With two more digits one town and its area"],"learn":[2,"Four are easy, about 55 areas in full"]},
