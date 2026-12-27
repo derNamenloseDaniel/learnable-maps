@@ -248,7 +248,9 @@ export class Match extends DurableObject {
   shut(m, id) { return m.no?.includes(id) ? "kicked" : m.lock && !m.who.some(p => p.id === id) && !m.know?.includes(id) ? "locked" : ""; } // may this one come in?
   waits(m) { return (m.wait || []).filter(a => Date.now() - a.at < 12000); } // who still asks. They look again every few seconds
   off(m, id, ip) { return (m.off || []).some(o => o.ip && (o.ip === ip || o.id === id)); }
-  async look(id, ip, more) {
+  own(m, id, u) { return u && m?.phase !== "play" && !m?.who.some(p => p.id === id) && m?.who.find(p => p.u === u && !p.on) || null; } // the empty seat of the same user, who comes back in another tab or on another device
+  async look(id, ip, more, u) {
+    if (this.own(this.m, id, u)) return { quiz: this.m.quiz };
     const m = this.m, no = m && this.shut(m, id); if (no === "locked") { const a = m.wait?.find(a => a.id === id); if (a) { a.at = Date.now(); this.m = m; } return { error: no, asks: !!m.asks && !this.off(m, id, ip), wait: !!a }; }
     return !m ? { error: "gone" } : no ? { error: no } : this.seat(m, id, more) < 0 ? this.eyes().length < 20 ? { quiz: m.quiz, watch: true } : { error: "busy" } : { quiz: m.quiz };
   }
@@ -291,7 +293,8 @@ export class Match extends DurableObject {
   }
   said(m, p, v) { m.said = { no: (m.said?.no || 0) + 1, v, s: m.who.indexOf(p), name: p.name, q: p.tip, at: Date.now() }; } // what has become of the last suggestion: new, yes, no, back. In the state, so that a page that is just loading hears it, too
   async fetch(req) {
-    const q = new URL(req.url).searchParams, id = q.get("id"), u = q.get("u"), more = q.get("many") === "1", name = q.get("name").slice(0, 20), m = this.m, i = !m || q.get("watch") ? -1 : this.seat(m, id, more); if (!m || i < 0 && this.eyes().length >= 20) return say({ error: m ? "busy" : "gone" }, 409);
+    const q = new URL(req.url).searchParams, id = q.get("id"), u = q.get("u"), more = q.get("many") === "1", name = q.get("name").slice(0, 20), m = this.m, old1 = this.own(m, id, u); if (old1) { if (m.host === old1.id) m.host = id; old1.id = id; } // so nobody is there twice
+    const i = !m || q.get("watch") ? -1 : this.seat(m, id, more); if (!m || i < 0 && this.eyes().length >= 20) return say({ error: m ? "busy" : "gone" }, 409);
     const no = this.shut(m, id); if (no) return say({ error: no }, 409);
     for (const ws of this.ctx.getWebSockets(id)) try { ws.close(4001, "again"); } catch {}
     const [client, server] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(server, i < 0 ? [id, "w"] : [id]); server.serializeAttachment({ name, no: any(), ...(u ? { u } : {}), ...(more ? { v: 1 } : {}) });
@@ -321,7 +324,7 @@ export class Match extends DurableObject {
       return this.looks(ws, v, ""); }
     if (v.t === "sit") { if (i >= 0 || !many(m) || m.phase === "play" || !(ws.deserializeAttachment() || {}).v) return; this.sit(m, ws); this.m = m; return this.tell(m); } // who watches wants to play
     if (i < 0) return; const p = m.who[i], you = many(m) ? undefined : m.who[1 - i], now = m.phase === "play" && v.r === m.round && !p.ms && !p.out;
-    if (v.t === "name") { p.name = String(v.v).slice(0, 20); this.m = m; return this.tell(m); }
+    if (v.t === "name") { p.name = String(v.v).slice(0, 20); if (NO.test(v.u)) p.u = v.u; this.m = m; return this.tell(m); }
     if (["team", "mode", "stand", "set", "lock", "kick", "swap", "pick", "asks", "let", "back", "hide"].includes(v.t)) { if (p.id !== m.host) return; } // only who opened the lobby
     if (v.t === "tip") { // a guest suggests a quiz, without q: taken back. The host says no: v 0. Yes is "pick"
       if (p.id === m.host) { const o = m.who.find(o => o !== p && o.tip && (v.w === undefined || o.no === v.w)); if (!o) return; this.said(m, o, "no"); delete o.tip; } else if (v.q) { if (!quizOk(v.q)) return; p.tip = { ...quizOf(v.q), lang: text(v.q.lang, 5) ? v.q.lang : "" }; this.said(m, p, "new"); } else { if (!p.tip) return; this.said(m, p, "back"); delete p.tip; } this.m = m; return this.tell(m);
@@ -449,7 +452,7 @@ export default {
         if (/^\d{6}$/.test(id) && m === "GET" && /^[\w-]{16,40}$/.test(me)) {
           const guard = at("i:" + await hash("learnable duel " + ip)), name = q.get("name") || ""; if (await guard.tries() >= 10) return say({ error: "wait" }, 429);
           if (what === "ws") return req.headers.get("Upgrade") === "websocket" && text(name, 80, 0) ? duel(id).fetch(`https://duel/?id=${me}&name=${encodeURIComponent(name)}${q.get("watch") ? "&watch=1" : ""}${q.get("many") === "1" ? "&many=1" : ""}${NO.test(q.get("u")) ? "&u=" + q.get("u") : ""}`, { headers: { Upgrade: "websocket" } }) : say({ error: "bad" }, 400);
-          const r = await duel(id).look(me, await hash("learnable ask " + id + ip), q.get("many") === "1"); if (r.error === "gone") await guard.wrong(); return out(r);
+          const r = await duel(id).look(me, await hash("learnable ask " + id + ip), q.get("many") === "1", q.get("u")); if (r.error === "gone") await guard.wrong(); return out(r);
         }
       }
       return say({ error: "unknown" }, 404);
