@@ -5210,3 +5210,7 @@ Every quiz shows how useful it is for GeoGuessr: essential, useful or extra. The
 = Jedes Quiz zeigt, wie nützlich es für GeoGuessr ist: wichtig, nützlich oder extra. Die nützlichsten stehen vorn.
 An invitation to a party also shows in the chat with that friend, so you can still join after a first no.
 = Eine Party-Einladung steht jetzt auch im Chat mit dem Freund: So kannst du auch nach einem ersten Nein noch mitspielen.
+Small phones: the question starts right at the top, so more of the map stays in view.
+= Kleine Handys: Die Frage beginnt ganz oben, so bleibt mehr von der Karte zu sehen.
+After a wrong answer about a photo, the two captions no longer lie on each other.
+= Nach einer falschen Antwort bei Fotofragen liegen die zwei Beschriftungen nicht mehr aufeinander.
