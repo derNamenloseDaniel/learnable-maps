@@ -5429,3 +5429,5 @@ The menu is much shorter: twelve entries instead of 36.
 = Das Menü ist viel kürzer: zwölf Einträge statt 36.
 Place names like in GeoGuessr: English, with the local spelling below. Switch them on in the settings, under Map.
 = Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort. Du schaltest sie in den Einstellungen unter „Karte“ ein.
+Party: the chosen quiz is now at the top, with its map and all options.
+= Party: Das gewählte Quiz steht jetzt oben, mit seiner Karte und allen Optionen.
