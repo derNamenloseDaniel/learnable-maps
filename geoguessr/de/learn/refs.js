@@ -82,7 +82,7 @@ if (GEO) {
   function drawSpot(p, s) {
     if (p !== panes[0]) return; if (on && !on.e.isConnected) { if (on.as) cls(on.as, "hot", false); on = home = null; $("#stage").classList.remove("spot", "spot-area", "aside"); } // the text is gone: the map has moved on as well
     if (!on || on.as || on.four) return; const g = p.gT, put = (x, y, t, f, a = "middle") => { const e = el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g); e.textContent = t; };
-    for (const e of view.querySelectorAll("text")) if (on.same.includes(e.textContent) || (on.type === "p" && on.same[1].split(" ").includes(e.textContent) && e.classList.contains("b-big"))) e.style.visibility = "hidden"; // written once, bigger
+    for (const e of view.querySelectorAll("text")) if (on.same.includes(e.dataset.n || e.textContent) || (on.type === "p" && on.same[1].split(" ").includes(e.textContent) && e.classList.contains("b-big"))) e.style.visibility = "hidden"; // written once, bigger
     if (on.type === "k") for (const e of view.querySelectorAll(".lab.four")) e.classList.toggle("own", on.same.includes(e.textContent.slice(0, 3))); // its 4-digit codes stay readable
     if (on.areas) {
       for (const [d, c] of on.areas) { const e = el("path", {d, class:"sp-a" + (c ? "" : " whole")}, p.gB); if (c) e.style.fill = c; }

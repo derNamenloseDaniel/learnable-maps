@@ -82,8 +82,6 @@ Show whole country (0)
 = Ganzes Land zeigen (0)
 Matches
 = Treffer
-Map options
-= Kartenoptionen
 Focus mode: map only
 = Fokusmodus: nur die Karte
 Show phone code areas
@@ -4030,18 +4028,6 @@ Repeat
 = Wiederholen
 What fades is asked again
 = Was verblasst, kommt wieder
-Weak spots
-= Schwachstellen
-The 20 countries you know least
-= Deine 20 unsichersten Länder
-5 seconds per question
-= 5 Sekunden pro Frage
-In GeoGuessr?
-= In GeoGuessr?
-Which countries come up
-= Welche Länder vorkommen
-A guided lesson
-= Eine Lektion, Schritt für Schritt
 Chevrons
 = Pfeiltafeln
 Internet endings
@@ -4066,8 +4052,6 @@ Menu
 = Menü
 Menu
 = Menü
-Groups
-= Gruppen
 Solo
 = Solo
 Suggestion of {0} taken: {1}
@@ -4178,14 +4162,6 @@ Looking for the party…
 = Party wird gesucht …
 The code has six digits.
 = Der Code hat sechs Ziffern.
-Animations: on
-= Animationen: an
-Animations: off
-= Animationen: aus
-Animations: on
-= Animationen: an
-Animations: off
-= Animationen: aus
 Animations
 = Animationen
 Friends, {0} online
@@ -5397,6 +5373,22 @@ Send a result, the quiz of the day or any quiz to a friend with one tap. It arri
 = Schick ein Ergebnis, das Quiz des Tages oder jedes andere Quiz mit einem Tipp an einen Freund. Es kommt im Chat an und lässt sich dort sofort spielen.
 The side panel in a clearer order: progress and bookmark at the top, both play buttons together, and the most useful part to open comes first.
 = Die Seitenleiste ist klarer geordnet: Fortschritt und Lesezeichen oben, beide Spielen-Knöpfe beieinander, und das Nützlichste zum Aufklappen steht zuerst.
+Open one or enter a code
+= Eröffnen oder Code eingeben
+Place names
+= Ortsnamen
+Like in GeoGuessr
+= Wie in GeoGuessr
+English name, and the local spelling below it: Moscow, Москва
+= Englischer Name, darunter die Schreibweise vor Ort: Moscow, Москва
+Language
+= Sprache
+Display
+= Anzeige
+Which map
+= Welche Karte
+Not during a round
+= Nicht während einer Runde
 Party: the X closes a player’s card again.
 = Party: Das X schließt das Spielerprofil wieder.
 Party: five snowballs. A shadow on each thrown one shows when it is back.
@@ -5431,3 +5423,11 @@ Quiz of the day: the maps show the borders between the neighbors again, and land
 = Quiz des Tages: Die Karten zeigen wieder die Grenzen zwischen den Nachbarländern, Land und Meer sind klar zu unterscheiden. Auch auf allen anderen Karten sind die Grenzen zurück.
 Large maps: a round starts at once, and its end needs far less memory on phones.
 = Große Karten: Eine Runde startet sofort, und ihr Ende braucht auf Handys viel weniger Speicher.
+One window for all settings, sorted into map, quiz, sound and display: the gear in the bar.
+= Ein Fenster für alle Einstellungen, sortiert nach Karte, Quiz, Ton und Darstellung: das Zahnrad in der Leiste.
+The menu is much shorter: twelve entries instead of 36.
+= Das Menü ist viel kürzer: zwölf Einträge statt 36.
+Place names like in GeoGuessr: English, with the local spelling below. Switch them on in the settings, under Map.
+= Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort. Du schaltest sie in den Einstellungen unter „Karte“ ein.
+Party: the chosen quiz is now at the top, with its map and all options.
+= Party: Das gewählte Quiz steht jetzt oben, mit seiner Karte und allen Optionen.
