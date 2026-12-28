@@ -5445,3 +5445,5 @@ Picture of your map knowledge: long texts no longer overlap.
 = Bild mit deinem Kartenwissen: Lange Texte liegen nicht mehr übereinander.
 Area codes of Spain, first 2 digits: only numbers with a 9. The rare ones with an 8 come with the provinces.
 = Vorwahlen Spanien, erste 2 Ziffern: nur Nummern mit 9. Die seltenen mit 8 kommen erst bei den Provinzen.
+With an open lobby: the line at the end of the page goes down to the edge again.
+= Mit offener Lobby: Die Fußzeile geht wieder bis zum unteren Rand.
