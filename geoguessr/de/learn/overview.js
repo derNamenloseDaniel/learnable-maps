@@ -79,7 +79,7 @@ function card(m) {
 let wanted = false, allLater = false; const FEW = () => innerWidth < 700 ? 3 : 6;
 function laterCard(v) {
   const {m, o} = Later.of(v), p = progress(m, o.id), name = `${nameOf(m)}${m.modes.length > 1 ? `, ${o.label}` : ""}`, url = href(m, o.id);
-  return `<article class="card" data-v="${esc(v)}"><a class="pic" href="${url}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${url}">${esc(m.country)}</a> <span class="small soft">${esc(m.topic)}</span></h3>${p.n && p.done === p.n ? `<p class="ldone">✓ Gelernt</p>` : ""}${lvl(m, o)}</div><button type="button" class="loff" data-off="${esc(v)}" title="Von der Merkliste nehmen" aria-label="Von der Merkliste nehmen: ${esc(name)}">×</button></article>`;
+  return `<article class="card" data-v="${esc(v)}"><a class="pic" href="${url}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${url}">${esc(m.country)}</a> <span class="small soft">${esc(m.topic)}</span></h3>${p.n && p.done === p.n ? `<p class="ldone">✓ Gelernt</p>` : ""}${lvl(m, o)}</div><button type="button" class="lrem" data-off="${esc(v)}" title="Von der Merkliste nehmen" aria-label="Von der Merkliste nehmen: ${esc(name)}">×</button></article>`;
 }
 function drawLater() {
   let e = $("#later"); if (!e) { e = document.createElement("section"); e.id = "later"; e.tabIndex = -1; e.setAttribute("aria-label", "Merkliste"); $("#cont").after(e); } const l = Later.list(), n = allLater || l.length <= FEW() + 1 ? l.length : FEW(); wanted ||= !!l.length && !e.hidden && !!e.firstChild; /* the last one was just taken off: the place stays and says how to fill it */
