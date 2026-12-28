@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.17", at:"2026-12-28T20:10+01:00", list:[["fixed", "iPhone: Der farbige Hintergrund geht unter der durchsichtigen Leiste von Safari weiter."]]},
     {v:"2.16", at:"2026-12-28T15:52+01:00", list:[["fixed", "Mit offener Lobby: Die Fußzeile geht wieder bis zum unteren Rand."]]},
     {v:"2.15", at:"2026-12-28T15:40+01:00", list:[["fixed", "Die Musik kommt wieder, wenn du in einer anderen App warst. Hat das Handy sie angehalten, reicht ein Tippen."], ["fixed", "Bild mit deinem Kartenwissen: Lange Texte liegen nicht mehr übereinander."], ["better", "Vorwahlen Spanien, erste 2 Ziffern: nur Nummern mit 9. Die seltenen mit 8 kommen erst bei den Provinzen."]]},
     {v:"2.14", at:"2026-12-28T15:22+01:00", list:[["fixed", "Party auf Handys: Alle drei Abzeichen eines Spielers sind ganz zu sehen."], ["fixed", "Party im hellen Modus: Farbige Namen sind gut lesbar."]]},

@@ -5447,3 +5447,5 @@ Area codes of Spain, first 2 digits: only numbers with a 9. The rare ones with a
 = Vorwahlen Spanien, erste 2 Ziffern: nur Nummern mit 9. Die seltenen mit 8 kommen erst bei den Provinzen.
 With an open lobby: the line at the end of the page goes down to the edge again.
 = Mit offener Lobby: Die Fußzeile geht wieder bis zum unteren Rand.
+iPhone: the colored background goes on below the clear bar of Safari.
+= iPhone: Der farbige Hintergrund geht unter der durchsichtigen Leiste von Safari weiter.
