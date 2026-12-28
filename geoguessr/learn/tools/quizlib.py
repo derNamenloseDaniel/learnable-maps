@@ -103,7 +103,7 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
             r["b"] = [round(v, 1) for v in g.bounds]; allg.append(r["b"])
             if i.get("city"):
                 c = i["city"]; x, y = P(c[1], c[2]); s, dx, dy = place.get(i["key"], (1, 0, 0)); r["city"] = [c[0], round(x * s + dx, 1), round(y * s + dy, 1)]
-            for a, b in (("img", "img"), ("more", "more"), ("from_", "from"), ("to", "to"), ("skip", "skip"), ("via", "via"), ("pics", "pics"), ("s", "s"), ("p", "p")):
+            for a, b in (("img", "img"), ("draw", "draw"), ("more", "more"), ("from_", "from"), ("to", "to"), ("skip", "skip"), ("via", "via"), ("pics", "pics"), ("s", "s"), ("p", "p")):
                 if i.get(a): r[b] = i[a]
             o[k] = r
         L[lid] = dict(items=o, **({"fit": [round(v, 1) for v in fits[lid]]} if fits and lid in fits else {})); IX[lid] = [[k, v["n"], v.get("a") or (v.get("city") or [""])[0], v["g"], *older(v)] for k, v in o.items() if not v.get("skip")]  # what is never asked does not count on the overview

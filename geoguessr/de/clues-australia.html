@@ -20,16 +20,16 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../clues-australia.html">
-<script src="learn/spa.js?v=7a7cab"></script><script src="../learn/lang.js?v=12"></script><script src="learn/tips.js?v=0a027f"></script><script src="learn/version.js?v=974fd0"></script><script src="learn/sound.js?v=04d172"></script><script src="learn/nav.js?v=4f4c8f"></script>
+<script src="learn/spa.js?v=7a7cab"></script><script src="../learn/lang.js?v=12"></script><script src="learn/tips.js?v=0a027f"></script><script src="learn/version.js?v=f89bdc"></script><script src="learn/sound.js?v=04d172"></script><script src="learn/nav.js?v=4f4c8f"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=24"><link rel="stylesheet" href="../learn/quiz.css?v=58"><link rel="stylesheet" href="../learn/nav.css?v=6">
+<link rel="stylesheet" href="../learn/theme.css?v=24"><link rel="stylesheet" href="../learn/quiz.css?v=59"><link rel="stylesheet" href="../learn/nav.css?v=6">
 <link rel="stylesheet" href="../learn/picker.css?v=48"><link rel="stylesheet" href="../learn/history.css?v=14">
-<link rel="stylesheet" href="../learn/duel.css?v=16"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=7"><link rel="stylesheet" href="../learn/teach.css?v=16"><link rel="stylesheet" href="../learn/look.css?v=7">
+<link rel="stylesheet" href="../learn/duel.css?v=16"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=7"><link rel="stylesheet" href="../learn/teach.css?v=17"><link rel="stylesheet" href="../learn/look.css?v=8">
 <link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
 <script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=e8ccf4"></script><script src="learn/use.js?v=01c6fc"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/chips.js?v=5f83f3"></script><script src="learn/send.js?v=07615b"></script><script src="learn/related.js?v=c0b1f2"></script>
-<script src="../learn/data/australia-clues.js?v=1"></script><script src="learn/names/australia-clues.js?v=ad581b"></script>
+<script src="../learn/data/australia-clues.js?v=2"></script><script src="learn/names/australia-clues.js?v=ad581b"></script><script src="../learn/data/australia-clues-photos.js?v=1"></script>
 <script>
 window.LEARN = {
   views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
@@ -38,16 +38,19 @@ window.LEARN = {
   },
   key:"australia-clues", id:"auclues", country:"Australien", areaMap:"Bundesstaaten", placeholder:"z. B. Tasmania oder TAS", search:"australia",
   layers:[{
-    id:"plate", label:"Kennzeichen", unit:["Bundesstaat", "Bundesstaaten"], ask:"image", show:"image", dots:true, thing:"Kennzeichen",
+    id:"plate", label:"Kennzeichen", unit:["Bundesstaat", "Bundesstaaten"], ask:"image", show:"image", dots:true, thing:"Kennzeichen", size:1.6, gallery:true,
+    introTitle:"Jeder Staat hat sein eigenes Design",
+    intro:`<p>Ein Kennzeichen verrät also den Bundesstaat. Im Spiel sind Nummer und Name unscharf, die Farben bleiben.</p>
+      <p>Autos fahren über Grenzen. Ein Kennzeichen ist ein Hinweis, mehrere gleiche sind fast eine Antwort.</p>`,
     marks:{
       NSW:[[1, 3, 98, 94, "Ganz gelb"]],
-      NT:[[4, 18, 92, 58, "Orangerote Schrift"]],
-      QLD:[[4, 18, 92, 58, "Dunkelrote Schrift"]],
-      SA:[[4, 18, 92, 58, "Schwarze Schrift"]],
-      WA:[[1, 2, 98, 24, "Oben blauer Balken"], [42.5, 4, 16, 34, "Runde Sonne"]],
-      VIC:[[40, 3, 20, 47, "Blaues Dreieck, Spitze unten"]],
-      TAS:[[16, 15, 21, 60, "Links ein kleines Bild"]],
-      ACT:[[40, 5, 20, 17, "Oben kurzes Wort, kein Bild"]]
+      NT:[[3, 11, 94, 66, "Orangerote Schrift"]],
+      QLD:[[3, 13, 93, 63, "Dunkelrote Schrift"]],
+      SA:[[3.5, 18, 92, 58, "Schwarze Schrift"]],
+      WA:[[1, 1, 98, 22, "Oben blauer Balken"], [43.5, 4, 14, 34, "Runde Sonne"]],
+      VIC:[[41, 3, 18, 49, "Blaues Dreieck, Spitze unten"]],
+      TAS:[[15.5, 14, 22, 59, "Links ein kleines Bild"]],
+      ACT:[[4, 21, 92, 61, "Kräftiges Blau, sonst nichts"]]
     },
     groups:{
       colour:{n:"Andere Farben", h:28, s:80, k:"Vier Bundesstaaten mit eigener Farbe. Die Nummer allein genügt."},
@@ -65,25 +68,25 @@ window.LEARN = {
     }
   }, {
     id:"sign", label:"Schilder", unit:["Schild", "Schilder"], clues:["Bundesstaat", "Bundesstaaten"], ask:"image", show:"abbr", dots:true, thing:"Schild",
+    introTitle:"So erkennst du den Bundesstaat",
+    intro:`<p>Das Schild mit der Straßennummer verrät den Bundesstaat: Achte auf einen Buchstaben oder ein Wappen.</p>
+      <figure class="photo"><img src="../learn/img/intro-clues-australia.webp" width="720" height="427" loading="lazy" alt="Grünes Straßenschild mit vier Orten, darüber ein weißes Wappen mit der Nummer 1" style="width:300px;margin:0 auto"><figcaption><mark>Weißes Wappen</mark>, kein Buchstabe <span>Western Australia</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Highway_sign,_Jerramungup,_2018_(01).jpg" target="_blank" rel="noopener">Bahnfrend</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+      <p><b>Western Australia hat gar keine Buchstaben.</b> Alle anderen haben Straßen mit A. Ein A schließt also nur den Westen aus.</p>
+      <p><b>Das Northern Territory</b> tauscht seine Schilder noch aus. Dort siehst du alte Wappen und neue Buchstaben.</p>`,
     groups:{
       letter:{n:"Buchstaben", h:150, s:56, k:"Gelb auf Grün. C ist eine kleine Straße, dann kommen B und A. M ist eine Autobahn."},
       shield:{n:"Wappen", h:214, s:66, k:"Die älteren Schilder. Ein Bundesstaat hat nur sie, andere haben noch einige davon."},
       land:{n:"Bundesstaaten", h:36, s:34}
     }
   }],
-  introTitle:"So erkennst du den Bundesstaat",
-  intro:`<p>Zwei Dinge an der Straße verraten den Bundesstaat: die Kennzeichen der Autos und die Schilder mit der Straßennummer.</p>
-    <figure class="photo"><img src="../learn/img/intro-clues-australia.webp" width="720" height="427" loading="lazy" alt="Grünes Straßenschild mit vier Orten, darüber ein weißes Wappen mit der Nummer 1" style="width:300px;margin:0 auto"><figcaption><mark>Weißes Wappen</mark>, kein Buchstabe <span>Western Australia</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Highway_sign,_Jerramungup,_2018_(01).jpg" target="_blank" rel="noopener">Bahnfrend</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
-    <p><b>Western Australia hat gar keine Buchstaben.</b> Alle anderen haben Straßen mit A. Ein A schließt also nur den Westen aus.</p>
-    <p><b>Das Northern Territory</b> tauscht seine Schilder noch aus. Dort siehst du alte Wappen und neue Buchstaben.</p>
-    <p>Autos fahren über Grenzen. Ein Kennzeichen ist ein Hinweis, mehrere gleiche sind fast eine Antwort.</p>`,
   links:[["https://en.wikipedia.org/wiki/Highways_in_Australia", "Wikipedia: Fernstraßen in Australien", "Welcher Bundesstaat seine Schilder wann geändert hat."], ["https://expressway.online/gallery/roads/nt/numbered/", "Expressway: Straßennummern im Norden", "Fotos alter und neuer Schilder im Northern Territory."]],
-  about:`Kennzeichen: <a href="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia" target="_blank" rel="noopener">Wikipedia</a>, verglichen mit Fotos auf <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>. Schilder: <a href="https://en.wikipedia.org/wiki/Highways_in_Australia" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://www.qld.gov.au/transport/safety/signs/route" target="_blank" rel="noopener">Regierung von Queensland</a>, <a href="https://opendata.transport.nsw.gov.au" target="_blank" rel="noopener">Verkehrsbehörde von NSW</a>, <a href="https://www.mainroads.wa.gov.au" target="_blank" rel="noopener">Straßenbehörde von Western Australia</a> und <a href="https://expressway.online/gallery/roads/nt/numbered/" target="_blank" rel="noopener">Expressway</a>. Nur die üblichen Kennzeichen: Es gibt viele andere zu kaufen. Alle Kennzeichen und Schilder sind selbst gezeichnet. Grenzen und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  about:`Kennzeichen: echte von <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, Urheber und Lizenz stehen jeweils dabei. Sie sind ausgeschnitten und gerade gerückt, das aus Victoria ist aufgehellt. Auf der Karte und im Quiz sind die Namen entfernt und die Nummern unscharf. Farben verglichen mit <a href="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia" target="_blank" rel="noopener">Wikipedia</a>. Schilder: <a href="https://en.wikipedia.org/wiki/Highways_in_Australia" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://www.qld.gov.au/transport/safety/signs/route" target="_blank" rel="noopener">Regierung von Queensland</a>, <a href="https://opendata.transport.nsw.gov.au" target="_blank" rel="noopener">Verkehrsbehörde von NSW</a>, <a href="https://www.mainroads.wa.gov.au" target="_blank" rel="noopener">Straßenbehörde von Western Australia</a> und <a href="https://expressway.online/gallery/roads/nt/numbered/" target="_blank" rel="noopener">Expressway</a>. Nur die üblichen Kennzeichen: Es gibt viele andere zu kaufen. Die Schilder sind selbst gezeichnet. Grenzen und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
     {t:"Vier Kennzeichen mit eigener Farbe", en:"Four plates with their own color", ch:"Kennzeichen", keys:["NSW", "NT", "QLD", "SA"], html:`Achte auf die Farbe der Nummer.`},
     {t:"Vier Kennzeichen mit blauer Schrift", en:"Four plates with blue letters", ch:"Kennzeichen", keys:["WA", "VIC", "TAS", "ACT"], html:`Balken, Dreieck, Bild oder nichts.`, play:["du kennst die Kennzeichen aller Bundesstaaten", "die Schilder helfen auch ohne Auto"]},
+    {layer:"sign", intro:1},
     {layer:"sign", t:"Der Buchstabe vor der Nummer", en:"The letter before the number", ch:"Straßenschilder", keys:["roadm", "roadb", "roadc"], html:`Bei C bleiben nur zwei Bundesstaaten.`},
     {layer:"sign", t:"Wappen statt Buchstaben", en:"Shields instead of letters", ch:"Straßenschilder", keys:["white", "blue", "gold"], html:`Wappen und nirgends ein Buchstabe: Denk zuerst an den Westen.`},
     {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit den Kennzeichen an.", "Dann kommen die Schilder. Die meisten passen zu mehreren Bundesstaaten, alle davon sind richtig.", "Komm morgen wieder. Das Quiz bietet dann an, was zu wiederholen ist."]}
@@ -96,5 +99,5 @@ window.LEARN = {
 </script>
 <script src="../learn/geo/australia-clues.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=7271f3"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=3ee4f7"></script><script src="learn/party.js?v=fa65af"></script><script src="learn/history.js?v=7d2b8e"></script>
 <script src="learn/cosmetics.js?v=86b989"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=156616"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=3f1b18"></script><script src="../learn/places/australia-clues.js?v=1"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=9e9def"></script><script src="learn/look.js?v=59f10d"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=652f15"></script><script src="../learn/places/australia-clues.js?v=2"></script><script src="learn/mentions.js?v=e40840"></script><script src="learn/teach.js?v=237a3f"></script><script src="learn/look.js?v=c59c48"></script>
 </body></html>
