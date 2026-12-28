@@ -523,7 +523,7 @@ function fillLens() { // the shapes in the zoom window look like those on the ma
 }
 
 /* ---- moving the map ---- */
-const narrow = () => innerWidth < 560 || innerWidth <= 820 && innerHeight > 500, zoomed = () => V.s / fitted().s; // 1 = the whole country is in view
+let slim = null; addEventListener("resize", () => slim = null, true); const narrow = () => slim ??= innerWidth < 560 || innerWidth <= 820 && innerHeight > 500, zoomed = () => V.s / fitted().s; // 1 = the whole country is in view. narrow() is remembered until the window changes: innerWidth lays out the page after each change, and it is asked for every country
 let anim = 0, goal = null, settled = true; // goal: the view the map is on its way to. settled: nobody has zoomed or moved it by hand
 function moveTo(t, quick) {
   refs.moved(); cancelAnimationFrame(anim); goal = null; if (quick || calm.matches) { V = t; return slide(); } goal = t; const a = {...V}, t0 = performance.now();
@@ -832,11 +832,13 @@ function sizeNumbers() {
   const all = sizeNumbers.all ||= {}, end = [(a, b) => a, (a, b) => b]; if (L.ask === "number" && C.formats) all[cur] ||= Math.max(...KS.flatMap(k => end.flatMap(rnd => C.formats(k, rnd).map(s => s.replace(/\{\d*\}/, "").length + k.length)))); document.body.style.setProperty("--chars", all[cur] || 1);
 }
 document.body.classList.toggle("vs", C.layers.some(l => l.clues && l.modes?.includes("two")));
+/* the highest of several contents of a box: all of them are put in, then all are measured. One after the other the browser laid out the page for each one, five seconds for a large country on a phone */
+const highest = (box, html, put, high) => { const l = [...new Set(html)].map(h => { const c = box.cloneNode(); c.innerHTML = h; return c; }); put(l); const max = Math.max(...l.map(high)); l.forEach(c => c.remove()); return max; };
 function steady() { // the box is as high as the longest question of the round, so the buttons never move
   const box = $("#picks"); if (live() && box?.firstChild && (rivals() || L.ask === "name" && Q.type !== "two")) { // the same for the answers to choose from
-    const b = box.firstChild.cloneNode(); b.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${Math.floor(box.firstChild.getBoundingClientRect().width) - 1}px`; box.append(b); const max = Math.max(...(rivals() ? [...new Set(Q.keys.flatMap(f => vsOf(keyOf(f))))] : KS).map(k => { b.innerHTML = rivals() ? esc(I[k].n) : `<b>${esc(I[k].n)}</b>`; return b.offsetHeight; })); b.remove(); box.style.setProperty("--ph", max + "px"); }
-  const e = $("#num"); if (!live() || !e || marked(Q.type) && !L.areas && Q.type !== "two" || byFlag(Q.type) || Q.type.startsWith("shape") || !(Q.type === "towns" || L.ask === "name")) return; e.style.minHeight = ""; const c = e.cloneNode(), h = f => { c.innerHTML = as(f, k => question(k)); return Math.ceil(c.getBoundingClientRect().height); };
-  c.style.cssText = `position:absolute;visibility:hidden;width:${e.offsetWidth}px`; e.after(c); const max = Math.max(...Q.keys.map(h)); c.remove(); e.style.minHeight = max + "px";
+    const b = box.firstChild.cloneNode(); b.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${Math.floor(box.firstChild.getBoundingClientRect().width) - 1}px`; const max = highest(b, (rivals() ? [...new Set(Q.keys.flatMap(f => vsOf(keyOf(f))))] : KS).map(k => rivals() ? esc(I[k].n) : `<b>${esc(I[k].n)}</b>`), l => box.append(...l), b => b.offsetHeight); box.style.setProperty("--ph", max + "px"); }
+  const e = $("#num"); if (!live() || !e || marked(Q.type) && !L.areas && Q.type !== "two" || byFlag(Q.type) || Q.type.startsWith("shape") || !(Q.type === "towns" || L.ask === "name")) return; e.style.minHeight = ""; const c = e.cloneNode();
+  c.style.cssText = `position:absolute;visibility:hidden;width:${e.offsetWidth}px`; const max = highest(c, Q.keys.map(f => as(f, k => question(k))), l => e.after(...l), c => Math.ceil(c.getBoundingClientRect().height)); e.style.minHeight = max + "px";
 }
 function layAside() { // filters make room for a quiz and come back after it
   if (filt) { const t = $("#find").value; before = null; setFilter(null, true); kept = t; } if (sel) { const id = sel.id; select(null); laid = id; } clearFind(true);
