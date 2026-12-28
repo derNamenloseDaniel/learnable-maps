@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.14", at:"2026-12-28T15:22+01:00", list:[["fixed", "Party auf Handys: Alle drei Abzeichen eines Spielers sind ganz zu sehen."], ["fixed", "Party im hellen Modus: Farbige Namen sind gut lesbar."]]},
     {v:"2.13", at:"2026-12-28T14:52+01:00", list:[["new", "Einstellungen einer Party: Der Gastgeber kann die Emojis abschalten."]]},
     {v:"2.12", at:"2026-12-28T14:07+01:00", list:[["fixed", "Einstellungen einer Party auf der Startseite: Die Liste der entfernten Spieler liegt nicht mehr auf dem X."], ["fixed", "iPhone: Die Leiste von Safari verdeckt die Links am Ende der Seite nicht mehr."]]},
     {v:"2.11", at:"2026-12-28T13:36+01:00", list:[["better", "Party: Das gewählte Quiz steht jetzt oben, mit seiner Karte und allen Optionen."]]},

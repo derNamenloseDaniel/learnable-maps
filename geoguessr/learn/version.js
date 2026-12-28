@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.14", at:"2026-12-28T15:22+01:00", list:[["fixed", "Party on phones: all three badges of a player can be seen."], ["fixed", "Party in the light theme: colored names are easy to read."]]},
     {v:"2.13", at:"2026-12-28T14:52+01:00", list:[["new", "Settings of a party: the host can turn off the emojis."]]},
     {v:"2.12", at:"2026-12-28T14:07+01:00", list:[["fixed", "Settings of a party on the start page: the list of removed players no longer lies on the X."], ["fixed", "iPhone: the bar of Safari no longer covers the links at the end of a page."]]},
     {v:"2.11", at:"2026-12-28T13:36+01:00", list:[["better", "Party: the chosen quiz is now at the top, with its map and all options."]]},
