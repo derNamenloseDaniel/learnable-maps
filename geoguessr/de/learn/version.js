@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.15", at:"2026-12-28T15:40+01:00", list:[["fixed", "Die Musik kommt wieder, wenn du in einer anderen App warst. Hat das Handy sie angehalten, reicht ein Tippen."], ["fixed", "Bild mit deinem Kartenwissen: Lange Texte liegen nicht mehr übereinander."], ["better", "Vorwahlen Spanien, erste 2 Ziffern: nur Nummern mit 9. Die seltenen mit 8 kommen erst bei den Provinzen."]]},
     {v:"2.14", at:"2026-12-28T15:22+01:00", list:[["fixed", "Party auf Handys: Alle drei Abzeichen eines Spielers sind ganz zu sehen."], ["fixed", "Party im hellen Modus: Farbige Namen sind gut lesbar."]]},
     {v:"2.13", at:"2026-12-28T14:52+01:00", list:[["new", "Einstellungen einer Party: Der Gastgeber kann die Emojis abschalten."]]},
     {v:"2.12", at:"2026-12-28T14:07+01:00", list:[["fixed", "Einstellungen einer Party auf der Startseite: Die Liste der entfernten Spieler liegt nicht mehr auf dem X."], ["fixed", "iPhone: Die Leiste von Safari verdeckt die Links am Ende der Seite nicht mehr."]]},

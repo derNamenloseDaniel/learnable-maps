@@ -20,7 +20,7 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../phone-codes-spain-code.html">
-<script src="learn/spa.js?v=7a7cab"></script><script src="../learn/lang.js?v=12"></script><script src="learn/tips.js?v=0a027f"></script><script src="learn/version.js?v=1e596e"></script><script src="learn/sound.js?v=04d172"></script><script src="learn/nav.js?v=01332c"></script><script src="learn/settings.js?v=075b06"></script>
+<script src="learn/spa.js?v=7a7cab"></script><script src="../learn/lang.js?v=12"></script><script src="learn/tips.js?v=0a027f"></script><script src="learn/version.js?v=615c26"></script><script src="learn/sound.js?v=ef0d3e"></script><script src="learn/nav.js?v=01332c"></script><script src="learn/settings.js?v=075b06"></script>
 <script src="learn/city-tips.js?v=af11d5" data-cities="provinces-spain.js?v=965477"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=24"><link rel="stylesheet" href="../learn/quiz.css?v=61"><link rel="stylesheet" href="../learn/nav.css?v=7"><link rel="stylesheet" href="../learn/settings.css?v=1">
@@ -78,7 +78,7 @@ window.LEARN = {
     <p>6 und 7 sind Handys und kein Hinweis. Auch 800 und 900 bis 902 sagen nichts über den Ort.</p>`,
   // as on real signs, with real codes. {} = the digits that are asked, {955} = other digits that mean the same
   formats(key, rnd) {
-    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join(""), C = LEARN_DATA.codes, own = Object.values(C).flatMap(v => v.split(" ")).filter(c => c.startsWith(key) || C[key]?.split(" ").includes(c)), new8 = [...new Set(Object.values(C).flatMap(v => v.split(" ")))].filter(c => c[0] === "8" && (key.length === 2 ? c[1] === key[1] : C[key].split(" ").includes(c)));
+    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join(""), C = LEARN_DATA.codes, own = Object.values(C).flatMap(v => v.split(" ")).filter(c => c.startsWith(key) || C[key]?.split(" ").includes(c)), new8 = [...new Set(Object.values(C).flatMap(v => v.split(" ")))].filter(c => c[0] === "8" && key.length > 2 && C[key].split(" ").includes(c)); // an 8 in front only with the provinces: with two digits it looks like a mistake
     const eight = new8.length && rnd(0, 9) === 9, list = eight ? new8 : own.filter(c => c[0] === "9"), c = key.length === 2 || eight ? list[rnd(0, list.length - 1)] : list.sort((a, b) => (b === key) - (a === key))[rnd(0, list.length - 1)], n = key.length, m = c.slice(0, n) === key ? "{}" : `{${c.slice(0, n)}}`;
     const x = c.slice(n) || (n === 2 ? String(rnd(2, 8)) : ""), a = d(2), b = d(2), e = d(2), two = `${m}${x} ${a} ${b} ${e}`;
     return [two, two, `${m}${x} ${a}${b[0]} ${b[1]}${e}`, `${m}${x}.${a}.${b}.${e}`, `${m}${x}-${a} ${b} ${e}`, `Tel. ${two}`, `Tel. ${m}${x} ${a}${b[0]} ${b[1]}${e}`, `Tlf: ${m}${x}${a}${b}${e}`, `+34 ${two}`, ...(n === 2 ? [`${m} ${x}${a} ${b} ${e}`, `Tel. ${m} ${x}${a} ${b} ${e}`, `Tel. (${m}) ${x}${a} ${b} ${e}`] : [])];
@@ -105,7 +105,7 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="../learn/geo/spain-provinces.js?v=1"></script><script src="learn/towns.js?v=a05d3d"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=2f3887"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=2d8294"></script><script src="learn/party.js?v=c07be7"></script><script src="learn/history.js?v=7d2b8e"></script>
+<script src="../learn/geo/spain-provinces.js?v=1"></script><script src="learn/towns.js?v=a05d3d"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=51281e"></script><script src="learn/picker.js?v=2f3887"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=2d8294"></script><script src="learn/party.js?v=c07be7"></script><script src="learn/history.js?v=12a1a5"></script>
 <script src="learn/cosmetics.js?v=86b989"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=156616"></script>
 <script>_de.names()</script><script src="learn/quiz.js?v=71ed28"></script><script src="../learn/places/spain-phone.js?v=1"></script><script src="learn/mentions.js?v=7b00b7"></script><script src="learn/teach.js?v=237a3f"></script>
 </body></html>
