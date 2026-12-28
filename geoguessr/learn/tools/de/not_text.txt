@@ -374,6 +374,7 @@ platinum
 short
 silver
 synced
+{0}?day={1}&got={2}
 
 ## duel.js
 afterend
@@ -506,11 +507,11 @@ mode
 quiz:{0}:{1}
 right
 2x road
-2x save
+save
 3x set
 2x share
 steps
-text
+2x text
 two
 type
 2x view

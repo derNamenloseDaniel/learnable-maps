@@ -358,6 +358,8 @@ is {0} capital of
 = , gelb markiert
 This is
 = Das ist
+{0} has white plates with a blue strip.
+= {0} {=_de.hat(I[k].n)} weiße Kennzeichen mit blauem Streifen.
 {0} is not right.
 = {0} stimmt nicht.
 {0}{1}. Click the right answer to go on.
@@ -4422,16 +4424,16 @@ Can you match that?
 = Kommst du da ran?
 {0} of 30 in the quiz of the day, that is gold!
 = {0} von 30 im Quiz des Tages, das ist Gold!
-Beat me if you can!
-= Schlag mich, wenn du kannst!
+Can you get gold, too?
+= Holst du auch Gold?
 {0} of 30 in the quiz of the day, that is silver!
 = {0} von 30 im Quiz des Tages, das ist Silber!
 Can you get gold?
 = Holst du Gold?
 {0} of 30 in the quiz of the day, that was a tough one.
 = {0} von 30 im Quiz des Tages, das war knifflig.
-Bet you can’t beat it?
-= Wetten, du schaffst nicht mehr?
+The picture comes with the link.
+= Das Bild kommt mit dem Link.
 Only {0} of 30 in the quiz of the day, it caught me cold.
 = Nur {0} von 30 im Quiz des Tages, das hat mich kalt erwischt.
 Will you save my honor?
@@ -5449,3 +5451,15 @@ With an open lobby: the line at the end of the page goes down to the edge again.
 = Mit offener Lobby: Die Fußzeile geht wieder bis zum unteren Rand.
 iPhone: the colored background goes on below the clear bar of Safari.
 = iPhone: Der farbige Hintergrund geht unter der durchsichtigen Leiste von Safari weiter.
+Quiz of the day on a computer: copy text and link once, and the picture of your result comes with it
+= Quiz des Tages am Computer: einmal Text und Link kopieren, das Bild mit deinem Ergebnis kommt mit
+Friendlier words when you share the quiz of the day
+= Freundlichere Texte beim Teilen vom Quiz des Tages
+License plates: after a miss you see the ordinary plate of the country you clicked, like the one of Germany with its blue strip
+= Kennzeichen: Nach einem Fehler siehst du das normale Kennzeichen vom angeklickten Land, zum Beispiel das deutsche mit blauem Streifen
+iPhone: the colored background goes on below the bar of Safari
+= iPhone: Der farbige Hintergrund geht unter der Leiste von Safari weiter
+Australia, road signs: shields stand in Western Australia and in Queensland, the first page of the lesson now says so, too
+= Australien, Straßenschilder: Wappen gibt es in Western Australia und in Queensland, das steht jetzt auch auf der ersten Seite der Lektion
+Australia: “Play on GeoGuessr” searches for maps with signs or with license plates, whichever is open
+= Australien: „Auf GeoGuessr spielen“ sucht nach Karten mit Schildern oder mit Kennzeichen, je nachdem, was offen ist

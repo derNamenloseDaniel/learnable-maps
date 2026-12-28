@@ -41,7 +41,7 @@ window.LEARN = {
     state:{title:"States of the USA", text:"One or two short sentences that make curious. {n} is the number of items."}
   },
   placeholder:"e.g. Texas or TX",              // search box
-  search:"usa states",                         // words for the GeoGuessr map search
+  search:"usa states",                         // words for the GeoGuessr map search, a layer can have its own: {id:"sign", search:"australia signs"}
   layers:[{
     id:"state", label:"States",                // label = text on the switch (hidden if there is one layer)
     unit:["state", "states"],
