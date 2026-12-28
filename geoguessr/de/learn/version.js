@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.08", at:"2026-12-28T13:27+01:00", list:[["fixed", "Quiz des Tages: Die Karten zeigen wieder die Grenzen zwischen den Nachbarländern, Land und Meer sind klar zu unterscheiden. Auch auf allen anderen Karten sind die Grenzen zurück."]]},
     {v:"2.07", at:"2026-12-28T13:13+01:00", list:[["better", "Australien: echte Kennzeichen statt Zeichnungen, mit eigener Erklärung. Im Quiz sind die Namen der Staaten entfernt."]]},
     {v:"2.06", at:"2026-12-28T13:09+01:00", list:[["better", "Party: Sie bleibt flüssig, wenn alle gleichzeitig Emotes und Schneebälle schicken, und braucht auf Handys viel weniger Speicher."], ["fixed", "Eine Seite, die länger im Hintergrund war, hängt nicht mehr, wenn du zurückkommst."]]},
     {v:"2.05", at:"2026-12-27T23:16+01:00", list:[["new", "Party: fünf Schneebälle. Ein Schatten auf jedem geworfenen Ball zeigt, wann er wieder da ist."], ["better", "Emojis: höchstens zehn in fünf Sekunden, und weniger davon gleichzeitig auf dem Bildschirm."], ["better", "Party: Im Herbst fliegen Süßigkeiten statt Laub."], ["better", "Ergebnis eines Duells: Die Spalten haben Namen, und die richtigen Antworten haben eine eigene."], ["fixed", "Party: Ein Doppelklick auf einen Mitspieler markiert nicht mehr den Namen."], ["fixed", "Party: Wer wieder gegangen ist oder doch nicht kommt, steht nicht mehr als „Kommt gleich“ da."]]},
