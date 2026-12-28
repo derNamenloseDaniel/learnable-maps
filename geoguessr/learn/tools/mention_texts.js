@@ -6,7 +6,7 @@ for (const f of fs.readdirSync(dir).filter(f => /^learnable-/.test(f))) {
   const h = fs.readFileSync(path.join(dir, f), "utf8"); if (!h.includes("learn/quiz.js") || h.includes("learn/daily-page.js")) continue; const w = {};
   for (const m of h.matchAll(/<script(?: src="([^"?]+)[^"]*")?>([\s\S]*?)<\/script>/g)) { if (m[1] ? !/learn\/data\//.test(m[1]) : !m[2].includes("LEARN")) continue; new Function("window", `with (window) {${m[1] ? fs.readFileSync(path.join(dir, m[1]), "utf8") : m[2]}}`)(w); }
   const C = w.LEARN, D = w.LEARN_DATA, o = out[C.key] = [], add = (l, k, r, t) => { if (t) o.push([l, k, r, String(t).replace(/<p class="photo"[\s\S]*?<\/p>|<small>Photo: [\s\S]*?<\/small>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, "\u0001").replace(/&nbsp;/g, " ")]); };
-  for (const l of C.layers) {
+  for (const l of C.layers) { add(l.id, "", "", l.intro);
     for (const g of Object.values(l.groups)) { add(l.id, "", "", g.k); for (const q of g.ways || []) add(l.id, "", "", q[1]); } for (const k in l.hints || {}) add(l.id, k, "", l.hints[k]);
     const it = D.layers[l.id]?.items || {}; for (const k in it) { const v = it[k]; if (l.ask === "number" && !v.line) add(l.id, k, "Name", v.n); if (v.from) { add(l.id, k, "From", v.from); add(l.id, k, "To", v.to); for (const x of v.via || []) add(l.id, k, "Via", x); } if (v.but) add(l.id, k, "", v.but); for (const [n, t] of v.more || []) if (!NOROW.test(n)) add(l.id, k, n, t); }
   }

@@ -5421,3 +5421,9 @@ Party: it stays smooth when everybody sends emotes and snowballs at once, and ne
 = Party: Sie bleibt flüssig, wenn alle gleichzeitig Emotes und Schneebälle schicken, und braucht auf Handys viel weniger Speicher.
 A page that was in the background for a while no longer hangs when you come back.
 = Eine Seite, die länger im Hintergrund war, hängt nicht mehr, wenn du zurückkommst.
+Australia: real license plates instead of drawings, with an explanation of their own. In the quiz the names of the states are removed.
+= Australien: echte Kennzeichen statt Zeichnungen, mit eigener Erklärung. Im Quiz sind die Namen der Staaten entfernt.
+, retouched
+= , retuschiert
+Photos: {0}{1}
+= Fotos: {0}{1}
