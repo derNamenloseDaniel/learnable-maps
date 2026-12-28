@@ -95,6 +95,6 @@
   const PLACELESS = /^(Postal codes?|Postal code|Phone codes?|Phone|Since 2017|Plates|Other plates)$/, town = (c, t = c[0]) => tag("c", `c|${c[1]}|${c[2]}|${t}`, esc(t));
   Object.assign(refs, {link, moved, draw, town, text:(t, where) => link(esc(t), where), items:(fs, t) => tag(kind(fs[0]), items(fs), esc(t)), group:fs => ` data-ref="${esc(items(fs))}"`,
     row:(k, r, t) => PLACELESS.test(r) ? esc(t) : r === "Official capital" && I[k].city ? town(I[k].city, t) : link(esc(t), `${full(k)}/${r}`)});
-  const read = $("#read"); if (read) for (const e of [...read.children]) if (e.tagName !== "SUMMARY") e.outerHTML = link(e.outerHTML, "/");
+  const read = $("#read"); if (read && typeof fillRead === "function") { delete read.dataset.of; fillRead(); } else if (read) for (const e of [...read.children]) if (e.tagName !== "SUMMARY") e.outerHTML = link(e.outerHTML, "/");
   if (shown) { const k = shown; shown = null; show(k); }
 })();

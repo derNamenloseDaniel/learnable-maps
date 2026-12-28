@@ -4,7 +4,11 @@
 "use strict";
 (() => {
   const NOTES = [
-    {v:"2.05", at:"2026-12-27T21:58+01:00", list:[["new", "Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort."]]},
+    {v:"2.08", at:"2026-12-28T13:18+01:00", list:[["new", "Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort. Du schaltest sie in den Einstellungen unter „Karte“ ein."], ["new", "Ein Fenster für alle Einstellungen, sortiert nach Karte, Quiz, Ton und Darstellung: das Zahnrad in der Leiste."], ["better", "Das Menü ist viel kürzer: zwölf Einträge statt 36."]]},
+    {v:"2.07", at:"2026-12-28T13:13+01:00", list:[["better", "Australien: echte Kennzeichen statt Zeichnungen, mit eigener Erklärung. Im Quiz sind die Namen der Staaten entfernt."]]},
+    {v:"2.06", at:"2026-12-28T13:09+01:00", list:[["better", "Party: Sie bleibt flüssig, wenn alle gleichzeitig Emotes und Schneebälle schicken, und braucht auf Handys viel weniger Speicher."], ["fixed", "Eine Seite, die länger im Hintergrund war, hängt nicht mehr, wenn du zurückkommst."]]},
+    {v:"2.05", at:"2026-12-27T23:16+01:00", list:[["new", "Party: fünf Schneebälle. Ein Schatten auf jedem geworfenen Ball zeigt, wann er wieder da ist."], ["better", "Emojis: höchstens zehn in fünf Sekunden, und weniger davon gleichzeitig auf dem Bildschirm."], ["better", "Party: Im Herbst fliegen Süßigkeiten statt Laub."], ["better", "Ergebnis eines Duells: Die Spalten haben Namen, und die richtigen Antworten haben eine eigene."], ["fixed", "Party: Ein Doppelklick auf einen Mitspieler markiert nicht mehr den Namen."], ["fixed", "Party: Wer wieder gegangen ist oder doch nicht kommt, steht nicht mehr als „Kommt gleich“ da."]]},
+    {v:"2.04", at:"2026-12-27T23:07+01:00", list:[["fixed", "Party: Das X schließt das Spielerprofil wieder."]]},
     {v:"2.03", at:"2026-12-27T21:34+01:00", list:[["better", "Die Seitenleiste ist klarer geordnet: Fortschritt und Lesezeichen oben, beide Spielen-Knöpfe beieinander, und das Nützlichste zum Aufklappen steht zuerst."]]},
     {v:"2.02", at:"2026-12-27T21:03+01:00", list:[["new", "Schick ein Ergebnis, das Quiz des Tages oder jedes andere Quiz mit einem Tipp an einen Freund. Es kommt im Chat an und lässt sich dort sofort spielen."]]},
     {v:"2.01", at:"2026-12-27T19:36+01:00", list:[["fixed", "Musikmenü auf Handy und Tablet: Die Balken beim laufenden Song bleiben in ihrem Knopf."]]},

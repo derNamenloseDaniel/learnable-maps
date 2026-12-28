@@ -10306,8 +10306,6 @@ Blue triangle, points down
 = Blaues Dreieck, Spitze unten
 Small picture on the left
 = Links ein kleines Bild
-Short word above, no picture
-= Oben kurzes Wort, kein Bild
 Other colors
 = Andere Farben
 Four states with a color of their own. The number alone is enough.
@@ -10344,8 +10342,6 @@ The older signs. One state has nothing else, others have some of them left.
 = Die älteren Schilder. Ein Bundesstaat hat nur sie, andere haben noch einige davon.
 How to tell the states apart
 = So erkennst du den Bundesstaat
-Two things by the road name the state: the plates of the cars and the signs with the number of the road.
-= Zwei Dinge an der Straße verraten den Bundesstaat: die Kennzeichen der Autos und die Schilder mit der Straßennummer.
 Green road sign with four towns and a white shield with the number 1 above them
 = Grünes Straßenschild mit vier Orten, darüber ein weißes Wappen mit der Nummer 1
 White shield
@@ -10353,7 +10349,7 @@ White shield
 , no letter
 = , kein Buchstabe
 Bahnfrend
-=
+= 
 Western Australia has no letters at all.
 = Western Australia hat gar keine Buchstaben.
 All other states have roads with an A, so an A only rules out the west.
@@ -10370,10 +10366,6 @@ Expressway: numbered roads of the north
 = Expressway: Straßennummern im Norden
 Photos of old and new signs in the Northern Territory.
 = Fotos alter und neuer Schilder im Northern Territory.
-Plates:
-= Kennzeichen:
-, compared with photos on
-= , verglichen mit Fotos auf
 . Road signs:
 = . Schilder:
 Queensland Government
@@ -10383,9 +10375,7 @@ Transport for NSW
 Main Roads Western Australia
 = Straßenbehörde von Western Australia
 Expressway
-=
-. The usual plates only: there are many others to buy. All plates and signs are our own drawings. Borders and road map:
-= . Nur die üblichen Kennzeichen: Es gibt viele andere zu kaufen. Alle Kennzeichen und Schilder sind selbst gezeichnet. Grenzen und Straßenkarte:
+= 
 , simplified.
 = , vereinfacht.
 Four plates with their own color
@@ -10412,7 +10402,20 @@ Start with the plates.
 = Fang mit den Kennzeichen an.
 Then do the road signs. Most of them fit several states, and all of these are right.
 = Dann kommen die Schilder. Die meisten passen zu mehreren Bundesstaaten, alle davon sind richtig.
-
+Every state has its own design
+= Jeder Staat hat sein eigenes Design
+So one plate tells you the state. In the game the number and the name are blurred, but the colors stay.
+= Ein Kennzeichen verrät also den Bundesstaat. Im Spiel sind Nummer und Name unscharf, die Farben bleiben.
+Bright blue, nothing else
+= Kräftiges Blau, sonst nichts
+The sign with the number of the road tells the state: look for a letter or a shield.
+= Das Schild mit der Straßennummer verrät den Bundesstaat: Achte auf einen Buchstaben oder ein Wappen.
+Plates: real ones from
+= Kennzeichen: echte von
+, author and license with each one. They are cut out and straightened, the one of Victoria is brighter. On the map and in the quiz the names are removed and the number is blurred. Colors compared with
+= , Urheber und Lizenz stehen jeweils dabei. Sie sind ausgeschnitten und gerade gerückt, das aus Victoria ist aufgehellt. Auf der Karte und im Quiz sind die Namen entfernt und die Nummern unscharf. Farben verglichen mit
+. The usual plates only: there are many others to buy. The signs are our own drawings. Borders and road map:
+= . Nur die üblichen Kennzeichen: Es gibt viele andere zu kaufen. Die Schilder sind selbst gezeichnet. Grenzen und Straßenkarte:
 ## clues-indonesia
 Regional clues of Indonesia
 = Hinweise in Indonesien
