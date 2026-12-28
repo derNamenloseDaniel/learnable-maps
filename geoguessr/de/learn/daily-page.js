@@ -34,7 +34,7 @@ Daily.page = (() => {
   const withTen = (areas, view) => ({...areas, ...Object.fromEntries(ten().map((o, i) => ["q" + i, {n:o.n, img:o.img, k:o.k, but:o.but, id:o.id, view:o.view, g:"europe", ...inside(o) === view ? {on:o.on, g:areas[o.on[0]].g, ...o.vs ? {vs:o.vs} : {}} : NONE}]))});
   function mapOf(view) { // null: it is not here yet
     if (PLACES[view]) return PLACES[view]; if (!view) return PLACES[""] = {...WORLD, items:withTen(WORLD.items, "")}; const m = window.LEARN_PLACES?.[view]; if (!m) return null; const de = D.lang === "de" ? m.de : {};
-    const items = Object.fromEntries(Object.entries(m.items).map(([k, v]) => [k, {...v, g:"europe", n:de.n?.[k] || v.n, p:de.p?.[k] || v.p}])); return PLACES[view] = {fit:m.fit, base:{...m.base, names:(m.base.names || []).map((v, i) => de.names?.[i] ? [de.names[i], ...v.slice(1)] : v)}, items:withTen(items, view)};
+    const items = Object.fromEntries(Object.entries(m.items).map(([k, v]) => [k, {...v, g:"europe", n:de.n?.[k] || v.n, p:de.p?.[k] || v.p}])); return PLACES[view] = {fit:m.fit, base:{...m.base, names:(m.base.names || []).map((v, i) => de.names?.[i] ? (PlaceNames.know(de.names[i], v[1], v[0]), [de.names[i], ...v.slice(1)]) : v)}, items:withTen(items, view)};
   }
   const need = view => mapOf(view) ? Promise.resolve() : LOADS[view] ||= new Promise((ok, no) => { const e = document.createElement("script"), bad = () => { clearTimeout(t); delete LOADS[view]; e.remove(); no(); }, t = setTimeout(bad, 15000); e.onload = () => { clearTimeout(t); mapOf(view) ? ok() : bad(); }; e.onerror = bad; e.src = "../learn/" + "daily-maps/" + view.replace("/", "-") + ".js"; document.head.append(e); });
   const early = i => { for (const q of [ten()[i]]) if (q) need(inside(q)).catch(() => {}); };

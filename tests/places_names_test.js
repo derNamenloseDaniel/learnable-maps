@@ -21,11 +21,12 @@ const names = p => p.evaluate(() => [...map.querySelectorAll("text")].filter(e =
 
 (async () => {
   const base = await require("./serve.js")(from), br = await pp.launch(require("./browser.js"));
-  async function open(page, {on = true, de = false, w = 1366, h = w < 500 ? 844 : 768, dark = false, road} = {}) {
+  async function open(page, {on = true, de = false, w = 1366, h = w < 500 ? 844 : 768, dark = false, road, at = 0} = {}) {
     const ctx = await br.createBrowserContext(), p = await ctx.newPage(); p.errs = []; p.labels = []; p.done = () => ctx.close();
     p.on("pageerror", e => p.errs.push(e.message)); p.on("requestfailed", r => !/127\.0\.0\.1:9\//.test(r.url()) && p.errs.push("failed " + r.url())); p.on("response", r => r.status() >= 400 && p.errs.push(r.status() + " " + r.url())); p.on("request", r => { const m = /learn\/labels\/([\w-]+)\.js/.exec(r.url()); if (m) p.labels.push(m[1]); });
     await p.setViewport({width:w, height:h, isMobile:w < 500, hasTouch:w < 500}); await p.emulateMediaFeatures([{name:"prefers-reduced-motion", value:"reduce"}, {name:"prefers-color-scheme", value:dark ? "dark" : "light"}]);
     await p.evaluateOnNewDocument((on, l, road) => { window.SYNC_API = "http://127.0.0.1:9"; try { if (sessionStorage.at) return; sessionStorage.at = 1; localStorage["learn.lang"] = l; localStorage["learn.tip"] = "1"; if (on) localStorage["learn.places"] = "game"; } catch {} }, on, de ? "de" : "en");
+    if (at) await p.evaluateOnNewDocument(at => { const Real = Date, off = at - Real.now(); window.Date = class extends Real { constructor(...a) { a.length ? super(...a) : super(Real.now() + off); } static now() { return Real.now() + off; } }; }, at);
     await p.goto(base + (de ? "de/" : "") + page); await z(500); if (road) { await p.evaluate(() => setRoad(true)); await z(500); } return p;
   }
   const zoom = (p, f, x = .5, y = .5) => p.evaluate((f, x, y) => { const r = map.getBoundingClientRect(); zoomAt(f, x * r.width, y * r.height); }, f, x, y).then(() => z(600));
@@ -59,6 +60,13 @@ const names = p => p.evaluate(() => [...map.querySelectorAll("text")].filter(e =
     for (const [page, own, other] of [["provinces-vietnam.html", "Hà Nội", ["Hanoi"]], ["districts-germany.html", "München", ["Munich"]], ["prefectures-japan-prefecture.html", "Nagano", ["Nagano", "長野"]]]) for (const de of [false, true]) { const p = await open(page + "?start", {de, road:true});
       const r = await p.evaluate(own => ({live:!!live(), hides:tells(own), town:CITIES.some(c => c[0] === own)}), own), n = []; for (const [x, y] of [[.5, .5], [.4, .3], [.5, .7]]) { n.push(...await names(p)); await zoom(p, 1.7, x, y); } n.push(...await names(p)); const bad = n.filter(t => [own, ...other].some(o => t.split("/").includes(o)));
       ok(r.live && r.hides && r.town && !bad.length, `${de ? "de " : ""}${page}: ${own} is an answer, so ${other} is not on the map ${bad} ${JSON.stringify(r)}`); await p.done(); }
+
+    // the quiz of the day loads the maps of the countries itself: its neighbors in English, too, and none on the country
+    { const dir = path.join(__dirname, "../geoguessr/learn/daily"), found = {}; for (const f of fs.readdirSync(dir).filter(f => /^\d{4}-\d\d-\d\d\.js$/.test(f)).sort()) { const w = {}; Function("window", fs.readFileSync(path.join(dir, f), "utf8"))(w); for (const d in w.LEARN_DAILY) w.LEARN_DAILY[d].q.forEach((q, i) => { const k = /^(germany|italy)-/.exec(q.view || "")?.[1]; if (k) found[k] ||= [+d * 864e5 + 36e6, i]; }); }
+      const LAND = {germany:[["France", "Poland", "Czechia"], ["Frankreich", "Polen", "Tschechien"]], italy:[["Switzerland", "Croatia"], ["Schweiz", "Kroatien"]]};
+      for (const k in LAND) for (const de of [false, true]) for (const on of [true, false]) { if (!found[k]) { ok(false, `no question inside ${k} in learn/daily`); continue; } const [at, i] = found[k], p = await open("learnable-daily.html?start", {de, on, at, w:390}); for (let n = 0; n <= i; n++) { await p.waitForFunction(() => Q && !Q.hold, {timeout:20000}); if (n < i) { await p.evaluate(() => answer(Q.right[0])); await z(1500); } } await z(700);
+        const r = await p.evaluate(() => { const g = document.createElement("canvas").getContext("2d"), own = Object.values(I).filter(v => v.d).map(v => new Path2D(v.d)), m = view.getScreenCTM().inverse(); return own.length < 5 ? [["no areas", true]] : [...map.querySelectorAll("text.far")].filter(e => e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return [e.textContent, [.02, .5, .98].some(f => { const q = new DOMPoint(b.left + b.width * f, b.top + b.height / 2).matrixTransform(m); return own.some(o => g.isPointInPath(o, q.x, q.y, "evenodd")); })]; }); }), names = r.map(t => t[0]), want = LAND[k][de && !on ? 1 : 0], not = LAND[k][de && !on ? 0 : 1];
+        ok(want.some(t => names.includes(t)) && !not.some(t => names.includes(t)) && !r.some(t => t[1]) && !p.errs.length, `${de ? "de " : ""}quiz of the day, ${k}, ${on ? "on" : "off"}: ${JSON.stringify(r)} ${p.errs}`); await p.done(); } }
 
     // pointing at a town still finds what the page knows about it
     { const p = await open("phone-codes-russia.html", {de:true, road:true}), r = await p.evaluate(() => { const e = [...map.querySelectorAll("text.town")].find(e => e.getClientRects().length && e.dataset.n && e.dataset.n !== e.firstChild.textContent); if (!e) return null; const b = e.getBoundingClientRect(); return {n:e.dataset.n, t:e.firstChild.textContent, x:(b.left + b.right) / 2, y:(b.top + b.bottom) / 2}; });
