@@ -5423,3 +5423,7 @@ One window for all settings, sorted into map, quiz, sound and display: the gear 
 = Ein Fenster für alle Einstellungen, sortiert nach Karte, Quiz, Ton und Darstellung: das Zahnrad in der Leiste.
 The menu is much shorter: twelve entries instead of 36.
 = Das Menü ist viel kürzer: zwölf Einträge statt 36.
+Place names like in GeoGuessr: English, with the local spelling below.
+= Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort.
+Place names like in GeoGuessr: English, with the local spelling below. Switch them on in the settings, under Map.
+= Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort. Du schaltest sie in den Einstellungen unter „Karte“ ein.
