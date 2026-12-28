@@ -24,7 +24,6 @@ Fukuyama||福山
 Kanazawa||金沢
 Fujisawa||藤沢
 Toyota||豊田
-Shinagawa||品川
 Takamatsu||高松
 Toyama||富山
 Hirakata||枚方

@@ -374,7 +374,6 @@ japan-prefectures|Saitama|||さいたま
 japan-prefectures|Iwaki|||いわき
 japan-prefectures|Tsukuba|||つくば
 japan-prefectures|Tatsuno|502||たつの
-japan-prefectures|Shinagawa|||品川
 japan-prefectures|Tsushima|281||対馬
 japan-prefectures|Esashi|736||江差町
 japan-prefectures|Ōdai||Odai|大台町
