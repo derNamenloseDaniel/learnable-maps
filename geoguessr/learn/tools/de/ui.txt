@@ -5431,3 +5431,7 @@ Place names like in GeoGuessr: English, with the local spelling below. Switch th
 = Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort. Du schaltest sie in den Einstellungen unter „Karte“ ein.
 Party: the chosen quiz is now at the top, with its map and all options.
 = Party: Das gewählte Quiz steht jetzt oben, mit seiner Karte und allen Optionen.
+iPhone: the bar of Safari no longer covers the links at the end of a page.
+= iPhone: Die Leiste von Safari verdeckt die Links am Ende der Seite nicht mehr.
+Settings of a party on the start page: the list of removed players no longer lies on the X.
+= Einstellungen einer Party auf der Startseite: Die Liste der entfernten Spieler liegt nicht mehr auf dem X.
