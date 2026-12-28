@@ -32,17 +32,18 @@ document.body.innerHTML = `
     <section id="more">${/* what helps most comes first: how to read it, then the list, then more of the country */ ""}
       <details name="more" id="read"><summary>So liest du eine Nummer</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.</p><p class="small soft" id="shade" hidden>Je dunkler die Farbe, desto kleiner die letzte Ziffer. 0 ist am hellsten.</p>${GEO ? '<button class="card" id="tour"><b>Grenztour</b><span class="small soft">Sieh, wo eine Vorwahl endet und die nächste beginnt</span></button>' : ""}</details>${window.relatedHTML?.(C.key) || ""}
-      <details name="more" id="opts"><summary><span>Kartenoptionen</span></summary>
-        <div id="barerow" title="Nur die Vorwahlgebiete und ihre Nummern">${focusBtn}</div>
-        <label class="ck" id="altrow" title="Dicke Grenzen, Vorwahlen nur als Farbe (A)"><input type="checkbox" id="alt"> Provinzgrenzen hervorheben</label>
-        <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Vorwahlgebiete zeigen</label>
-        <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> 4-stellige Vorwahlen zeigen</label></details>
-      <details id="qopts"><summary><span>Quizoptionen</span></summary>
-        <label class="ck"><input type="checkbox" id="oKeep"> Gelöste Vorwahlen auf der Karte lassen</label>
-        <label class="ck"><input type="checkbox" id="oStates"> Namen der Provinzen zeigen</label></details>
       <details name="more" id="about"><summary>Über diese Karte</summary>${window.linksHTML?.(C.links) || ""}<p class="small soft">${C.about} Straßenkarte: Straßen von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Flüsse und Länder von Natural Earth, Stadtgrößen von <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.</p></details>
     </section>
   </aside>
+  ${/* every option of the map and of the quiz. They wait here until settings.js shows them in its window: a new one is a new line here */ ""}
+  <div id="opts" hidden>
+    <div id="barerow" title="Nur die Vorwahlgebiete und ihre Nummern">${focusBtn}</div>
+    <label class="ck" id="altrow" title="Dicke Grenzen, Vorwahlen nur als Farbe (A)"><input type="checkbox" id="alt"> Provinzgrenzen hervorheben</label>
+    <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Vorwahlgebiete zeigen</label>
+    <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> 4-stellige Vorwahlen zeigen</label></div>
+  <div id="qopts" hidden>
+    <label class="ck"><input type="checkbox" id="oKeep"> Gelöste Vorwahlen auf der Karte lassen</label>
+    <label class="ck"><input type="checkbox" id="oStates"> Namen der Provinzen zeigen</label></div>
 </main>`;
 
 const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
@@ -312,7 +313,7 @@ const isPure = () => bare && !road && !guide && !lesson && !picking(); // focus 
 function paint() { glide.hold(repaint); } // a real function: picker.js calls window.paint
 function repaint() { // everything with a constant on-screen size
   glide.drawn(V); view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`);
-  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4 || live(); $("#barerow").hidden = road || !!guide || live(); // the border tour needs its towns
+  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4; $("#barerow").hidden = road || !!guide; for (const id of ["bare", "blind", "oFour"]) $("#" + id).disabled = live(); /* not in the middle of a round */ // the border tour needs its towns
   view.classList.toggle("sect", section()); focus(); placeLens(); view.classList.toggle("far", zoomed(V.s) < 1.7);
   const simple = document.body.matches(".clean:not(.road)"), lines = mode !== 3 || simple ? [] : lesson ? lesson.route || [] : picking() ? picker.line ? linesOf(setId) : [] : section() ? linesOf(near2d) : pattern() ? linesOf(fam(pinned)) : [], route = lines[0]?.[0] && quiet(fam(lines[0][0])) && document.body.classList.contains("nolines") ? [] : lines, onWay = new Set(route.flat().filter(k => VIA[k]));
   for (const p of panes) {
@@ -483,7 +484,7 @@ function show(k) {
   if (!k) {
     box.innerHTML = isPure() && !live() ? `<h2>Fokusmodus</h2><p>Nur die Gebiete und ihre Vorwahlen. Keine Städte, keine Provinzgrenzen, und nichts leuchtet auf.</p><p>Geh von Nummer zu Nummer und merk dir, wo sie liegt. Dann teste dich mit <b>Quiz</b>.</p><button class="btn" id="unbare" title="F">Fokusmodus beenden</button>` : "";
     if (mode === 3 && !isPure() && !Q && !lesson && !guide) { const l = list2d(); box.innerHTML = l.html; l.wire(box); }
-    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; return;
+    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#gear")?.focus(); }; return;
   }
   hideTip();
   const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
@@ -679,7 +680,7 @@ const linkTo = q => LEARN_PAGE + HIST.link({mode, set:q.set, type:q.type === "fi
 /* the full link of what is open, for the address (history.js). In a quiz: what was started. In a lesson, and when only the missed ones are asked again, the address stays as it was */
 function openLink() { if (lesson || Q?.set === "retry") return ""; if (Q?.link) return Q.link; const s = linkTo({...(Q || {set:setId, type:kind(), row:ordered, rush:Round.rush, some:someNow()}), road, show:undefined}).replace(/&quiz$/, "") + (Live.code ? "" : Q || picking() ? "&quiz" : ""); if (Q) Q.link = s; return s; }
 const goText = () => { const p = picking(); $("#go").innerHTML = goHTML; $("#go").classList.add("main"); $("#go").setAttribute("aria-expanded", p); HIST.follow(); };
-function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
+function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
 function stop() { Q = null; clearCls("missed"); idle(); shown = pinned = null; show(null); chips(); fit(); }
 seatGo(); $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
 /* what makes a round harder or easier, see hardness in history.js. show: the helps that are on, a shared link brings them along */
@@ -700,7 +701,7 @@ picker = quizPicker({
 function looks() { // which map style, and whether the phone code areas are visible on the road map
   recolour();
   document.body.classList.toggle("road", road); document.body.classList.toggle("blind", road && (live() || blind && !picking())); $("#vMap span").textContent = road ? "Lernkarte" : "Straßenkarte"; // like Google Maps: the tile shows the other map
-  $("#blindrow").hidden = !road || live(); $("#blind").checked = !blind;
+  $("#blindrow").hidden = !road; $("#blind").checked = !blind;
 }
 function setRoad(v) { road = v && !!GEO; if (!lesson) store.set("road", road); HIST.follow(); looks(); if (road && !lesson) simpleView(false); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Auf der Lernkarte zeigen" : "Auf der Straßenkarte zeigen"; picker?.refresh(); }
 function setMode(m) {

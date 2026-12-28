@@ -112,8 +112,7 @@ window.quizPicker = api => {
   const box = document.createElement("form"), $ = s => box.querySelector(s), esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
   const {TYPE, ICON} = Chips, {view:EYE, mix:MIX, areas:AREAS, road:ROADS, click:CLICK, write:WRITE, row:LINE} = ICON;
   box.id = "pick"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Wähle ein Quiz"); document.querySelector("#panel").prepend(box);
-  const opts = document.querySelector("#qopts"), home = opts?.nextElementSibling; // the quiz options: here while choosing, in the side panel during a quiz
-  if (opts) { opts.insertAdjacentHTML("beforeend", '<label class="ck"><input type="checkbox" id="oLively"> Animationen</label>'); const c = opts.querySelector("#oLively"); c.checked = lively(); c.onchange = () => { lively(c.checked); document.body.classList.toggle("still", !c.checked); }; }
+  addEventListener("change", e => { if (p.on && e.target.closest?.("#settings,#qopts")) setTimeout(mark); }); // an option of the quiz changes how hard it is
   /* "Still got it?" on the quiz itself: what was perfect once and is due again, the same as in the profile. A button has the sign when one of the choices below it is due */
   let old = []; const AGAIN = '<i class="redo" title="Kannst du es noch?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 14a8 8 0 1 0 1.700-7.200M5 3v4.500h4.500"/></svg></i>', kindOf = e => e.type || "find";
   const again = (types, rows, maps, set) => { const l = old.filter(e => types.includes(kindOf(e)) && (!rows || rows.includes(!!e.row)) && maps.includes(!!e.road) && (set === undefined || e.set === set)); return l.length ? l : null; }, chosen = set => again([api.type()], [!!api.order() && api.ordered()], [!!api.maps() && api.road()], set === "all" && api.whole || set);
@@ -131,7 +130,7 @@ window.quizPicker = api => {
       if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); NAV.move(box.querySelector(".pbody"), "m-list"); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
     },
     close(starts) { // starts: a quiz follows, the map does not have to be put back
-      if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; if (opts) home.before(opts); box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed(); if (Live.pick) Live.picked(false);
+      if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed(); if (Live.pick) Live.picked(false);
     },
     /* after a round: the ways that make sense from here, the best one first. In order, then mixed, then the next part, then everything */
     ways(q, miss, begin) { // q: the round that is over
@@ -184,13 +183,13 @@ window.quizPicker = api => {
       ${api.maps() ? `<fieldset class="pseg"><legend class="vh">Karte</legend><div>${choice("map", "", !api.road(), AREAS, api.areaMap || "Lernkarte", behind(ty, row, [false]), "Die Gebiete sind eingezeichnet. Gut für den Anfang.", again(ty, row, [false]))}${choice("map", "1", api.road(), ROADS, "Straßenkarte", behind(ty, row, [true]), "Schwerer, wie im Spiel: nur Orte, Grenzen und Straßen.", again(ty, row, [true]))}</div></fieldset>` : ""}
       ${api.scope?.() ? `<fieldset class="pseg"><legend class="vh">Länder</legend><div>${choice("scope", "", !api.scope()[0], AREAS, "Alle Länder", api.scope()[2](false), "Auch die, die nie vorkommen.")}${choice("scope", "1", api.scope()[0], EYE, "In GeoGuessr", api.scope()[2](true), "Nur Länder, die im Spiel vorkommen.")}</div></fieldset>` : ""}
       ${times()}${amount(now())}
-      <fieldset class="plist"><legend class="vh">Was</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || (s.id in {all:1, due:1, short:1, top:1} ? ICON[s.id] : "")}<span>${esc(s.label)}</span>${s.id === "due" || chosen(s.id) ? AGAIN : ""}<small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
+      <fieldset class="plist"><legend class="vh">Was</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || (s.id in {all:1, due:1, short:1, top:1} ? ICON[s.id] : "")}<span>${esc(s.label)}</span>${s.id === "due" || chosen(s.id) ? AGAIN : ""}<small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset><button type="button" class="link" id="popts">Quizoptionen</button></div>
       <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Party: Alle spielen gleichzeitig, jeder auf seinem Gerät">${Duel.PARTY}<span>Party</span></button></div></div>`; $("#plive").hidden = Live.pick; if (Live.within) { const g = Live.guest; $("#plive span").textContent = g ? "Vorschlagen" : "Für die Party"; $("#plive").title = g ? "Dem Host dieses Quiz vorschlagen" : "Dieses Quiz in der Lobby spielen"; }
-    if (opts) $(".pbody").append(opts); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); $("#plive").onclick = () => { p.close(); Live.host(); }; mark(); $(".pbody").scrollTop = at;
+    $("#popts").onclick = () => Settings.open("quiz"); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); $("#plive").onclick = () => { p.close(); Live.host(); }; mark(); $(".pbody").scrollTop = at;
   }
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };
   box.addEventListener("change", e => {
-    if (opts?.contains(e.target)) return setTimeout(mark); const {name, value} = e.target; if (name === "lmap") return Live.map(value); if (e.target.id === "rushown" || name === "rush") { Round.rush = value; draw(); return name ? $("input[name=rush]:checked")?.focus({preventScroll:true}) : undefined; } if (e.target.id === "manyown" || name === "many") { Round.some = +value >= now().n ? 0 : value; draw(); return name ? $("input[name=many]:checked")?.focus({preventScroll:true}) : undefined; } if (name === "set") { fresh = true; api.setSet(value); return mark(); }
+    const {name, value} = e.target; if (name === "lmap") return Live.map(value); if (e.target.id === "rushown" || name === "rush") { Round.rush = value; draw(); return name ? $("input[name=rush]:checked")?.focus({preventScroll:true}) : undefined; } if (e.target.id === "manyown" || name === "many") { Round.some = +value >= now().n ? 0 : value; draw(); return name ? $("input[name=many]:checked")?.focus({preventScroll:true}) : undefined; } if (name === "set") { fresh = true; api.setSet(value); return mark(); }
     if (name === "type") api.setType(api.types().includes(value + "w") && writes ? value + "w" : value); else if (name === "write") { writes = !!value; api.setType(api.type().replace(/w$/, "") + value); } else if (name === "map") api.setRoad(!!value); else if (name === "scope") api.scope()[1](!!value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
   });
   box.addEventListener("submit", e => { e.preventDefault(); if (p.on && Live.pick) return Live.picked(true); if (p.on) { p.close(true); api.start(); } });
@@ -198,7 +197,7 @@ window.quizPicker = api => {
   box.addEventListener("pointerover", e => { if (e.pointerType !== "touch" && p.on && at(e) !== over) look(at(e)); });
   box.addEventListener("pointerleave", () => { if (p.on && over) look(null); });
   box.addEventListener("pointerdown", () => { fresh = false; }); box.addEventListener("dblclick", e => { if (at(e) && !fresh) box.requestSubmit(); }); // twice on the same row, not on two rows in a hurry
-  addEventListener("keydown", e => { if (p.on && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); leave(); } }, true);
+  addEventListener("keydown", e => { if (p.on && e.key === "Escape" && !document.querySelector("dialog:modal")) { e.preventDefault(); e.stopImmediatePropagation(); leave(); } }, true);
   return p;
 };
 

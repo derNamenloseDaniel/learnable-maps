@@ -85,7 +85,6 @@ window.LEARN = {
 | `icons:true` | layer, `ask:"image"` | `img` is only the small picture on the map, the questions and the panel use `pics`. |
 | `also:{tokyo:["kansai"]}` | layer, `ask:"image"` | Where the picture of an item is seen too, but less often. A click there is no mistake: it says so and the question stays. |
 | `title="..."` | any element | Shown by `tips.js` in our own bubble on free space, never by the browser. Leave it out when the element says the same itself. Test: `tips_test.js`. |
-| `openOptions:true` | page | The section "Map options" is open at first. Options that only matter in a quiz belong into `#qopts`: `picker.js` shows them where a quiz is chosen. |
 | `scope:true` | layer | Choice "only countries with official Street View" (`sv` in the data), with a best time of its own. |
 | `terr:true` | layer | Quiz option for territories (`t` in the data): they are only asked when it is on, with a best time of its own. |
 | `quiet:true` | layer | The search only looks here while the layer is open. |
@@ -177,6 +176,7 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 Nothing covers anything. A part gets a place of its own; if there is no room, it becomes smaller, scrolls or is left out. The rules for map pages are at the end of `learn/picker.css` ("where things are on a map page"), for windows in the file of the window.
 
 - **Side panel**, the same on every page: progress with the bookmark, search, the sentence, Play quiz, Play on GeoGuessr, then the parts to open in the order of their use: how to read it (`intro`), the list of areas, more of the country, about this map. Phones: progress and the two buttons first, then the search. What needs an explanation only once goes into a part to open, never between the buttons.
+- **Options** are not on the page but in the settings (`settings.js`, the gear in the bar, on phones in the menu and during a round in its place). Those of a map stand as rows in `#opts` and `#qopts` at the end of the page that `quiz.js` and `map-quiz.js` build, hidden there; `settings.js` takes them into its window with everything that hangs on them. A row that does not fit the view is `hidden`, one that has to wait for the end of a round is `disabled`, the window adds the reason. What holds for every map (place names, language, movement) is written in `settings.js` itself. `Settings.open("map"|"quiz"|"sound"|"view")` opens a category.
 - **Phone** (`max-width:559px`, or up to 820 px when higher than 500 px; `narrow()` in the scripts): question, map, a bar of 56 px with the buttons of the map, hint, panel, one below the other. No button lies on the map. A new button for the map goes into this bar.
 - **Phone on its side** (from 560 px wide, up to 500 px high): one flat header, map on the left, panel on the right. Name of the page or button texts are left out before anything overlaps.
 - **Tablet and desktop**: buttons lie in the corners of the map, and the areas are fitted between them: `things()` in `quiz.js` lists what the map keeps free. A new part on the map belongs into that list.

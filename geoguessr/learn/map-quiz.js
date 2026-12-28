@@ -31,17 +31,18 @@ document.body.innerHTML = `
     <section id="more">${/* what helps most comes first: how to read it, then the list, then more of the country */ ""}
       <details name="more" id="read"><summary>How to read a number</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned once you got it right, in any kind of quiz.</p><p class="small soft" id="shade" hidden>The darker the color, the lower the last digit. 0 is the lightest.</p>${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}</details>${window.relatedHTML?.(C.key) || ""}
-      <details name="more" id="opts"><summary><span>Map options</span></summary>
-        <div id="barerow" title="Only the phone code areas and their numbers">${focusBtn}</div>
-        <label class="ck" id="altrow" title="Thick borders, codes only by color (A)"><input type="checkbox" id="alt"> Highlight province borders</label>
-        <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Show phone code areas</label>
-        <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> Show 4-digit codes</label></details>
-      <details id="qopts"><summary><span>Quiz options</span></summary>
-        <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
-        <label class="ck"><input type="checkbox" id="oStates"> Show province names</label></details>
       <details name="more" id="about"><summary>About this map</summary>${window.linksHTML?.(C.links) || ""}<p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth, city sizes from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.</p></details>
     </section>
   </aside>
+  ${/* every option of the map and of the quiz. They wait here until settings.js shows them in its window: a new one is a new line here */ ""}
+  <div id="opts" hidden>
+    <div id="barerow" title="Only the phone code areas and their numbers">${focusBtn}</div>
+    <label class="ck" id="altrow" title="Thick borders, codes only by color (A)"><input type="checkbox" id="alt"> Highlight province borders</label>
+    <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Show phone code areas</label>
+    <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> Show 4-digit codes</label></div>
+  <div id="qopts" hidden>
+    <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
+    <label class="ck"><input type="checkbox" id="oStates"> Show province names</label></div>
 </main>`;
 
 const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
@@ -311,7 +312,7 @@ const isPure = () => bare && !road && !guide && !lesson && !picking(); // focus 
 function paint() { glide.hold(repaint); } // a real function: picker.js calls window.paint
 function repaint() { // everything with a constant on-screen size
   glide.drawn(V); view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`);
-  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4 || live(); $("#barerow").hidden = road || !!guide || live(); // the border tour needs its towns
+  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4; $("#barerow").hidden = road || !!guide; for (const id of ["bare", "blind", "oFour"]) $("#" + id).disabled = live(); /* not in the middle of a round */ // the border tour needs its towns
   view.classList.toggle("sect", section()); focus(); placeLens(); view.classList.toggle("far", zoomed(V.s) < 1.7);
   const simple = document.body.matches(".clean:not(.road)"), lines = mode !== 3 || simple ? [] : lesson ? lesson.route || [] : picking() ? picker.line ? linesOf(setId) : [] : section() ? linesOf(near2d) : pattern() ? linesOf(fam(pinned)) : [], route = lines[0]?.[0] && quiet(fam(lines[0][0])) && document.body.classList.contains("nolines") ? [] : lines, onWay = new Set(route.flat().filter(k => VIA[k]));
   for (const p of panes) {
@@ -482,7 +483,7 @@ function show(k) {
   if (!k) {
     box.innerHTML = isPure() && !live() ? `<h2>Focus mode</h2><p>Only the areas and their codes. No cities, no borders of provinces, and nothing lights up.</p><p>Go from number to number and remember where each one is. Then test yourself with <b>Quiz</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : "";
     if (mode === 3 && !isPure() && !Q && !lesson && !guide) { const l = list2d(); box.innerHTML = l.html; l.wire(box); }
-    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; return;
+    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#gear")?.focus(); }; return;
   }
   hideTip();
   const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
@@ -678,7 +679,7 @@ const linkTo = q => LEARN_PAGE + HIST.link({mode, set:q.set, type:q.type === "fi
 /* the full link of what is open, for the address (history.js). In a quiz: what was started. In a lesson, and when only the missed ones are asked again, the address stays as it was */
 function openLink() { if (lesson || Q?.set === "retry") return ""; if (Q?.link) return Q.link; const s = linkTo({...(Q || {set:setId, type:kind(), row:ordered, rush:Round.rush, some:someNow()}), road, show:undefined}).replace(/&quiz$/, "") + (Live.code ? "" : Q || picking() ? "&quiz" : ""); if (Q) Q.link = s; return s; }
 const goText = () => { const p = picking(); $("#go").innerHTML = goHTML; $("#go").classList.add("main"); $("#go").setAttribute("aria-expanded", p); HIST.follow(); };
-function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
+function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
 function stop() { Q = null; clearCls("missed"); idle(); shown = pinned = null; show(null); chips(); fit(); }
 seatGo(); $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
 /* what makes a round harder or easier, see hardness in history.js. show: the helps that are on, a shared link brings them along */
@@ -699,7 +700,7 @@ picker = quizPicker({
 function looks() { // which map style, and whether the phone code areas are visible on the road map
   recolour();
   document.body.classList.toggle("road", road); document.body.classList.toggle("blind", road && (live() || blind && !picking())); $("#vMap span").textContent = road ? "Code map" : "Road map"; // like Google Maps: the tile shows the other map
-  $("#blindrow").hidden = !road || live(); $("#blind").checked = !blind;
+  $("#blindrow").hidden = !road; $("#blind").checked = !blind;
 }
 function setRoad(v) { road = v && !!GEO; if (!lesson) store.set("road", road); HIST.follow(); looks(); if (road && !lesson) simpleView(false); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; picker?.refresh(); }
 function setMode(m) {
