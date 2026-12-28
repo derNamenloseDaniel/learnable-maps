@@ -57,7 +57,7 @@ Daily.page = (() => {
     if (shown) { const h = I[q]?.h, u = h && (h[0] === "[" ? tile(h) : h); return u && u !== a.img ? u : null; } // inside a country every area has one of its own
     const l = window.LEARN_HAS?.[a.k] || [], at = a.id.split("/")[1], dir = u => u.slice(0, u.lastIndexOf("/")), said = l.find(x => x[0] === at && x[1] === a.img)?.[3] || [], alike = x => (x[0] === at ? 1.5 : 0) + x[3].filter(w => said.includes(w)).length;
     const fits = x => a.vs ? x[4]?.join() === a.vs.join() && dir(x[1]) === dir(a.img) : !x[4] && (x[0] === at || /^(bollards|poles)$/.test(a.k)); // easy, middle and hard are the same thing
-    return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1];
+    return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1] || (window.LEARN_HAS?.usual?.[a.k]?.on.includes(q) ? LEARN_HAS.usual[a.k].img : undefined); // nothing special: the ordinary one
   }
   const hooks = {
     near,

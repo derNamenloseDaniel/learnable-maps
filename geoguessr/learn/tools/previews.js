@@ -81,7 +81,7 @@ function check() {
   for (const page of PAGES()) { const h = file(page); if (put(h, page, "en") !== h) bad.push(`${page}: tags out of date, ${run}`); }
   for (const f in pages) if (!fs.existsSync(path.join(G, f)) || file(f) !== pages[f]) bad.push(`${f}: missing or out of date, ${run}`);
   const own = english(); for (const f in own) if (!fs.existsSync(path.join(G, f)) || file(f) !== own[f]) bad.push(`${f}: missing or out of date, run node learn/tools/translate.js`); for (const f of written()) if (!own[f]) bad.push(`${f}: nothing makes this file`);
-  for (const f of files("go")) if (!pages[f]) bad.push(`${f}: nothing makes this file`); for (const f of files("learn/preview")) if (!pics.has(f) && f !== "learn/preview/made.json") bad.push(`${f}: nothing makes this file`); return bad;
+  for (const f of files("go")) if (!pages[f]) bad.push(`${f}: nothing makes this file`); for (const f of files("learn/preview")) if (!pics.has(f) && f !== "learn/preview/made.json" && !/\/daily-\d+\.jpg$/.test(f) /* daily_previews.py */) bad.push(`${f}: nothing makes this file`); return bad;
 }
 
 /* ---- pictures ---- */
