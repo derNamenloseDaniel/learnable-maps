@@ -5459,3 +5459,5 @@ License plates: after a miss you see the ordinary plate of the country you click
 = Kennzeichen: Nach einem Fehler siehst du das normale Kennzeichen vom angeklickten Land, zum Beispiel das deutsche mit blauem Streifen
 iPhone: the colored background goes on below the bar of Safari
 = iPhone: Der farbige Hintergrund geht unter der Leiste von Safari weiter
+Australia, road signs: shields stand in Western Australia and in Queensland, the first page of the lesson now says so, too
+= Australien, Straßenschilder: Wappen gibt es in Western Australia und in Queensland, das steht jetzt auch auf der ersten Seite der Lektion

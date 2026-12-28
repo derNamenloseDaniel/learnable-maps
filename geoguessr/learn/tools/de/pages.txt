@@ -10262,8 +10262,6 @@ Exactly four thick stripes
 = Genau vier dicke Streifen
 
 ## clues-australia
-Western Australia
-= Western Australia
 Wikipedia: Highways in Australia
 = Wikipedia: Fernstraßen in Australien
 state
@@ -10346,8 +10344,8 @@ Green road sign with four towns and a white shield with the number 1 above them
 = Grünes Straßenschild mit vier Orten, darüber ein weißes Wappen mit der Nummer 1
 White shield
 = Weißes Wappen
-, no letter
-= , kein Buchstabe
+Western Australia or Queensland
+= Western Australia oder Queensland
 Bahnfrend
 = 
 Western Australia has no letters at all.
@@ -10396,8 +10394,8 @@ A C leaves only two states.
 = Bei C bleiben nur zwei Bundesstaaten.
 Shields instead of letters
 = Wappen statt Buchstaben
-Shields without any letter nearby: think of the west first.
-= Wappen und nirgends ein Buchstabe: Denk zuerst an den Westen.
+Western Australia has only shields. Queensland has shields and letters.
+= Western Australia hat nur Wappen. Queensland hat Wappen und Buchstaben.
 Start with the plates.
 = Fang mit den Kennzeichen an.
 Then do the road signs. Most of them fit several states, and all of these are right.
