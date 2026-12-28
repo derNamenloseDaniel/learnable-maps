@@ -598,6 +598,7 @@ width
 .llock
 3x .llog
 .loff
+.lpic
 .lquiz
 .lquiz small
 3x .ltip
@@ -612,6 +613,7 @@ width
 2x .seat .kick
 7x .seats
 .which
+2x .which>b
 /d/{0}/ask?id={1}
 4x /d/{0}?id={1}&many=1{2}
 ?host
