@@ -52,7 +52,7 @@ function shareScore(e) {
 }
 async function shareProfile() {
   const sets = known(), list = CAT.maps.filter(index).map(m => { const p = m.modes.map(o => progress(m, o.id)), n = p.reduce((s, x) => s + x.n, 0), d = p.reduce((s, x) => s + x.done, 0), q = p.reduce((s, x) => s + x.part, 0); return {m, d, n, v:(d + q / 3) / n, star:sets.some(e => e.p && e.store === m.store && e.set === "all")}; }).sort((a, b) => b.v - a.v || b.d - a.d).filter(x => x.v), s = stats();
-  const face = await Profile.image(); HIST.share(HIST.profileCard({face, stats:[[HIST.num(score().total), "points"], ...s.filter(x => !(x[3] < 3))].map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:`${nameOf(x.m).slice(x.m.country.length + 1)}, ${x.d} of ${x.n}`, star:x.star}))}), `My map knowledge for GeoGuessr: ${HIST.pts(score().total)}, ${s.filter(x => x[3] !== 1).map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
+  const face = await Profile.image(); HIST.share(HIST.profileCard({face, stats:[[HIST.num(score().total), "points"], ...s.filter(x => !(x[3] < 3))].map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:nameOf(x.m).slice(x.m.country.length + 1), of:`${x.d} of ${x.n}`, star:x.star}))}), `My map knowledge for GeoGuessr: ${HIST.pts(score().total)}, ${s.filter(x => x[3] !== 1).map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
 }
 
 /* ---- categories and cards ---- */

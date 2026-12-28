@@ -127,7 +127,9 @@
   }
   function pen(cv) {
     const g = cv.getContext("2d"); return {g,
-      text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w > 650 ? "italic" : ""} ${o.w > 650 ? 900 : o.w || 500} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
+      text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w > 650 ? "italic" : ""} ${o.w > 650 ? 900 : o.w || 500} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); if (o.max && g.measureText(t).width > o.max) { while (t && g.measureText(t + "…").width > o.max) t = t.slice(0, -1); t = t.trimEnd() + "…"; } /* never over the edge */ g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
+      /* at most n lines of the width max, the last one takes what is left */
+      lines(t, x, y, size, col, o, n = 2, high = size * 1.2) { g.font = `${o.w || 500} ${size}px ${FONT}`; const l = [""]; for (const w of t.split(" ")) { const s = l.at(-1) ? l.at(-1) + " " + w : w; if (l.at(-1) && l.length < n && g.measureText(s).width > o.max) l.push(w); else l[l.length - 1] = s; } l.forEach((s, i) => this.text(s, x, y + i * high, size, col, o)); },
       box(x, y, w, h, r, col) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = col; g.fill(); },
       star(x, y, r, col) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fillStyle = col; g.fill(); },
       /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, color or "", missed]], lines:true for roads} */
@@ -160,7 +162,7 @@
   /* everything. o: {stats:[[value, text]], maps:[{fit, shapes, name, star}], week:[numbers]} */
   function profileCard(o) {
     const [cv, p] = sheet(); p.text("Mein Kartenwissen", 48, 94, 50, C.ink, {w:800}); p.text("Lernkarten für GeoGuessr", 48, 130, 23, C.soft); tiles(p, o.stats, 48, 166, W - 96); if (o.face) { p.g.save(); p.g.beginPath(); p.g.roundRect(W - 152, 38, 104, 104, 24); p.g.clip(); p.g.drawImage(o.face, W - 152, 38, 104, 104); p.g.restore(); }
-    const l = o.maps.slice(0, 6), c = Math.max(4, l.length), q = (W - 96 - (c - 1) * 14) / c; l.forEach((m, i) => { const x = 48 + i * (q + 14); p.box(x, 296, q, 256, 16, C.card); p.map(m, x + 14, 310, q - 28, 158); if (m.star) p.star(x + q - 24, 322, 13, C.gold); p.text(m.name, x + q / 2, 500, 22, C.ink, {w:700, align:"center", max:q - 20}); p.text(m.sub, x + q / 2, 529, 17, C.soft, {align:"center", max:q - 20}); });
+    const l = o.maps.slice(0, 6), c = Math.max(4, l.length), q = (W - 96 - (c - 1) * 14) / c; l.forEach((m, i) => { const x = 48 + i * (q + 14); p.box(x, 296, q, 256, 16, C.card); p.map(m, x + 14, 310, q - 28, 134); if (m.star) p.star(x + q - 24, 322, 13, C.gold); p.text(m.name, x + q / 2, 476, 22, C.ink, {w:700, align:"center", max:q - 20}); p.lines(m.sub, x + q / 2, 500, 15, C.soft, {align:"center", max:q - 20}); p.text(m.of, x + q / 2, 538, 15, C.soft, {align:"center", max:q - 20}); });
     foot(p); return cv;
   }
 
