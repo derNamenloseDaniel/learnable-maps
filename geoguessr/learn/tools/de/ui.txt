@@ -5429,3 +5429,5 @@ Photos: {0}{1}
 = Fotos: {0}{1}
 Quiz of the day: the maps show the borders between the neighbors again, and land and sea are easy to tell apart. The borders are back on all other maps, too.
 = Quiz des Tages: Die Karten zeigen wieder die Grenzen zwischen den Nachbarländern, Land und Meer sind klar zu unterscheiden. Auch auf allen anderen Karten sind die Grenzen zurück.
+Large maps: a round starts at once, and its end needs far less memory on phones.
+= Große Karten: Eine Runde startet sofort, und ihr Ende braucht auf Handys viel weniger Speicher.
