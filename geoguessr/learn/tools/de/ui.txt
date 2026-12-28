@@ -358,8 +358,8 @@ is {0} capital of
 = , gelb markiert
 This is
 = Das ist
-{0} has a blue strip on the left.
-= {0} {=_de.hat(I[k].n)} links einen blauen Streifen.
+{0} has white plates with a blue strip.
+= {0} {=_de.hat(I[k].n)} weiße Kennzeichen mit blauem Streifen.
 {0} is not right.
 = {0} stimmt nicht.
 {0}{1}. Click the right answer to go on.
@@ -5461,3 +5461,5 @@ iPhone: the colored background goes on below the bar of Safari
 = iPhone: Der farbige Hintergrund geht unter der Leiste von Safari weiter
 Australia, road signs: shields stand in Western Australia and in Queensland, the first page of the lesson now says so, too
 = Australien, Straßenschilder: Wappen gibt es in Western Australia und in Queensland, das steht jetzt auch auf der ersten Seite der Lektion
+Australia: “Play on GeoGuessr” searches for maps with signs or with license plates, whichever is open
+= Australien: „Auf GeoGuessr spielen“ sucht nach Karten mit Schildern oder mit Kennzeichen, je nachdem, was offen ist
