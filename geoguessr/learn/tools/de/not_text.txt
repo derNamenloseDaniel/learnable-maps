@@ -642,10 +642,12 @@ class="jumbo{0}"
 declined
 duel
 emo
+emote
 2x emote:
 2x fun
 good
 3x got
+heart
 hide
 home
 host
@@ -916,8 +918,12 @@ us
 #fff1c9
 --coat:{0};--scarf:{1}
 learnable-party.html
+repeat
+rgba(255,255,255,0)
+2x rgba(255,255,255,{0})
 splat
 toss
+two
 
 ## picker.js
 #score
@@ -1147,7 +1153,6 @@ click
 combo
 4x drift
 3x duel
-emote
 3x end
 2x explore
 fx

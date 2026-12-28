@@ -5417,3 +5417,7 @@ Time
 = Zeit
 {0} right
 = {0} richtig
+Party: it stays smooth when everybody sends emotes and snowballs at once, and needs far less memory on phones.
+= Party: Sie bleibt flüssig, wenn alle gleichzeitig Emotes und Schneebälle schicken, und braucht auf Handys viel weniger Speicher.
+A page that was in the background for a while no longer hangs when you come back.
+= Eine Seite, die länger im Hintergrund war, hängt nicht mehr, wenn du zurückkommst.
