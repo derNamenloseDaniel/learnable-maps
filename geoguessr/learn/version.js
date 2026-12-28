@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.10", at:"2026-12-28T13:32+01:00", list:[["new", "Place names like in GeoGuessr: English, with the local spelling below. Switch them on in the settings, under Map."], ["new", "One window for all settings, sorted into map, quiz, sound and display: the gear in the bar."], ["better", "The menu is much shorter: twelve entries instead of 36."]]},
     {v:"2.09", at:"2026-12-28T13:30+01:00", list:[["better", "Large maps: a round starts at once, and its end needs far less memory on phones."]]},
     {v:"2.08", at:"2026-12-28T13:27+01:00", list:[["fixed", "Quiz of the day: the maps show the borders between the neighbors again, and land and sea are easy to tell apart. The borders are back on all other maps, too."]]},
     {v:"2.07", at:"2026-12-28T13:13+01:00", list:[["better", "Australia: real license plates instead of drawings, with an explanation of their own. In the quiz the names of the states are removed."]]},

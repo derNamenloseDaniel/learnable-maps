@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.10", at:"2026-12-28T13:32+01:00", list:[["new", "Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort. Du schaltest sie in den Einstellungen unter „Karte“ ein."], ["new", "Ein Fenster für alle Einstellungen, sortiert nach Karte, Quiz, Ton und Darstellung: das Zahnrad in der Leiste."], ["better", "Das Menü ist viel kürzer: zwölf Einträge statt 36."]]},
     {v:"2.09", at:"2026-12-28T13:30+01:00", list:[["better", "Große Karten: Eine Runde startet sofort, und ihr Ende braucht auf Handys viel weniger Speicher."]]},
     {v:"2.08", at:"2026-12-28T13:27+01:00", list:[["fixed", "Quiz des Tages: Die Karten zeigen wieder die Grenzen zwischen den Nachbarländern, Land und Meer sind klar zu unterscheiden. Auch auf allen anderen Karten sind die Grenzen zurück."]]},
     {v:"2.07", at:"2026-12-28T13:13+01:00", list:[["better", "Australien: echte Kennzeichen statt Zeichnungen, mit eigener Erklärung. Im Quiz sind die Namen der Staaten entfernt."]]},

@@ -53,7 +53,7 @@ body.road #map .town{fill:#3b3f46;stroke:#fffd} body.road #map .dot{fill:#fff;st
 .isle{text-anchor:middle;dominant-baseline:central;font-style:italic;font-weight:600;fill:#1f5f74;stroke:#ffffffd9;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
 @media (prefers-color-scheme:dark){body:not(.road) .isle{fill:#a9dbe8;stroke:#130f2dd9}}
 .far{fill:var(--soft);stroke:none;font-weight:600;letter-spacing:.03em}
-#map .town.told.told{fill:#0b5c31!important;stroke:#fff!important;font-weight:800} #map .dot.told{fill:#0b5c31!important;stroke:#fff} .town{fill:#141a22;stroke:#ffffffd9;stroke-width:3.5px;font-weight:600;paint-order:stroke;stroke-linejoin:round} .dot{fill:#141a22;stroke:#fff;stroke-width:1.5} .cap{fill:#fff;stroke:#141a22;stroke-width:1.4} .dot.in{stroke:none} body.road #map .cap{stroke:#4a4f57} body.road #map .dot.in{fill:#4a4f57;stroke:none}
+#map .town.told.told{fill:#0b5c31!important;stroke:#fff!important;font-weight:800} #map .dot.told{fill:#0b5c31!important;stroke:#fff} .town tspan{font-weight:500} .town{fill:#141a22;stroke:#ffffffd9;stroke-width:3.5px;font-weight:600;paint-order:stroke;stroke-linejoin:round} .dot{fill:#141a22;stroke:#fff;stroke-width:1.5} .cap{fill:#fff;stroke:#141a22;stroke-width:1.4} .dot.in{stroke:none} body.road #map .cap{stroke:#4a4f57} body.road #map .dot.in{fill:#4a4f57;stroke:none}
 .ring{fill:#ffd84d3d;stroke:#ffd84d;stroke-width:4} .ring.back{fill:none;stroke:#141a22;stroke-width:8}
 .over .sh text,.shield text{text-anchor:middle;dominant-baseline:central;font-weight:800;font-family:"Arial Narrow","Segoe UI",system-ui,sans-serif;font-stretch:condensed}
 body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.roads) .land,body.pure:not(.roads) .nb,body.pure #tip{display:none}
