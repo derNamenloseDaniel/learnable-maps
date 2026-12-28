@@ -622,6 +622,7 @@ Enter
 4x [data-l=ball]
 [data-l=close]
 [data-l=copy]
+2x [data-l=emos]
 2x [data-l=fun]
 [data-l=leave]
 [data-l=lock]
@@ -644,6 +645,7 @@ class="jumbo{0}"
 declined
 duel
 emo
+2x emos
 emote
 2x emote:
 2x fun
@@ -686,7 +688,7 @@ play
 resize
 scroll
 2x see
-3x set
+4x set
 2x side
 sit
 stand

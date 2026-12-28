@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.13", at:"2026-12-28T14:52+01:00", list:[["new", "Settings of a party: the host can turn off the emojis."]]},
     {v:"2.12", at:"2026-12-28T14:07+01:00", list:[["fixed", "Settings of a party on the start page: the list of removed players no longer lies on the X."], ["fixed", "iPhone: the bar of Safari no longer covers the links at the end of a page."]]},
     {v:"2.11", at:"2026-12-28T13:36+01:00", list:[["better", "Party: the chosen quiz is now at the top, with its map and all options."]]},
     {v:"2.10", at:"2026-12-28T13:32+01:00", list:[["new", "Place names like in GeoGuessr: English, with the local spelling below. Switch them on in the settings, under Map."], ["new", "One window for all settings, sorted into map, quiz, sound and display: the gear in the bar."], ["better", "The menu is much shorter: twelve entries instead of 36."]]},

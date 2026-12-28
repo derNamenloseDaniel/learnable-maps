@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.13", at:"2026-12-28T14:52+01:00", list:[["new", "Einstellungen einer Party: Der Gastgeber kann die Emojis abschalten."]]},
     {v:"2.12", at:"2026-12-28T14:07+01:00", list:[["fixed", "Einstellungen einer Party auf der Startseite: Die Liste der entfernten Spieler liegt nicht mehr auf dem X."], ["fixed", "iPhone: Die Leiste von Safari verdeckt die Links am Ende der Seite nicht mehr."]]},
     {v:"2.11", at:"2026-12-28T13:36+01:00", list:[["better", "Party: Das gewählte Quiz steht jetzt oben, mit seiner Karte und allen Optionen."]]},
     {v:"2.10", at:"2026-12-28T13:32+01:00", list:[["new", "Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort. Du schaltest sie in den Einstellungen unter „Karte“ ein."], ["new", "Ein Fenster für alle Einstellungen, sortiert nach Karte, Quiz, Ton und Darstellung: das Zahnrad in der Leiste."], ["better", "Das Menü ist viel kürzer: zwölf Einträge statt 36."]]},
