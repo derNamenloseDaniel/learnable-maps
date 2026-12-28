@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.19", at:"2026-12-28T21:41+01:00", list:[["fixed", "Auf dem iPhone hat die Party-Seite oben und unten keinen andersfarbigen Rand mehr."]]},
     {v:"2.18", at:"2026-12-28T21:16+01:00", list:[["better", "Quiz des Tages am Computer: einmal Text und Link kopieren, das Bild mit deinem Ergebnis kommt mit"], ["better", "Freundlichere Texte beim Teilen vom Quiz des Tages"], ["fixed", "Kennzeichen: Nach einem Fehler siehst du das normale Kennzeichen vom angeklickten Land, zum Beispiel das deutsche mit blauem Streifen"], ["fixed", "iPhone: Der farbige Hintergrund geht unter der Leiste von Safari weiter"], ["fixed", "Australien, Straßenschilder: Wappen gibt es in Western Australia und in Queensland, das steht jetzt auch auf der ersten Seite der Lektion"], ["better", "Australien: „Auf GeoGuessr spielen“ sucht nach Karten mit Schildern oder mit Kennzeichen, je nachdem, was offen ist"]]},
     {v:"2.17", at:"2026-12-28T20:10+01:00", list:[["fixed", "iPhone: Der farbige Hintergrund geht unter der durchsichtigen Leiste von Safari weiter."]]},
     {v:"2.16", at:"2026-12-28T15:52+01:00", list:[["fixed", "Mit offener Lobby: Die Fußzeile geht wieder bis zum unteren Rand."]]},
