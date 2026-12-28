@@ -5435,3 +5435,5 @@ iPhone: the bar of Safari no longer covers the links at the end of a page.
 = iPhone: Die Leiste von Safari verdeckt die Links am Ende der Seite nicht mehr.
 Settings of a party on the start page: the list of removed players no longer lies on the X.
 = Einstellungen einer Party auf der Startseite: Die Liste der entfernten Spieler liegt nicht mehr auf dem X.
+Settings of a party: the host can turn off the emojis.
+= Einstellungen einer Party: Der Gastgeber kann die Emojis abschalten.
