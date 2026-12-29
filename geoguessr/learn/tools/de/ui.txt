@@ -5625,3 +5625,5 @@ Words such as Mediterranean coast now mark the coast itself, no longer a piece o
 = Wörter wie Mittelmeerküste markieren jetzt die Küste selbst und nicht mehr ein Stück Meer.
 Lessons with signs: point at an area and all its signs appear right beside it. You no longer have to scroll the list.
 = Lektionen mit Schildern: Zeig auf ein Gebiet, und alle seine Schilder erscheinen direkt daneben. Du musst die Liste nicht mehr durchscrollen.
+Maps of Germany: short town names such as Greifswald and Stade. Indonesia: no wrong direction behind West and East Nusa Tenggara.
+= Deutschland-Karten: kurze Ortsnamen wie Greifswald und Stade. Indonesien: keine falsche Richtung mehr hinter West- und Ost-Nusa Tenggara.
