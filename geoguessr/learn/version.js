@@ -3,6 +3,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.21", at:"2026-12-29T02:33+01:00", list:[["better", "Phone codes of Argentina, area 34: while learning, the map shows only the cities worth remembering. Zoom in for more."]]},
+    {v:"2.20", at:"2026-12-29T02:23+01:00", list:[["fixed", "The bubble of a town says what it is the capital of: of a country, a province, a state."], ["fixed", "Phone codes of Argentina in German: “am Fluss Paraná” marks the river, not the city."], ["fixed", "Phone codes: “Simple view” hides the words about the pattern, too."]]},
     {v:"2.19", at:"2026-12-28T21:41+01:00", list:[["fixed", "On the iPhone the party page has no edge in another color above and below any more."]]},
     {v:"2.18", at:"2026-12-28T21:16+01:00", list:[["better", "Quiz of the day on a computer: copy text and link once, and the picture of your result comes with it"], ["better", "Friendlier words when you share the quiz of the day"], ["fixed", "License plates: after a miss you see the ordinary plate of the country you clicked, like the one of Germany with its blue strip"], ["fixed", "iPhone: the colored background goes on below the bar of Safari"], ["fixed", "Australia, road signs: shields stand in Western Australia and in Queensland, the first page of the lesson now says so, too"], ["better", "Australia: “Play on GeoGuessr” searches for maps with signs or with license plates, whichever is open"]]},
     {v:"2.17", at:"2026-12-28T20:10+01:00", list:[["fixed", "iPhone: the colored background goes on below the clear bar of Safari."]]},

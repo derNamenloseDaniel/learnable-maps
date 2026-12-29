@@ -1151,7 +1151,25 @@ Country code {0}
 Phone code {0}
 = Vorwahl {0}
 Capital of {0}
-= Hauptstadt: {0}
+= Hauptstadt des Landes {0}
+Capital of the canton of {0}
+= Hauptstadt des Kantons {0}
+Capital of the department of {0}
+= Hauptstadt des Départements {0}
+Capital of the federal state of {0}
+= Hauptstadt des Bundeslands {0}
+Capital of the kabupaten of {0}
+= Hauptstadt des Kabupaten {0}
+Capital of the prefecture of {0}
+= Hauptstadt der Präfektur {0}
+Capital of the province of {0}
+= Hauptstadt der Provinz {0}
+Capital of the region of {0}
+= Hauptstadt der Region {0}
+Capital of the state of {0}
+= Hauptstadt des Bundesstaats {0}
+Capital of the territory of {0}
+= Hauptstadt des Territoriums {0}
 Known for: {0}
 = Bekannt für: {0}
 Point at a town: people, phone code, what it is known for
@@ -5465,3 +5483,11 @@ Australia: “Play on GeoGuessr” searches for maps with signs or with license 
 = Australien: „Auf GeoGuessr spielen“ sucht nach Karten mit Schildern oder mit Kennzeichen, je nachdem, was offen ist
 On the iPhone the party page has no edge in another color above and below any more.
 = Auf dem iPhone hat die Party-Seite oben und unten keinen andersfarbigen Rand mehr.
+The bubble of a town says what it is the capital of: of a country, a province, a state.
+= Beim Zeigen auf eine Stadt steht jetzt dabei, wovon sie die Hauptstadt ist: von einem Land, einer Provinz oder einem Bundesstaat.
+Phone codes of Argentina in German: “am Fluss Paraná” marks the river, not the city.
+= Vorwahlen Argentinien: „am Fluss Paraná“ markiert jetzt den Fluss statt der Stadt.
+Phone codes: “Simple view” hides the words about the pattern, too.
+= Vorwahlen: „Einfach“ blendet jetzt auch die Texte zum Muster aus.
+Phone codes of Argentina, area 34: while learning, the map shows only the cities worth remembering. Zoom in for more.
+= Vorwahlen Argentinien, Bereich 34: Beim Lernen zeigt die Karte nur noch die Städte, die sich zu merken lohnen. Zoom hinein für mehr.
