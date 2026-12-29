@@ -35,7 +35,7 @@ function nextOf(m, o) {
 const setName = (m, mode, set) => { const x = (window.LEARN_PARTS || {})[m.key]; return [...x?.parts[mode] || [], ...x?.opts || []].find(p => p[0] === String(set))?.[1]; }; // in the language of the page, not of the round
 const howOf = t => t && t !== "find" && Chips.TYPE[t.replace(/w$/, "")]?.[0]; // "Flag": how you answer, unless it is the usual way
 const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, howOf(e.type), e.rush && `${e.rush} s pro Frage`, /w$/.test(e.type || "") && "geschrieben", e.row && "der Reihe nach", e.road && "Straßenkarte", e.sv ? "nur in GeoGuessr" : e.sv === 0 && "alle Länder", e.terr && "mit Gebieten"].filter(Boolean).join(", "); };
-const infoOf = e => ({map:mapBy(e.store), mode:e.mode, type:e.type, set:e.set, label:e.set === "all" ? "" : setName(mapBy(e.store), e.mode, e.set) || e.l, row:e.row, road:e.road, rush:e.rush, scope:[e.sv && "Nur in GeoGuessr", e.terr && "mit Gebieten"].filter(Boolean)}); // for chips.js
+const infoOf = e => ({map:mapBy(e.store), mode:e.mode, type:e.type, set:e.set, label:e.set === "all" ? "" : setName(mapBy(e.store), e.mode, e.set) || e.l, row:e.row, road:e.road, rush:e.rush, scope:[e.sv ? "Nur in GeoGuessr" : e.sv === 0 && "Alle Länder", e.terr && "mit Gebieten"].filter(Boolean)}); // for chips.js
 const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
 
 /* points of all quizzes: earned in all (total), worth today (now), quizzes that lost value (low), and per level how many are there (n), completed (done), started (open) */

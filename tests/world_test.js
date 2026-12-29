@@ -10,6 +10,11 @@ const pp = require(process.argv[2]), b = process.argv[3], out = process.argv[4],
   };
   const W = "learnable-world.html", PC = [1300, 800], over = (p, s) => p.evaluate(s => { const q = document.querySelector(s), e = q && getComputedStyle(q); return !!q && q.offsetHeight > 0 && e.visibility !== "hidden"; }, s);
   await Promise.all([
+    run("territories after their country", W, PC, "en", async (p, ok) => {
+      await p.goto(p.url().split("?")[0] + "?sv=0&terr=1"); await z(500);
+      const r = await p.evaluate(() => { opt.keep = true; picker.close?.(); begin(null, false, "europe"); const all = Q.keys.length; let late = 0, i = 0; while (live() && i++ < 300) { const k = Q.right[0], n = Q.asked; if (I[k].t && solvedAt(I[k].t) === "done") late++; answer(k); if (Q.asked === n) return { stuck: k, late, all }; if (live() && Q.reveal) { clearTimeout(wait); ask(); } } return { late, all, live: live() }; });
+      ok(!r.stuck && !r.live && r.late > 0, "a territory can be answered when its country is solved: " + JSON.stringify(r));
+    }),
     run("islands and territories", W, PC, "en", async (p, ok) => {
       await p.evaluate(() => { setLayer("country"); fit([2150, 1080, 2600, 1400], true); }); await z(700);
       const at = await p.evaluate(() => { const r = map.getBoundingClientRect(), o = {}; for (const k of ["MH", "FM", "KI", "SB", "VU", "TV"]) { o[k] = 0; for (const e of document.querySelectorAll(`#map .zone[data-k="${k}"]`)) { const q = e.getBoundingClientRect(); for (let i = 0; i < 400 && !o[k]; i++) { const x = q.left + q.width * (i % 20 + .5) / 20, y = q.top + q.height * ((i / 20 | 0) + .5) / 20, h = document.elementFromPoint(x, y); if (h?.classList.contains("zone") && h.dataset.k === k) o[k] = [x, y]; } } } return o; });
