@@ -193,15 +193,15 @@ function nearBtn() { const b = $("#near"); if (!b || !shown) return; const f = f
 /* a 2-digit area in its own color: which provinces, which big cities */
 const LEARNT = new Set(Object.values(C.learn || {}).flat()); // C.learn: the cities to remember in a 2-digit area, chosen by hand
 const bigOf = z => { if (C.learn?.[z]) return C.learn[z].map(t => CODES.find(c => c.startsWith(z) && city(c) === t)).filter(Boolean); const seen = new Set(); return CODES.filter(c => c.startsWith(z) && D.towns[c][3] >= 400).sort((a, b) => D.towns[b][3] - D.towns[a][3]).filter(c => !seen.has(city(c)) && seen.add(city(c))).slice(0, 5); };
-const zoneInfo = (z, zoneOpen) => {
+const zoneInfo = (z, zoneOpen, end = "") => { // end: a button at the bottom of the section, also there while it is folded
   const f = FAM[z], ks = Object.keys(D.r3).filter(k => fam(k) === z), cs = CODES.filter(c => c.startsWith(z)), l = t => t.split(", ").map(refs.prov).join(", "), all = f.all ? l(f.all) : f.part ? "" : [...new Set(cs.map(c => D.towns[c][0]))].map(refs.prov).join(", ");
   const big = bigOf(z).map(c => refs.town(city(c), D.towns[c][1], D.towns[c][2])).join(", ");
-  return `<section class="zone${zoneOpen ? "" : " shut"}" style="--c:${tint(z)}"><button class="zh" id="zh" aria-expanded="${zoneOpen}" aria-controls="zi"><span>${esc(f.n.split(":")[0])}</span><small>${ks.length} code${ks.length === 1 ? "" : "s"}</small></button><div class="zi" id="zi"><div><dl><dt>Provinces</dt><dd>${[all, f.part ? `${all ? "parts" : "Parts"} of ${l(f.part)}` : ""].filter(Boolean).join(" and ")}</dd><dt>Big cities</dt><dd>${big}</dd></dl></div></div></section>`;
+  return `<section class="zone${zoneOpen ? "" : " shut"}" style="--c:${tint(z)}"><button class="zh" id="zh" aria-expanded="${zoneOpen}" aria-controls="zi"><span>${esc(f.n.split(":")[0])}</span><small>${ks.length} code${ks.length === 1 ? "" : "s"}</small></button><div class="zi" id="zi"><div><dl><dt>Provinces</dt><dd>${[all, f.part ? `${all ? "parts" : "Parts"} of ${l(f.part)}` : ""].filter(Boolean).join(" and ")}</dd><dt>Big cities</dt><dd>${big}</dd></dl></div></div>${end}</section>`;
 };
 function list2d() { // nothing is open: the 2-digit areas. A click opens one like in the lesson: its section, the map close up with its lines
   const fs = Object.keys(D.r2), n = near2d && Object.keys(D.r3).filter(k => fam(k) === near2d).length, line = near2d && linesOf(near2d).length;
   const say = f => f ? `<b>${f}</b> ${esc(FAM[f].n)}` : matchMedia("(hover:hover)").matches ? "Point at an area to see it on the map." : "Tap an area to zoom in on it.";
-  const card = near2d ? `<div class="fz">${zoneInfo(near2d, open2d)}${FAM[near2d].k ? `<div class="hook">${viewBtns(line)}${wayRows(near2d)}</div>${list4(Object.keys(D.r3).filter(k => fam(k) === near2d))}` : ""}${n > 1 ? `<button class="btn main" id="drill2">Practice ${near2d}x (${n} codes)</button>` : ""}</div>` : "";
+  const card = near2d ? `<div class="fz">${zoneInfo(near2d, open2d, n > 1 ? `<button class="btn main" id="drill2">Practice ${near2d}x (${n} codes)</button>` : "")}${FAM[near2d].k ? `<div class="hook">${viewBtns(line)}${wayRows(near2d)}</div>${list4(Object.keys(D.r3).filter(k => fam(k) === near2d))}` : ""}</div>` : "";
   return {html:`<div class="fams"><div class="ft" style="--n:${perRow(fs.length)}">${fs.map(f => `<button data-f="${f}" style="--c:${tint(f)}" aria-pressed="${f === near2d}"${f === near2d ? ` title="Back to the whole map"` : ""}>${f}</button>`).join("")}</div>${near2d ? card : `<p class="small soft">${say()}</p>`}</div>`,
     wire(box) { tie(box.querySelector(".ft"), box.querySelector(".fz")); const p = box.querySelector(".fams p"); box.querySelectorAll("[data-f]").forEach(b => { const f = b.dataset.f, on = v => { if (!p) return; hov2d = v ? f : null; p.innerHTML = say(v ? f : null); flat2d(); paint(); };
       b.onpointerenter = e => { if (e.pointerType !== "touch") on(true); }; b.onpointerleave = e => { if (e.pointerType !== "touch" && hov2d) on(false); }; b.onfocus = () => { if (b.matches(":focus-visible")) on(true); }; b.onblur = () => { if (hov2d) on(false); };
@@ -502,8 +502,8 @@ function show(k) {
   box.innerHTML = `<div id="code">${badge(k)}<strong>${mode === 2 ? esc(f.n) : cs.slice(0, 2).map(c => refs.link(esc(name(c)))).join(", ")}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>
     <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Now part of ${refs.prov(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? refs.link(esc(city(cs[0]))) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => refs.prov(n)))}</p>
     ${mode === 3 && tipFor(k) ? `<p class="hook">${refs.link(esc(tipFor(k)))}</p>` : ""}
-    ${mode === 3 ? tip4(k, tog4([k])) : ""}
     ${fk.length > 1 ? `<button class="btn main" id="drill">Practice ${fam(k)}x (${fk.length} codes)</button>${mode === 3 ? '<button class="btn" id="near"></button>' : ""}` : ""}
+    ${mode === 3 ? tip4(k, tog4([k])) : ""}
     ${mode === 3 && linesOf(fam(k)).length ? `<div class="hook" id="fk">${patBtn(openP, true)}${openP ? wayRows(fam(k)) : ""}</div>` : mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>How ${fam(k)}x is split</summary>${wayRows(fam(k))}</details>` : ""}
     ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Where its borders run (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
   { const w = $(".where"); if (!w.textContent || w.textContent === $("#code strong").textContent) w.remove(); }

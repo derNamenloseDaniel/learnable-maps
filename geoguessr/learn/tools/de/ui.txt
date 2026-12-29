@@ -5497,3 +5497,5 @@ Lessons: a step with only one or a few mistakes stays yellow instead of red. It 
 = Lernen: Ein Schritt mit nur einem oder wenigen Fehlern bleibt gelb statt rot. Grün wird er nach einer Runde ohne Fehler.
 Lessons: a finished step stays green when you miss one of its codes in another step.
 = Lernen: Ein geschaffter Schritt bleibt grün, wenn du eine seiner Vorwahlen in einem anderen Schritt falsch hast.
+Phone codes: the button to practice an area sits right in its section, without scrolling.
+= Vorwahlen: Der Button zum Üben eines Gebiets steht direkt in seinem Kasten, ganz ohne Scrollen.

@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.22", at:"2026-12-29T02:55+01:00", list:[["better", "Vorwahlen: Der Button zum Üben eines Gebiets steht direkt in seinem Kasten, ganz ohne Scrollen."]]},
     {v:"2.21", at:"2026-12-29T02:53+01:00", list:[["better", "Vorwahlen Argentinien, Bereich 34: Beim Lernen zeigt die Karte nur noch die Städte, die sich zu merken lohnen. Zoom hinein für mehr."], ["better", "Vorwahlen lernen: Zeig auf ein Gebiet und seine wichtigsten Städte erscheinen, zeig auf eine vierstellige Vorwahl und du siehst ihre Stadt."], ["better", "Lernen: Ein Schritt mit nur einem oder wenigen Fehlern bleibt gelb statt rot. Grün wird er nach einer Runde ohne Fehler."], ["fixed", "Lernen: Ein geschaffter Schritt bleibt grün, wenn du eine seiner Vorwahlen in einem anderen Schritt falsch hast."]]},
     {v:"2.20", at:"2026-12-29T02:23+01:00", list:[["fixed", "Beim Zeigen auf eine Stadt steht jetzt dabei, wovon sie die Hauptstadt ist: von einem Land, einer Provinz oder einem Bundesstaat."], ["fixed", "Vorwahlen Argentinien: „am Fluss Paraná“ markiert jetzt den Fluss statt der Stadt."], ["fixed", "Vorwahlen: „Einfach“ blendet jetzt auch die Texte zum Muster aus."]]},
     {v:"2.19", at:"2026-12-28T21:41+01:00", list:[["fixed", "Auf dem iPhone hat die Party-Seite oben und unten keinen andersfarbigen Rand mehr."]]},
