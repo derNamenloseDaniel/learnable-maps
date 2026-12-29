@@ -151,7 +151,7 @@
   const roadmap = () => { const now = Date.now(), span = new Intl.DateTimeFormat(lang, {day:"numeric", month:"short"}); return `<ol class="weeks">${WEEKS.map(([goal, done], i) => { const a = weekAt(i), b = weekAt(i + 1), on = now >= a && now < b; return `<li class="${on ? "on" : done ? "ok" : ""}"${on ? ' aria-current="true"' : ""}><i aria-hidden="true">${done && !on ? icon("fixed") : i + 1}</i><div><b>Week ${i + 1}</b>${on ? " <em>now</em>" : ""}<time>${span.format(a)} – ${span.format(b)}</time><p>${goal}</p></div></li>`; }).join("")}</ol>`; };
   const ROAD = `<button type="button" class="btn" data-road aria-label="Roadmap"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V3M4 4h11l-2.500 3.500L15 11H4"/></svg><span>Roadmap</span></button>`;
   function box(id, title, body, more = "") { // a window. Closes with the cross, Escape or a click beside it
-    const x = document.createElement("dialog"); x.id = id; x.className = "vbox"; x.setAttribute("aria-label", title); x.innerHTML = `<header><h2>${title}</h2>${more}<button type="button" class="x" aria-label="Close" title="Close">×</button></header>${body}`;
+    const x = document.createElement("dialog"); x.id = id; x.className = "notebox"; x.setAttribute("aria-label", title); x.innerHTML = `<header><h2>${title}</h2>${more}<button type="button" class="x" aria-label="Close" title="Close">×</button></header>${body}`;
     x.onclose = () => x.remove(); x.onclick = e => { if (e.target === x || e.target.closest(".x")) x.close(); else if (e.target.closest("[data-road]")) weeks(); }; x.addEventListener("keydown", e => e.stopPropagation()); /* the arrow keys scroll here and answer no quiz */ document.body.append(x); x.showModal();
   }
   const weeks = () => box("vroad", "Roadmap", roadmap());
