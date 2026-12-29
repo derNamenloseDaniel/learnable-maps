@@ -740,7 +740,7 @@ wheel
 .order
 .road
 afterend
-6x all
+7x all
 asked
 b-big
 3x b-big in
@@ -789,7 +789,7 @@ ring
 ring back
 2x sel
 some
-split
+4x split
 4x start
 4x states
 style="--c:{0};--w:transparent"

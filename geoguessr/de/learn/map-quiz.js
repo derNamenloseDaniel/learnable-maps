@@ -589,16 +589,17 @@ $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!
 const dueKeys = () => Object.keys(REG[mode]).filter(due);
 let setId = "all", ordered = store.get("order", false); // what the next quiz asks, and whether it counts up
 const rankOf = k => { const i = waysOf(fam(k)).flat().indexOf(k); return +fam(k) * 100 + (i < 0 ? +k.slice(2) : i); }, inOrder = ks => [...ks].sort((a, b) => mode === 3 ? rankOf(areaOf(a)) - rankOf(areaOf(b)) || nthOf(a) - nthOf(b) : a.localeCompare(b)), bestKey = (set, row, t = kind()) => own(mode, t) + "." + set + (road ? ".road" : "") + (row ? ".order" : "");
+const inPieces = () => Object.keys(REG[mode]).filter(k => REG[mode][k].l.length > 1), splitOn = () => kind() === "split" && inPieces().length > 2; // areas in more than one piece: what this kind of quiz is about, so it is chosen at first
 function setList() { // everything there is to choose from: [id, text, codes]
-  const o = [["all", "Alle Vorwahlen", keysFor("all")]], d = kind() === "find" ? dueKeys().slice(0, 20) : []; if (d.length) o.push(["due", "Zu wiederholen", d]);
+  const o = [["all", "Alle Vorwahlen", keysFor("all")]], d = kind() === "find" ? dueKeys().slice(0, 20) : []; if (d.length) o.push(["due", "Zu wiederholen", d]); if (splitOn()) o.push(["split", "Nur geteilte Gebiete", keysFor("split")]);
   if (mode === 3) { o.push(["top", C.top.label, keysFor("top")]); for (const f in FAM) { const ks = keysFor(f); if (ks.length > 1) o.push([f, `${f}x ${FAM[f].n.split(":")[0]}`, ks]); } } return o;
 }
-function fillSets(want) { setId = "all"; if (want && (want === "due" ? dueKeys().length : setList().some(o => o[0] === want))) setId = want; } // all codes, unless something else is picked
+function fillSets(want) { setId = !want && splitOn() ? "split" : "all"; if (want && (want === "due" ? dueKeys().length : setList().some(o => o[0] === want))) setId = want; } // all codes, unless something else is picked
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = chance() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function keysFor(set) {
   const all = Object.keys(REG[mode]);
   if (set === "due") return dueKeys().slice(0, 20);
-  if (set === "top") return C.top.codes.slice(); if (set in FAM) return all.filter(k => fam(k) === set); return all;
+  if (set === "split") return inPieces(); if (set === "top") return C.top.codes.slice(); if (set in FAM) return all.filter(k => fam(k) === set); return all;
 }
 
 /* ---- quiz ---- */
@@ -712,7 +713,7 @@ picker = quizPicker({
   opened() { lifted = folded; folded = false; if (guide) endGuide(); leave2d(); hov = pinned = null; clearCls("hot", "missed"); if (Q?.over) { Q = null; $("#hud").hidden = true; } show(null); hideTip(); goText(); foldSide(); looks(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); clearCls("dim"); looks(); shown = undefined; show(null); foldSide(); fit(); },
   show(chosen) { for (const k in REG[mode]) cls(k, "dim", !picker.keys.has(k)); paint(); if (chosen && narrow()) fit(FAM[setId] ? D.r2[setId].b : undefined); },
-  maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:kinds, type:kind, setType(t) { wanted = t; store.set("type", t); fillSets(setId); HIST.follow(); }, part:(t, row, onRoad) => { const ks = Object.keys(REG[mode]); return [rightOf(ks, row, onRoad, t), asked(ks, t).length]; }, order:() => mode === 3 ? "Entlang der Linien." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); HIST.follow(); },
+  maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:kinds, type:kind, setType(t) { const other = t !== wanted; wanted = t; store.set("type", t); fillSets(other && setId === "all" ? undefined : setId); HIST.follow(); }, part:(t, row, onRoad) => { const ks = Object.keys(REG[mode]); return [rightOf(ks, row, onRoad, t), asked(ks, t).length]; }, order:() => mode === 3 ? "Entlang der Linien." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); HIST.follow(); },
   set:() => setId, setSet(id) { setId = id; HIST.follow(); }, count:n => kind() === "split" ? `${n} Stücke` : `${n} ${n === 1 ? "Vorwahl" : "Vorwahlen"}`, start() { begin(undefined, ordered); },
   sets:() => setList().map(([id, label, ks]) => { const f = FAM[id], b = BEST[bestKey(id, ordered) + Round.key(Round.rush) + Round.manyKey(Round.part(asked(ks, kind()).length))], in3 = id === "top" ? new Set(ks.map(c => c in REG[mode] ? c : pre(c, mode))) : new Set(ks);
     return {id, label, n:asked(ks, kind()).length, done:id === "due" ? 0 : rightOf(ks, ordered, road, kind()), group:!!f, icon:f ? `<i class="sw" style="background:${tint(id)}"></i>` : "", best:b ? fmt(b) : "", note:f ? (f.k || "").replace(/[[\]]/g, "").replace(/(\d) to (\d)/g, "$1–$2") : id === "due" ? "Schon gelernt. Frisch sie auf, bevor du sie vergisst." : "", keys:() => in3, has:k => ks.includes(k)}; })
@@ -767,6 +768,6 @@ function lookOn() { // colors of a round that is watched, see live.js
 }
 Duel.kit = {at:() => [mode, kind()].join(), again(run) { if (setList().some(o => o[0] === run.set)) fillSets(run.set); if (run.foe) Duel.against(run.foe); begin(run.set === "retry" ? run.keys : undefined, run.row, run.from, run); }, seat, look:lookOn, what:areaOf, spot:k => Object.hasOwn(REG[mode], k) ? k : "", title:HIST.nameOf(HIST.mapBy(C.id)), all:() => everything(kind()), keys:() => asked(keysFor(setId), kind()), row:() => ordered, inOrder, tags:() => tagsOf({label:setId === "all" ? kind() === "split" ? `Alle ${Duel.kit.keys().length} Stücke` : `Alle ${Duel.kit.keys().length} Vorwahlen` : setList().find(o => o[0] === setId)?.[1], type:kind(), row:ordered, rush:Round.rush, some:someNow()}), link:() => linkTo({set:setId, type:kind(), row:ordered, road, rush:Round.rush, some:someNow(), show:showOf()}), start() { begin(undefined, ordered); }, other() { picker.open(); }, got(id, who) { if (Q.id === id) { clearTimeout(wait); return ask(`<b>${areaOf(id)}</b>: ${esc(who)}`); } score(); paint(); }};
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
-if (url.get("set")) fillSets(url.get("set")); if (location.hash && url.has("quiz") || HIST.exact) ordered = url.has("order"); const run = Round.saved(); if (run) Duel.kit.again(run); else if (Duel.invited(Duel.kit)) ; else if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
+if (url.get("set") || url.has("type")) fillSets(url.get("set") || "all"); if (location.hash && url.has("quiz") || HIST.exact) ordered = url.has("order"); const run = Round.saved(); if (run) Duel.kit.again(run); else if (Duel.invited(Duel.kit)) ; else if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
 if (mode === 3 && setId in FAM && !Q && !picking() && !pinned && !document.querySelector("#duel")) { closeUp(setId, true); fit(box2d(setId), true); parted = true; }
 HIST.follow(openLink);

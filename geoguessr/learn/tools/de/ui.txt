@@ -798,6 +798,8 @@ Provinces
 = Provinzen
 Big cities
 = Große Städte
+Only split areas
+= Nur geteilte Gebiete
 Parts
 = Teile
 Point at an area to see it on the map.
@@ -5533,3 +5535,5 @@ A level with a perfect round that is due again shows an arrow instead of a yello
 = Stufen, in denen eine perfekte Runde wieder fällig ist, haben jetzt einen Pfeil statt eines gelben Punkts, und der Tooltip erklärt ihn.
 Tooltips of the buttons at the top hang right below the button.
 = Die Tooltips der Knöpfe ganz oben hängen jetzt direkt unter dem Knopf.
+Phone codes, Split: a quiz with only the areas that come in more than one piece. It is chosen at first.
+= Vorwahlen, Split: ein Quiz nur mit den Gebieten, die aus mehreren Stücken bestehen. Es ist gleich ausgewählt.
