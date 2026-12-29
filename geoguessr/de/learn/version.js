@@ -4,7 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
-    {v:"2.26", at:"2026-12-29T04:30+01:00", list:[["new", "Vorwahlen, Split: ein Quiz nur mit den Gebieten, die aus mehreren Stücken bestehen. Es ist gleich ausgewählt."], ["better", "Party: Am freien Platz steht „Lade jemanden ein“, bis du jemanden eingeladen hast, danach, auf wen du wartest."]]},
+    {v:"2.26", at:"2026-12-29T04:36+01:00", list:[["new", "Vorwahlen, Split: ein Quiz nur mit den Gebieten, die aus mehreren Stücken bestehen. Es ist gleich ausgewählt."], ["better", "Party: Am freien Platz steht „Lade jemanden ein“, bis du jemanden eingeladen hast, danach, auf wen du wartest."], ["better", "Statt „Kannst du es noch?“ heißt es jetzt „Kannst du es noch fehlerfrei?“, denn es zählt nur eine Runde ohne Fehler."]]},
     {v:"2.25", at:"2026-12-29T04:21+01:00", list:[["better", "Ergebnis teilen: Bild und Text zeigen die Stufe (Anfänger bis Profi) und ob die Reihenfolge gemischt war."], ["better", "Die Schwierigkeit 1 bis 10 berücksichtigt jetzt auch, wie schwer das Quiz selbst ist. Alle 82 Vorwahlen Argentiniens gemischt: 7 statt 4."], ["better", "Stufen, in denen eine perfekte Runde wieder fällig ist, haben jetzt einen Pfeil statt eines gelben Punkts, und der Tooltip erklärt ihn."], ["fixed", "Die Tooltips der Knöpfe ganz oben hängen jetzt direkt unter dem Knopf."]]},
     {v:"2.24", at:"2026-12-29T03:28+01:00", list:[["better", "Die Knöpfe nach einer Runde und der Üben-Knopf bleiben auch in niedrigen Fenstern sichtbar."]]},
     {v:"2.23", at:"2026-12-29T03:26+01:00", list:[["better", "Vorwahlen: Im laufenden Quiz stehen viel weniger Städtenamen, so erkennst du die Gebiete besser. Beim Reinzoomen kommen mehr."]]},

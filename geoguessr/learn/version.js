@@ -3,7 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
-    {v:"2.26", at:"2026-12-29T04:30+01:00", list:[["new", "Phone codes, Split: a quiz with only the areas that come in more than one piece. It is chosen at first."], ["better", "Party: the free seat says Invite somebody until you have invited somebody, then who you are waiting for."]]},
+    {v:"2.26", at:"2026-12-29T04:36+01:00", list:[["new", "Phone codes, Split: a quiz with only the areas that come in more than one piece. It is chosen at first."], ["better", "Party: the free seat says Invite somebody until you have invited somebody, then who you are waiting for."], ["better", "“Still perfect?” is the new name of “Still got it?”: only a round without a mistake counts."]]},
     {v:"2.25", at:"2026-12-29T04:21+01:00", list:[["better", "Sharing a result: picture and text show the level (Beginner to Pro) and whether the order was mixed."], ["better", "Difficulty 1 to 10 now also counts how hard the quiz itself is. All 82 phone codes of Argentina in mixed order: 7 instead of 4."], ["better", "A level with a perfect round that is due again shows an arrow instead of a yellow dot, and its tooltip says what it means."], ["fixed", "Tooltips of the buttons at the top hang right below the button."]]},
     {v:"2.24", at:"2026-12-29T03:28+01:00", list:[["better", "The buttons after a round and the practice button stay in view in low windows."]]},
     {v:"2.23", at:"2026-12-29T03:26+01:00", list:[["better", "Phone codes: a running quiz shows far fewer town names, so the areas are easier to see. Zoom in for more."]]},

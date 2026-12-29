@@ -1132,10 +1132,10 @@ Panda
 =
 Fox
 = Fuchs
-Still got it?
-= Kannst du es noch?
-Still got it? A perfect round is due again here{0}
-= Kannst du es noch? Hier ist eine perfekte Runde wieder fällig{0}
+Still perfect?
+= Kannst du es noch fehlerfrei?
+Still perfect? A perfect round is due again here{0}
+= Kannst du es noch fehlerfrei? Hier ist eine perfekte Runde wieder fällig{0}
 {0}{1}: perfect {2}
 = {0}{1}: {2} perfekt
 New here? Try one of these
@@ -1752,8 +1752,8 @@ Days
 = Tage
 Memory
 = Gedächtnis
-{0}Still got it?
-= {0}Kannst du es noch?
+{0}Still perfect?
+= {0}Kannst du es noch fehlerfrei?
 {0}Activity
 = {0}Aktivität
 {0}Perfect scores
@@ -2424,8 +2424,8 @@ The harder the quiz, the more points.
 = Je schwerer das Quiz, desto mehr Punkte.
 After a few days,
 = Nach ein paar Tagen fragt dich
-“Still got it?”
-= „Kannst du es noch?“
+“Still perfect?”
+= „Kannst du es noch fehlerfrei?“
 asks you. Do the quiz perfectly again and it counts
 = Schaffst du das Quiz wieder perfekt, zählt es
 in full
@@ -3016,8 +3016,8 @@ Long memory
 = Langzeitgedächtnis
 Still got it
 = Immer noch da
-“Still got it?” proved {0} times
-= {0}-mal „Kannst du es noch?“ bestanden
+“Still perfect?” proved {0} times
+= {0}-mal „Kannst du es noch fehlerfrei?“ bestanden
 1 more proof
 = Noch 1 Beweis
 {0} more proofs
@@ -5541,3 +5541,5 @@ Phone codes, Split: a quiz with only the areas that come in more than one piece.
 = Vorwahlen, Split: ein Quiz nur mit den Gebieten, die aus mehreren Stücken bestehen. Es ist gleich ausgewählt.
 Party: the free seat says Invite somebody until you have invited somebody, then who you are waiting for.
 = Party: Am freien Platz steht „Lade jemanden ein“, bis du jemanden eingeladen hast, danach, auf wen du wartest.
+“Still perfect?” is the new name of “Still got it?”: only a round without a mistake counts.
+= Statt „Kannst du es noch?“ heißt es jetzt „Kannst du es noch fehlerfrei?“, denn es zählt nur eine Runde ohne Fehler.

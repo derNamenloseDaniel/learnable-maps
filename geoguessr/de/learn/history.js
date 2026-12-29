@@ -105,7 +105,7 @@
   /* what is worth showing again. The whole map comes before its parts, never two of the same map */
   const again = (store, mode) => { const t = dayOf(Date.now()); return good().filter(e => e.due <= t && e.store === store && String(e.mode) === String(mode)); }; // all that is due on one map, for the signs in "Choose a quiz"
   function dueSign(b, on) { // the same sign on the button of a level, its tooltip says what it means
-    b.dataset.say ??= b.title; b.classList.toggle("due", on); const key = / \([A-Z0-9]\)$/.exec(b.dataset.say)?.[0] || ""; b.title = on ? `Kannst du es noch? Hier ist eine perfekte Runde wieder fällig${key}` : b.dataset.say;
+    b.dataset.say ??= b.title; b.classList.toggle("due", on); const key = / \([A-Z0-9]\)$/.exec(b.dataset.say)?.[0] || ""; b.title = on ? `Kannst du es noch fehlerfrei? Hier ist eine perfekte Runde wieder fällig${key}` : b.dataset.say;
   }
   const due = () => { const t = dayOf(Date.now()), seen = new Set(); return good().filter(e => e.due <= t).sort((a, b) => (b.set === "all") - (a.set === "all") || a.p - b.p).filter(e => { const k = e.store; return !seen.has(k) && seen.add(k); }).sort((a, b) => a.p - b.p); };
   const link = (e, shared) => `?mode=${encodeURIComponent(e.mode)}&set=${encodeURIComponent(e.set)}${e.type ? "&type=" + e.type : ""}${e.row ? "&order" : ""}${e.rush ? "&rush=" + e.rush : ""}${e.some ? "&n=" + e.some : ""}${shared && e.show !== undefined ? "&show=" + e.show : ""}&view=${e.road ? "road" : "code"}&quiz`; // the page shows what will be asked, the clock starts with the button
