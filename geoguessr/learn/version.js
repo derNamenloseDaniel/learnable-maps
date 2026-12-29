@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.25", at:"2026-12-29T03:50+01:00", list:[["better", "Sharing a result: picture and text show the level (Beginner to Pro) and whether the order was mixed."], ["better", "Difficulty 1 to 10 now also counts how hard the quiz itself is. All 82 phone codes of Argentina in mixed order: 7 instead of 4."]]},
     {v:"2.24", at:"2026-12-29T03:28+01:00", list:[["better", "The buttons after a round and the practice button stay in view in low windows."]]},
     {v:"2.23", at:"2026-12-29T03:26+01:00", list:[["better", "Phone codes: a running quiz shows far fewer town names, so the areas are easier to see. Zoom in for more."]]},
     {v:"2.22", at:"2026-12-29T03:15+01:00", list:[["better", "Phone codes: the button to practice an area sits right in its section, without scrolling."], ["better", "Result: after a round with mistakes the button to try again stands out in yellow."], ["new", "Phone codes: a ring around every area in the side panel shows how far you are: gray, yellow or green."], ["fixed", "Phone codes of Argentina: the 4th digit is now explained for every code that has one, for example 332, 345 and 358."], ["better", "Phone codes: the switch for 4-digit codes stands at the top of its section, no scrolling needed."], ["better", "Phone codes: an open area now says how many 3-digit areas it has."]]},

@@ -398,8 +398,8 @@ All maps
 = Alle Karten
 Again
 = Noch mal
-{0}, {1}: {2} in {3}. Difficulty {4} of 10 {5} Can you {6}?
-= {0}, {1}: {2} in {3}. Schwierigkeit {4} von 10 {5} {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
+{0}, {1} ({2}): {3} in {4}. Difficulty {5} of 10 {6} Can you {7}?
+= {0}, {1} ({2}): {3} in {4}. Schwierigkeit {5} von 10 {6} {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
 {0} of {1} right at the first try
 = {0} von {1} beim ersten Versuch richtig
 perfect round, all {0} right
@@ -5523,3 +5523,7 @@ Phone codes: a running quiz shows far fewer town names, so the areas are easier 
 = Vorwahlen: Im laufenden Quiz stehen viel weniger Städtenamen, so erkennst du die Gebiete besser. Beim Reinzoomen kommen mehr.
 The buttons after a round and the practice button stay in view in low windows.
 = Die Knöpfe nach einer Runde und der Üben-Knopf bleiben auch in niedrigen Fenstern sichtbar.
+Sharing a result: picture and text show the level (Beginner to Pro) and whether the order was mixed.
+= Ergebnis teilen: Bild und Text zeigen die Stufe (Anfänger bis Profi) und ob die Reihenfolge gemischt war.
+Difficulty 1 to 10 now also counts how hard the quiz itself is. All 82 phone codes of Argentina in mixed order: 7 instead of 4.
+= Die Schwierigkeit 1 bis 10 berücksichtigt jetzt auch, wie schwer das Quiz selbst ist. Alle 82 Vorwahlen Argentiniens gemischt: 7 statt 4.
