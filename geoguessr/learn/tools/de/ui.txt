@@ -5513,3 +5513,5 @@ Phone codes: a ring around every area in the side panel shows how far you are: g
 = Vorwahlen: Ein Rand um jedes Gebiet im Seitenpanel zeigt, wie weit du bist: grau, gelb oder grün.
 Phone codes of Argentina: the 4th digit is now explained for every code that has one, for example 332, 345 and 358.
 = Vorwahlen Argentinien: Die 4. Ziffer ist jetzt bei jeder Vorwahl erklärt, die eine hat, zum Beispiel 332, 345 und 358.
+Phone codes: the switch for 4-digit codes stands at the top of its section, no scrolling needed.
+= Vorwahlen: Der Schalter für die vierstelligen Vorwahlen steht jetzt oben in seinem Bereich, ganz ohne Scrollen.
