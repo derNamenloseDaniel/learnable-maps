@@ -33,5 +33,5 @@ for i, a in enumerate(ks):
         if not s.is_empty: edge += [l for l in q._lines(linemerge(s) if s.geom_type == "MultiLineString" else s) if l.length > .5]
 m = linemerge(MultiLineString(edge)); lines = [l.simplify(.35) for l in q._lines(m) if l.length > 4]; lines = [l for g in lines for l in q._lines(g.difference(mine)) if l.length > 1.5]
 at = os.path.join(OUT, "geo/spain-provinces.js"); head, G = read(at); G["land"] = q.area_path(land, 1.2); G["borders"] = q.line_path(MultiLineString(lines))
-G["names"] = [[n, *(round(v, 1) for v in P(x, y))] for n, x, y in (("Portugal", -8.1, 39.6), ("France", .9, 44.3), ("Morocco", -5.4, 34.7))]
+G["names"] = [[n, *(round(v, 1) for v in P(x, y))] for n, x, y in (("Portugal", -8.1, 40.21), ("France", 1.27, 43.76), ("Morocco", -5.4, 34.7))]
 write_js(at, head, G); print("countries", ks, "land", len(G["land"]) // 1000, "KB, borders", len(lines), "bounds", [round(v) for v in land.bounds], "Canaries", cn, "file", os.path.getsize(at) // 1000, "KB")
