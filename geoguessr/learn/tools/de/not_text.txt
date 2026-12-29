@@ -114,13 +114,23 @@ wheel
 
 ## city-tips.js
 /learn/
+canton
 cities/
 city
 compact
+2x country
+department
 en
+kabupaten
 keydown
+land
 long
 pointerdown
+prefecture
+2x province
+2x region
+state
+territory
 wheel
 
 ## collection.js

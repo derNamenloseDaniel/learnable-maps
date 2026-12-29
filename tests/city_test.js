@@ -19,9 +19,9 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     await p.mouse.move(8, 400); await z(120); ok(!await said(p), n + ": gone when the mouse leaves"); ok(!p.er.length, `${n}: no errors ${p.er.slice(0, 2)}`); return p;
   };
   await Promise.all([
-    (async () => { const p = await run("phone-codes-argentina", "en", false, [["Mendoza", /Mendoza \/ [\d,.]+ (million )?people \/ Phone code 261 \/ Capital of Mendoza \/ Known for: /], ["Rosario", /1\.\d million people \/ Phone code 341 \/ Known for/]]);
+    (async () => { const p = await run("phone-codes-argentina", "en", false, [["Mendoza", /Mendoza \/ [\d,.]+ (million )?people \/ Phone code 261 \/ Capital of the province of Mendoza \/ Known for: /], ["Rosario", /1\.\d million people \/ Phone code 341 \/ Known for/]]);
       await p.evaluate(() => { document.querySelector("#learn").click(); document.querySelectorAll("#teach [data-go]")[C.lesson.findIndex(s => s.zones)].click(); }); await z(600); const r = await p.$("#teach .ref-c"), t = await r.evaluate(e => { e.scrollIntoView({block:"center"}); return e.textContent; }); await z(200); await r.hover(); await z(1000); const s = await said(p); ok(s.startsWith(t + " / "), `a town in a text: ${s}`); await p.screenshot({path:out + "/city_text.png"}); await p.close(); })(),
-    (async () => { const p = await run("phone-codes-south-africa", "de", true, [["Kapstadt", /Kapstadt \/ .+ Millionen Einwohner \/ Vorwahl 021 \/ Hauptstadt: Westkap/]]); await p.evaluate(() => begin()); await z(700); const s = await on(p, "", "text.town,text.b-city,circle.dot"); ok(!s || s.startsWith("not"), "nothing in a quiz: " + s); await p.close(); })(),
+    (async () => { const p = await run("phone-codes-south-africa", "de", true, [["Kapstadt", /Kapstadt \/ .+ Millionen Einwohner \/ Vorwahl 021 \/ Hauptstadt der Provinz Westkap \/ Hauptstadt des Landes Südafrika/]]); await p.evaluate(() => begin()); await z(700); const s = await on(p, "", "text.town,text.b-city,circle.dot"); ok(!s || s.startsWith("not"), "nothing in a quiz: " + s); await p.close(); })(),
     (async () => { const p = await run("states-usa", "en", true, [["Chicago", /Phone code 312, 773/]]); await p.close(); })(),
     (async () => { const p = await run("phone-codes-vietnam", "de", false, [["Hải Phòng", /Einwohner \/ Vorwahl 225/]]); await p.close(); })(),
   ]);
