@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.30", at:"2026-12-29T13:45+01:00", list:[["fixed", "Musik: Ihr letzter Teil beginnt erst im letzten Viertel eines Quiz. Sie steigert sich mit deinen Antworten, nicht mehr mit der Uhr."]]},
     {v:"2.29", at:"2026-12-29T13:23+01:00", list:[["new", "Roadmap: Ein Knopf bei den Versionshinweisen zeigt das Ziel jeder Woche."], ["fixed", "iPhone: Der Streifen unter der Safari-Leiste hat wieder die Farbe der Seite, wenn du aus der Party kommst."]]},
     {v:"2.28", at:"2026-12-29T12:03+01:00", list:[["better", "Die Schwierigkeit richtet sich jetzt nach der Stufe: Einsteiger bis 4, Fortgeschritten bis 6, Könner bis 8, Profi bis 10. Ein leichtes Quiz bekommt keine hohe Zahl mehr."], ["better", "Die Stufe steht immer neben der Zahl, im Ergebnis und beim Teilen: Profi 7/10."]]},
     {v:"2.27", at:"2026-12-29T11:59+01:00", list:[["fixed", "„Kannst du es noch fehlerfrei?“ ist nach einer perfekten Runde erledigt, egal mit welchen Einstellungen: alle Länder oder nur in GeoGuessr, Gebiete oder Straßenkarte, Finden oder Benennen."], ["better", "Weniger Erinnerungen: Jedes Wissen wird nur einmal abgefragt, und Teile einer Karte nicht mehr, wenn du die ganze schon geschafft hast."], ["better", "Die Erinnerung sagt, welche Länder gefragt waren, und öffnet das Quiz genau so."], ["fixed", "Mit Gebieten: Ein Gebiet lässt sich wieder beantworten, auch wenn sein Land schon grün ist"]]},

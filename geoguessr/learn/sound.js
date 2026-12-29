@@ -196,10 +196,10 @@ window.Sound = (() => {
   /* ================ what happens on the page. From outside: the functions of the other scripts are wrapped, a few places are watched ================ */
   const $ = s => document.querySelector(s), q = () => { try { return Q; } catch { return null; } }, test = () => { try { return lesson?.test; } catch { return null; } }; // both engines have a Q and a lesson
   function around(o, how) { for (const k in how) { const f = o?.[k], [before, after] = how[k]; if (typeof f === "function") o[k] = Object.assign(function (...a) { let was; try { was = before(...a); } catch {} const r = f.apply(this, a); try { after(was, ...a); } catch {} return r; }, f); /* what hangs on it stays, such as lessonEnd.close */ } } // {name: [before, after]}. after gets what before has returned
-  /* how far the music climbs, 0 to 3: the furthest of what I have solved, what the other one has done, and the time (all of it after 8 seconds for each question, at most 4 minutes). One more when the time of a question runs out */
+  /* how far the music climbs, 0 to 3: one for each quarter of the round, by what I have solved or the other one has done, whoever is further. The clock does not count: a long quiz was at the last part after 3 minutes. One more when the time of a question runs out, but the last part belongs to the last quarter */
   function heat(r) {
-    if (pin !== null) return pin; if (!r || r.over || !r.keys?.length) return 0; const n = r.keys.length, now = performance.now(), v = r.rival, theirs = v?.live && !v.team ? v.ms ? 1 : v.log.length / n : 0, time = r.lead ? 0 : (now - r.t0) / Math.min(n * 8000, 240000);
-    const left = r.rush >= 8 && r.at0 && !r.lead && !r.reveal ? r.rush - (now - r.at0) / 1000 : 1e3; return Math.max(0, Math.min(3, Math.floor(4 * Math.max(r.solved.size / n, theirs, time)) + (left < Math.max(4, r.rush * .4) ? 1 : 0)));
+    if (pin !== null) return pin; if (!r || r.over || !r.keys?.length) return 0; const n = r.keys.length, now = performance.now(), v = r.rival, theirs = v?.live && !v.team ? v.ms ? 1 : v.log.length / n : 0;
+    const left = r.rush >= 8 && r.at0 && !r.lead && !r.reveal ? r.rush - (now - r.at0) / 1000 : 1e3; const part = Math.min(3, Math.floor(4 * Math.max(r.solved.size / n, theirs))); return part < 2 && left < Math.max(4, r.rush * .4) ? part + 1 : part;
   }
   let done = null; const bell = r => { const v = r?.rival; if (v?.live && !v.team && v.ms && !r.over && done !== v) { done = v; play("rival"); } };
   let stay = ""; // the start page without a song of its own: what was playing when it opened goes on, it never begins there

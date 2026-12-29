@@ -5581,3 +5581,5 @@ Roadmap: a button in the patch notes shows the goal of every week.
 = Roadmap: Ein Knopf bei den Versionshinweisen zeigt das Ziel jeder Woche.
 iPhone: the strip below the bar of Safari has the color of the page again when you come from the party.
 = iPhone: Der Streifen unter der Safari-Leiste hat wieder die Farbe der Seite, wenn du aus der Party kommst.
+Music: its last part starts only in the last quarter of a quiz. It climbs with your answers, no longer with the clock.
+= Musik: Ihr letzter Teil beginnt erst im letzten Viertel eines Quiz. Sie steigert sich mit deinen Antworten, nicht mehr mit der Uhr.

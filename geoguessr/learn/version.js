@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.30", at:"2026-12-29T13:45+01:00", list:[["fixed", "Music: its last part starts only in the last quarter of a quiz. It climbs with your answers, no longer with the clock."]]},
     {v:"2.29", at:"2026-12-29T13:23+01:00", list:[["new", "Roadmap: a button in the patch notes shows the goal of every week."], ["fixed", "iPhone: the strip below the bar of Safari has the color of the page again when you come from the party."]]},
     {v:"2.28", at:"2026-12-29T12:03+01:00", list:[["better", "Difficulty now goes with the level: Beginner up to 4, Intermediate up to 6, Advanced up to 8, Pro up to 10. An easy quiz no longer gets a high number."], ["better", "The level is always beside the number, in the result and when you share: Pro 7/10."]]},
     {v:"2.27", at:"2026-12-29T11:59+01:00", list:[["fixed", "“Still perfect?” is done after a perfect round, whatever the options were: all countries or only in GeoGuessr, code map or road map, find or name."], ["better", "Fewer reminders: one for everything you know, and none for the parts of a map you know as a whole."], ["better", "A reminder says which countries were asked, and opens the quiz just like that."], ["fixed", "With territories: a territory can be answered again after its country"]]},
