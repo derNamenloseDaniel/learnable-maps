@@ -246,6 +246,10 @@ let refs = {link:t => t.replace(/[[\]]/g, ""), towns:() => [], codeAt:() => null
 /* every other town: written as soon as the next more important place is far enough away on the screen, so empty regions show villages early and a name stays while zooming in */
 const SMALL = GEO ? (() => { const big = GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]); return [...big.map((c, i) => [...c, Math.min(...big.slice(0, i).map(o => Math.hypot(o[1] - c[1], o[2] - c[2])), 999)]), ...GEO.towns || []].sort((a, b) => b[4] - a[4]); })() : [];
 function smallTowns(p, s, gap, write) { if (p === panes[0] && zoomed(s) < 1.2) return; /* only big cities while the whole country is in view */ for (const c of SMALL) { if (c[4] * s < gap) break; if (p.sees(c[1], c[2])) write(c); } }
+/* the few names of a running quiz: capitals count three times. The cities chosen by hand (C.learn) come as soon as somebody zooms in. Villages only from close up, a full map is harder to read than an empty one.
+   first: written before the codes, which move aside: the two most important cities always, others when there is room */
+const CALM = GEO ? GEO.base.cities.filter(c => c[3] > 0).map(c => [c, c[3] * (townDot(c[0]).cap ? 3 : 1)]).sort((a, b) => b[1] - a[1]).map(c => c[0]) : [];
+const calmTowns = z => { const n = (narrow() ? 12 : 24) * Math.max(1, z / 2) ** 1.8 | 0, near = z > 1.6; return {first:CALM.filter((c, i) => i < 2 || c[3] > BIG && (z >= 2.5 || near && LEARNT.has(c[0]))), then:CALM.filter((c, i) => i < n || near && LEARNT.has(c[0]))}; };
 const isMark = t => MARKS.some(m => m.c[0] === t), popAt = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c.slice(1, 3), c[3]])) : {}, pop = c => popAt[D.towns[c].slice(1, 3)] || 0;
 const FIRST = MARKS.filter(m => !m.i).map(m => m.c), byPop = GEO ? GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]) : [];
 const picks = z => { // 2 digits: big cities first, then a small town for every separate part that has none, then more towns when zoomed in
@@ -332,6 +336,8 @@ function repaint() { // everything with a constant on-screen size
     }
     for (const k of lesson?.test?.once || []) if (REG[mode][k]) el("path", {d:REG[mode][k].d, class:"once"}, p.gB);
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labeled
+    const quizNames = main && live() && !road && !bare && GEO, names4 = quizNames && calmTowns(Math.max(1, zoomed(s))), at = [], add = ([t, x, y, w], gap = 0) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < (gap || (dotOf(x, y, t).cap || w > 2 * BIG ? 28 : 56))) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };
+    if (names4) for (const c of names4.first.slice(0, 2)) if (!Q.told || c[0] !== city(Q.told)) add(c); // the capital keeps its place whatever was answered
     const solved = pure || p === lens ? null : lesson ? lesson.test && lesson.told : live() && Q.told; if (solved && main) { // the town the solution names is always on the map, before everything else
       const [, x, y] = D.towns[solved], t = city(solved); if (p.sees(x, y)) { free(x - 5 / s, y, 10, 10); nameTown(p, s, free, put, x, y, t, "town told", 13, true); drawDot(p.gX, x, y, s, {}, "dot told", t); named.add(t); } }
     const force = new Set(lesson ? (mode === 3 && lesson.towns === "auto" && !lesson.test ? [] : lesson.labels) : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);
@@ -352,10 +358,11 @@ function repaint() { // everything with a constant on-screen size
       });
     };
     const at3 = [], mains = min => { // 3 digits, code map: main cities. The big ones come before the codes, which move aside
-      if (pure || mode !== 3 || !GEO || road || guide || lesson && lesson.towns !== "auto" || p === lens) return; const z = main ? zoomed(s) : 1.5; const early = t => min === BIG && z >= 2.5 && LEARNT.has(t) && !MAIN3.has(t) && D.towns[Object.keys(D.towns).find(c => city(c) === t)]?.[3] > BIG; /* Zárate: a small area right beside Buenos Aires, its code moves aside */ if (min === BIG && z < 2.5) return;
+      if (pure || mode !== 3 || !GEO || road || guide || live() || lesson && lesson.towns !== "auto" || p === lens) return; const z = main ? zoomed(s) : 1.5; const early = t => min === BIG && z >= 2.5 && LEARNT.has(t) && !MAIN3.has(t) && D.towns[Object.keys(D.towns).find(c => city(c) === t)]?.[3] > BIG; /* Zárate: a small area right beside Buenos Aires, its code moves aside */ if (min === BIG && z < 2.5) return;
       const own = !lesson && !live() && only2d(); for (const [t, x, y, w] of byRank) if ((own ? min !== BIG && townOf[[x, y]]?.slice(0, 2) === own : early(t) || MAIN3.has(t) && w > (min === BIG ? BIG : min / z ** 2)) && p.sees(x, y) && !named.has(t) && !at3.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, early(t) ? 30 : dotOf(x, y, t).cap ? 44 : 64)) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => { const e = put(p.gL, ...a); if (lesson) e.setAttribute("data-of", townOf[[x, y]]); return e; }, x, y, t, "town", 12)) { at3.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, lesson ? {"data-of":townOf[[x, y]]} : {}, "dot", t); }
     };
     if (guide) drawGuide(p, s, put, free, named); // first: codes and other names move aside
+    if (names4) for (const c of names4.first) add(c);
     if (p === lens) cities(); mains(BIG); if (lesson) p.spots = []; else if (road && GEO && main) roadLabels(p, s, free, named, true); // anchor cities keep their place, codes move aside
     const under = [], towns = lesson?.few && s < fitted(lesson.box()).s * 1.3 ? lesson.few : lesson?.towns; /* few: as long as nobody has zoomed in */ dots = simple ? [] : lesson && towns !== "auto" ? towns.map(c => D.towns[c] ? [towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3), Object.keys(byKey[mode]).find(k => byKey[mode][k].includes(c))] : [...baseCity[c].slice(0, 3), MARKS.find(m => m.c[0] === c)?.k]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !guide && !pure && p !== lens ? marksFor(p, s) : []; const told = lesson ? new Set(lesson.also.map(t => t[3])) : new Set(); dots.sort((a, b) => told.has(b[0]) - told.has(a[0])); for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
     for (const k of labelSet()) { const on = big && (shown === k || also === k); if (p === lens && k === lens.k) continue; // the open region keeps its code, in front of everything else
@@ -370,11 +377,10 @@ function repaint() { // everything with a constant on-screen size
     if (lesson?.four && p !== lens) for (const [c, , [x, y]] of D.r4[lesson.four]) if (p.sees(x, y)) { put(p.gL, x, y, c, "lab", 17); free(x - 22 / s, y, 44, 18); }
     for (const [t, x, y, k] of dots) { const faded = !lesson && k !== shown; if (!named.has(t) && (told.has(t) || !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s)) && [t, C.short?.[t]].filter(Boolean).some((n, i, l) => nameTown(p, s, free, (g, ...a) => { const e = put(faded ? p.gL : g, ...a); if (lesson) e.setAttribute("data-of", k); return e; }, x, y, n, lesson?.near.includes(t) ? "town beside" : "town", 12.5, told.has(t) && i === l.length - 1))) { drawDot(faded ? p.gL : p.gX, x, y, s, {"data-of":k}, "dot", t); named.add(t); } }
     if (lesson && !road && main && mode === 2 && GEO) { const rs = lesson.on.map(k => view.querySelector(`.r[data-k="${k}"]`)); provNames(p, s, free, 11, "b-big in", (x, y) => rs.some(r => r.isPointInFill(new DOMPoint(x, y))), named); } // province names are on the game map too
-    if (main && live() && !road && !bare && GEO) { // quiz options, not in focus mode: something to go by
-      const z = Math.max(1, zoomed(s)), at = [], add = ([t, x, y, w]) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < 56) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };
-      byPop.slice(0, (narrow() ? 14 : 30) * z ** 1.8 | 0).forEach(add);
+    if (quizNames) { // quiz options, not in focus mode: something to go by
+      for (const c of names4.then) add(c); for (const c of CALM) add(c, narrow() ? 110 : 150); // no large part of the map without a name
       if (opt.states) provNames(p, s, free, narrow() ? 10 : 11, "b-big in", null, named);
-      smallTowns(p, s, 96, add);
+      if (zoomed(s) > 4) smallTowns(p, s, 120, c => add(c));
     }
     if (!guide && !pure && p !== lens) {
       cities();
@@ -674,7 +680,7 @@ function finish() {
   const name0 = Q.label.replace(/ \(\d+\)$/, ""), times = Round.facts(Q, {type:Q.type, road, all:Object.keys(REG[mode]).length}), h = team || Q.set === "retry" ? null : HIST.add({some:Q.some, med:times.med, rate:times.rate, id:C.id + "|" + bestKey(Q.set, Q.row, Q.type), rush:Q.rush, store:C.id, mode, set:Q.set, type:Q.type, row:Q.row, road, label:name0, n:Q.keys.length, missed:miss.length, ms, hard:hardOf(Q.keys.length, Q.row, Q.type), show:showOf()}), over = {...Q, road};
   const fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? setId : Q.set === "due" ? "all" : Q.set);
   // a result is often shared as a picture: it says which quiz it was
-  const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
+  dueSigns(); const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
   const ways = picker.ways(over, miss, begin); const card = {rec:rec && !!old, like:Later.button(C.key + "/" + mode) + HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>${C.country} phone codes</b><div class="qrow">${chipsNow()}</div>${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Look at these again:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
     buttons:ways.html, after:`${h ? HIST.button("hshare") + Duel.button(Q) : ""}${playBtn}`, name:areaOf, ref:id => `data-ref="k|${areaOf(id)}"`};
   $("#hud").innerHTML = Round.result(card); Round.wire(card);
@@ -684,8 +690,8 @@ function finish() {
   chips(codes); shown = null; show(null); $("#panel").scrollTop = 0; fit(); for (const k of codes) cls(k, "missed"); paint(); Live.watch() || Round.replay(Q.log.map(l => areaOf(l[0]))); if (!miss.length && Q.set !== "retry") confetti(Q.set === "all" ? 1.5 : .85);
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
-  const mine = new Set(q.keys.map(areaOf)), no = new Set(miss.map(areaOf)), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), duel = Duel.tale(q, ms), say = duel ? `${duel.say} ${title}, ${what}. ${duel.ask}` : `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} of ${q.keys.length} right at the first try` : `perfect round, all ${q.keys.length} right`} in ${fmt(ms) + (q.rush ? ", " + Round.tag(q.rush) : "")}. Difficulty ${q.hard} of 10 ${HIST.meterText(q.hard)} Can you ${miss.length ? "beat it" : "do it too"}?`;
-  return HIST.share(HIST.quizCard({title, tags:[`${mode}-digit`, q.type !== "find" && TYPES[q.type], what, q.row && "In order", q.road && "Road map", Round.many(q.some), Round.tag(q.rush)].filter(Boolean), med:h.med, log:q.log, n:q.keys.length, missed:miss.length, ms, kept:h.kept, hard:q.hard, duel, map:{fit:D.fit, near:[...mine].map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
+  const mine = new Set(q.keys.map(areaOf)), no = new Set(miss.map(areaOf)), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), duel = Duel.tale(q, ms), lv = HIST.lvOf(C.id, mode), kind = [`${mode}-digit`, q.type !== "find" && TYPES[q.type], q.row ? "In order" : "Mixed", q.road && "Road map", Round.many(q.some)], say = duel ? `${duel.say} ${title}, ${what}. ${duel.ask}` : `${title}, ${what} (${[lv && `${lv > 3 ? "👑 " : ""}${HIST.LEVELS[lv][0]}`, ...kind].filter(Boolean).join(", ")}): ${miss.length ? `${q.keys.length - miss.length} of ${q.keys.length} right at the first try` : `perfect round, all ${q.keys.length} right`} in ${fmt(ms) + (q.rush ? ", " + Round.tag(q.rush) : "")}. Difficulty ${q.hard} of 10 ${HIST.meterText(q.hard)} Can you ${miss.length ? "beat it" : "do it too"}?`;
+  return HIST.share(HIST.quizCard({title, lv, tags:[kind[0], what, ...kind.slice(1), Round.tag(q.rush)].filter(Boolean), med:h.med, log:q.log, n:q.keys.length, missed:miss.length, ms, kept:h.kept, hard:q.hard, duel, map:{fit:D.fit, near:[...mine].map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
     linkTo(q), {right:q.keys.length - miss.length, n:q.keys.length, ms});
 }
 const someNow = () => Round.part(asked(keysFor(setId), kind()).length); // how many questions are chosen, 0: all
@@ -697,7 +703,8 @@ function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(t
 function stop() { Q = null; clearCls("missed"); idle(); shown = pinned = null; show(null); chips(); fit(); }
 seatGo(); $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
 /* what makes a round harder or easier, see hardness in history.js. show: the helps that are on, a shared link brings them along */
-const helpsOf = () => ["keep", ...(road ? [] : ["states"])], hardOf = (n, row, t = kind()) => HIST.hardness({type:t, row, road, n, off:helpsOf().filter(k => !opt[k]).length, rush:Round.level(Round.rush, {type:t, road, all:Object.keys(REG[mode]).length})}), showOf = () => ["keep", "states"].filter(k => opt[k]).join();
+function dueSigns() { for (const d of [2, 3]) HIST.dueSign($("#m" + d), !!HIST.again(C.id, d).length); } // also after a round: it may just have been proved
+const helpsOf = () => ["keep", ...(road ? [] : ["states"])], hardOf = (n, row, t = kind()) => HIST.hardness({type:t, row, road, n, lv:HIST.lvOf(C.id, mode), part:n < Object.keys(REG[mode]).length / 2, off:helpsOf().filter(k => !opt[k]).length, rush:Round.level(Round.rush, {type:t, road, all:Object.keys(REG[mode]).length})}), showOf = () => ["keep", "states"].filter(k => opt[k]).join();
 let lifted = false; // the side panel was closed (focus mode)
 picker = quizPicker({
   here:() => [C.id, mode], hard:s => hardOf(s.n, ordered), badge:() => HIST.badge(C.id, mode), rush:() => ({type:kind(), road, all:Object.keys(REG[mode]).length}),
@@ -719,7 +726,7 @@ function looks() { // which map style, and whether the phone code areas are visi
 function setRoad(v) { road = v && !!GEO; if (!lesson) store.set("road", road); HIST.follow(); looks(); if (road && !lesson) simpleView(false); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; picker?.refresh(); }
 function setMode(m) {
   if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); pitchAt(m); shown = pinned = hov = null;
-  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); for (const d of [2, 3]) $("#m" + d).classList.toggle("due", !!HIST.again(C.id, d).length); $("#ph").textContent = "Phone codes"; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
+  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); dueSigns(); $("#ph").textContent = "Phone codes"; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
   fillSets(); $("#shade").hidden = mode === 2; draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
 }
 const pickMode = m => { setMode(m); dispatchEvent(new CustomEvent("level", {detail:m})); }; $("#m2").onclick = () => pickMode(2); $("#m3").onclick = () => pickMode(3); /* the user chose it: the lesson follows */ if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);

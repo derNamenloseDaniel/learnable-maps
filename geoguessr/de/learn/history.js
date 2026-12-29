@@ -104,14 +104,18 @@
   const good = () => { const s = load("learn.sets", {}); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
   /* what is worth showing again. The whole map comes before its parts, never two of the same map */
   const again = (store, mode) => { const t = dayOf(Date.now()); return good().filter(e => e.due <= t && e.store === store && String(e.mode) === String(mode)); }; // all that is due on one map, for the signs in "Choose a quiz"
+  function dueSign(b, on) { // the same sign on the button of a level, its tooltip says what it means
+    b.dataset.say ??= b.title; b.classList.toggle("due", on); const key = / \([A-Z0-9]\)$/.exec(b.dataset.say)?.[0] || ""; b.title = on ? `Kannst du es noch? Hier ist eine perfekte Runde wieder fällig${key}` : b.dataset.say;
+  }
   const due = () => { const t = dayOf(Date.now()), seen = new Set(); return good().filter(e => e.due <= t).sort((a, b) => (b.set === "all") - (a.set === "all") || a.p - b.p).filter(e => { const k = e.store; return !seen.has(k) && seen.add(k); }).sort((a, b) => a.p - b.p); };
   const link = (e, shared) => `?mode=${encodeURIComponent(e.mode)}&set=${encodeURIComponent(e.set)}${e.type ? "&type=" + e.type : ""}${e.row ? "&order" : ""}${e.rush ? "&rush=" + e.rush : ""}${e.some ? "&n=" + e.some : ""}${shared && e.show !== undefined ? "&show=" + e.show : ""}&view=${e.road ? "road" : "code"}&quiz`; // the page shows what will be asked, the clock starts with the button
   const mapBy = store => window.LEARN_CATALOG?.maps.find(m => m.store === store), nameOf = m => `${m.country}: ${m.topic}`;
 
-  /* ---- how hard a quiz is, 1 to 10: everything that can be chosen counts. A code map in mixed order is a 3 ----
+  /* ---- how hard a quiz is, 1 to 10: everything that can be chosen counts. A code map in mixed order is a 3, more or less by the level of the quiz (lv in the catalog), of a Pro quiz 6. A part of it (part) is never much harder than usual ----
      o: {type, row, road, n, off (helps on the map that are switched off), on (extra helps), rush (time limit: 1 easy to 3 hard)} */
-  const TYPE = {name:-1, shape:1, towns:1, split:1}, hardness = o => { const t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
-    return Math.max(1, Math.min(10, 3 + (TYPE[t] || 0) + (written ? (t === "name" ? 3 : 2) : 0) - (o.row ? 1 : 0) + (o.road ? 2 : 0) + (o.n > 100 ? 2 : o.n > 30 ? 1 : 0) + (o.off || 0) - (o.on || 0) + (o.rush || 0))); };
+  const TYPE = {name:-1, shape:1, towns:1, split:1}, EXTRA = [0, 0, 0, 1, 3], extra = (lv, part) => part ? Math.min(1, EXTRA[lv || 0]) : EXTRA[lv || 0], lvOf = (store, mode) => mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv || 0, hardness = o => { const t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
+    return Math.max(1, Math.min(10, 3 + (TYPE[t] || 0) + (written ? (t === "name" ? 3 : 2) : 0) - (o.row ? o.lv > 3 ? 2 : 1 : 0) + extra(o.lv, o.part) + (o.road ? 2 : 0) + (o.n > 100 ? 2 : o.n > 30 ? 1 : 0) + (o.off || 0) - (o.on || 0) + (o.rush || 0))); };
+  const LEVELLED = Date.parse("2026-12-29T03:57Z"), hardBy = e => !e.hard ? 0 : e.p > LEVELLED ? e.hard : Math.max(1, Math.min(10, e.hard + extra(lvOf(e.store, e.mode), !counts({...e, row:0})) - (e.row && lvOf(e.store, e.mode) > 3 ? 1 : 0))); // a saved round. Before that day the level of the quiz did not count
   const heat = i => `hsl(${Math.round(145 - i * 15.5)} 68% 45%)`, meter = (n, word) => `<span class="diff" title="Schwierigkeit ${n} von 10">${word ? "<i>Schwierigkeit</i>" : ""}<b>${n}</b><svg viewBox="0 0 58 16" width="58" height="16" aria-hidden="true">${Array.from({length:10}, (_, i) => `<rect x="${i * 6}" y="${11 - i}" width="4" height="${5 + i}" rx="1"${i < n ? ` fill="${heat(i)}"` : ""}/>`).join("")}</svg></span>`;
   const meterText = n => "🟩🟩🟩🟨🟨🟨🟧🟧🟥🟥".match(/./gu).map((c, i) => i < n ? c : "⬛").join(""); // the same in a message
 
@@ -147,10 +151,15 @@
   function wheel(p, x, y, r, log) { // every question is a ray, as on the screen with the result (round.js)
     const g = p.g; g.save(); g.translate(x, y); g.scale(r / 100, r / 100); for (const [a, b, i, o, k] of window.Round.rays(log)) { g.beginPath(); g.arc(0, 0, o, a, b); g.arc(0, 0, i, b, a, true); g.closePath(); g.fillStyle = HUES[k]; g.fill(); } g.restore();
   }
-  /* one quiz. o: {title, tags:[], n, missed, ms, note, log, map, duel: how it ended, from Duel.tale} */
+  function level(p, lv, word, x, y) { // the sign of the level, as in the list of quizzes. Returns how much room it takes
+    const g = p.g, col = ["#4bd6a0", "#5cb6ff", "#c09cff", C.gold][lv - 1], ink = "#17103a"; g.font = `italic 900 19px ${FONT}`; const w = g.measureText(word).width + 48; p.box(x, y, w, 31, 9, col);
+    g.save(); g.translate(x + 9, y + 4); g.scale(.96, .96); g.lineWidth = 3; g.lineCap = g.lineJoin = "round"; g.strokeStyle = g.fillStyle = ink; const d = new Path2D(RANK[lv - 1].match(/ d="([^"]+)"/)[1]); lv > 3 ? g.fill(d) : g.stroke(d); g.restore();
+    p.text(word, x + 37, y + 22, 19, ink, {w:800}); return w + 14;
+  }
+  /* one quiz. o: {title, lv: level 1 to 4, tags:[], n, missed, ms, note, log, map, duel: how it ended, from Duel.tale} */
   function quizCard(o) {
     const [cv, p] = sheet(), x = 560, w = W - x - 48, best = !o.missed; p.box(36, 36, 488, H - 72, 26, C.card); p.map(o.map, 60, 60, 440, H - 120);
-    p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); p.text(o.tags.filter(Boolean).join("  ·  "), x, 130, 23, C.soft, {max:w});
+    p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); const lv = o.lv && LEVELS[o.lv], at0 = lv ? level(p, o.lv, lv[0], x, 107) : 0; p.text(o.tags.filter(Boolean).join("  ·  "), x + at0, 130, 23, C.soft, {max:w - at0});
     const d = o.duel; if (d) { // the score stands where a round alone says how good it was
       p.text(d.head, x, 192, 42, d.w > 0 ? C.gold : C.ink, {w:800, max:w - (o.log?.length ? 190 : 0)}); let at = x; [["Ich", d.me, d.w > 0], [d.name, d.foe, d.w < 0]].forEach(([who, [n, t], on], i) => { if (i) at += p.text(":", at, 258, 50, C.soft, {w:600}) + 20; at += Math.max(p.text(String(n), at, 262, 66, on ? C.good : C.ink, {w:800}), p.text(`${who}  ${t}`, at, 294, 21, C.soft, {max:170})) + 20; });
     } else if (best) { p.star(x + 38, 236, 40, C.gold); p.text("Perfekte Runde", x + 96, 256, 58, C.gold, {w:800, max:w - (o.log?.length ? 280 : 96)}); } else p.text(`${Math.floor((o.n - o.missed) / o.n * 100)}%`, x, 246, 92, C.good, {w:800});
@@ -249,5 +258,5 @@
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
   const BRAND = `<a class="brand" href="learnable-overview.html" title="Alle Karten"><i aria-hidden="true">←</i>${LEARN_LOGO}</a>`; // logo and name at the top left of every page, leads to the start page
-  window.HIST = {BRAND, use:useOf, useMark, useful, byUse, starts, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, again, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  window.HIST = {BRAND, use:useOf, useMark, useful, byUse, starts, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, lvOf, hardBy, dueSign, rank, pts, num, shownBy, hardness, meter, meterText, add, due, again, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

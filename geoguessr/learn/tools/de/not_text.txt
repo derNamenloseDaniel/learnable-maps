@@ -482,9 +482,12 @@ ws
 {0}{1}#vs={2}
 
 ## history.js
+#4bd6a0
+#5cb6ff
 #7bd347
 #bcb5ea
 #bfe6ff
+#c09cff
 #cfd4e2
 #f7f5ff
 #ff7d8a
