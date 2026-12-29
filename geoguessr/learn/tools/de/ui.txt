@@ -1312,6 +1312,8 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
+now
+= jetzt
 Difficulty: {0} {1} of {2}
 = Schwierigkeit: {0} {1} von {2}
 Difficulty
@@ -4002,6 +4004,18 @@ Which song plays …
 = Welcher Song läuft …
 Patch notes
 = Versionshinweise
+The first maps, lessons and quizzes
+= Die ersten Karten, Lektionen und Quizze
+Learning like a game: duels, party and badges
+= Lernen wie im Spiel: Duelle, Party und Abzeichen
+At least 1 quiz for every country in GeoGuessr
+= Mindestens 1 Quiz für jedes Land in GeoGuessr
+Every known GeoGuessr meta in a quiz
+= Jede bekannte GeoGuessr-Meta in einem Quiz
+Week {0}
+= Woche {0}
+Roadmap
+= Roadmap
 Founder
 = Gründer
 Chief designer
@@ -5563,3 +5577,5 @@ Difficulty now goes with the level: Beginner up to 4, Intermediate up to 6, Adva
 = Die Schwierigkeit richtet sich jetzt nach der Stufe: Einsteiger bis 4, Fortgeschritten bis 6, Könner bis 8, Profi bis 10. Ein leichtes Quiz bekommt keine hohe Zahl mehr.
 The level is always beside the number, in the result and when you share: Pro 7/10.
 = Die Stufe steht immer neben der Zahl, im Ergebnis und beim Teilen: Profi 7/10.
+Roadmap: a button in the patch notes shows the goal of every week.
+= Roadmap: Ein Knopf bei den Versionshinweisen zeigt das Ziel jeder Woche.

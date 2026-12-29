@@ -1376,10 +1376,12 @@ fixed
 icon
 new
 notes
-2x numeric
-short
+3x numeric
+2x short
 small
 two
+vnotes
+vroad
 
 ## chevrons-world
 AU JP NP BD
