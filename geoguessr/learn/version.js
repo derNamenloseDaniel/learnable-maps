@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.39", at:"2026-12-29T22:26+01:00", list:[["fixed", "Maps of Germany: short town names such as Greifswald and Stade. Indonesia: no wrong direction behind West and East Nusa Tenggara."]]},
     {v:"2.38", at:"2026-12-29T21:38+01:00", list:[["better", "Lessons with signs: point at an area and all its signs appear right beside it. You no longer have to scroll the list."]]},
     {v:"2.37", at:"2026-12-29T21:30+01:00", list:[["better", "Road signs of Spain, national roads: learn one rule instead of 20 single roads. The first digit gives the direction from Madrid, so N-5xx and A-5x are in the west."], ["fixed", "Words such as Mediterranean coast now mark the coast itself, no longer a piece of the sea."]]},
     {v:"2.36", at:"2026-12-29T21:21+01:00", list:[["better", "Road signs of Spain, national roads: click four provinces for each road. Madrid alone is no longer enough. A province gets greener with every road you click it for."]]},

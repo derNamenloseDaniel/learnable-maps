@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.39", at:"2026-12-29T22:26+01:00", list:[["fixed", "Deutschland-Karten: kurze Ortsnamen wie Greifswald und Stade. Indonesien: keine falsche Richtung mehr hinter West- und Ost-Nusa Tenggara."]]},
     {v:"2.38", at:"2026-12-29T21:38+01:00", list:[["better", "Lektionen mit Schildern: Zeig auf ein Gebiet, und alle seine Schilder erscheinen direkt daneben. Du musst die Liste nicht mehr durchscrollen."]]},
     {v:"2.37", at:"2026-12-29T21:30+01:00", list:[["better", "Straßenschilder in Spanien, Nationalstraßen: eine Regel statt 20 einzelner Straßen. Die erste Ziffer zeigt die Richtung ab Madrid, N-5xx und A-5x liegen also im Westen."], ["fixed", "Wörter wie Mittelmeerküste markieren jetzt die Küste selbst und nicht mehr ein Stück Meer."]]},
     {v:"2.36", at:"2026-12-29T21:21+01:00", list:[["better", "Straßenschilder in Spanien, Nationalstraßen: Klick je Straße vier Provinzen an. Nur Madrid reicht nicht mehr. Eine Provinz wird mit jeder Straße grüner, bei der du sie anklickst."]]},
