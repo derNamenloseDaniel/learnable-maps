@@ -168,7 +168,7 @@
         g.beginPath(); g.roundRect(v[0], v[1], v[2] - v[0], v[3] - v[1], 14 / s); g.clip(); g.fillStyle = "#8fd8ea"; g.fillRect(v[0], v[1], v[2] - v[0], v[3] - v[1]);
         const fill = (d, col) => { if (d) { g.fillStyle = col; g.fill(new Path2D(d), "evenodd"); } }, line = (d, col, n) => { if (d) { g.strokeStyle = col; g.lineWidth = n / s; g.stroke(new Path2D(d)); } };
         fill(r.land, "#e4dfd2"); line(r.land, "#8d9098", .7); fill(r.own, "#fbf8f0"); fill(r.lakes, "#8fd8ea"); line(r.rivers, "#7cc9de", .7); line(r.lines, "#b9bbc2", .7);
-        if (r.dots || m.shapes.some(q => !q[1])) { g.globalAlpha = r.dots ? 1 : .4; for (const [d, col, no] of m.shapes) if (col && !no) fill(d, col); g.globalAlpha = 1; } // a part of the map: which one
+        if (r.dots || m.shapes.filter(q => q[1]).length < m.shapes.length * .7) { g.globalAlpha = r.dots ? 1 : .4; for (const [d, col, no] of m.shapes) if (col && !no) fill(d, col); g.globalAlpha = 1; } // a part of the map: which one
         line(r.roads, "#f2a93b", .9); for (const [d, , no] of m.shapes) if (no) { g.globalAlpha = .5; fill(d, "#ee5253"); g.globalAlpha = 1; line(d, "#d92f3e", 2.5); }
       }};
   }
@@ -188,9 +188,9 @@
   function quizCard(o) {
     const [cv, p] = sheet(), x = 560, w = W - x - 48, best = !o.missed; p.box(36, 36, 488, H - 72, 26, C.card); p.map(o.map, 60, 60, 440, H - 120);
     p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); const lv = o.lv && LEVELS[o.lv], at0 = lv ? level(p, o.lv, lv[0], x, 107) : 0; let at1 = at0; const hot = []; for (const t of o.hot || []) { p.g.font = `italic 900 19px ${FONT}`; const n = p.g.measureText(t).width + 28; if (at1 + n > w) break; hot.push(t); p.box(x + at1, 107, n, 31, 9, "#ff8a5c"); p.text(t, x + at1 + 14, 129, 19, "#17103a", {w:800}); at1 += n + 10; }
-    const rest = o.tags.filter(t => t && !hot.includes(t)).join("  ·  "); if (hot.length) p.text(rest, x, 158, 18, C.soft, {max:w}); else p.text(rest, x + at0, 130, 23, C.soft, {max:w - at0});
+    const rest = o.tags.filter(t => t && !hot.includes(t)).join("  ·  "); if (hot.length) p.text(rest, x, 158, 17, C.soft, {max:w - (o.log?.length ? 170 : 0)}); else p.text(rest, x + at0, 130, 23, C.soft, {max:w - at0});
     const d = o.duel; if (d) { // the score stands where a round alone says how good it was
-      p.text(d.head, x, 192, 42, d.w > 0 ? C.gold : C.ink, {w:800, max:w - (o.log?.length ? 190 : 0)}); let at = x; [["Me", d.me, d.w > 0], [d.name, d.foe, d.w < 0]].forEach(([who, [n, t], on], i) => { if (i) at += p.text(":", at, 258, 50, C.soft, {w:600}) + 20; at += Math.max(p.text(String(n), at, 262, 66, on ? C.good : C.ink, {w:800}), p.text(`${who}  ${t}`, at, 294, 21, C.soft, {max:170})) + 20; });
+      p.text(d.head, x, hot.length ? 200 : 192, hot.length ? 36 : 42, d.w > 0 ? C.gold : C.ink, {w:800, max:w - (o.log?.length ? 190 : 0)}); let at = x; [["Me", d.me, d.w > 0], [d.name, d.foe, d.w < 0]].forEach(([who, [n, t], on], i) => { if (i) at += p.text(":", at, 258, 50, C.soft, {w:600}) + 20; at += Math.max(p.text(String(n), at, 262, 66, on ? C.good : C.ink, {w:800}), p.text(`${who}  ${t}`, at, 294, 21, C.soft, {max:170})) + 20; });
     } else if (best) { p.star(x + 38, 236, 40, C.gold); p.text("Perfect round", x + 96, 256, 58, C.gold, {w:800, max:w - (o.log?.length ? 280 : 96)}); } else p.text(`${Math.floor((o.n - o.missed) / o.n * 100)}%`, x, 246, 92, C.good, {w:800});
     if (!best && !d) p.text("right at the first try", x, 288, 24, C.soft); if (o.log?.length) wheel(p, x + w - 82, 224, 80, o.log);
     tiles(p, [[`${o.n - o.missed} of ${o.n}`, "at the first try"], ...(o.ms && !d ? [[time(o.ms), "time"]] : []), ...(o.med ? [[window.Round.secs(o.med), "median per question"]] : []), ...(o.kept ? [[plural(o.kept, "day"), "remembered"]] : [])], x, 318, w);
