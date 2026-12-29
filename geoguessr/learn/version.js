@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.34", at:"2026-12-29T15:55+01:00", list:[["new", "December 31 and January 1: fireworks instead of confetti."]]},
     {v:"2.33", at:"2026-12-29T14:09+01:00", list:[["better", "Shared picture: what makes the round hard stands out, such as Road map or Mixed. A round on the road map shows the road map."]]},
     {v:"2.32", at:"2026-12-29T13:58+01:00", list:[["fixed", "Phone codes: a town under the number of its area is written now, the number moves aside, such as Chacabuco in 235."], ["fixed", "Villages with the name of a capital, such as Rawson near Chacabuco, no longer have the ring of a capital."]]},
     {v:"2.31", at:"2026-12-29T13:50+01:00", list:[["new", "Pause in a quiz: the button with the two bars or the key P. The clock stands still, and nothing of the quiz can be seen."]]},

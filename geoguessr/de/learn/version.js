@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.34", at:"2026-12-29T15:55+01:00", list:[["new", "31. Dezember und 1. Januar: Feuerwerk statt Konfetti."]]},
     {v:"2.33", at:"2026-12-29T14:09+01:00", list:[["better", "Bild zum Teilen: Was die Runde schwer macht, sticht hervor, zum Beispiel Straßenkarte oder Gemischt. Eine Runde auf der Straßenkarte zeigt auch die Straßenkarte."]]},
     {v:"2.32", at:"2026-12-29T13:58+01:00", list:[["fixed", "Vorwahlen: Eine Stadt unter der Zahl ihres Gebiets steht jetzt da, die Zahl rückt zur Seite, zum Beispiel Chacabuco in 235."], ["fixed", "Dörfer mit dem Namen einer Hauptstadt, zum Beispiel Rawson bei Chacabuco, haben keinen Hauptstadt-Ring mehr."]]},
     {v:"2.31", at:"2026-12-29T13:50+01:00", list:[["new", "Pause im Quiz: der Knopf mit den zwei Strichen oder die Taste P. Die Uhr steht still, und vom Quiz ist nichts zu sehen."]]},

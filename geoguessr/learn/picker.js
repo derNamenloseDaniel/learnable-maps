@@ -37,13 +37,25 @@ window.codeList = (box, list) => {
 };
 /* Confetti over the whole screen for a perfect round: one canvas for about two seconds, it takes no clicks. Not for people who switched animations off */
 window.confetti = (size = 1) => { // size: how big the occasion is
-  if (atRest()) return; document.querySelector("#confetti")?.remove();
+  if (atRest()) return; document.querySelector("#confetti")?.remove(); if (window.newYear?.()) return fireworks(size);
   const cv = document.createElement("canvas"), g = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, END = 2300, HUE = [354, 28, 48, 145, 205, 280, 325], n = Math.round(Math.min(170, 70 + W / 13) * size), up = Math.sqrt(2 * 1.7 * H * H); cv.id = "confetti"; cv.setAttribute("aria-hidden", "true"); (document.querySelector("dialog[open]") || document.body).append(cv); /* above an open dialog */
   const bits = Array.from({length:n}, (_, i) => { const left = i % 2, v = .45 + Math.random() * .6; return {x:left ? -8 : W + 8, y:H * (.72 + Math.random() * .2), vx:(left ? 1 : -1) * W * (.12 + Math.random() * .95), vy:-up * v * .82, s:6 + Math.random() * 6, r:Math.random() * 6, w:(Math.random() - .5) * 14, c:`hsl(${HUE[i % HUE.length]} 88% 60%)`, round:i % 5 === 0}; });
   let t0 = 0; const end = () => cv.remove(); setTimeout(end, END + 700); // also when the tab is in the background
   const draw = now => { t0 ||= now; const t = (now - t0) / 1000; if (!cv.isConnected) return; if (now - t0 > END) return end(); g.clearRect(0, 0, W, H); g.globalAlpha = Math.min(1, (END - (now - t0)) / 500);
     for (const b of bits) { const drag = (1 - Math.exp(-1.5 * t)) / 1.5, x = b.x + b.vx * drag, y = b.y + b.vy * drag + H * .62 * t * t * .5; if (y > H + 20) continue; const a = b.r + b.w * t; g.setTransform(Math.cos(a), Math.sin(a), -Math.sin(a) * Math.cos(a * 1.7), Math.cos(a) * Math.cos(a * 1.7), x, y); g.fillStyle = b.c; if (b.round) { g.beginPath(); g.arc(0, 0, b.s / 2, 0, 7); g.fill(); } else g.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66); }
     g.setTransform(1, 0, 0, 1, 0, 0); requestAnimationFrame(draw); }; requestAnimationFrame(draw);
+};
+/* On December 31 and January 1 it is fireworks. Every rocket has two colors, all sparks of a color are one path. The same rules as for the confetti */
+const fireworks = size => {
+  const cv = document.createElement("canvas"), g = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, LIFE = 1.45, UP = .6, GOLD = 45, HUE = [350, GOLD, 200, 130, 285, 25, 320], dark = matchMedia("(prefers-color-scheme:dark)").matches, n = Math.max(2, Math.round((W < 600 ? 4 : 6) * size)), col = h => `hsl(${h} 95% ${dark ? 66 : h === GOLD ? 46 : 54}%)`; cv.id = "confetti"; cv.setAttribute("aria-hidden", "true"); (document.querySelector("dialog[open]") || document.body).append(cv);
+  const all = Array.from({length:n}, (_, i) => { const k = 30 + i % 3 * 8, R = Math.min(W, H) * (.2 + Math.random() * .12); return {at:i * Math.min(.28, 1.5 / n), x:W * (.1 + .8 * ((i * 3 % n + (n % 3 ? 0 : i * 3 / n | 0)) + .3 + Math.random() * .4) / n), y:H * (.16 + Math.random() * .3), c:[HUE[i % 7], i % 2 ? GOLD : HUE[(i + 3) % 7]].map(col), rays:Array.from({length:k}, (_, j) => { const a = (j + Math.random() * .5) * 2 * Math.PI / k, r = R * (j % 2 ? .55 + Math.random() * .12 : .88 + Math.random() * .24); return [Math.cos(a) * r, Math.sin(a) * r]; })}; });
+  const END = (all.at(-1).at + UP + LIFE) * 1000; let t0 = 0; const end = () => cv.remove(); setTimeout(end, END + 700);
+  const draw = now => { t0 ||= now; if (!cv.isConnected) return; if (now - t0 > END) return end(); g.clearRect(0, 0, W, H); g.lineCap = "round";
+    for (const o of all) { const t = (now - t0) / 1000 - o.at, q = t - UP; if (t < 0 || q > LIFE) continue;
+      if (q < 0) { const y = t => H + 12 + (o.y - H - 12) * (1 - (1 - Math.max(0, t) / UP) ** 2); g.globalAlpha = .9; g.lineWidth = 3; g.strokeStyle = o.c[0]; g.beginPath(); g.moveTo(o.x, y(t - .08)); g.lineTo(o.x, y(t)); g.stroke(); continue; } // on its way up
+      const at = q => [1 - Math.exp(-3.4 * q), H * .07 * q * q], [e, f] = at(q), [d, h] = at(Math.max(0, q - .11)); g.globalAlpha = 1 - (q / LIFE) ** 2; g.lineWidth = 3.4 - 1.6 * q / LIFE;
+      for (const c of [0, 1]) { g.strokeStyle = o.c[c]; g.beginPath(); o.rays.forEach(([x, y], j) => { if (j % 2 === c) { g.moveTo(o.x + x * d, o.y + y * d + h); g.lineTo(o.x + x * e, o.y + y * e + f); } }); g.stroke(); } }
+    requestAnimationFrame(draw); }; requestAnimationFrame(draw);
 };
 /* "Show pattern": the lines of an area and the words about them, switched together. In a lesson and in the list of areas it is on, and off only for a moment: the lines are back with another area or step, before and after an exercise and when the lesson closes.
    data-own: the switch of one open code in the side panel, off at first and remembered (map-quiz.js) */
