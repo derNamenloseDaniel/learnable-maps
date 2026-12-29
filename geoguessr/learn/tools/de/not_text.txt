@@ -2009,13 +2009,14 @@ monica renata from jakarta
 2x Chaco
 2x Chubut
 2x Comodoro Rivadavia
-Concordia
+2x Concordia
 Corrientes
 6x Córdoba
 ENACOM
 Formosa
 General Pico
 General Villegas
+Gualeguaychú
 Jujuy
 Junín
 La Plata
@@ -2030,8 +2031,9 @@ Olavarría
 Pergamino
 2x Posadas
 Presidencia Roque Sáenz Peña
+Reconquista
 2x Resistencia
-3x Rosario
+4x Rosario
 Río Cuarto
 Río Negro
 3x Salta
@@ -2042,7 +2044,7 @@ San Miguel de Tucumán
 San Nicolás
 San Salvador de Jujuy
 Santa Cruz
-Santa Fe
+2x Santa Fe
 3x Santa Rosa
 Santiago del Estero
 Tandil
@@ -2052,7 +2054,8 @@ Trenque Lauquen
 Tucumán
 Uruguay
 Ushuaia
-Venado Tuerto
+2x Venado Tuerto
+Zárate
 
 ## phone-codes-brazil
 Bahia, Sergipe

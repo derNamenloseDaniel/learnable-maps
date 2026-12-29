@@ -14,7 +14,7 @@ if (C.lesson) (() => {
   /* ---- what the map shows ---- */
   const boxOf = ks => ks.map(core).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
   function look(m, ks, o = {}) { // mode, highlighted codes (null = all), options: road, towns, fit, pick
-    lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; lesson.also = refs.towns(o.text || ""); blind = real && !o.road;
+    lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.few = o.few; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; lesson.also = refs.towns(o.text || ""); blind = real && !o.road;
     if (m !== mode) setMode(m); if (road !== (real || !!o.road)) setRoad(real || !!o.road); else looks();
     point(null); clearCls("good", "bad", "target", "done"); for (const k in REG[m]) cls(k, "dim", !!ks && !ks.includes(k));
     document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick")); if (o.pick) document.querySelectorAll(`.subs [data-c="${o.pick}"]`).forEach(e => e.classList.add("pick"));
@@ -56,7 +56,7 @@ if (C.lesson) (() => {
     else if (s.all) look(s.all, null, {towns:"auto"}); // auto: more cities when zoomed in
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
     else if (b?.keys) { const ks = ask || b.keys, text = b.rows.join("; ") + " " + (b.tip || "") + " " + b.keys.filter(k => FOUR[k] && far4(k)).map(say4).join(". "); look(3, ks, {fit:ks, towns:more([...new Set([...ks.map(town), ...partTowns(ks)])], text), text}); lesson.route = ask ? [] : linesOf(zone).filter(w => w.every(k => ks.includes(k))); paint(); }
-    else if (s.zones) { const ks = zoneKeys(zone), text = `${FAM[zone].k} ${text4(ks)}`; look(3, ks, {fit:ks, towns:b?.clean ? [] : narrow() ? roomy(more([...new Set([...bigOf(zone), ...partTowns(ks), ...ks.map(town)])], text), ks) : more([...new Set([...bigOf(zone), ...ks.map(town), ...partTowns(ks)])], text), text}); lesson.route = linesOf(zone); paint(); }
+    else if (s.zones) { const ks = zoneKeys(zone), text = `${FAM[zone].k} ${text4(ks)}`; look(3, ks, {fit:ks, few:C.learn?.[zone] && !b?.clean ? narrow() ? roomy(bigOf(zone), ks) : bigOf(zone) : null, towns:b?.clean ? [] : narrow() ? roomy(more([...new Set([...bigOf(zone), ...partTowns(ks), ...ks.map(town)])], text), ks) : more([...new Set([...bigOf(zone), ...ks.map(town), ...partTowns(ks)])], text), text}); lesson.route = linesOf(zone); paint(); }
     else if (s.about) { const ks = zoneKeys(s.about); look(3, ks, {fit:ks, towns:[...new Set([...bigOf(s.about), ...ks.map(town)])]}); paint(); } // no lines and no 4-digit shades here, see .flat3
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
     if (real) { lesson.labels = []; lesson.route = []; paint(); } // the plain real map: an area and its number come when it is pointed at
@@ -175,7 +175,7 @@ if (C.lesson) (() => {
   }
   function open() {
     picker.close(true); goText(); Duel.free(); if (Q) stop(); if (guide) endGuide(); leave2d(); before = {mode, road, blind}; bitten = null; hideTip(); show(null);
-    lesson = {again() { if (!lesson.test) scene(); }, labels:[], on:[], near:[], towns:[], also:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? lesson.also.reduce((b, [, x, y]) => [Math.min(b[0], x - 2), Math.min(b[1], y - 2), Math.max(b[2], x + 2), Math.max(b[3], y + 2)], boxOf(lesson.fit)) : undefined, quick),
+    lesson = {again() { if (!lesson.test) scene(); }, labels:[], on:[], near:[], towns:[], also:[], test:null, fit:null, box:() => lesson.fit ? lesson.also.reduce((b, [, x, y]) => [Math.min(b[0], x - 2), Math.min(b[1], y - 2), Math.max(b[2], x + 2), Math.max(b[3], y + 2)], boxOf(lesson.fit)) : undefined, refit:quick => fit(lesson.box(), quick),
       click(k, e, p) { const t = lesson.test; if (!t) return point(free1(k, e)); // a tap highlights on phones
         const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit && (t.reveal || closer(t.key, k, e, p))) tap(t.key); else if (k && (road || !e.target.classList.contains("dim"))) tap(k); }, flip, /* on the real map nothing says where the zone ends: outside of it is a miss */
       hov:null, lit, point, over(k, e) { point(free1(k, e)); },
