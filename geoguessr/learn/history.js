@@ -126,6 +126,8 @@
   const TYPE = {shape:1, towns:1, split:1}, CAP = [10, 4, 6, 8, 10], BASE = [3, 2, 3, 4, 6], STEP = [1, .5, .75, 1, 1], within = (n, lv) => Math.max(1, Math.min(CAP[lv || 0], Math.floor(n))), lvOf = (store, mode) => mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv || 0, hardness = o => { const lv = o.lv || 0, t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
     const more = (TYPE[t] || 0) + (written ? (t === "name" ? 3 : 2) : 0) + (o.road ? 2 : 0) + (o.n > 100 ? 2 : o.n > 30 ? 1 : 0) + (o.off || 0) + (o.rush || 0), less = (t === "name" ? 1 : 0) + (o.row ? lv > 3 ? 2 : 1 : 0) + (o.on || 0);
     return within((o.part ? Math.min(4, BASE[lv]) : BASE[lv]) + more * STEP[lv] - less, lv); };
+  /* the options that make a round hard, the strongest first: they stand out in the shared picture. q: the round, lv: its level, name: its kind of question, rush: 1 to 3, how tight the time is */
+  const hotOf = (q, lv, name, rush) => [q.road && "Road map", /.w$/.test(q.type || "") && q.type !== "w" && name, lv > 3 && !q.row && "Mixed", rush > 1 && window.Round.tag(q.rush)].filter(Boolean);
   /* a saved round. e.of: it was counted on this scale. Older ones began at 3 on every level, before LEVELLED without the level of the quiz */
   const LEVELLED = Date.parse("2026-12-29T03:57Z"), hardBy = e => { const lv = lvOf(e.store, e.mode); if (!e.hard || e.of) return e.hard ? within(e.hard, lv) : 0; if (lv && lv < 3) return within(BASE[lv] + (e.hard - 3) * (e.hard > 3 ? STEP[lv] : 1), lv);
     return within(e.hard + (e.p > LEVELLED || lv < 3 ? 0 : (lv > 3 && counts({...e, row:0}) ? 3 : 1) - (e.row && lv > 3 ? 1 : 0)), lv); };
@@ -149,12 +151,25 @@
       lines(t, x, y, size, col, o, n = 2, high = size * 1.2) { g.font = `${o.w || 500} ${size}px ${FONT}`; const l = [""]; for (const w of t.split(" ")) { const s = l.at(-1) ? l.at(-1) + " " + w : w; if (l.at(-1) && l.length < n && g.measureText(s).width > o.max) l.push(w); else l[l.length - 1] = s; } l.forEach((s, i) => this.text(s, x, y + i * high, size, col, o)); },
       box(x, y, w, h, r, col) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = col; g.fill(); },
       star(x, y, r, col) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fillStyle = col; g.fill(); },
-      /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, color or "", missed]], lines:true for roads} */
+      /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, color or "", missed]], lines:true for roads, road: the round was on the road map} */
       map(m, x, y, w, h) {
         const [a, b, c, d] = m.near ? closer(m.near, m.fit) : m.fit, s = Math.min(w / (c - a), h / (d - b)); g.save(); g.beginPath(); g.roundRect(x - 12, y - 12, w + 24, h + 24, 14); g.clip(); g.translate(x + (w - (c - a) * s) / 2 - a * s, y + (h - (d - b) * s) / 2 - b * s); g.scale(s, s); g.lineJoin = g.lineCap = "round";
+        if (m.road) { this.road(m, s, x + (w - (c - a) * s) / 2 - a * s, y + (h - (d - b) * s) / 2 - b * s, x, y, w, h); return g.restore(); }
         if (m.land) { const p = new Path2D(m.land); g.fillStyle = C.plain; g.fill(p, "evenodd"); }
         const draw = (p, col, miss) => { if (m.lines) { g.strokeStyle = miss ? C.bad : col || "#6d60c9"; g.lineWidth = (col || miss ? 4.5 : 1.6) / s; return g.stroke(p); } g.fillStyle = miss ? C.card : col || C.plain; g.fill(p, "evenodd"); g.strokeStyle = miss ? C.bad : C.line; g.lineWidth = (miss ? 3 : 1) / s; g.stroke(p); };
         const all = m.shapes.map(q => [new Path2D(q[0]), q[1], q[2]]); for (const q of all) if (!q[2]) draw(...q); for (const q of all) if (q[2]) draw(...q); g.restore(); // the missed ones on top, so that their outline is whole
+      },
+      /* the road map, small and without names. m.road: {land, own, lakes, rivers, lines, roads: paths, dots: the places are points} */
+      road(m, s, X, Y, x, y, w, h) {
+        const r = m.road, v = [x - 12, y - 12, x + w + 12, y + h + 12].map((q, i) => (q - (i % 2 ? Y : X)) / s), all = [...((r.land || "") + r.own).matchAll(/M[^M]+/g)].map(q => (q[0].match(/-?[\d.]+/g) || []).map(Number)), e = [1e9, 1e9, -1e9, -1e9], cut = [0, 0, 0, 0];
+        for (const q of all) for (let i = 0; i + 1 < q.length; i += 2) for (const k of [0, 1]) { e[k] = Math.min(e[k], q[i + k]); e[k + 2] = Math.max(e[k + 2], q[i + k]); }
+        for (const q of all) for (let i = 0; i + 3 < q.length; i += 2) for (let k = 0; k < 4; k++) { const n = k % 2; if (Math.abs(q[i + n] - e[k]) < .3 && Math.abs(q[i + 2 + n] - e[k]) < .3) cut[k] += Math.abs(q[i + 2 + 1 - n] - q[i + 1 - n]); }
+        for (let k = 0; k < 4; k++) if (cut[k] > (k % 2 ? e[2] - e[0] : e[3] - e[1]) * .08) v[k] = k < 2 ? Math.max(v[k], e[k]) : Math.min(v[k], e[k]); // where the data ends in a straight line, the picture ends too
+        g.beginPath(); g.roundRect(v[0], v[1], v[2] - v[0], v[3] - v[1], 14 / s); g.clip(); g.fillStyle = "#8fd8ea"; g.fillRect(v[0], v[1], v[2] - v[0], v[3] - v[1]);
+        const fill = (d, col) => { if (d) { g.fillStyle = col; g.fill(new Path2D(d), "evenodd"); } }, line = (d, col, n) => { if (d) { g.strokeStyle = col; g.lineWidth = n / s; g.stroke(new Path2D(d)); } };
+        fill(r.land, "#e4dfd2"); line(r.land, "#8d9098", .7); fill(r.own, "#fbf8f0"); fill(r.lakes, "#8fd8ea"); line(r.rivers, "#7cc9de", .7); line(r.lines, "#b9bbc2", .7);
+        if (r.dots || m.shapes.some(q => !q[1])) { g.globalAlpha = r.dots ? 1 : .4; for (const [d, col, no] of m.shapes) if (col && !no) fill(d, col); g.globalAlpha = 1; } // a part of the map: which one
+        line(r.roads, "#f2a93b", .9); for (const [d, , no] of m.shapes) if (no) { g.globalAlpha = .5; fill(d, "#ee5253"); g.globalAlpha = 1; line(d, "#d92f3e", 2.5); }
       }};
   }
   const sheet = () => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const p = pen(cv); p.box(0, 0, W, H, 0, C.bg); return [cv, p]; };
@@ -169,10 +184,11 @@
     g.save(); g.translate(x + 9, y + 4); g.scale(.96, .96); g.lineWidth = 3; g.lineCap = g.lineJoin = "round"; g.strokeStyle = g.fillStyle = ink; const d = new Path2D(RANK[lv - 1].match(/ d="([^"]+)"/)[1]); lv > 3 ? g.fill(d) : g.stroke(d); g.restore();
     p.text(word, x + 37, y + 22, 19, ink, {w:800}); return w + 14;
   }
-  /* one quiz. o: {title, lv: level 1 to 4, tags:[], n, missed, ms, note, log, map, duel: how it ended, from Duel.tale} */
+  /* one quiz. o: {title, lv: level 1 to 4, tags:[], hot: those of them that make it hard, n, missed, ms, note, log, map, duel: how it ended, from Duel.tale} */
   function quizCard(o) {
     const [cv, p] = sheet(), x = 560, w = W - x - 48, best = !o.missed; p.box(36, 36, 488, H - 72, 26, C.card); p.map(o.map, 60, 60, 440, H - 120);
-    p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); const lv = o.lv && LEVELS[o.lv], at0 = lv ? level(p, o.lv, lv[0], x, 107) : 0; p.text(o.tags.filter(Boolean).join("  ·  "), x + at0, 130, 23, C.soft, {max:w - at0});
+    p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); const lv = o.lv && LEVELS[o.lv], at0 = lv ? level(p, o.lv, lv[0], x, 107) : 0; let at1 = at0; const hot = []; for (const t of o.hot || []) { p.g.font = `italic 900 19px ${FONT}`; const n = p.g.measureText(t).width + 28; if (at1 + n > w) break; hot.push(t); p.box(x + at1, 107, n, 31, 9, "#ff8a5c"); p.text(t, x + at1 + 14, 129, 19, "#17103a", {w:800}); at1 += n + 10; }
+    const rest = o.tags.filter(t => t && !hot.includes(t)).join("  ·  "); if (hot.length) p.text(rest, x, 158, 18, C.soft, {max:w}); else p.text(rest, x + at0, 130, 23, C.soft, {max:w - at0});
     const d = o.duel; if (d) { // the score stands where a round alone says how good it was
       p.text(d.head, x, 192, 42, d.w > 0 ? C.gold : C.ink, {w:800, max:w - (o.log?.length ? 190 : 0)}); let at = x; [["Me", d.me, d.w > 0], [d.name, d.foe, d.w < 0]].forEach(([who, [n, t], on], i) => { if (i) at += p.text(":", at, 258, 50, C.soft, {w:600}) + 20; at += Math.max(p.text(String(n), at, 262, 66, on ? C.good : C.ink, {w:800}), p.text(`${who}  ${t}`, at, 294, 21, C.soft, {max:170})) + 20; });
     } else if (best) { p.star(x + 38, 236, 40, C.gold); p.text("Perfect round", x + 96, 256, 58, C.gold, {w:800, max:w - (o.log?.length ? 280 : 96)}); } else p.text(`${Math.floor((o.n - o.missed) / o.n * 100)}%`, x, 246, 92, C.good, {w:800});
@@ -271,5 +287,5 @@
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
   const BRAND = `<a class="brand" href="learnable-overview.html" title="All maps"><i aria-hidden="true">←</i>${LEARN_LOGO}</a>`; // logo and name at the top left of every page, leads to the start page
-  window.HIST = {BRAND, use:useOf, useMark, useful, byUse, starts, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, lvOf, hardBy, dueSign, rank, pts, num, shownBy, hardness, meter, meterText, add, due, again, kept, skill, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:setsNow, rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  window.HIST = {BRAND, use:useOf, useMark, useful, byUse, starts, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, lvOf, hardBy, dueSign, rank, pts, num, shownBy, hardness, hotOf, meter, meterText, add, due, again, kept, skill, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:setsNow, rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

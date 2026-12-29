@@ -5595,3 +5595,5 @@ Phone codes: a town under the number of its area is written now, the number move
 = Vorwahlen: Eine Stadt unter der Zahl ihres Gebiets steht jetzt da, die Zahl rückt zur Seite, zum Beispiel Chacabuco in 235.
 Villages with the name of a capital, such as Rawson near Chacabuco, no longer have the ring of a capital.
 = Dörfer mit dem Namen einer Hauptstadt, zum Beispiel Rawson bei Chacabuco, haben keinen Hauptstadt-Ring mehr.
+Shared picture: what makes the round hard stands out, such as Road map or Mixed. A round on the road map shows the road map.
+= Bild zum Teilen: Was die Runde schwer macht, sticht hervor, zum Beispiel Straßenkarte oder Gemischt. Eine Runde auf der Straßenkarte zeigt auch die Straßenkarte.

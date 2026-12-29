@@ -491,6 +491,7 @@ ws
 #cfd4e2
 #f7f5ff
 #ff7d8a
+#ff8a5c
 #ff9238
 #ffc628
 &order
@@ -507,7 +508,7 @@ close
 3x code
 2x copy
 en
-2x evenodd
+3x evenodd
 6x find
 hsl({0} 68% 45%)
 land
