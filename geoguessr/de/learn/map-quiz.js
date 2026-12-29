@@ -244,6 +244,8 @@ function partOf(k, x, y) { // which of the separate parts of an area a city is i
 }
 const MARKS = GEO ? Object.entries(C.marks).flatMap(([k, ts]) => { const seen = new Set(); return ts.map((t, i) => { const c = baseCity[t], q = partOf(k, c[1], c[2]), first = !seen.has(q); seen.add(q); return {k, i:first ? 0 : Math.max(i, 1), c}; }); }).sort((a, b) => a.i - b.i || b.c[3] - a.c[3]) : [];
 let refs = {link:t => t.replace(/[[\]]/g, ""), towns:() => [], codeAt:() => null, draw() {}, code:() => null, four:() => null, moved() {}, again() {}, prov:esc, river:esc, town:esc}; // places and codes named in a hint, see refs.js
+/* towns that lie where the code of their own area stands, such as Chacabuco in 235: from closer up they come before the codes, which move aside */
+const BELOW = new Set(GEO && D.r3 ? GEO.base.cities.filter(c => c[3] >= 20 && D.r3[townOf[c.slice(1, 3)]]?.l.some(l => Math.hypot(l[0] - c[1], l[1] - c[2]) < 3)).map(c => c[0]) : []), below = (s, write) => { if (mode === 3 && zoomed(s) > 2.5) for (const c of SMALL) if (BELOW.has(c[0]) && c[4] * s >= 64) write(c); };
 /* every other town: written as soon as the next more important place is far enough away on the screen, so empty regions show villages early and a name stays while zooming in */
 const SMALL = GEO ? (() => { const big = GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]); return [...big.map((c, i) => [...c, Math.min(...big.slice(0, i).map(o => Math.hypot(o[1] - c[1], o[2] - c[2])), 999)]), ...GEO.towns || []].sort((a, b) => b[4] - a[4]); })() : [];
 function smallTowns(p, s, gap, write) { if (p === panes[0] && zoomed(s) < 1.2) return; /* only big cities while the whole country is in view */ for (const c of SMALL) { if (c[4] * s < gap) break; if (p.sees(c[1], c[2])) write(c); } }
@@ -270,7 +272,7 @@ function roadLabels(p, s, free, named, anchors) {
     named4(el("text", {x:x + (left ? -6 - o : 6 + o) / s, y:y + dy + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":w > 20 ? 600 : 500}, g), t).textContent = n;
   };
   const provs = f => { if (main) provNames(p, s, free, f, "b-big" + (mode === 3 ? " low" : ""), null, named); };
-  if (anchors && mode === 3) { if (z > 2.5) for (const c of byRank) if (MAIN3.has(c[0]) && c[3] > BIG) town(c, 64); if (z > 2.5) smallTowns(p, s, 130, c => town(c, 64)); return; }
+  if (anchors && mode === 3) { if (z > 2.5) for (const c of byRank) if (MAIN3.has(c[0]) && c[3] > BIG) town(c, 64); below(s, c => town(c, 64)); if (z > 2.5) smallTowns(p, s, 130, c => town(c, 64)); return; }
   if (mode === 2) {
     if (anchors) { for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0); return; }
     if (!main) for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0);
@@ -303,7 +305,7 @@ function focus() { // quiz: the other regions step back a little while one is po
   $("#stage").classList.toggle("focus", !guide && !lesson && (!!document.querySelector(".r.hot") || (!!pinned && !live())));
 }
 /* dots of cities: size by people, a second ring for capitals (towns.js) */
-const TOWN = GEO ? Object.fromEntries([...GEO.towns || [], ...GEO.base.cities].map(c => [c.slice(1, 3), c])) : {}, dotOf = (x, y, t) => townDot(TOWN[[x, y]]?.[0] || t, TOWN[[x, y]]?.[3] || 10);
+const TOWN = GEO ? Object.fromEntries([...GEO.towns || [], ...GEO.base.cities].map(c => [c.slice(1, 3), c])) : {}, TOPS = {}, dotOf = (x, y, t) => { const c = TOWN[[x, y]]; return townDot(c?.[0] || t, c?.[3] || 10, c && c[3] < TOPS[c[0]]); }; for (const c of Object.values(TOWN)) TOPS[c[0]] = Math.max(TOPS[c[0]] || 0, c[3] || 0); // the village Rawson is not the capital Rawson
 const drawDot = (g, x, y, s, a = {}, c = "dot", t) => { const d = dotOf(x, y, t); if (d.cap) el("circle", {cx:x, cy:y, r:d.out / s, class:"cap" + (c === "dot" ? "" : " low"), ...a}, g); el("circle", {cx:x, cy:y, r:d.r / s, class:c + (d.cap ? " in" : ""), ...a}, g); };
 // writes a name at the first free place around its dot. Learned or asked: as in the texts, everything else like PlaceNames says. data-n: the name it has in the texts
 const named4 = (e, t) => { if (PlaceNames.on) e.dataset.n = t; return e; }, mapName = (t, x, c = "") => PlaceNames.of(t, x, !!lesson || !!guide || c.includes("told"))[0], textName = e => e.dataset.n || e.textContent;
@@ -363,7 +365,7 @@ function repaint() { // everything with a constant on-screen size
       const own = !lesson && !live() && only2d(); for (const [t, x, y, w] of byRank) if ((own ? min !== BIG && townOf[[x, y]]?.slice(0, 2) === own : early(t) || MAIN3.has(t) && w > (min === BIG ? BIG : min / z ** 2)) && p.sees(x, y) && !named.has(t) && !at3.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, early(t) ? 30 : dotOf(x, y, t).cap ? 44 : 64)) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => { const e = put(p.gL, ...a); if (lesson) e.setAttribute("data-of", townOf[[x, y]]); return e; }, x, y, t, "town", 12)) { at3.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, lesson ? {"data-of":townOf[[x, y]]} : {}, "dot", t); }
     };
     if (guide) drawGuide(p, s, put, free, named); // first: codes and other names move aside
-    if (names4) for (const c of names4.first) add(c);
+    if (names4) { for (const c of names4.first) add(c); below(s, c => add(c, 64)); }
     if (p === lens) cities(); mains(BIG); if (lesson) p.spots = []; else if (road && GEO && main) roadLabels(p, s, free, named, true); // anchor cities keep their place, codes move aside
     const under = [], towns = lesson?.few && s < fitted(lesson.box()).s * 1.3 ? lesson.few : lesson?.towns; /* few: as long as nobody has zoomed in */ dots = simple ? [] : lesson && towns !== "auto" ? towns.map(c => D.towns[c] ? [towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3), Object.keys(byKey[mode]).find(k => byKey[mode][k].includes(c))] : [...baseCity[c].slice(0, 3), MARKS.find(m => m.c[0] === c)?.k]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !guide && !pure && p !== lens ? marksFor(p, s) : []; const told = lesson ? new Set(lesson.also.map(t => t[3])) : new Set(); dots.sort((a, b) => told.has(b[0]) - told.has(a[0])); for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
     for (const k of labelSet()) { const on = big && (shown === k || also === k); if (p === lens && k === lens.k) continue; // the open region keeps its code, in front of everything else

@@ -5591,3 +5591,7 @@ End quiz
 = Quiz beenden
 Pause in a quiz: the button with the two bars or the key P. The clock stands still, and nothing of the quiz can be seen.
 = Pause im Quiz: der Knopf mit den zwei Strichen oder die Taste P. Die Uhr steht still, und vom Quiz ist nichts zu sehen.
+Phone codes: a town under the number of its area is written now, the number moves aside, such as Chacabuco in 235.
+= Vorwahlen: Eine Stadt unter der Zahl ihres Gebiets steht jetzt da, die Zahl rückt zur Seite, zum Beispiel Chacabuco in 235.
+Villages with the name of a capital, such as Rawson near Chacabuco, no longer have the ring of a capital.
+= Dörfer mit dem Namen einer Hauptstadt, zum Beispiel Rawson bei Chacabuco, haben keinen Hauptstadt-Ring mehr.

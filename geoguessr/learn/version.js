@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.32", at:"2026-12-29T13:58+01:00", list:[["fixed", "Phone codes: a town under the number of its area is written now, the number moves aside, such as Chacabuco in 235."], ["fixed", "Villages with the name of a capital, such as Rawson near Chacabuco, no longer have the ring of a capital."]]},
     {v:"2.31", at:"2026-12-29T13:50+01:00", list:[["new", "Pause in a quiz: the button with the two bars or the key P. The clock stands still, and nothing of the quiz can be seen."]]},
     {v:"2.30", at:"2026-12-29T13:45+01:00", list:[["fixed", "Music: its last part starts only in the last quarter of a quiz. It climbs with your answers, no longer with the clock."]]},
     {v:"2.29", at:"2026-12-29T13:23+01:00", list:[["new", "Roadmap: a button in the patch notes shows the goal of every week."], ["fixed", "iPhone: the strip below the bar of Safari has the color of the page again when you come from the party."]]},
