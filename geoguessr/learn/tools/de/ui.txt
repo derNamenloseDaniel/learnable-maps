@@ -5579,3 +5579,5 @@ The level is always beside the number, in the result and when you share: Pro 7/1
 = Die Stufe steht immer neben der Zahl, im Ergebnis und beim Teilen: Profi 7/10.
 Roadmap: a button in the patch notes shows the goal of every week.
 = Roadmap: Ein Knopf bei den Versionshinweisen zeigt das Ziel jeder Woche.
+iPhone: the strip below the bar of Safari has the color of the page again when you come from the party.
+= iPhone: Der Streifen unter der Safari-Leiste hat wieder die Farbe der Seite, wenn du aus der Party kommst.
