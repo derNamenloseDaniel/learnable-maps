@@ -742,6 +742,8 @@ Next: {0}
 = Weiter: {0}
 {0} codes
 = {0} Vorwahlen
+Number of 3-digit areas: {0}
+= Anzahl 3-stelliger Gebiete: {0}
 , only 3 digits
 = , nur 3 Ziffern
 Next step
@@ -5515,3 +5517,5 @@ Phone codes of Argentina: the 4th digit is now explained for every code that has
 = Vorwahlen Argentinien: Die 4. Ziffer ist jetzt bei jeder Vorwahl erklärt, die eine hat, zum Beispiel 332, 345 und 358.
 Phone codes: the switch for 4-digit codes stands at the top of its section, no scrolling needed.
 = Vorwahlen: Der Schalter für die vierstelligen Vorwahlen steht jetzt oben in seinem Bereich, ganz ohne Scrollen.
+Phone codes: an open area now says how many 3-digit areas it has.
+= Vorwahlen: Ein geöffnetes Gebiet nennt jetzt die Anzahl seiner 3-stelligen Gebiete.
