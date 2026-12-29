@@ -5601,3 +5601,5 @@ December 31 and January 1: fireworks instead of confetti.
 = 31. Dezember und 1. Januar: Feuerwerk statt Konfetti.
 Shared picture: on the road map of Spain and Indonesia no land is missing any more.
 = Bild zum Teilen: Auf der Straßenkarte von Spanien und Indonesien fehlt kein Land mehr.
+Maps of Spain: the land was missing on the road map and Madrid had no name. Portugal, France and Morocco are there now, too.
+= Karten von Spanien: Auf der Straßenkarte fehlte das Land, und Madrid hatte keinen Namen. Portugal, Frankreich und Marokko sind jetzt auch da.

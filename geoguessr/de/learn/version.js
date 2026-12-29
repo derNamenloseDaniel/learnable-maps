@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.35", at:"2026-12-29T20:14+01:00", list:[["fixed", "Karten von Spanien: Auf der Straßenkarte fehlte das Land, und Madrid hatte keinen Namen. Portugal, Frankreich und Marokko sind jetzt auch da."]]},
     {v:"2.34", at:"2026-12-29T16:07+01:00", list:[["new", "31. Dezember und 1. Januar: Feuerwerk statt Konfetti."], ["fixed", "Bild zum Teilen: Auf der Straßenkarte von Spanien und Indonesien fehlt kein Land mehr."]]},
     {v:"2.33", at:"2026-12-29T14:09+01:00", list:[["better", "Bild zum Teilen: Was die Runde schwer macht, sticht hervor, zum Beispiel Straßenkarte oder Gemischt. Eine Runde auf der Straßenkarte zeigt auch die Straßenkarte."]]},
     {v:"2.32", at:"2026-12-29T13:58+01:00", list:[["fixed", "Vorwahlen: Eine Stadt unter der Zahl ihres Gebiets steht jetzt da, die Zahl rückt zur Seite, zum Beispiel Chacabuco in 235."], ["fixed", "Dörfer mit dem Namen einer Hauptstadt, zum Beispiel Rawson bei Chacabuco, haben keinen Hauptstadt-Ring mehr."]]},
