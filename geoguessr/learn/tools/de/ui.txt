@@ -544,6 +544,12 @@ last try had mistakes
 = letzter Versuch mit Fehlern
 not done yet
 = noch nicht gemacht
+all right
+= alles richtig
+not all right yet
+= noch nicht alles richtig
+not tried yet
+= noch nicht versucht
 not opened yet
 = noch nicht geöffnet
 Step {0} of {1}: {2}, {3}
@@ -5499,3 +5505,7 @@ Lessons: a finished step stays green when you miss one of its codes in another s
 = Lernen: Ein geschaffter Schritt bleibt grün, wenn du eine seiner Vorwahlen in einem anderen Schritt falsch hast.
 Phone codes: the button to practice an area sits right in its section, without scrolling.
 = Vorwahlen: Der Button zum Üben eines Gebiets steht direkt in seinem Kasten, ganz ohne Scrollen.
+Result: after a round with mistakes the button to try again stands out in yellow.
+= Ergebnis: Nach einer Runde mit Fehlern leuchtet der Button „Noch mal“ gelb.
+Phone codes: a ring around every area in the side panel shows how far you are: gray, yellow or green.
+= Vorwahlen: Ein Rand um jedes Gebiet im Seitenpanel zeigt, wie weit du bist: grau, gelb oder grün.

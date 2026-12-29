@@ -758,6 +758,7 @@ extra
 7x find
 font-size
 four
+full
 6x good
 here
 3x high
@@ -784,6 +785,7 @@ retry
 ring
 ring back
 2x sel
+some
 split
 4x start
 4x states
@@ -963,11 +965,13 @@ pointercancel
 2x pointerdown
 pointerup
 quiz
+redo{0}
 steps
 stroke:
 style="--c:{0};--w:{1}"
 style="--i:{0}" class="{1}{2}"
 2x wheel
+2x wide
 
 ## profile.js
 #me
