@@ -5623,3 +5623,5 @@ Road signs of Spain, national roads: learn one rule instead of 20 single roads. 
 = Straßenschilder in Spanien, Nationalstraßen: eine Regel statt 20 einzelner Straßen. Die erste Ziffer zeigt die Richtung ab Madrid, N-5xx und A-5x liegen also im Westen.
 Words such as Mediterranean coast now mark the coast itself, no longer a piece of the sea.
 = Wörter wie Mittelmeerküste markieren jetzt die Küste selbst und nicht mehr ein Stück Meer.
+Lessons with signs: point at an area and all its signs appear right beside it. You no longer have to scroll the list.
+= Lektionen mit Schildern: Zeig auf ein Gebiet, und alle seine Schilder erscheinen direkt daneben. Du musst die Liste nicht mehr durchscrollen.

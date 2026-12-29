@@ -57,8 +57,16 @@ if (C.lesson) (() => {
     lesson.route = !now.ways || real ? [] : !t ? waysOf(now.s.g).filter(w => !hot || w.some(k => hot.has(k))) : t.walk ? waysOf(now.s.g).map(w => w.filter(k => t.walk.includes(k))) : []; // while practicing it grows with every right answer
     restyle(); lens.key = ""; frame();
   }
+  /* all signs of the area that is pointed at, right beside it: the list at the side cannot show all of them at once */
+  const tip = document.createElement("div"); tip.id = "signtip"; tip.hidden = true; $("#stage").append(tip); for (const t of ["pointerdown", "wheel"]) $("#stage").addEventListener(t, () => tip.hidden = true, {capture:true, passive:true});
+  function signTip(k) {
+    const ks = k && now?.items ? now.items.filter(q => I[q].on?.includes(k)) : []; tip.hidden = !ks.length; if (!ks.length) return; const most = 12, own = ks.every(q => I[q].sign); // a road sign says its name itself
+    tip.classList.toggle("own", own); tip.innerHTML = `<b>${esc(I[k].n)}</b><div>${ks.slice(0, most).map(q => `<span><img src="${esc(openPic(q))}" alt="${esc(I[q].n)}">${own ? "" : `<small>${esc(I[q].n)}</small>`}</span>`).join("")}${ks.length > most ? `<i>+${ks.length - most}</i>` : ""}</div>`;
+    const at = () => { const c = near(k), W = map.clientWidth, H = map.clientHeight, [x0, y0, x1, y1] = [c[0] * V.s + V.x, c[1] * V.s + V.y, c[2] * V.s + V.x, c[3] * V.s + V.y], w = tip.offsetWidth, h = tip.offsetHeight, gap = 12, fit = (v, max) => Math.max(8, Math.min(max - 8, v)), my = fit((y0 + y1 - h) / 2, H - h), mx = fit((x0 + x1 - w) / 2, W - w);
+    const [x, y] = x1 + gap + w < W - 8 ? [x1 + gap, my] : x0 - gap - w > 8 ? [x0 - gap - w, my] : y0 - gap - h > 8 ? [mx, y0 - gap - h] : [mx, fit(y1 + gap, H - h)]; tip.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; }; at(); const first = tip.firstChild; Promise.all([...tip.querySelectorAll("img")].map(e => e.decode().catch(() => {}))).then(() => { if (tip.firstChild === first && !tip.hidden) at(); }); // the pictures have their size now
+  }
   function over(k, map) { // an item, or a whole part, is pointed at on the map or in the list
-    if (lesson.test) return; if (map && k !== rest) rest = null; const had = lesson.hot, p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : I[k]?.on ? "i:" + k : null; if (id === lesson.at) return; lesson.at = id;
+    if (lesson.test) return; if (map && k !== rest) rest = null; const had = lesson.hot, p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : I[k]?.on ? "i:" + k : null; if (id === lesson.at) return; lesson.at = id; signTip(map && L.clues && on);
     if (L.clues) { lesson.hot = !k ? null : I[k].on ? new Set(I[k].on) : on ? new Set([on]) : null; shown = null; let first = null; for (const e of box.querySelectorAll("[data-row]")) { const q = e.dataset.row.slice(2), v = !!k && (q === k || !!on && !!I[q]?.on?.includes(k)); e.classList.toggle("on", v); if (v) first ||= e; } if (map && !rest) first?.scrollIntoView({block:"nearest"}); return look(); } // a clue lights up its areas, an area all its clues
     lesson.hot = p && on ? new Set(p.keys) : null; shown = on && !p ? on : null; for (const e of box.querySelectorAll("[data-row]")) { const v = e.dataset.row === id; e.classList.toggle("on", v); if (v && map && !rest) e.scrollIntoView({block:"nearest"}); } if (now.parts || had) look(); else frame();
   }
@@ -89,7 +97,7 @@ if (C.lesson) (() => {
   /* a big set (more than 30) is asked in short rounds, what has been found is remembered */
   const foundOf = () => !big() ? [] : (saved().found?.[now.id] || []).filter(k => now.pool.includes(k)), leftOf = () => { const f = foundOf(), l = now.pool.filter(k => !f.includes(k)); return l.length ? l : now.pool; }, countOf = () => `${foundOf().length} von ${now.pool.length}`, big = () => now.pool.length > 30; // up to 30 are asked in one go
   const keep = (what, v) => { const o = saved(); (o[what] ||= {})[now.id] = v; store.set("lesson", o); }, last = () => i === S.length - 1;
-  function slide(to) { lessonEnd.close();
+  function slide(to) { lessonEnd.close(); signTip(null);
     if (to !== i) { lesson.real = false; if (box.querySelector("#tt") && info(S[i])) see(S[i]); } if (!info(S[to]) || to === S.length - 1) see(S[to]); clearTimeout(timer); hideLines(false); lesson.test = null; lesson.hot = lesson.at = null; shown = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); i = to; const s = S[i]; document.body.classList.toggle("docked", !mid(s)); room = {}; // first, the map has another height then
     if (!mid(s)) { const l = s.layer || C.layers[0].id; if (l !== mode) { now = null; lesson.route = []; lesson.on = none; lesson.labels = none; lesson.names = []; lesson.cls = lesson.tint = () => ""; /* the slide before belongs to the other layer */ setLayer(l); } now = read(s); lesson.fit = now.keys.length < asked().length ? now.keys : null; settled = true; look(); fit(lesson.box()); }
     const can = !mid(s) && now.ask !== "none";
@@ -121,7 +129,7 @@ if (C.lesson) (() => {
   /* ---- exercise: a missed one comes back ---- */
   const word = () => now.s.word || (now.s.split ? "Region" : "Teil"), TASKS = {name:() => L.areas ? `Klick auf ${_de.den((L.areas[0]))} mit ${_de.diesem((L.unit[0]))}.` : `Klick ${_de.diesen((L.unit[0]))} auf der Karte an.`, image:() => L.clues ? needOf(lesson.test.key) > 1 ? needTask(lesson.test.key) : vsOf(lesson.test.key) ? `${I[vsOf(lesson.test.key)[0]].n} oder ${I[vsOf(lesson.test.key)[1]].n}? Klick auf das Land.` : I[lesson.test.key].two ? `Wo gibt es beides? Klick auf ${_de.den((AREA()[0]))}.` : `Wo gibt es das? Klick auf ${_de.ein(AREA()[0], "a")}${lesson.test.right.length > 1 ? ", wo es das gibt" : ""}.` : `Klick auf ${_de.den((L.unit[0]))} mit ${_de.diesem((THING()))}.`, shield:() => `Klick ${_de.diesen((L.unit[0]))} auf der Karte an.`, number:() => "Klick auf das Gebiet, aus dem diese Nummer kommt."};
   function practise(stage = 1) { // stage: areas with lines have two parts, 1 = in order, 2 = mixed
-    clearTimeout(timer); hideLines(false); const mix = mixUp(leftOf(), now.ways ? waysOf(now.s.g).flat() : leftOf(), `${i} ${zone} ${area}`).slice(0, big() ? ROUND : 99), row = now.ways && stage === 1 ? waysOf(now.s.g).flat() : [], ks = row.length ? row : mix; if (!now.ways) stage = 0; lesson.real = false; shown = null; lesson.hot = lesson.at = null;
+    signTip(null); clearTimeout(timer); hideLines(false); const mix = mixUp(leftOf(), now.ways ? waysOf(now.s.g).flat() : leftOf(), `${i} ${zone} ${area}`).slice(0, big() ? ROUND : 99), row = now.ways && stage === 1 ? waysOf(now.s.g).flat() : [], ks = row.length ? row : mix; if (!now.ways) stage = 0; lesson.real = false; shown = null; lesson.hot = lesson.at = null;
     lesson.test = {kind:now.ask, queue:[...ks], keys:ks.map(full), tapped:{}, n:ks.length, stage, walk:row.length ? [] : null, done:0, missed:new Set(), key:null, right:[], got:new Set(), once:new Set(), reveal:false, bad:null, good:null, show:[], names:[], at:0}; document.body.classList.add("quiz"); box.classList.add("asking"); $("#ty").hidden = true; $(".tbody").scrollTop = 0; ask1();
   }
   function ask1(ok) {
@@ -175,7 +183,7 @@ if (C.lesson) (() => {
     document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; styles(); slide(chapter()[0]); before.i = i;
   }
   function close() {
-    clearTimeout(timer); hideLines(false); lesson = null; HIST.follow(); shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
+    signTip(null); clearTimeout(timer); hideLines(false); lesson = null; HIST.follow(); shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
     const stay = before.mode !== mode && before.i !== i; type = before.type; /* the layer of the last slide stays open, unless the lesson was only looked at */ if (before.mode !== mode && !stay) setLayer(before.mode); else { if (stay) { showTypes(); fillSets(); before.chosen = null; before.text = ""; } use(mode); } if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) { place(); room = {}; } });

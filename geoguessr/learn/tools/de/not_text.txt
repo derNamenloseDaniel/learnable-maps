@@ -1298,7 +1298,7 @@ win
 3x #learn
 #navb
 #panel
-#stage
+3x #stage
 2x #tb
 2x #tl
 2x #tn
@@ -1335,9 +1335,11 @@ off
 ok
 once
 2x part
+pointerdown
 4x target
 todo
 top
+wheel
 width
 2x zone
 
