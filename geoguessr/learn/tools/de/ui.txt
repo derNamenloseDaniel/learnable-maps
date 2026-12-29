@@ -4347,6 +4347,8 @@ Place {0} of {1}
 
 Only in GeoGuessr
 = Nur in GeoGuessr
+Countries that never come up in the game are left out.
+= Länder, die im Spiel nie vorkommen, fehlen hier.
 
 Countries on the map
 = Länder auf der Karte
@@ -5543,3 +5545,5 @@ Party: the free seat says Invite somebody until you have invited somebody, then 
 = Party: Am freien Platz steht „Lade jemanden ein“, bis du jemanden eingeladen hast, danach, auf wen du wartest.
 “Still perfect?” is the new name of “Still got it?”: only a round without a mistake counts.
 = Statt „Kannst du es noch?“ heißt es jetzt „Kannst du es noch fehlerfrei?“, denn es zählt nur eine Runde ohne Fehler.
+World maps: the result says Only in GeoGuessr in words, so it is clear why some countries are missing.
+= Weltkarten: Im Ergebnis steht jetzt ausgeschrieben „Nur in GeoGuessr“, damit klar ist, warum Länder fehlen.

@@ -852,7 +852,7 @@ function layAside() { // filters make room for a quiz and come back after it
   if (filt) { const t = $("#find").value; before = null; setFilter(null, true); kept = t; } if (sel) { const id = sel.id; select(null); laid = id; } clearFind(true);
 }
 function putBack() { if (kept) { const t = kept; $("#find").value = t; runFilter(t); } if (laid) select(laid); }
-const scopeText = () => [scoped(mode) && "In GeoGuessr", opt.terr && L.terr && "with territories"].filter(Boolean);
+const scopeText = () => [scoped(mode) && "Only in GeoGuessr", opt.terr && L.terr && "with territories"].filter(Boolean);
 const infoNow = () => ({map:HIST.mapBy(C.id), mode, type:Q.type, set:Q.set, label:Q.label, row:Q.row, road:onRoad(), scope:scopeText(), rush:Q.rush, some:Q.some}), chipsNow = () => Chips.list(infoNow()).map(Chips.chip).join(""), howNow = () => Chips.list(infoNow())[0].i; // what is running, in pictures
 const tagsOf = q => [C.layers.length > 1 && L.label, q.label, ...scopeText(), typesOf(L).length > 1 && TYPES[q.type], q.row && "in order", onRoad() && "road map", Round.many(q.some), Round.tag(q.rush)].filter(Boolean), nowText = () => tagsOf(Q).map(esc).join(" · "); // above the clock: which quiz is running
 function begin(only, row, from, run) { // only: just these, row: in order, from: the set they were missed in, run: a round that goes on after a reload

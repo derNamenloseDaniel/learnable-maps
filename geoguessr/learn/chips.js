@@ -39,7 +39,7 @@ window.Chips = (() => {
     const kind = (q.type || "find").replace(/w$/, ""), T = TYPE[kind] || TYPE.find, w = /.w$/.test(q.type || "") && q.type !== "w", mode = q.map?.modes.length > 1 && q.map.modes.find(o => String(o.id) === String(q.mode))?.label, l = q.label || "", icon = subject(q.map, q.mode), out = [];
     out.push({k:"how", i:T[2] + (w ? ICON.write : ""), t:T[0], say:w ? `${T[1]} You write the answer.` : T[1]});
     const once = mode && l && said(mode, l); if (mode && !once) out.push({k:"what", i:icon, t:mode}); if (l) out.push({k:"part", i:(!mode || once) && q.set === "all" && icon || part(q.set || "all"), t:l});
-    for (const t of q.scope || []) out.push({k:"scope", i:ICON[/street view/i.test(t) ? "view" : "island"], t, low:true});
+    for (const t of q.scope || []) { const game = /geoguessr/i.test(t); out.push({k:"scope", i:ICON[game ? "view" : "island"], t, say:game ? "Countries that never come up in the game are left out." : "", low:!game}); } // countries are missing: that has to be read, a sign is not enough
     if (q.some) out.push({k:"num", i:ICON.num, t:Round.many(q.some)}); if (q.row) out.push({k:"row", i:ICON.row, t:"In order", low:true}); if (q.road) out.push({k:"road", i:ICON.road, t:"Road map", low:true}); if (q.rush) out.push({k:"time", i:ICON.time, t:`${String(q.rush).replace(".", document.documentElement.lang === "de" ? "," : ".")} s`, say:"Time for each question"});
     if (q.team !== undefined) out.push({k:"team", i:ICON[q.team && q.team !== "all" ? "team" : "versus"], t:q.team === "all" ? "Free for all" : q.team === "sides" ? "Teams" : q.team ? "Together" : "Against each other", low:true}); return out;
   }
@@ -49,7 +49,7 @@ window.Chips = (() => {
   function read(o) {
     if (typeof o === "string") { const [page, query] = o.split(/(?=\?)/); o = {page, query}; } const u = new URLSearchParams(o.query || ""), map = window.LEARN_CATALOG?.maps.find(m => m.page === o.page), mode = u.get("mode") || String(map?.modes[0].id ?? ""), set = u.get("set") || "all", mine = !o.lang || o.lang === document.documentElement.lang, own = window.LEARN_PARTS?.[map?.key]?.parts[mode]?.find(p => p[0] === set)?.[1];
     const what = o.what || [], label = own || (mine && what.length ? what[map?.modes.length > 1 ? 1 : 0] : u.get("n") ? "" : set === "all" && o.n ? `All ${o.n}` : o.n ? String(o.n) : "");
-    return {map, mode, set, label, n:o.n, type:u.get("type") || "find", row:u.has("order"), road:u.get("view") === "road", rush:+u.get("rush") || 0, some:+u.get("n") || 0, scope:mine ? what.filter(t => /street view|with territories|mit gebieten/i.test(t)) : [], team:o.team};
+    return {map, mode, set, label, n:o.n, type:u.get("type") || "find", row:u.has("order"), road:u.get("view") === "road", rush:+u.get("rush") || 0, some:+u.get("n") || 0, scope:mine ? what.filter(t => /geoguessr|with territories|mit gebieten/i.test(t)) : [], team:o.team};
   }
   return {TYPE, ICON, list, html, line, read, subject, part, chip};
 })();
