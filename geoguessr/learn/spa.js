@@ -81,7 +81,7 @@ window.SPA = (() => {
     show(w) {
       const n = next; if (n?.frame.contentWindow !== w) return; try {
         const old = shown, url = w.location.href; if (n.how === "push") { at = {k:name(), i:at.i + 1}; push({spa:at}, "", url); } else { if (n.to) at = n.to; mark(url, null); } clearTimeout(n.timer); n.frame.onload = null; next = null; const now = shown = {frame:n.frame, win:w, over:false, y:0}; w.addEventListener("scroll", () => { now.y = w.scrollY; }, {passive:true});
-        const y = n.how === "pop" ? heights()[at.k] : n.y; if (y) scroll(w, y); const g = n.frame.style; g.opacity = g.pointerEvents = ""; n.frame.removeAttribute("tabindex"); if (IPHONE) { g.visibility = "hidden"; root.style.background = w.getComputedStyle(w.document.documentElement).backgroundColor; }
+        const y = n.how === "pop" ? heights()[at.k] : n.y; if (y) scroll(w, y); const g = n.frame.style; g.opacity = g.pointerEvents = ""; n.frame.removeAttribute("tabindex"); if (IPHONE) { g.visibility = "hidden"; const tone = e => w.getComputedStyle(e).backgroundColor, c = tone(w.document.documentElement); root.style.background = /^(transparent|rgba\(0, 0, 0, 0\))$/.test(c) ? tone(w.document.body) : c; }
         if (old.frame) old.frame.remove(); else { document.body.style.display = "none"; document.body.replaceChildren(); root.style.overflow = "hidden"; root.style.visibility = ""; } window.Sound?.room.left(w); api.moved(w); w.focus(); if (IPHONE) own.requestAnimationFrame(() => own.requestAnimationFrame(() => { g.visibility = ""; w.focus(); }));
       } catch { leave(n); }
     },

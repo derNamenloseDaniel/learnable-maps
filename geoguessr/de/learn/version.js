@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.31", at:"2026-12-29T13:50+01:00", list:[["new", "Pause im Quiz: der Knopf mit den zwei Strichen oder die Taste P. Die Uhr steht still, und vom Quiz ist nichts zu sehen."]]},
     {v:"2.30", at:"2026-12-29T13:45+01:00", list:[["fixed", "Musik: Ihr letzter Teil beginnt erst im letzten Viertel eines Quiz. Sie steigert sich mit deinen Antworten, nicht mehr mit der Uhr."]]},
     {v:"2.29", at:"2026-12-29T13:23+01:00", list:[["new", "Roadmap: Ein Knopf bei den Versionshinweisen zeigt das Ziel jeder Woche."], ["fixed", "iPhone: Der Streifen unter der Safari-Leiste hat wieder die Farbe der Seite, wenn du aus der Party kommst."]]},
     {v:"2.28", at:"2026-12-29T12:03+01:00", list:[["better", "Die Schwierigkeit richtet sich jetzt nach der Stufe: Einsteiger bis 4, Fortgeschritten bis 6, Könner bis 8, Profi bis 10. Ein leichtes Quiz bekommt keine hohe Zahl mehr."], ["better", "Die Stufe steht immer neben der Zahl, im Ergebnis und beim Teilen: Profi 7/10."]]},
@@ -151,16 +152,16 @@
   const ROAD = `<button type="button" class="btn" data-road aria-label="Roadmap"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V3M4 4h11l-2.500 3.500L15 11H4"/></svg><span>Roadmap</span></button>`;
   function box(id, title, body, more = "") { // a window. Closes with the cross, Escape or a click beside it
     const x = document.createElement("dialog"); x.id = id; x.className = "vbox"; x.setAttribute("aria-label", title); x.innerHTML = `<header><h2>${title}</h2>${more}<button type="button" class="x" aria-label="Schließen" title="Schließen">×</button></header>${body}`;
-    x.onclose = () => x.remove(); x.onclick = e => { if (e.target === x || e.target.closest(".x")) x.close(); else if (e.target.closest("[data-road]")) road(); }; x.addEventListener("keydown", e => e.stopPropagation()); /* the arrow keys scroll here and answer no quiz */ document.body.append(x); x.showModal();
+    x.onclose = () => x.remove(); x.onclick = e => { if (e.target === x || e.target.closest(".x")) x.close(); else if (e.target.closest("[data-road]")) weeks(); }; x.addEventListener("keydown", e => e.stopPropagation()); /* the arrow keys scroll here and answer no quiz */ document.body.append(x); x.showModal();
   }
-  const road = () => box("vroad", "Roadmap", roadmap());
+  const weeks = () => box("vroad", "Roadmap", roadmap());
   const open = () => { LEARN_TIP.hide(); read(); box("vnotes", "Versionshinweise", `<div class="patches" tabindex="0">${every()}</div>`, ROAD); };
   /* the corner glows from a new version on until the notes were opened. Who is here for the first time has missed nothing */
   const READ = "learn.notes", glow = () => { const a = document.querySelector("#ver"); if (!a) return; let on = false; try { const v = localStorage.getItem(READ); on = v ? v !== NOTES[0].v : !!localStorage.getItem("learn.log"); if (!v && !on) localStorage.setItem(READ, NOTES[0].v); } catch {} a.classList.toggle("new", on); a.setAttribute("aria-label", on ? `Neu: Version ${NOTES[0].v}, Versionshinweise` : `Version ${NOTES[0].v}, Versionshinweise`); };
   function read() { try { localStorage.setItem(READ, NOTES[0].v); } catch {} glow(); }
   addEventListener("storage", e => { if (e.key === READ) glow(); }); // read in another tab, or on a page in the frame
   function start() {
-    const page = document.querySelector("#patches"); if (page) { page.innerHTML = ROAD + every(); page.querySelector("[data-road]").onclick = road; read(); return; }
+    const page = document.querySelector("#patches"); if (page) { page.innerHTML = ROAD + every(); page.querySelector("[data-road]").onclick = weeks; read(); return; }
     const a = document.createElement("a"); a.id = "ver"; a.href = all; a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); clearTimeout(wait); open(); };
     a.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 11.800 8.200 17.500 10l-5.700 1.800L10 17.500 8.200 11.800 2.500 10l5.700-1.800z"/></svg>`; document.body.append(a); glow();
     let wait = 0; const show = () => { clearTimeout(wait); wait = setTimeout(() => LEARN_TIP.show(a.getBoundingClientRect(), short(), "notes"), 150); }, hide = () => { clearTimeout(wait); LEARN_TIP.hide(); };
