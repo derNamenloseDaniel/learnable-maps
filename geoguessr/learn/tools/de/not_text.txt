@@ -496,18 +496,19 @@ ws
 &order
 &rush=
 &show=
+&sv={0}&terr={1}
 &type=
 .html
 .road
-?mode={0}&set={1}{2}{3}{4}{5}{6}&view={7}&quiz
-2x all
+?mode={0}&set={1}{2}{3}{4}{5}{6}{7}&view={8}&quiz
+4x all
 4x center
 close
 3x code
 2x copy
 en
 2x evenodd
-5x find
+6x find
 hsl({0} 68% 45%)
 land
 learnable-maps.png
@@ -517,6 +518,7 @@ lesson
 mixed.road
 mode
 2x order
+place
 quiz:{0}:{1}
 right
 2x road

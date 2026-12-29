@@ -20,22 +20,28 @@
   /* ---- the points of this week, for the ranking among friends: {week: points}. Weeks begin on Monday and are counted from 1970 ---- */
   const weekOf = (t = Date.now()) => Math.floor((dayOf(t) + 3) / 7), week = () => load("learn.week", {})[weekOf()] || 0; let last = null;
   function earn(n) { if (n > 0) { const w = load("learn.week", {}), now = weekOf(); w[now] = (w[now] || 0) + n; for (const k in w) if (k < now - 3) delete w[k]; save("learn.week", w); } return n; }
+  /* What is reminded of is something one knows, not a combination of options: a part of a level and where its places are, or its flags, its outlines ... Mixed or on the road map, find or highlight, with all countries or only those in the game: a perfect round in any of these proves it. Only in order proves nothing but in order, and the whole level includes its parts */
+  const skill = e => { const t = (e.type || "find").replace(/(.)w$/, "$1"); return /^(find|name|high|split)$/.test(t) ? "place" : t; }, topic = (e, set = e.set) => [e.store, e.mode, set, skill(e)].join("|");
+  const setsNow = () => { const s = load("learn.sets", {}); for (const k in s) { if (/\.sv(\.|$)/.test(k)) s[k].sv = 1; if (/\.terr(\.|$)/.test(k)) s[k].terr = 1; } return s; }; // older entries say it only in their name
   function add(r) {
     last = r; window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0, [r.type || "find", r.row && "order", r.road && "road"].filter(Boolean).join(".")]); save("learn.rounds", rounds.slice(-KEEP));
     if (r.set === "due" || r.set === "short") return {say:r.missed ? "Good that you checked. What you missed comes back soon." : "All right! Repeating is what makes it stick.", kept:0, med:r.med};
     if (r.some) return {say:`${r.missed ? `${r.n - r.missed} of ${r.n} at the first try.` : "All right!"} Points come with all questions.`, kept:0, med:r.med}; // only some of the questions
-    const was0 = worth(r.store, r.mode), had = was0?.now || 0, sets = load("learn.sets", {}), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, before = e.p, was = e.best;
-    Object.assign(e, {l:r.label, n:r.n, at:now}); if (r.type && r.type !== "find") e.type = r.type; if (r.row) e.row = 1; if (r.road) e.road = 1; if (r.rush) e.rush = r.rush; else delete e.rush; e.c++; e.best = Math.max(e.best, r.n - r.missed);
+    const was0 = worth(r.store, r.mode), had = was0?.now || 0, sets = setsNow(), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, own = e.p, was = e.best;
+    Object.assign(e, {l:r.label, n:r.n, at:now}); if (r.type && r.type !== "find") e.type = r.type; if (r.row) e.row = 1; if (r.road) e.road = 1; if (r.sv !== undefined) e.sv = r.sv; if (r.terr !== undefined) e.terr = r.terr; if (r.rush) e.rush = r.rush; else delete e.rush; e.c++; e.best = Math.max(e.best, r.n - r.missed);
+    const same = Object.values(sets).filter(o => o !== e && o.p && topic(o) === topic(e) && !o.row === !e.row), before = r.missed ? own : Math.max(own || 0, ...same.map(o => o.p)) || undefined; // the same with other options
     const gone = before ? today - dayOf(before) : 0; let say; const proof = !r.missed && was0?.p && was0.left <= 0 && counts(e); // it was due and still known: full points, and one day more until the next time
     if (proof) e.x = was0.extra + 1;
     if (!r.missed) {
       e.np++; e.p = now; e.hard = r.hard; e.show = r.show; e.keep = Math.max(e.keep, gone); if (r.ms && (!e.ms || r.ms < e.ms)) e.ms = Math.round(r.ms);
+      for (const o of same) if (o.lv > (e.lv || 0)) { e.lv = o.lv; e.s = o.s; }
       if (!e.lv) { e.lv = 1; e.s = today; } else if (today - e.s >= GAP[e.lv]) { e.lv = Math.min(GAP.length - 1, e.lv + 1); e.s = today; }
       e.due = today + GAP[e.lv];
-      if (r.set === "all") for (const q in sets) { const o = sets[q]; if (o !== e && o.p && o.store === e.store && o.mode === e.mode && o.type === e.type && !o.row === !e.row) o.due = Math.max(o.due, e.due); } // the whole map includes its parts
-      say = !before ? `Your first perfect round here. Can you still do it ${inDays(GAP[1])}?` : proof ? `Still perfect after ${plural(gone, "day")}! Full points again, now for ${plural(was0.days + 1, "day")}.` : gone ? `Still perfect after ${plural(gone, "day")}! Next check ${inDays(GAP[e.lv])}.` : `Perfect again. It sticks best if you come back ${inDays(GAP[e.lv])}.`;
+      for (const o of same) { o.lv = e.lv; o.s = e.s; o.due = e.due; }
+      for (const o of Object.values(sets)) if (o !== e && o.p && (!e.row || o.row) && (topic(o) === topic(e) || r.set === "all" && topic(o, "all") === topic(e))) o.due = Math.max(o.due, e.due); // the whole map includes its parts, mixed includes in order
+      say = !before || !own && !gone ? `Your first perfect round here. Can you still do it ${inDays(GAP[e.lv])}?` : proof ? `Still perfect after ${plural(gone, "day")}! Full points again, now for ${plural(was0.days + 1, "day")}.` : gone ? `Still perfect after ${plural(gone, "day")}! Next check ${inDays(GAP[e.lv])}.` : `Perfect again. It sticks best if you come back ${inDays(GAP[e.lv])}.`;
     } else {
-      if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; }
+      if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; for (const o of same) { o.lv = e.lv; o.s = e.s; o.due = e.due; } }
       say = before && gone ? `${r.missed} slipped away after ${plural(gone, "day")}. That is normal, and they come back faster than the first time.` : r.missed < 4 && r.n > 4 ? `So close: only ${r.missed} from a perfect round.` : was && e.best > was ? `Your best so far: ${e.best} of ${r.n} at the first try.` : `${r.n - r.missed} of ${r.n} at the first try. Every round adds a few more.`;
     }
     save("learn.sets", sets); window.Sync?.touch(true); const w = worth(r.store, r.mode); return {say, kept:r.missed ? 0 : gone, gain:earn((w?.now || 0) - had), med:r.med};
@@ -100,14 +106,19 @@
   const markLine = () => { const fresh = marks(), id = fresh[0], badges = window.Cosmetics?.line(fresh); return badges ? badges : id ? `<p class="mark-new">${MEDAL}<span><small>Milestone</small><b>${esc(id.startsWith("quiz") ? `${markText(id)}: complete` : markText(id))}</b></span></p>` : ""; }; // for the end of a round
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", () => load("learn.marks", null) || marks()) : load("learn.marks", null) || marks();
 
-  const good = () => { const s = load("learn.sets", {}); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
+  const good = () => { const s = setsNow(); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
   /* what is worth showing again. The whole map comes before its parts, never two of the same map */
-  const again = (store, mode) => { const t = dayOf(Date.now()); return good().filter(e => e.due <= t && e.store === store && String(e.mode) === String(mode)); }; // all that is due on one map, for the signs in "Choose a quiz"
+  function kept() { // one entry for everything one knows: the last perfect round of it, with the options it was played with
+    const m = new Map(); for (const e of Object.values(setsNow())) { if (!e.p) continue; const k = topic(e), o = m.get(k); if (!o || !e.row && o.row) m.set(k, {...e}); else if (!e.row === !o.row) m.set(k, {...(e.p > o.p ? e : o), due:Math.max(e.due, o.due)}); }
+    return [...m.values()].filter(e => { const w = e.set !== "all" && m.get(topic(e, "all")); return !w || w.row && !e.row; });
+  }
+  const again = (store, mode) => { const t = dayOf(Date.now()); return kept().filter(e => e.due <= t && e.store === store && String(e.mode) === String(mode)); }; // all that is due on one map, for the signs in "Choose a quiz"
   function dueSign(b, on) { // the same sign on the button of a level, its tooltip says what it means
     b.dataset.say ??= b.title; b.classList.toggle("due", on); const key = / \([A-Z0-9]\)$/.exec(b.dataset.say)?.[0] || ""; b.title = on ? `Still perfect? A perfect round is due again here${key}` : b.dataset.say;
   }
-  const due = () => { const t = dayOf(Date.now()), seen = new Set(); return good().filter(e => e.due <= t).sort((a, b) => (b.set === "all") - (a.set === "all") || a.p - b.p).filter(e => { const k = e.store; return !seen.has(k) && seen.add(k); }).sort((a, b) => a.p - b.p); };
-  const link = (e, shared) => `?mode=${encodeURIComponent(e.mode)}&set=${encodeURIComponent(e.set)}${e.type ? "&type=" + e.type : ""}${e.row ? "&order" : ""}${e.rush ? "&rush=" + e.rush : ""}${e.some ? "&n=" + e.some : ""}${shared && e.show !== undefined ? "&show=" + e.show : ""}&view=${e.road ? "road" : "code"}&quiz`; // the page shows what will be asked, the clock starts with the button
+  const due = () => { const t = dayOf(Date.now()), seen = new Set(); return kept().filter(e => e.due <= t).sort((a, b) => (b.set === "all") - (a.set === "all") || a.p - b.p).filter(e => { const k = e.store; return !seen.has(k) && seen.add(k); }).sort((a, b) => a.p - b.p); };
+  const optsOf = e => mapBy(e.store)?.country !== "World" ? "" : `&sv=${+!!e.sv}&terr=${+!!e.terr}`; // which countries were asked: exactly those again, not what is chosen now
+  const link = (e, shared) => `?mode=${encodeURIComponent(e.mode)}&set=${encodeURIComponent(e.set)}${e.type ? "&type=" + e.type : ""}${e.row ? "&order" : ""}${e.rush ? "&rush=" + e.rush : ""}${e.some ? "&n=" + e.some : ""}${optsOf(e)}${shared && e.show !== undefined ? "&show=" + e.show : ""}&view=${e.road ? "road" : "code"}&quiz`; // the page shows what will be asked, the clock starts with the button
   const mapBy = store => window.LEARN_CATALOG?.maps.find(m => m.store === store), nameOf = m => `${m.country} ${/^[A-Z][a-z]/.test(m.topic) ? m.topic[0].toLowerCase() + m.topic.slice(1) : m.topic}`;
 
   /* ---- how hard a quiz is, 1 to 10: everything that can be chosen counts. A code map in mixed order is a 3, more or less by the level of the quiz (lv in the catalog), of a Pro quiz 6. A part of it (part) is never much harder than usual ----
@@ -257,5 +268,5 @@
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
   const BRAND = `<a class="brand" href="learnable-overview.html" title="All maps"><i aria-hidden="true">←</i>${LEARN_LOGO}</a>`; // logo and name at the top left of every page, leads to the start page
-  window.HIST = {BRAND, use:useOf, useMark, useful, byUse, starts, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, lvOf, hardBy, dueSign, rank, pts, num, shownBy, hardness, meter, meterText, add, due, again, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  window.HIST = {BRAND, use:useOf, useMark, useful, byUse, starts, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, lvOf, hardBy, dueSign, rank, pts, num, shownBy, hardness, meter, meterText, add, due, again, kept, skill, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:setsNow, rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

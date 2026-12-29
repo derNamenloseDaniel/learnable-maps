@@ -4347,6 +4347,10 @@ Place {0} of {1}
 
 Only in GeoGuessr
 = Nur in GeoGuessr
+only in GeoGuessr
+= nur in GeoGuessr
+all countries
+= alle Länder
 Countries that never come up in the game are left out.
 = Länder, die im Spiel nie vorkommen, fehlen hier.
 
@@ -5547,3 +5551,9 @@ Party: the free seat says Invite somebody until you have invited somebody, then 
 = Statt „Kannst du es noch?“ heißt es jetzt „Kannst du es noch fehlerfrei?“, denn es zählt nur eine Runde ohne Fehler.
 World maps: the result says Only in GeoGuessr in words, so it is clear why some countries are missing.
 = Weltkarten: Im Ergebnis steht jetzt ausgeschrieben „Nur in GeoGuessr“, damit klar ist, warum Länder fehlen.
+“Still perfect?” is done after a perfect round, whatever the options were: all countries or only in GeoGuessr, code map or road map, find or name.
+= „Kannst du es noch fehlerfrei?“ ist nach einer perfekten Runde erledigt, egal mit welchen Einstellungen: alle Länder oder nur in GeoGuessr, Gebiete oder Straßenkarte, Finden oder Benennen.
+Fewer reminders: one for everything you know, and none for the parts of a map you know as a whole.
+= Weniger Erinnerungen: Jedes Wissen wird nur einmal abgefragt, und Teile einer Karte nicht mehr, wenn du die ganze schon geschafft hast.
+A reminder says which countries were asked, and opens the quiz just like that.
+= Die Erinnerung sagt, welche Länder gefragt waren, und öffnet das Quiz genau so.
