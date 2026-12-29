@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.37", at:"2026-12-29T21:30+01:00", list:[["better", "Straßenschilder in Spanien, Nationalstraßen: eine Regel statt 20 einzelner Straßen. Die erste Ziffer zeigt die Richtung ab Madrid, N-5xx und A-5x liegen also im Westen."], ["fixed", "Wörter wie Mittelmeerküste markieren jetzt die Küste selbst und nicht mehr ein Stück Meer."]]},
     {v:"2.36", at:"2026-12-29T21:21+01:00", list:[["better", "Straßenschilder in Spanien, Nationalstraßen: Klick je Straße vier Provinzen an. Nur Madrid reicht nicht mehr. Eine Provinz wird mit jeder Straße grüner, bei der du sie anklickst."]]},
     {v:"2.35", at:"2026-12-29T21:12+01:00", list:[["fixed", "Karten von Spanien: Auf der Straßenkarte fehlte das Land, und Madrid hatte keinen Namen. Portugal, Frankreich und Marokko sind jetzt auch da."], ["fixed", "Straßenschilder in Spanien: Bei BI steht jetzt dabei, dass es nur für die Provinz Bizkaia gilt, nicht für ganz País Vasco. Ein Klick auf País Vasco zählt weiterhin."], ["fixed", "In manchen Lektionen stand der Ort eines Schildes doppelt, zum Beispiel Catalunya."]]},
     {v:"2.34", at:"2026-12-29T16:07+01:00", list:[["new", "31. Dezember und 1. Januar: Feuerwerk statt Konfetti."], ["fixed", "Bild zum Teilen: Auf der Straßenkarte von Spanien und Indonesien fehlt kein Land mehr."]]},

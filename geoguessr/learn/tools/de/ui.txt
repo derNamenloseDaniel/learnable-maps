@@ -4807,8 +4807,8 @@ The letters on a road sign give the region away: Where is CL?
 The letters on a road sign give the island away: Where is GC?
 = Die Buchstaben auf dem Schild verraten die Insel: Wo steht GC?
 
-A and N roads run across the whole country: Where is the N-340?
-= A- und N-Straßen führen durchs ganze Land: Wo verläuft die N-340?
+The first digit of a road number gives the direction from Madrid: Where is the N-550?
+= Die erste Ziffer einer Straßennummer zeigt die Richtung ab Madrid: Wo verläuft die N-550?
 
 The letters on small roads give the province away: Where is TE?
 = Die Buchstaben kleiner Straßen verraten die Provinz: Wo steht TE?
@@ -5155,8 +5155,8 @@ Letters on most road signs name the region at once
 = Buchstaben auf den meisten Straßenschildern nennen sofort die Region
 Only for the islands
 = Nur für die Inseln
-Long roads that cross many provinces
-= Lange Straßen, die durch viele Provinzen führen
+The first digit gives the direction from Madrid
+= Die erste Ziffer zeigt die Richtung ab Madrid
 54 sets of letters for small roads
 = 54 Buchstabenkürzel für kleine Straßen
 Ring roads of single cities, rare in a round
@@ -5619,3 +5619,7 @@ Road signs of Spain: with BI it now says that it is found only in the province o
 = Straßenschilder in Spanien: Bei BI steht jetzt dabei, dass es nur für die Provinz Bizkaia gilt, nicht für ganz País Vasco. Ein Klick auf País Vasco zählt weiterhin.
 Road signs of Spain, national roads: click four provinces for each road. Madrid alone is no longer enough. A province gets greener with every road you click it for.
 = Straßenschilder in Spanien, Nationalstraßen: Klick je Straße vier Provinzen an. Nur Madrid reicht nicht mehr. Eine Provinz wird mit jeder Straße grüner, bei der du sie anklickst.
+Road signs of Spain, national roads: learn one rule instead of 20 single roads. The first digit gives the direction from Madrid, so N-5xx and A-5x are in the west.
+= Straßenschilder in Spanien, Nationalstraßen: eine Regel statt 20 einzelner Straßen. Die erste Ziffer zeigt die Richtung ab Madrid, N-5xx und A-5x liegen also im Westen.
+Words such as Mediterranean coast now mark the coast itself, no longer a piece of the sea.
+= Wörter wie Mittelmeerküste markieren jetzt die Küste selbst und nicht mehr ein Stück Meer.
