@@ -518,6 +518,7 @@ lesson
 2x mixed
 mixed.road
 mode
+nonzero
 2x order
 place
 quiz:{0}:{1}
@@ -959,6 +960,7 @@ good
 hidden
 hsl({0} 100% {1}%)
 hsl({0} 88% 60%)
+hsl({0} 95% {1}%)
 2x keydown
 lesson
 m-list
