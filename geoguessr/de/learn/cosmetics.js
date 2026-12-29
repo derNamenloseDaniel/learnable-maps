@@ -35,7 +35,7 @@ window.Cosmetics = (() => {
     ["writing", "Schrift", "road", [1, 3, 5], "letters", {l:cat("writing")}, {3:"title:writing"}],
     ["pairs", "Doppelgänger", "road", [1, 3], "twins", {l:of("wpairs")}, {2:"title:pairs"}],
     ["memory", "Langzeitgedächtnis", "keep", [7, 30, 180], "elephant", {}, {2:"title:memory", 3:"frame:amber"}],
-    ["proofs", "Immer noch da", "keep", [3, 15, 50], "again", {say:n => `${num(n)}-mal „Kannst du es noch?“ bestanden`, left:n => n === 1 ? "Noch 1 Beweis" : `Noch ${num(n)} Beweise`, to:due}, {2:"title:proofs"}],
+    ["proofs", "Immer noch da", "keep", [3, 15, 50], "again", {say:n => `${num(n)}-mal „Kannst du es noch fehlerfrei?“ bestanden`, left:n => n === 1 ? "Noch 1 Beweis" : `Noch ${num(n)} Beweise`, to:due}, {2:"title:proofs"}],
     ["evergreen", "Immergrün", "keep", [1, 5, 10], "tree", {say:n => n === 1 ? "1 Quiz im Langzeitgedächtnis" : `${num(n)} Quiz im Langzeitgedächtnis`, left:more, to:due}, {1:"color:leaf", 2:"frame:laurel"}],
     ["days", "Stammgast", "keep", [7, 30, 100], "calendar", {say:n => `An ${num(n)} Tagen gelernt`}, {2:"title:days"}],
     ["run", "Gut dabei", "keep", [3, 7, 30], "flame", {say:n => `${num(n)} Tage in Folge gelernt`}, {2:"frame:flame", 3:"title:run"}],

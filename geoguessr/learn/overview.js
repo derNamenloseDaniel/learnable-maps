@@ -33,8 +33,8 @@ function nextOf(m, o) {
 }
 const setName = (m, mode, set) => { const x = (window.LEARN_PARTS || {})[m.key]; return [...x?.parts[mode] || [], ...x?.opts || []].find(p => p[0] === String(set))?.[1]; }; // in the language of the page, not of the round
 const howOf = t => t && t !== "find" && Chips.TYPE[t.replace(/w$/, "")]?.[0]; // "Flag": how you answer, unless it is the usual way
-const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, howOf(e.type), e.rush && `${e.rush} s per question`, /w$/.test(e.type || "") && "written", e.row && "in order", e.road && "road map"].filter(Boolean).join(", "); };
-const infoOf = e => ({map:mapBy(e.store), mode:e.mode, type:e.type, set:e.set, label:e.set === "all" ? "" : setName(mapBy(e.store), e.mode, e.set) || e.l, row:e.row, road:e.road, rush:e.rush}); // for chips.js
+const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, howOf(e.type), e.rush && `${e.rush} s per question`, /w$/.test(e.type || "") && "written", e.row && "in order", e.road && "road map", e.sv ? "only in GeoGuessr" : e.sv === 0 && "all countries", e.terr && "with territories"].filter(Boolean).join(", "); };
+const infoOf = e => ({map:mapBy(e.store), mode:e.mode, type:e.type, set:e.set, label:e.set === "all" ? "" : setName(mapBy(e.store), e.mode, e.set) || e.l, row:e.row, road:e.road, rush:e.rush, scope:[e.sv ? "Only in GeoGuessr" : e.sv === 0 && "All countries", e.terr && "with territories"].filter(Boolean)}); // for chips.js
 const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
 
 /* points of all quizzes: earned in all (total), worth today (now), quizzes that lost value (low), and per level how many are there (n), completed (done), started (open) */
@@ -169,7 +169,7 @@ addEventListener("click", e => { const b = e.target.closest("#wall"); if (b) { g
 function onward() {
   const path = load("learn.path", null), m = path && mapOf(path.map), last = HIST.rounds().at(-1), n = Profile.notes(), today = !!load("learn.log", {})[day(new Date())];
   if (m && path.got < path.of && !(last && last[0] > path.at)) return {m, url:m.page + "?teach", head:"Continue the lesson", say:`${path.got} of ${path.of} stars`, part:path.got / path.of};
-  const x = today ? n.more[0] || n.list[0] : n.list[0] || n.more[0]; return x && {m:x.m, sub:x.sub, name:x.name, set:x.e?.set, url:x.url, head:n.list.includes(x) ? "Still got it?" : x.go === "Explore" ? "A good first map" : "Continue with", say:x.tip || ""};
+  const x = today ? n.more[0] || n.list[0] : n.list[0] || n.more[0]; return x && {m:x.m, sub:x.sub, name:x.name, set:x.e?.set, url:x.url, head:n.list.includes(x) ? "Still perfect?" : x.go === "Explore" ? "A good first map" : "Continue with", say:x.tip || ""};
 }
 const onwardHTML = () => { const x = onward(); return x ? `<a class="cont" href="${x.url}"><span class="th">${Profile.pic(x.m, x.set)}</span><span><small>${x.head}</small><b>${esc(x.name || nameOf(x.m))}${x.sub ? `, ${esc(x.sub)}` : ""}</b>${x.say ? `<small>${esc(x.say)}</small>` : ""}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>` : ""; };
 function render() { const fresh = HIST.marks(); if (fresh.length) setTimeout(() => Cosmetics.pop(fresh)); Profile.draw(); Atlas.draw(); sections(); let e = $("#cont"); if (!e) { e = document.createElement("div"); e.id = "cont"; $("main").prepend(e); } e.innerHTML = `${onwardHTML()}<button class="btn djoin" data-join>${Duel.PARTY}<span>Party</span></button>`; drawLater(); }

@@ -34,7 +34,7 @@ window.Cosmetics = (() => {
     ["writing", "Writing", "road", [1, 3, 5], "letters", {l:cat("writing")}, {3:"title:writing"}],
     ["pairs", "Lookalikes", "road", [1, 3], "twins", {l:of("wpairs")}, {2:"title:pairs"}],
     ["memory", "Long memory", "keep", [7, 30, 180], "elephant", {}, {2:"title:memory", 3:"frame:amber"}],
-    ["proofs", "Still got it", "keep", [3, 15, 50], "again", {say:n => `“Still got it?” proved ${num(n)} times`, left:n => n === 1 ? "1 more proof" : `${num(n)} more proofs`, to:due}, {2:"title:proofs"}],
+    ["proofs", "Still got it", "keep", [3, 15, 50], "again", {say:n => `“Still perfect?” proved ${num(n)} times`, left:n => n === 1 ? "1 more proof" : `${num(n)} more proofs`, to:due}, {2:"title:proofs"}],
     ["evergreen", "Evergreen", "keep", [1, 5, 10], "tree", {say:n => n === 1 ? "1 quiz in the long-term memory" : `${num(n)} quizzes in the long-term memory`, left:more, to:due}, {1:"color:leaf", 2:"frame:laurel"}],
     ["days", "Regular", "keep", [7, 30, 100], "calendar", {say:n => `Learned on ${num(n)} days`}, {2:"title:days"}],
     ["run", "On a roll", "keep", [3, 7, 30], "flame", {say:n => `Learned ${num(n)} days in a row`}, {2:"frame:flame", 3:"title:run"}],
