@@ -740,6 +740,10 @@ Other name
 = Anderer Name
 
 ## road-letters-spain
+Only the province of Bizkaia around Bilbao, not all of País Vasco.
+= Nur die Provinz Bizkaia um Bilbao, nicht ganz País Vasco.
+only Bizkaia
+= nur Bizkaia
 A few orange roads such as A-124 and A-132 are in Álava, in País Vasco.
 = Ein paar orange Straßen wie die A-124 und die A-132 liegen in Álava, im País Vasco.
 A-2xxx on yellow is Cádiz or Aragón.
