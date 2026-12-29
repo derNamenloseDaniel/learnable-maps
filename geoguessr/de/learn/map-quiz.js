@@ -247,6 +247,8 @@ let refs = {link:t => t.replace(/[[\]]/g, ""), towns:() => [], codeAt:() => null
 /* every other town: written as soon as the next more important place is far enough away on the screen, so empty regions show villages early and a name stays while zooming in */
 const SMALL = GEO ? (() => { const big = GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]); return [...big.map((c, i) => [...c, Math.min(...big.slice(0, i).map(o => Math.hypot(o[1] - c[1], o[2] - c[2])), 999)]), ...GEO.towns || []].sort((a, b) => b[4] - a[4]); })() : [];
 function smallTowns(p, s, gap, write) { if (p === panes[0] && zoomed(s) < 1.2) return; /* only big cities while the whole country is in view */ for (const c of SMALL) { if (c[4] * s < gap) break; if (p.sees(c[1], c[2])) write(c); } }
+/* the few names of a running quiz: capitals count three times. The cities chosen by hand (C.learn) come as soon as somebody zooms in. Villages only from close up, a full map is harder to read than an empty one */
+const CALM = GEO ? GEO.base.cities.filter(c => c[3] > 0).map(c => [c, c[3] * (townDot(c[0]).cap ? 3 : 1)]).sort((a, b) => b[1] - a[1]).map(c => c[0]) : [], calmTowns = z => { const top = CALM.slice(0, (narrow() ? 12 : 24) * Math.max(1, z / 2) ** 1.8 | 0); return z > 1.6 ? [...top, ...CALM.filter(c => LEARNT.has(c[0]) && !top.includes(c))] : top; };
 const isMark = t => MARKS.some(m => m.c[0] === t), popAt = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c.slice(1, 3), c[3]])) : {}, pop = c => popAt[D.towns[c].slice(1, 3)] || 0;
 const FIRST = MARKS.filter(m => !m.i).map(m => m.c), byPop = GEO ? GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]) : [];
 const picks = z => { // 2 digits: big cities first, then a small town for every separate part that has none, then more towns when zoomed in
@@ -372,17 +374,17 @@ function repaint() { // everything with a constant on-screen size
     for (const [t, x, y, k] of dots) { const faded = !lesson && k !== shown; if (!named.has(t) && (told.has(t) || !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s)) && [t, C.short?.[t]].filter(Boolean).some((n, i, l) => nameTown(p, s, free, (g, ...a) => { const e = put(faded ? p.gL : g, ...a); if (lesson) e.setAttribute("data-of", k); return e; }, x, y, n, lesson?.near.includes(t) ? "town beside" : "town", 12.5, told.has(t) && i === l.length - 1))) { drawDot(faded ? p.gL : p.gX, x, y, s, {"data-of":k}, "dot", t); named.add(t); } }
     if (lesson && !road && main && mode === 2 && GEO) { const rs = lesson.on.map(k => view.querySelector(`.r[data-k="${k}"]`)); provNames(p, s, free, 11, "b-big in", (x, y) => rs.some(r => r.isPointInFill(new DOMPoint(x, y))), named); } // province names are on the game map too
     if (main && live() && !road && !bare && GEO) { // quiz options, not in focus mode: something to go by
-      const z = Math.max(1, zoomed(s)), at = [], add = ([t, x, y, w]) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < 56) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };
-      byPop.slice(0, (narrow() ? 14 : 30) * z ** 1.8 | 0).forEach(add);
+      const z = Math.max(1, zoomed(s)), at = [], add = ([t, x, y, w]) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < (dotOf(x, y, t).cap ? 34 : 56)) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };
+      calmTowns(z).forEach(add);
       if (opt.states) provNames(p, s, free, narrow() ? 10 : 11, "b-big in", null, named);
-      smallTowns(p, s, 96, add);
+      if (z > 4) smallTowns(p, s, 120, add);
     }
     if (!guide && !pure && p !== lens) {
       cities();
       if (big && main && mode === 3) for (const [t, x, y, full] of refs.towns(told3(shown))) if (p.sees(x, y) && !named.has(full) && nameTown(p, s, free, put, x, y, t, "town", 12, true)) { drawDot(p.gX, x, y, s, {}, "dot", full); named.add(full); } // places the explanation names
       if (GEO && main && mode === 2 && big && !road && !lens.on) { const e = view.querySelector(`.r[data-k="${shown}"]`); provNames(p, s, free, 11, "b-big in", (x, y) => e.isPointInFill(new DOMPoint(x, y))); }
     }
-    mains(90); // the other main cities where there is room between the codes
+    if (!live()) mains(90); // the other main cities where there is room between the codes
     const seek = live() ? Q.reveal && Q.key : lesson?.test?.reveal && lesson.test.key;
     if (seek && p !== lens && REG[mode][seek]) { const [x, y, r] = REG[mode][seek].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }
     if (road && GEO) roadLabels(p, s, free, named);
