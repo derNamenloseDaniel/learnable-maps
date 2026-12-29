@@ -193,7 +193,7 @@ function closeUp(f, stay) { // f: the area, null: back to where the map was. sta
 function nearBtn() { const b = $("#near"); if (!b || !shown) return; const f = fam(shown), on = f === near2d; b.textContent = on ? "Zurück zur ganzen Karte" : `${f}x vergrößern`; b.setAttribute("aria-pressed", on); b.onclick = () => { closeUp(on ? null : f); if (narrow()) scrollTo(0, 0); }; } // on a phone the map is above
 /* a 2-digit area in its own color: which provinces, which big cities */
 const LEARNT = new Set(Object.values(C.learn || {}).flat()); // C.learn: the cities to remember in a 2-digit area, chosen by hand
-const bigOf = z => { if (C.learn?.[z]) return C.learn[z].map(t => CODES.find(c => c.startsWith(z) && city(c) === t)); const seen = new Set(); return CODES.filter(c => c.startsWith(z) && D.towns[c][3] >= 400).sort((a, b) => D.towns[b][3] - D.towns[a][3]).filter(c => !seen.has(city(c)) && seen.add(city(c))).slice(0, 5); };
+const bigOf = z => { if (C.learn?.[z]) return C.learn[z].map(t => CODES.find(c => c.startsWith(z) && city(c) === t)).filter(Boolean); const seen = new Set(); return CODES.filter(c => c.startsWith(z) && D.towns[c][3] >= 400).sort((a, b) => D.towns[b][3] - D.towns[a][3]).filter(c => !seen.has(city(c)) && seen.add(city(c))).slice(0, 5); };
 const zoneInfo = (z, zoneOpen) => {
   const f = FAM[z], ks = Object.keys(D.r3).filter(k => fam(k) === z), cs = CODES.filter(c => c.startsWith(z)), l = t => t.split(", ").map(refs.prov).join(", "), all = f.all ? l(f.all) : f.part ? "" : [...new Set(cs.map(c => D.towns[c][0]))].map(refs.prov).join(", ");
   const big = bigOf(z).map(c => refs.town(city(c), D.towns[c][1], D.towns[c][2])).join(", ");
