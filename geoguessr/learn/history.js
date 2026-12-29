@@ -166,8 +166,8 @@
         for (const q of all) for (let i = 0; i + 3 < q.length; i += 2) for (let k = 0; k < 4; k++) { const n = k % 2; if (Math.abs(q[i + n] - e[k]) < .3 && Math.abs(q[i + 2 + n] - e[k]) < .3) cut[k] += Math.abs(q[i + 2 + 1 - n] - q[i + 1 - n]); }
         for (let k = 0; k < 4; k++) if (cut[k] > (k % 2 ? e[2] - e[0] : e[3] - e[1]) * .08) v[k] = k < 2 ? Math.max(v[k], e[k]) : Math.min(v[k], e[k]); // where the data ends in a straight line, the picture ends too
         g.beginPath(); g.roundRect(v[0], v[1], v[2] - v[0], v[3] - v[1], 14 / s); g.clip(); g.fillStyle = "#8fd8ea"; g.fillRect(v[0], v[1], v[2] - v[0], v[3] - v[1]);
-        const fill = (d, col) => { if (d) { g.fillStyle = col; g.fill(new Path2D(d), "evenodd"); } }, line = (d, col, n) => { if (d) { g.strokeStyle = col; g.lineWidth = n / s; g.stroke(new Path2D(d)); } };
-        fill(r.land, "#e4dfd2"); line(r.land, "#8d9098", .7); fill(r.own, "#fbf8f0"); fill(r.lakes, "#8fd8ea"); line(r.rivers, "#7cc9de", .7); line(r.lines, "#b9bbc2", .7);
+        const fill = (d, col, rule = "evenodd") => { if (d) { g.fillStyle = col; g.fill(new Path2D(d), rule); } }, line = (d, col, n) => { if (d) { g.strokeStyle = col; g.lineWidth = n / s; g.stroke(new Path2D(d)); } };
+        fill(r.land, "#e4dfd2"); line(r.land, "#8d9098", .7); fill(r.own, "#fbf8f0", "nonzero"); /* areas may overlap, that is no hole */ fill(r.lakes, "#8fd8ea"); line(r.rivers, "#7cc9de", .7); line(r.lines, "#b9bbc2", .7);
         if (r.dots || m.shapes.filter(q => q[1]).length < m.shapes.length * .7) { g.globalAlpha = r.dots ? 1 : .4; for (const [d, col, no] of m.shapes) if (col && !no) fill(d, col); g.globalAlpha = 1; } // a part of the map: which one
         line(r.roads, "#f2a93b", .9); for (const [d, , no] of m.shapes) if (no) { g.globalAlpha = .5; fill(d, "#ee5253"); g.globalAlpha = 1; line(d, "#d92f3e", 2.5); }
       }};

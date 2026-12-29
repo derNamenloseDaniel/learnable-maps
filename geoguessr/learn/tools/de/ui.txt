@@ -5599,3 +5599,5 @@ Shared picture: what makes the round hard stands out, such as Road map or Mixed.
 = Bild zum Teilen: Was die Runde schwer macht, sticht hervor, zum Beispiel Straßenkarte oder Gemischt. Eine Runde auf der Straßenkarte zeigt auch die Straßenkarte.
 December 31 and January 1: fireworks instead of confetti.
 = 31. Dezember und 1. Januar: Feuerwerk statt Konfetti.
+Shared picture: on the road map of Spain and Indonesia no land is missing any more.
+= Bild zum Teilen: Auf der Straßenkarte von Spanien und Indonesien fehlt kein Land mehr.
