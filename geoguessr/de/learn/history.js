@@ -34,7 +34,7 @@
     const gone = before ? today - dayOf(before) : 0; let say; const proof = !r.missed && was0?.p && was0.left <= 0 && counts(e); // it was due and still known: full points, and one day more until the next time
     if (proof) e.x = was0.extra + 1;
     if (!r.missed) {
-      e.np++; e.p = now; e.hard = r.hard; e.show = r.show; e.keep = Math.max(e.keep, gone); if (r.ms && (!e.ms || r.ms < e.ms)) e.ms = Math.round(r.ms);
+      e.np++; e.p = now; e.top = Math.max(e.top || 0, e.hard || 0); /* badges keep what was earned */ e.hard = r.hard; e.of = CAP[lvOf(r.store, r.mode)]; e.show = r.show; e.keep = Math.max(e.keep, gone); if (r.ms && (!e.ms || r.ms < e.ms)) e.ms = Math.round(r.ms);
       for (const o of same) if (o.lv > (e.lv || 0)) { e.lv = o.lv; e.s = o.s; }
       if (!e.lv) { e.lv = 1; e.s = today; } else if (today - e.s >= GAP[e.lv]) { e.lv = Math.min(GAP.length - 1, e.lv + 1); e.s = today; }
       e.due = today + GAP[e.lv];
@@ -122,13 +122,16 @@
   const link = (e, shared) => `?mode=${encodeURIComponent(e.mode)}&set=${encodeURIComponent(e.set)}${e.type ? "&type=" + e.type : ""}${e.row ? "&order" : ""}${e.rush ? "&rush=" + e.rush : ""}${e.some ? "&n=" + e.some : ""}${optsOf(e)}${shared && e.show !== undefined ? "&show=" + e.show : ""}&view=${e.road ? "road" : "code"}&quiz`; // the page shows what will be asked, the clock starts with the button
   const mapBy = store => window.LEARN_CATALOG?.maps.find(m => m.store === store), nameOf = m => `${m.country}: ${m.topic}`;
 
-  /* ---- how hard a quiz is, 1 to 10: everything that can be chosen counts. A code map in mixed order is a 3, more or less by the level of the quiz (lv in the catalog), of a Pro quiz 6. A part of it (part) is never much harder than usual ----
-     o: {type, row, road, n, off (helps on the map that are switched off), on (extra helps), rush (time limit: 1 easy to 3 hard)} */
-  const TYPE = {name:-1, shape:1, towns:1, split:1}, EXTRA = [0, 0, 0, 1, 3], extra = (lv, part) => part ? Math.min(1, EXTRA[lv || 0]) : EXTRA[lv || 0], lvOf = (store, mode) => mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv || 0, hardness = o => { const t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
-    return Math.max(1, Math.min(10, 3 + (TYPE[t] || 0) + (written ? (t === "name" ? 3 : 2) : 0) - (o.row ? o.lv > 3 ? 2 : 1 : 0) + extra(o.lv, o.part) + (o.road ? 2 : 0) + (o.n > 100 ? 2 : o.n > 30 ? 1 : 0) + (o.off || 0) - (o.on || 0) + (o.rush || 0))); };
-  const LEVELLED = Date.parse("2026-12-29T03:57Z"), hardBy = e => !e.hard ? 0 : e.p > LEVELLED ? e.hard : Math.max(1, Math.min(10, e.hard + extra(lvOf(e.store, e.mode), !counts({...e, row:0})) - (e.row && lvOf(e.store, e.mode) > 3 ? 1 : 0))); // a saved round. Before that day the level of the quiz did not count
-  const heat = i => `hsl(${Math.round(145 - i * 15.5)} 68% 45%)`, meter = (n, word) => `<span class="diff" title="Schwierigkeit ${n} von 10">${word ? "<i>Schwierigkeit</i>" : ""}<b>${n}</b><svg viewBox="0 0 58 16" width="58" height="16" aria-hidden="true">${Array.from({length:10}, (_, i) => `<rect x="${i * 6}" y="${11 - i}" width="4" height="${5 + i}" rx="1"${i < n ? ` fill="${heat(i)}"` : ""}/>`).join("")}</svg></span>`;
-  const meterText = n => "🟩🟩🟩🟨🟨🟨🟧🟧🟥🟥".match(/./gu).map((c, i) => i < n ? c : "⬛").join(""); // the same in a message
+  /* ---- how hard a quiz is: the level of the quiz (lv in the catalog) is the scale. Beginner goes up to 4, Intermediate to 6, Advanced to 8, Pro to 10 (CAP), a normal mixed round is about the middle (BASE). What makes it harder fills the rest, so an easy quiz never gets a high number, and only hard choices reach the end. A part of a Pro quiz (part) is much easier than the whole. Always shown together with the level: "4/4" alone reads like 4 right answers ----
+     o: {type, row, road, n, lv, part, off (helps on the map that are switched off), on (extra helps), rush (time limit: 1 easy to 3 hard)} */
+  const TYPE = {shape:1, towns:1, split:1}, CAP = [10, 4, 6, 8, 10], BASE = [3, 2, 3, 4, 6], STEP = [1, .5, .75, 1, 1], within = (n, lv) => Math.max(1, Math.min(CAP[lv || 0], Math.floor(n))), lvOf = (store, mode) => mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv || 0, hardness = o => { const lv = o.lv || 0, t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
+    const more = (TYPE[t] || 0) + (written ? (t === "name" ? 3 : 2) : 0) + (o.road ? 2 : 0) + (o.n > 100 ? 2 : o.n > 30 ? 1 : 0) + (o.off || 0) + (o.rush || 0), less = (t === "name" ? 1 : 0) + (o.row ? lv > 3 ? 2 : 1 : 0) + (o.on || 0);
+    return within((o.part ? Math.min(4, BASE[lv]) : BASE[lv]) + more * STEP[lv] - less, lv); };
+  /* a saved round. e.of: it was counted on this scale. Older ones began at 3 on every level, before LEVELLED without the level of the quiz */
+  const LEVELLED = Date.parse("2026-12-29T03:57Z"), hardBy = e => { const lv = lvOf(e.store, e.mode); if (!e.hard || e.of) return e.hard ? within(e.hard, lv) : 0; if (lv && lv < 3) return within(BASE[lv] + (e.hard - 3) * (e.hard > 3 ? STEP[lv] : 1), lv);
+    return within(e.hard + (e.p > LEVELLED || lv < 3 ? 0 : (lv > 3 && counts({...e, row:0}) ? 3 : 1) - (e.row && lv > 3 ? 1 : 0)), lv); };
+  const heat = i => `hsl(${Math.round(145 - i * 15.5)} 68% 45%)`, meter = (n, lv, word) => { const of = CAP[lv || 0], name = lv ? LEVELS[lv][0] : ""; return `<span class="diff" title="Schwierigkeit: ${name} ${n} von ${of}">${word ? "<i>Schwierigkeit</i>" : ""}${name ? `<em>${name}</em>` : ""}<b>${n}</b><small>/${of}</small><svg viewBox="0 0 ${of * 6 - 2} 16" width="${of * 6 - 2}" height="16" aria-hidden="true">${Array.from({length:of}, (_, i) => { const h = 5 + i * 9 / (of - 1); return `<rect x="${i * 6}" y="${(16 - h).toFixed(1)}" width="4" height="${h.toFixed(1)}" rx="1"${i < n ? ` fill="${heat(i)}"` : ""}/>`; }).join("")}</svg></span>`; };
+  const meterText = (n, lv) => `${lv ? `${lv > 3 ? "👑 " : ""}${LEVELS[lv][0]} ` : ""}${n}/${CAP[lv || 0]} ${"🟩🟩🟩🟨🟨🟨🟧🟧🟥🟥".match(/./gu).slice(0, CAP[lv || 0]).map((c, i) => i < n ? c : "⬛").join("")}`; // the same in a message
 
   /* the helps of a shared quiz: ?show=keep,cities. What changes the questions has a short form of its own: ?sv=0. usual: how those are when the address says nothing, only for the page of a view */
   const shownBy = (ks, usual = {}) => { const q = asked(), v = q.get("show"), o = v === null ? EXACT ? {...usual} : {} : Object.fromEntries(ks.map(k => [k, v.split(",").includes(k)])); for (const k in usual) if (q.has(k)) o[k] = q.get(k) !== "0"; return o; };
@@ -176,7 +179,7 @@
     } else if (best) { p.star(x + 38, 236, 40, C.gold); p.text("Perfekte Runde", x + 96, 256, 58, C.gold, {w:800, max:w - (o.log?.length ? 280 : 96)}); } else p.text(`${Math.floor((o.n - o.missed) / o.n * 100)}%`, x, 246, 92, C.good, {w:800});
     if (!best && !d) p.text("beim ersten Versuch richtig", x, 288, 24, C.soft); if (o.log?.length) wheel(p, x + w - 82, 224, 80, o.log);
     tiles(p, [[`${o.n - o.missed} von ${o.n}`, "beim ersten Versuch"], ...(o.ms && !d ? [[time(o.ms), "Zeit"]] : []), ...(o.med ? [[window.Round.secs(o.med), "Median pro Frage"]] : []), ...(o.kept ? [[plural(o.kept, "Tag"), "gemerkt"]] : [])], x, 318, w);
-    if (o.hard) { const X = x, Y = 486; p.text("Schwierigkeit", X, Y - 24, 19, C.soft); p.text(String(o.hard), X, Y + 22, 44, C.ink, {w:800}); const w0 = o.hard > 9 ? 66 : 42; for (let i = 0; i < 10; i++) p.box(X + w0 + i * 17, Y + 22 - 14 - i * 2.4, 12, 14 + i * 2.4, 3, i < o.hard ? heat(i) : C.plain); }
+    if (o.hard) { const Y = 486, of = CAP[o.lv || 0]; p.text(lv ? `Schwierigkeit: ${lv[0]}` : "Schwierigkeit", x, Y - 24, 19, C.soft, {max:270}); let X = x + p.text(String(o.hard), x, Y + 22, 44, C.ink, {w:800}) + 4; X += p.text(`/${of}`, X, Y + 22, 26, C.soft, {w:800}) + 12; for (let i = 0; i < of; i++) { const h = 14 + i * 21 / (of - 1); p.box(X + i * 15, Y + 22 - h, 11, h, 3, i < o.hard ? heat(i) : C.plain); } }
     p.text(o.note || d?.ask || (best ? "Schaffst du das auch?" : "Schaffst du mehr?"), o.hard ? x + 290 : x, o.hard ? 500 : 486, 27, C.ink, {w:600, max:o.hard ? w - 290 : w}); foot(p); return cv;
   }
   /* everything. o: {stats:[[value, text]], maps:[{fit, shapes, name, star}], week:[numbers]} */

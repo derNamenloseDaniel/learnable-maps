@@ -260,7 +260,7 @@ The address bar follows every choice at once, without new entries for the back b
 
 `?mode=<layer>&set=<group>` chooses the level and the part. `&quiz` opens "Choose a quiz" with it, nothing runs yet; `&start` starts at once. `&order` = in order, `&type=<type>`, `&view=road` or `&view=code` = which map. `&show=<keep,cities,…>` = the quiz options that are on, only in shared links.
 
-Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3. Level of the quiz (`lv` in `catalog.js`): Advanced +1, Pro +3; less than half of it: at most +1. In order -1, in a Pro quiz -2, road map +2, written +2, choice of names -1, more than 30 or 100 questions +1 or +2, every help switched off +1.
+Difficulty (`hardness` in `history.js`): the level of the quiz (`lv` in `catalog.js`) is the scale. Beginner 1 to 4, Intermediate to 6, Advanced to 8, Pro to 10; a normal mixed round is 2, 3, 4, 6, a small part of a Pro quiz 4. Harder: road map 2, written 2 (names 3), more than 30 or 100 questions 1 or 2, every help switched off 1, time limit up to 3; for Beginner each counts half, for Intermediate three quarters. Easier: in order 1 (Pro 2), choice of names 1. Always written with the level ("Pro 7/10"): "4/4" alone reads like four right answers.
 
 ## Against somebody
 

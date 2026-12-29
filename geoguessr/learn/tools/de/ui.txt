@@ -398,8 +398,8 @@ All maps
 = Alle Karten
 Again
 = Noch mal
-{0}, {1} ({2}): {3} in {4}. Difficulty {5} of 10 {6} Can you {7}?
-= {0}, {1} ({2}): {3} in {4}. Schwierigkeit {5} von 10 {6} {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
+{0}, {1} ({2}): {3} in {4}. Difficulty: {5} Can you {6}?
+= {0}, {1} ({2}): {3} in {4}. Schwierigkeit: {5} {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
 {0} of {1} right at the first try
 = {0} von {1} beim ersten Versuch richtig
 perfect round, all {0} right
@@ -1312,8 +1312,8 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
-Difficulty {0} of 10
-= Schwierigkeit {0} von 10
+Difficulty: {0} {1} of {2}
+= Schwierigkeit: {0} {1} von {2}
 Difficulty
 = Schwierigkeit
 End focus mode (F)
@@ -1324,8 +1324,8 @@ A shared link opens the same quiz
 = Ein geteilter Link öffnet dasselbe Quiz
 Focus mode: a button, and an icon to end it
 = Fokusmodus: ein Knopf, und ein Symbol zum Beenden
-Difficulty {0} of 10 {1}
-= Schwierigkeit {0} von 10 {1}
+Difficulty: {0}
+= Schwierigkeit: {0}
 Quiz buttons in lessons: the border shows what is done
 = Quiz-Knöpfe beim Lernen: Der Rahmen zeigt, was geschafft ist
 Part {0}
@@ -5559,3 +5559,7 @@ A reminder says which countries were asked, and opens the quiz just like that.
 = Die Erinnerung sagt, welche Länder gefragt waren, und öffnet das Quiz genau so.
 With territories: a territory can be answered again after its country
 = Mit Gebieten: Ein Gebiet lässt sich wieder beantworten, auch wenn sein Land schon grün ist
+Difficulty now goes with the level: Beginner up to 4, Intermediate up to 6, Advanced up to 8, Pro up to 10. An easy quiz no longer gets a high number.
+= Die Schwierigkeit richtet sich jetzt nach der Stufe: Einsteiger bis 4, Fortgeschritten bis 6, Könner bis 8, Profi bis 10. Ein leichtes Quiz bekommt keine hohe Zahl mehr.
+The level is always beside the number, in the result and when you share: Pro 7/10.
+= Die Stufe steht immer neben der Zahl, im Ergebnis und beim Teilen: Profi 7/10.
