@@ -3666,8 +3666,8 @@ road sign
 = Straßenschild
 road signs
 = Straßenschilder
-Six regions, each with letters of its own.
-= Sechs Regionen, jede mit eigenen Buchstaben.
+Five regions with letters of their own, and BI: only the province of Bizkaia in País Vasco.
+= Fünf Regionen mit eigenen Buchstaben, dazu BI: nur die Provinz Bizkaia in País Vasco.
 CL and CM are the two Castillas, M alone is Madrid.
 = CL und CM sind die beiden Kastilien, M allein ist Madrid.
 Catalunya, Comunitat Valenciana and Región de Murcia.

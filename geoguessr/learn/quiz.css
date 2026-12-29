@@ -43,7 +43,7 @@ body.road .areas .r.tiny:not(.asked,.target,.good,.bad){stroke-width:1;stroke-op
 .quiz.states .lines.top{stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none}
 /* road map: always light, like the map in the game */
 .base{display:none;pointer-events:none} body.road .base{display:block} body.road #stage{background:#8fd8ea} body.road .land,body.road .nb,body.road .lines.top,body.road .coast{display:none}
-.b-out{fill:#f1ede3;stroke:#77797f;stroke-width:1} .b-nb{fill:none;stroke:#77797f;stroke-width:1} .b-in{fill:#f8f5ec;stroke:none} .b-lake{fill:#8fd8ea} .b-riv{fill:none;stroke:#7cc9de;stroke-width:1.6} .wide .b-riv{stroke-width:1.1}
+.b-out{fill:#f1ede3;stroke:#77797f;stroke-width:1} .b-nb{fill:none;stroke:#77797f;stroke-width:1} #view .b-in,#lens .b-in,.b-in{fill:#f8f5ec;stroke:none;fill-rule:nonzero} .b-lake{fill:#8fd8ea} .b-riv{fill:none;stroke:#7cc9de;stroke-width:1.6} .wide .b-riv{stroke-width:1.1}
 .b-prov{fill:none;stroke:#7b7f88;stroke-width:1.1;stroke-dasharray:3 3} .b-case{fill:none;stroke:#9ba8bb;stroke-width:3.2} .b-road{fill:none;stroke:#e6ebf2;stroke-width:1.8} .wide .b-case{display:none} .wide .b-road{stroke:#b3bfce;stroke-width:1}
 .b-sh{fill:#fff;stroke:#5b6470;stroke-width:1} .b-shn{fill:#333a44;font-weight:700;text-anchor:middle;dominant-baseline:central}
 body.road .areas .r{fill-opacity:.3;stroke:#5a2ca0;stroke-width:2;filter:none} body.road.blind .areas .r:not(.good,.bad,.target,.done,.asked){fill-opacity:0;stroke:none} body.road .areas :is(.good,.bad,.target,.asked){fill-opacity:.5;stroke-width:3} body.road.blind .areas .r.done{fill-opacity:.3;stroke-width:1.2} body.road .hl.front{stroke:#5a2ca0;stroke-width:3.5}

@@ -90,10 +90,10 @@ def signs(kind, rid, most, only=None):
     return out[:most]
 
 
-def clue(key, n, g, on, sg, hint, but=None, like=False, src=None, also=None, most=6):
-    """sg = [(color, id of roads.json, pattern?), ...]: the kinds take turns, so that the first signs show all of them"""
+def clue(key, n, g, on, sg, hint, but=None, like=False, src=None, also=None, most=6, only=None):
+    """only: the clue is found in a part of the area only, said behind its name. sg = [(color, id of roads.json, pattern?), ...]: the kinds take turns, so that the first signs show all of them"""
     L = [signs(s[0], s[1], most, *s[2:]) for s in sg] if sg[0][1] in REC else [[s] for s in sg]; s = [x for i in range(most) for v in L for x in v[i:i + 1]][:max(most, len(L))]
-    return dict(key=key, n=n, g=g, on=on, sign=s, hint=hint, but=but, like=like and 1, src=src, also=also)
+    return dict(key=key, n=n, g=g, on=on, sign=s, hint=hint, but=but, like=like and 1, src=src, also=also, only=only)
 
 
 def wiki(i, t): return [t, URL[i]]
@@ -130,7 +130,7 @@ reg = [
     clue("rGA", "AG", "north", ["GA"], [("b", "AG"), ("g", "CG")], "Autovía de Galicia. A number with a point, like CG-1.5, is Galicia as well.", src=S_["GA"]),
     clue("rAS", "AS", "north", ["AS"], [("o", "AS-1"), ("g", "AS-2"), ("y", "AS-3")], "Asturias.", src=S_["AS"]),
     clue("rCB", "CA, 3 digits", "north", ["CB"], [("o", "CA-1"), ("g", "CA-2"), ("y", "CA-3")], "Cantabria. Always three digits.", "CA with four digits is Cádiz in the far south. A few roads there have three digits too, such as CA-223.", src=S_["CB"]),
-    clue("rPV", "BI", "north", ["PV"], [("o", "BI-1"), ("g", "BI-pv2"), ("y", "BI-pv3")], "Bizkaia, the province around Bilbao.", src=S_["PV"]),
+    clue("rPV", "BI", "north", ["PV"], [("o", "BI-1"), ("g", "BI-pv2"), ("y", "BI-pv3")], "Only the province of Bizkaia around Bilbao, not all of País Vasco.", src=S_["PV"], only="only Bizkaia"),
     clue("rNC", "NA", "north", ["NC"], [("o", "NA-1"), ("y", "NA-4")], "Navarra. Three digits orange, four digits yellow.", src=S_["NC"]),
     clue("rRI", "LR", "north", ["RI"], [("o", "LR-1"), ("g", "LR-2"), ("y", "LR-3")], "La Rioja.", src=S_["RI"]),
     clue("rCL", "CL", "middle", ["CL"], [("o", "CL")], "Castilla y León. Always orange.", src=S_["CL"], most=8),

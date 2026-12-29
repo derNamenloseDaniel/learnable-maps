@@ -740,6 +740,10 @@ Other name
 = Anderer Name
 
 ## road-letters-spain
+Only the province of Bizkaia around Bilbao, not all of País Vasco.
+= Nur die Provinz Bizkaia um Bilbao, nicht ganz País Vasco.
+only Bizkaia
+= nur Bizkaia
 A few orange roads such as A-124 and A-132 are in Álava, in País Vasco.
 = Ein paar orange Straßen wie die A-124 und die A-132 liegen in Álava, im País Vasco.
 A-2xxx on yellow is Cádiz or Aragón.
@@ -896,8 +900,6 @@ Autovía de Galicia. A number with a point, like CG-1.5, is Galicia as well.
 = Autovía de Galicia. Auch eine Nummer mit Punkt, wie CG-1.5, ist Galicia.
 Cantabria. Always three digits.
 = Cantabria. Immer drei Ziffern.
-Bizkaia, the province around Bilbao.
-= Bizkaia, die Provinz um Bilbao.
 Navarra. Three digits orange, four digits yellow.
 = Navarra. Drei Ziffern orange, vier Ziffern gelb.
 Castilla y León. Always orange.
