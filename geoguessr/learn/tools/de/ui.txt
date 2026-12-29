@@ -1132,6 +1132,8 @@ Fox
 = Fuchs
 Still got it?
 = Kannst du es noch?
+Still got it? A perfect round is due again here{0}
+= Kannst du es noch? Hier ist eine perfekte Runde wieder fällig{0}
 {0}{1}: perfect {2}
 = {0}{1}: {2} perfekt
 New here? Try one of these
@@ -5527,3 +5529,7 @@ Sharing a result: picture and text show the level (Beginner to Pro) and whether 
 = Ergebnis teilen: Bild und Text zeigen die Stufe (Anfänger bis Profi) und ob die Reihenfolge gemischt war.
 Difficulty 1 to 10 now also counts how hard the quiz itself is. All 82 phone codes of Argentina in mixed order: 7 instead of 4.
 = Die Schwierigkeit 1 bis 10 berücksichtigt jetzt auch, wie schwer das Quiz selbst ist. Alle 82 Vorwahlen Argentiniens gemischt: 7 statt 4.
+A level with a perfect round that is due again shows an arrow instead of a yellow dot, and its tooltip says what it means.
+= Stufen, in denen eine perfekte Runde wieder fällig ist, haben jetzt einen Pfeil statt eines gelben Punkts, und der Tooltip erklärt ihn.
+Tooltips of the buttons at the top hang right below the button.
+= Die Tooltips der Knöpfe ganz oben hängen jetzt direkt unter dem Knopf.
