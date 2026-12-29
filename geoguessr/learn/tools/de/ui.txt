@@ -544,6 +544,14 @@ last try had mistakes
 = letzter Versuch mit Fehlern
 not done yet
 = noch nicht gemacht
+all right
+= alles richtig
+not all right yet
+= noch nicht alles richtig
+not tried yet
+= noch nicht versucht
+Only 3 digits: {0}
+= Nur 3 Ziffern: {0}
 not opened yet
 = noch nicht geöffnet
 Step {0} of {1}: {2}, {3}
@@ -734,6 +742,8 @@ Next: {0}
 = Weiter: {0}
 {0} codes
 = {0} Vorwahlen
+Number of 3-digit areas: {0}
+= Anzahl 3-stelliger Gebiete: {0}
 , only 3 digits
 = , nur 3 Ziffern
 Next step
@@ -5489,3 +5499,23 @@ Phone codes of Argentina in German: “am Fluss Paraná” marks the river, not 
 = Vorwahlen Argentinien: „am Fluss Paraná“ markiert jetzt den Fluss statt der Stadt.
 Phone codes: “Simple view” hides the words about the pattern, too.
 = Vorwahlen: „Einfach“ blendet jetzt auch die Texte zum Muster aus.
+Phone codes of Argentina, area 34: while learning, the map shows only the cities worth remembering. Zoom in for more.
+= Vorwahlen Argentinien, Bereich 34: Beim Lernen zeigt die Karte nur noch die Städte, die sich zu merken lohnen. Zoom hinein für mehr.
+Learning phone codes: point at an area and its main cities appear, point at a 4-digit code and you see its city.
+= Vorwahlen lernen: Zeig auf ein Gebiet und seine wichtigsten Städte erscheinen, zeig auf eine vierstellige Vorwahl und du siehst ihre Stadt.
+Lessons: a step with only one or a few mistakes stays yellow instead of red. It turns green after a round without mistakes.
+= Lernen: Ein Schritt mit nur einem oder wenigen Fehlern bleibt gelb statt rot. Grün wird er nach einer Runde ohne Fehler.
+Lessons: a finished step stays green when you miss one of its codes in another step.
+= Lernen: Ein geschaffter Schritt bleibt grün, wenn du eine seiner Vorwahlen in einem anderen Schritt falsch hast.
+Phone codes: the button to practice an area sits right in its section, without scrolling.
+= Vorwahlen: Der Button zum Üben eines Gebiets steht direkt in seinem Kasten, ganz ohne Scrollen.
+Result: after a round with mistakes the button to try again stands out in yellow.
+= Ergebnis: Nach einer Runde mit Fehlern leuchtet der Button „Noch mal“ gelb.
+Phone codes: a ring around every area in the side panel shows how far you are: gray, yellow or green.
+= Vorwahlen: Ein Rand um jedes Gebiet im Seitenpanel zeigt, wie weit du bist: grau, gelb oder grün.
+Phone codes of Argentina: the 4th digit is now explained for every code that has one, for example 332, 345 and 358.
+= Vorwahlen Argentinien: Die 4. Ziffer ist jetzt bei jeder Vorwahl erklärt, die eine hat, zum Beispiel 332, 345 und 358.
+Phone codes: the switch for 4-digit codes stands at the top of its section, no scrolling needed.
+= Vorwahlen: Der Schalter für die vierstelligen Vorwahlen steht jetzt oben in seinem Bereich, ganz ohne Scrollen.
+Phone codes: an open area now says how many 3-digit areas it has.
+= Vorwahlen: Ein geöffnetes Gebiet nennt jetzt die Anzahl seiner 3-stelligen Gebiete.

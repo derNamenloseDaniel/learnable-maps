@@ -585,6 +585,7 @@ header
 height
 3x hot
 left
+near
 none
 ok
 path
@@ -749,13 +750,17 @@ data-ref="k|{0}"
 2x detail
 6x dim
 3x done
-6x dot
+7x dot
 dot told
 due
 4x end
+extra
 7x find
+font-size
 four
+full
 6x good
+here
 3x high
 4x hl
 4x hl back
@@ -780,6 +785,7 @@ retry
 ring
 ring back
 2x sel
+some
 split
 4x start
 4x states
@@ -788,7 +794,7 @@ style="--c:{0};--w:transparent"
 told
 2x top
 touch
-6x town
+7x town
 town beside
 town told
 var(--plain)
@@ -959,11 +965,13 @@ pointercancel
 2x pointerdown
 pointerup
 quiz
+redo{0}
 steps
 stroke:
 style="--c:{0};--w:{1}"
 style="--i:{0}" class="{1}{2}"
 2x wheel
+2x wide
 
 ## profile.js
 #me
@@ -1309,6 +1317,7 @@ item
 left
 lesson
 name
+near
 none
 off
 ok
@@ -2015,17 +2024,18 @@ monica renata from jakarta
 
 ## phone-codes-argentina
 5x Bahía Blanca
-4x Buenos Aires
+5x Buenos Aires
 2x Chaco
 2x Chubut
 2x Comodoro Rivadavia
-Concordia
+2x Concordia
 Corrientes
 6x Córdoba
 ENACOM
 Formosa
 General Pico
 General Villegas
+Gualeguaychú
 Jujuy
 Junín
 La Plata
@@ -2036,23 +2046,26 @@ Laboulaye
 Monte
 Navarro
 2x Neuquén
+Nogoyá
 Olavarría
 Pergamino
 2x Posadas
 Presidencia Roque Sáenz Peña
+Reconquista
 2x Resistencia
-3x Rosario
+4x Rosario
 Río Cuarto
 Río Negro
 3x Salta
 San Carlos de Bariloche
+San Cristóbal
 San Juan
 San Luis
 San Miguel de Tucumán
 San Nicolás
 San Salvador de Jujuy
 Santa Cruz
-Santa Fe
+2x Santa Fe
 3x Santa Rosa
 Santiago del Estero
 Tandil
@@ -2062,7 +2075,8 @@ Trenque Lauquen
 Tucumán
 Uruguay
 Ushuaia
-Venado Tuerto
+2x Venado Tuerto
+Zárate
 
 ## phone-codes-brazil
 Bahia, Sergipe
