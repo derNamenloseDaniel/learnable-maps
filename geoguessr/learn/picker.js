@@ -212,10 +212,10 @@ window.seatGo = () => {
 
 /* ---- lesson: an area with lines is asked in two parts, first in order, then mixed. Each has its own result and can be repeated on its own ---- */
 {
-  /* the steps of a lesson. state: "ok" done without a mistake, "bad" the last try had mistakes, "todo" seen but not tried, "" not opened yet. The current one gets a ring, never a color of its own */
-  const STATE = {ok:"done", bad:"last try had mistakes", todo:"not done yet", "":"not opened yet"};
+  /* the steps of a lesson. state: "ok" done without a mistake, "bad" the last try had many mistakes, "near" only one or a few (two stars), "todo" seen but not tried, "" not opened yet. The current one gets a ring, never a color of its own */
+  const STATE = {ok:"done", bad:"last try had mistakes", near:"last try had mistakes", todo:"not done yet", "":"not opened yet"};
   window.stepDots = (states, i, names) => states.map((s, n) => `<button data-go="${n}" class="${[s, n === i ? "is" : ""].filter(Boolean).join(" ")}"${n === i ? ' aria-current="step"' : ""} title="${names[n]} (${STATE[s]})" aria-label="Step ${n + 1} of ${states.length}: ${names[n]}, ${STATE[s]}"></button>`).join("");
-  window.whyBad = (own, others) => `<p class="why thide">${own ? `Last time you missed <b>${listOf(own)}</b>. A try without mistakes turns this step green.` : `Still to repeat: <b>${listOf(others)}</b>.`}</p>`; // only on a red step
+  window.whyBad = (own, others, near) => `<p class="why thide${near ? " near" : ""}">${own ? `Last time you missed <b>${listOf(own)}</b>. A try without mistakes turns this step green.` : `Still to repeat: <b>${listOf(others)}</b>.`}</p>`; // only on a step whose last try had mistakes
   const PARTS = ["In order", "Mixed"], listOf = a => a.length < 2 ? a.join("") : a.length > 6 ? a.slice(0, 5).join(", ") + ` and ${a.length - 5} more` : a.slice(0, -1).join(", ") + " and " + a.at(-1);
   window.partTag = n => `<p class="part p${n}"><b>Part ${n} of 2</b>${PARTS[n - 1]}</p>`;
   window.partList = (best, n, now) => now === undefined && !best.some(Boolean) ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}" class="${!r ? "new" : r === n ? "full" : "some"}${now === i + 1 ? " go" : ""}"><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${!r ? "Start" : r === n ? `✓ ${r} of ${n}` : `${r} of ${n}`}</small></button>`; }).join("")}</div>`; // the scores, the same as in the list of quizzes. The border: blue = not started, yellow = not all right yet, green = all right. A click repeats that part. now: the part to do next, it stands out

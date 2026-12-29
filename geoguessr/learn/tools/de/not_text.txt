@@ -585,6 +585,7 @@ header
 height
 3x hot
 left
+near
 none
 ok
 path
@@ -749,13 +750,16 @@ data-ref="k|{0}"
 2x detail
 6x dim
 3x done
-6x dot
+7x dot
 dot told
 due
 4x end
+extra
 7x find
+font-size
 four
 6x good
+here
 3x high
 4x hl
 4x hl back
@@ -788,7 +792,7 @@ style="--c:{0};--w:transparent"
 told
 2x top
 touch
-6x town
+7x town
 town beside
 town told
 var(--plain)
@@ -1309,6 +1313,7 @@ item
 left
 lesson
 name
+near
 none
 off
 ok

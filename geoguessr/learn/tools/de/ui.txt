@@ -5491,3 +5491,9 @@ Phone codes: “Simple view” hides the words about the pattern, too.
 = Vorwahlen: „Einfach“ blendet jetzt auch die Texte zum Muster aus.
 Phone codes of Argentina, area 34: while learning, the map shows only the cities worth remembering. Zoom in for more.
 = Vorwahlen Argentinien, Bereich 34: Beim Lernen zeigt die Karte nur noch die Städte, die sich zu merken lohnen. Zoom hinein für mehr.
+Learning phone codes: point at an area and its main cities appear, point at a 4-digit code and you see its city.
+= Vorwahlen lernen: Zeig auf ein Gebiet und seine wichtigsten Städte erscheinen, zeig auf eine vierstellige Vorwahl und du siehst ihre Stadt.
+Lessons: a step with only one or a few mistakes stays yellow instead of red. It turns green after a round without mistakes.
+= Lernen: Ein Schritt mit nur einem oder wenigen Fehlern bleibt gelb statt rot. Grün wird er nach einer Runde ohne Fehler.
+Lessons: a finished step stays green when you miss one of its codes in another step.
+= Lernen: Ein geschaffter Schritt bleibt grün, wenn du eine seiner Vorwahlen in einem anderen Schritt falsch hast.
