@@ -104,10 +104,9 @@ OSM = ["OpenStreetMap", "https://www.openstreetmap.org/copyright"]
 
 # ---- 1 national: the provinces a road runs through, by length
 NAT = [("radial", k, h) for k, h in (("A-1", "Madrid → Burgos → Vitoria-Gasteiz"), ("A-2", "Madrid → Zaragoza → Barcelona"), ("A-3", "Madrid → Valencia"), ("A-4", "Madrid → Córdoba → Sevilla → Cádiz"), ("A-5", "Madrid → Mérida → Badajoz"), ("A-6", "Madrid → Lugo → A Coruña"))] + \
-      [("motor", k, h) for k, h in (("A-7", "Along the Mediterranean coast."), ("AP-7", "Along the Mediterranean coast, former toll road."), ("A-8", "Along the north coast."), ("AP-9", "Galicia from north to south: Ferrol → Santiago → Vigo"), ("A-23", "Sagunto → Teruel → Zaragoza → Huesca"), ("A-31", "Alicante → Albacete"), ("A-44", "Jaén → Granada → Motril"),
-                                    ("A-49", "Sevilla → Huelva → Portugal"), ("A-52", "Vigo → Ourense → Benavente"), ("A-62", "Burgos → Valladolid → Salamanca → Portugal"), ("A-66", "Gijón → León → Salamanca → Mérida → Sevilla"), ("AP-68", "Bilbao → Logroño → Zaragoza"))] + \
-      [("red", k, h) for k, h in (("N-120", "Logroño → Burgos → León → Vigo"), ("N-122", "Zaragoza → Soria → Valladolid → Zamora"), ("N-232", "Santander → Logroño → Zaragoza → Vinaròs"), ("N-240", "Tarragona → Lleida → Huesca, and Vitoria-Gasteiz → Bilbao"), ("N-260", "Along the Pyrenees."), ("N-330", "Alicante → Teruel → Zaragoza → Huesca → France"),
-                                  ("N-332", "The coast from Cartagena to Valencia."), ("N-340", "The coast from Cádiz to Barcelona."), ("N-420", "Córdoba → Cuenca → Teruel → Tarragona"), ("N-502", "Ávila → Toledo → Córdoba"), ("N-630", "Gijón → León → Salamanca → Cáceres → Sevilla"), ("N-634", "San Sebastián → Santander → Oviedo → Santiago"))]
+      [("coast", k, h) for k, h in (("A-7", "Along the Mediterranean coast."), ("AP-7", "Along the Mediterranean coast, former toll road."), ("A-8", "Along the north coast."), ("AP-9", "Galicia from north to south: Ferrol → Santiago → Vigo"))]
+# the rule behind all other roads: the first digit of N with three digits and of A and AP with two. 1 = between the A-1 and the A-2, clockwise, ... 6 = between the A-6 and the A-1
+DIGIT = [(1, "the A-1 and the A-2"), (2, "the A-2 and the A-3"), (3, "the A-3 and the A-4"), (4, "the A-4 and the A-5"), (5, "the A-5 and the A-6"), (6, "the A-6 and the A-1")]
 keys = list(SH); tree = STRtree([SH[k] for k in keys]); KM = collections.defaultdict(collections.Counter); seen = set(); want = {k for _, k, _ in NAT}
 for f in glob.glob(SRC + "/geo/r_*.json"):
     for e in json.load(open(f, encoding="utf-8"))["elements"]:
@@ -124,6 +123,19 @@ nat = []
 for g, k, h in NAT:
     on = [p for p, d in KM[k].most_common() if d >= 10]; also = [p for p, d in KM[k].most_common() if 1 <= d < 10]; print(k, on, "also", also); assert on, k
     nat.append(clue(k.replace("-", ""), k, g, on, [["r" if k[0] == "N" else "b", k]], h, src=OSM, also=also))
+
+for d, h in DIGIT:
+    R = collections.defaultdict(collections.Counter)  # road: pieces in each province
+    for p in keys:
+        for r, c in RAW.get(FILE.get(p, p), {}).items():
+            if x := re.fullmatch(rf"(AP?-{d}\d|N-{d}\d\d)[a-zA-Z]?", r): R[x[1]][p] += sum(c.values())
+    R = {r: c for r, c in R.items() if sum(c.values()) >= 8}; C = collections.Counter(p for c in R.values() for p, x in c.items() if x >= 5)
+    on = [p for p, x in C.most_common() if x >= 3]
+    fits = lambda c: sum(x for p, x in c.items() if p in on) / sum(c.values())
+    good = sorted((r for r, c in R.items() if fits(c) >= .8), key=lambda r: -sum(R[r].values())); n = [r for r in good if r[0] == "N"][:5]; a = [r for r in good if r[0] == "A"][:3]  # shown as signs: long roads that stay in their part
+    also = [p for p in C if p not in on and any(R[r][p] >= 3 for r in n + a)]  # the roads on the signs leave their part for a bit
+    print(d, on, "also", also, n, a, "out:", [r for r, c in R.items() if fits(c) < .8 and sum(c.values()) > 60])
+    nat.append(clue(f"D{d}", f"N-{d}xx, A-{d}x", "digit", on, [x for i in range(5) for x in ([["r", n[i]]] if i < len(n) else []) + ([["b", a[i]]] if i < len(a) else [])], f"Between {h}, clockwise.", src=OSM, also=also))
 
 # ---- 2 regions
 reg = [
