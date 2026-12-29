@@ -16,7 +16,7 @@
   --bg:#ece8fc; --panel:#fff; --ink:#1e1749; --soft:#574f86; --line:#d3ccf1; --accent:#6a3fe0; --accent-ink:#fff;
   --good:#2b7517; --bad:#c4243b; --good-fill:#5cbb33; --bad-fill:#d8344a; --done:#95d780; --ask:#0f8be6; --mark:#ffcb3d; --mark-ink:#2b1d00; --hot:#ad4a05;
   --sea:#d6d8f8; --stroke:#2c2264; --prov:#ffffffcc; --plain:#bcb2e8; --idle:#cdc5f0; --shadow:0 10px 30px #2a1d6b33;
-  --pane:linear-gradient(#fff,#f5f2ff); --rim:#b3a3f2; --plate:linear-gradient(#fff,#efebff); --plate-line:#c3b7f2; --card:linear-gradient(135deg,#fff,#f0ecff); --off:#d3ccf1;
+  --pane:linear-gradient(#fff,#f5f2ff); --pane-end:#f5f2ff; --rim:#b3a3f2; --plate:linear-gradient(#fff,#efebff); --plate-line:#c3b7f2; --card:linear-gradient(135deg,#fff,#f0ecff); --off:#d3ccf1;
   --go:linear-gradient(#a6ee5f,#74cb48); --go-ink:#10260a; --sel:linear-gradient(#7f56ea,#5f38cc); --sun:linear-gradient(#ffd45c,#ffab2e); --sun-ink:#2b1600; --lift:inset 0 1px 0 #ffffff80,inset 0 -2px 0 #0000001f,0 2px 7px #2a1d6b33;
   --tip:#17122f; --tip-ink:#fff; --veil:#1a1240a6;
   --sky:radial-gradient(90% 60% at 100% 0,#c9b8ff,#c9b8ff00),radial-gradient(70% 55% at 0 100%,#bfe6f5,#bfe6f500),linear-gradient(#e7e1fd,#f1eefd); --stars:none;
@@ -26,7 +26,7 @@
   --bg:#15112f; --panel:#271f5b; --ink:#f7f5ff; --soft:#bcb5ea; --line:#463c8c; --accent:#ad90ff; --accent-ink:#17103a;
   --good:#93e457; --bad:#ff7d8a; --good-fill:#7bd347; --bad-fill:#d8344a; --done:#4d9447; --ask:#42c0ff; --mark:#ffc628; --mark-ink:#2b1d00; --hot:#ffab4d;
   --sea:#110d28; --stroke:#130f2d; --prov:#130f2d99; --plain:#584e9f; --idle:#3a307a; --shadow:0 12px 34px #0009;
-  --pane:linear-gradient(168deg,#352a78,#231b52 38%,#191440); --rim:#6d60c9; --plate:linear-gradient(#51469f,#3b3182); --plate-line:#7a6ed3; --card:linear-gradient(135deg,#40358c,#2a2162 70%); --off:#3b3274;
+  --pane:linear-gradient(168deg,#352a78,#231b52 38%,#191440); --pane-end:#191440; --rim:#6d60c9; --plate:linear-gradient(#51469f,#3b3182); --plate-line:#7a6ed3; --card:linear-gradient(135deg,#40358c,#2a2162 70%); --off:#3b3274;
   --go:linear-gradient(#a6ee5f,#68c045); --lift:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #0000002e,0 3px 9px #00000047;
   --tip:#0d0a1f; --veil:#080518c4;
   --sky:radial-gradient(80% 55% at 100% 0,#5a3cc27a,#5a3cc200),radial-gradient(60% 50% at 0 100%,#0fb3a23d,#0fb3a200),radial-gradient(50% 45% at 100% 100%,#a5233038,#a5233000),linear-gradient(#1c1645,#120e2a);

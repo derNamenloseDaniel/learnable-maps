@@ -5521,3 +5521,5 @@ Phone codes: an open area now says how many 3-digit areas it has.
 = Vorwahlen: Ein geöffnetes Gebiet nennt jetzt die Anzahl seiner 3-stelligen Gebiete.
 Phone codes: a running quiz shows far fewer town names, so the areas are easier to see. Zoom in for more.
 = Vorwahlen: Im laufenden Quiz stehen viel weniger Städtenamen, so erkennst du die Gebiete besser. Beim Reinzoomen kommen mehr.
+The buttons after a round and the practice button stay in view in low windows.
+= Die Knöpfe nach einer Runde und der Üben-Knopf bleiben auch in niedrigen Fenstern sichtbar.
