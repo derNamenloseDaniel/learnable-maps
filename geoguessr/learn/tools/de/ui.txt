@@ -234,8 +234,8 @@ Which {0} has both? Click it.
 = Wo gibt es beides? Klick auf {den:0}.
 Where is this found? Click {0}{1}.
 = Wo gibt es das? Klick auf {=_de.ein(AREA()[0], "a")}{1}.
-Where is this found? Click {0} {1} that have it.
-= Wo gibt es das? Klick {0} {1} an, in denen es das gibt.
+Where is this found? Click {0} {1}.
+= Wo gibt es das? Klick {0} {1} an.
 ✓ {0} of {1} for {2}
 = ✓ {0} von {1} für {2}
 is green already.
