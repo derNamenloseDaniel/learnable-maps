@@ -234,6 +234,16 @@ Which {0} has both? Click it.
 = Wo gibt es beides? Klick auf {den:0}.
 Where is this found? Click {0}{1}.
 = Wo gibt es das? Klick auf {=_de.ein(AREA()[0], "a")}{1}.
+Where is this found? Click {0} {1} that have it.
+= Wo gibt es das? Klick {0} {1} an, in denen es das gibt.
+✓ {0} of {1} for {2}
+= ✓ {0} von {1} für {2}
+is green already.
+= hast du hier schon.
+Click {0} more {1}.
+= Klick noch {0} {1} an.
+Click 1 more {0}.
+= Klick noch 1 {0} an.
 that has it
 = , wo es das gibt
 Write the {0} of this flag.
@@ -5607,3 +5617,5 @@ Some lessons wrote the place of a sign twice, such as Catalunya.
 = In manchen Lektionen stand der Ort eines Schildes doppelt, zum Beispiel Catalunya.
 Road signs of Spain: with BI it now says that it is found only in the province of Bizkaia, not in all of País Vasco. A click on País Vasco still counts.
 = Straßenschilder in Spanien: Bei BI steht jetzt dabei, dass es nur für die Provinz Bizkaia gilt, nicht für ganz País Vasco. Ein Klick auf País Vasco zählt weiterhin.
+Road signs of Spain, national roads: click four provinces for each road. Madrid alone is no longer enough. A province gets greener with every road you click it for.
+= Straßenschilder in Spanien, Nationalstraßen: Klick je Straße vier Provinzen an. Nur Madrid reicht nicht mehr. Eine Provinz wird mit jeder Straße grüner, bei der du sie anklickst.

@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.36", at:"2026-12-29T21:21+01:00", list:[["better", "Road signs of Spain, national roads: click four provinces for each road. Madrid alone is no longer enough. A province gets greener with every road you click it for."]]},
     {v:"2.35", at:"2026-12-29T21:12+01:00", list:[["fixed", "Maps of Spain: the land was missing on the road map and Madrid had no name. Portugal, France and Morocco are there now, too."], ["fixed", "Road signs of Spain: with BI it now says that it is found only in the province of Bizkaia, not in all of País Vasco. A click on País Vasco still counts."], ["fixed", "Some lessons wrote the place of a sign twice, such as Catalunya."]]},
     {v:"2.34", at:"2026-12-29T16:07+01:00", list:[["new", "December 31 and January 1: fireworks instead of confetti."], ["fixed", "Shared picture: on the road map of Spain and Indonesia no land is missing any more."]]},
     {v:"2.33", at:"2026-12-29T14:09+01:00", list:[["better", "Shared picture: what makes the round hard stands out, such as Road map or Mixed. A round on the road map shows the road map."]]},
