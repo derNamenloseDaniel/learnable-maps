@@ -2196,6 +2196,8 @@ Offline
 = Offline
 Waiting for a second player
 = Warte auf den zweiten Spieler
+Invite somebody
+= Lade jemanden ein
 Not ready
 = Nicht bereit
 Ready
@@ -5537,3 +5539,5 @@ Tooltips of the buttons at the top hang right below the button.
 = Die Tooltips der Knöpfe ganz oben hängen jetzt direkt unter dem Knopf.
 Phone codes, Split: a quiz with only the areas that come in more than one piece. It is chosen at first.
 = Vorwahlen, Split: ein Quiz nur mit den Gebieten, die aus mehreren Stücken bestehen. Es ist gleich ausgewählt.
+Party: the free seat says Invite somebody until you have invited somebody, then who you are waiting for.
+= Party: Am freien Platz steht „Lade jemanden ein“, bis du jemanden eingeladen hast, danach, auf wen du wartest.

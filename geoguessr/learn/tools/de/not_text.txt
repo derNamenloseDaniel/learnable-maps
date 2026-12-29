@@ -626,6 +626,7 @@ width
 4x .ptset
 4x .ptsix
 2x .seat .kick
+.seat.none
 7x .seats
 .which
 2x .which>b
