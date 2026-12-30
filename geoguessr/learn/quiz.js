@@ -90,14 +90,15 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const store = {get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id + "." + k, v)};
 const url = HIST.asked(), LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {}), opt = Object.assign({keep:true, names:false, photos:true, cities:true, states:true, one:false, sv:!!C.sv, terr:false}, savedOptions(store.get("opt", {})), HIST.shownBy(["keep", "names", "photos", "cities", "states", "one", "sv", "terr"], {sv:!!C.sv, terr:false, one:false})); if (C.daily) Object.assign(opt, {keep:false, names:false, sv:false, terr:false, one:false}); // the quiz of the day (daily-page.js) is the same for everybody
 const DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until an item is due again, by level
-const own = f => type === "find" || type === "two" ? f : type + ":" + f; // every type has its own progress: "n/N1", "name:n/N1"
+const ownIn = (f, t) => !t || t === "find" || t === "two" ? f : t + ":" + f, own = f => ownIn(f, type); // every type has its own progress: "n/N1", "name:n/N1"
 const lv = f => LV[own(f)] || 0, due = f => lv(f) > 0 && Date.now() - (SEEN[own(f)] || 0) >= GAP[Math.min(5, lv(f))] * DAY;
 for (const f in LV) SEEN[f] ||= Date.now();
-const scoresNow = () => scoresOf(store.get("right", null), LV, C.id, e => { const o = D.layers[e.mode]?.items || {}; return Object.keys(o).filter(k => e.set === "all" || o[k].g === e.set).map(k => (e.type && e.type !== "find" ? e.type + ":" : "") + e.mode + "/" + k); }), RIGHT = scoresNow(); // what was right at the first try when it was last asked: in order and mixed, code map and road map, each on its own. The quiz and "Teach me" share it
-const rightOf = (fs, row, road, t = type) => fs.filter(f => RIGHT[scoreAt(row, road)][t === "find" ? f : t + ":" + f]).length;
-const bestOf = (fs, row, road, t = type) => bestIn(RIGHT, scoreAt(row, road), fs.map(f => t === "find" ? f : t + ":" + f)); // for the page: once all right stays all right, see bestIn in history.js
+const askedIn = e => { const o = D.layers[e.mode]?.items || {}, l = C.layers.find(q => q.id === e.mode) || {}; return Object.keys(o).filter(k => { const v = o[k]; return (e.set === "all" || v.g === e.set) && !(v.t ? !e.terr || !l.terr || v.skip > 1 || byFlag(e.type) && !v.img : v.skip) && (!e.sv || !l.scope || v.sv === 2) && (e.type !== "towns" || v.via?.length); }).map(k => ownIn(e.mode + "/" + k, e.type)); }; // what a round in the history asked, with its own options
+const scoresNow = () => scoresOf(store.get("right", null), LV, C.id, askedIn), RIGHT = scoresNow(); // what was right at the first try when it was last asked: in order and mixed, code map and road map, each on its own. The quiz and "Teach me" share it
+const rightOf = (fs, row, road, t = type) => fs.filter(f => RIGHT[scoreAt(row, road)][ownIn(f, t)]).length;
+const bestOf = (fs, row, road, t = type) => bestIn(RIGHT, scoreAt(row, road), fs.map(f => ownIn(f, t))); // for the page: once all right stays all right, see bestIn in history.js
 function hold(f, row) { // a mistake: what was complete with this item is written down first
-  const sv = opt.sv, lists = lesson?.test?.keys ? [lesson.test.keys] : []; for (const v of L.scope ? [true, false] : [sv]) { opt.sv = v; lists.push(all(), ofGroup(itemOf(f).g)); } opt.sv = sv;
+  const {sv, terr} = opt, lists = lesson?.test?.keys ? [lesson.test.keys] : []; for (const v of L.scope ? [true, false] : [sv]) for (const w of L.terr ? [true, false] : [terr]) { opt.sv = v; opt.terr = w; lists.push(all(), ofGroup(itemOf(f).g), ...(L.mapFilter || []).flatMap(q => q.options.map(inOption))); } Object.assign(opt, {sv, terr});
   for (const r of lesson ? [false, true] : [onRoad()]) keepBest(RIGHT, scoreAt(row, r), own(f), lists.map(l => l.map(own))); if (!row) { const ov = overall(LV, RIGHT); keepBest(RIGHT, "known", f, lists, k => ov[k] >= 3); }
 }
 function record(f, right, row, again) { // one answer: score, level, time, daily log. null = right, but with a hint. row: asked in order, which says nothing about the level. again: it was missed before in this round

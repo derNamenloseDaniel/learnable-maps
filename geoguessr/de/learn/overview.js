@@ -11,8 +11,9 @@ const index = m => (window.LEARN_INDEX || {})[m.key];
 const keysOf = (m, mode, g) => m.quiz ? (index(m)?.items[m.modes.find(o => o.id === mode)?.same || mode] || []).filter(x => (!g || x[3] === g) && !index(m).skip?.[mode]?.includes(x[0])).map(x => mode + "/" + x[0]) : [...new Set((index(m)?.codes || []).map(c => c[0].slice(0, mode)))];
 
 function rightIn(m) { // the scores of a map. Perfect rounds from before 2.41 are written down once, see topsOf in history.js
-  const r = load(m.store + ".right", null); if (!r || r.top) return r; topsOf(r, m.store, e => { const g = e.set === "all" ? undefined : e.set, o = m.modes.find(o => String(o.id) === String(e.mode)); return !o ? [] : m.quiz ? keysOf(m, o.id, g).map(k => (e.type && e.type !== "find" ? e.type + ":" : "") + k) : e.type ? [] : keysOf(m, o.id).filter(k => !g || k.startsWith(g)); });
-  try { localStorage.setItem(m.store + ".right", JSON.stringify(r)); } catch {} return r;
+  const r = load(m.store + ".right", null); if (!r || r.top) return r; let sure = true; topsOf(r, m.store, e => { const g = e.set === "all" ? undefined : e.set, o = m.modes.find(o => String(o.id) === String(e.mode)), t = e.type && !["find", "two"].includes(e.type) ? e.type + ":" : "";
+    const ks = !o ? [] : m.quiz ? keysOf(m, o.id, g).map(k => t + k) : t ? [] : keysOf(m, o.id).filter(k => !g || k.startsWith(g)); if (ks.length !== e.n) sure = false; return ks; });
+  if (sure) try { localStorage.setItem(m.store + ".right", JSON.stringify(r)); } catch {} return r; // else a round asked only the countries in the game or something else that only the page of the map knows: it writes that down
 }
 function progress(m, mode) {
   const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), right = rightIn(m), ov = overall(lv, right), ks = keysOf(m, mode), now = Date.now(), best = bestIn(right, "known", ks, k => ov[k] >= 3); // once all learned stays all learned
