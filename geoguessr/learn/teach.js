@@ -137,7 +137,7 @@ if (C.lesson) (() => {
     $("#ask").innerHTML = `${flame(t.streak || 0)}${t.stage ? partTag(t.stage) : ""}<div id="num" class="${t.kind === "name" ? "name" : L.ask + photoBox()}">${t.kind === "name" ? `<span>${esc(t.part.n)}</span>` : question(t.key)}</div><p class="tmsg">${ok ? `${t.kind === "item" && needOf(t.key) > 1 ? `${TASKS.image()}<br>` : ""}<span class="yes">✓ ${ok}</span>` : t.stage ? `${t.stage === 1 ? "The numbers come in order." : "Any order now, without the lines."} Click the area this number is from.` : now.s.task || (t.kind === "name" ? `Click this ${word()} on the map.` : t.kind === "part" ? `Which ${word()} is it in? Click the ${word()}.` : TASKS[L.ask]())}</p><div class="bar"><i style="width:${t.done / t.n * 100}%"></i></div>`; if (ok) plusOne(box.querySelector("#ask .bar"), "end"); look();
   }
   function tap(k) {
-    const t = lesson.test; clearTimeout(timer); t.good = t.flash = t.road = null;
+    const t = lesson.test; if (t.got.has(k) && !t.right.includes(k)) return; /* it is green already: a slip, no answer, as in the quiz */ clearTimeout(timer); t.good = t.flash = t.road = null;
     if (t.right.includes(k)) {
       if (!t.reveal && t.kind === "item" && needOf(t.key) > 1) { const more = hitOne(k, t.key, t.hits); if (more) { $(".tmsg").innerHTML = more; return look(); } }
       if (t.walk && !t.walk.includes(k)) t.walk.push(k); if (!t.reveal) { t.streak = (t.streak || 0) + 1; if (t.kind === "item") record(full(t.key), true, t.stage === 1, t.missed.has(t.key)); t.done++; if (big() && !t.missed.has(t.key)) keep("found", [...new Set([...foundOf(), t.key])]); } else if (t.stage === 1) t.done++; /* it can be repeated as a whole */ else if (!t.queue.includes(t.key)) t.queue.splice(Math.min(2, t.queue.length), 0, t.key);
