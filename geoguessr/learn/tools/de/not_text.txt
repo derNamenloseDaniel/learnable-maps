@@ -1103,6 +1103,8 @@ ss
 4x terr
 touch
 translate({0} {1}){2}
+trip
+trip back
 us
 wbad
 wno

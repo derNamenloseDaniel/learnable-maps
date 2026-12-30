@@ -102,6 +102,7 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 
 | `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
+| `way`, `rings` | data | `way` of a clue: the line of the road, drawn when it is pointed at, open or answered. `rings` of a layer: circles for distances, shown with groups and slides that have `rings:1`. |
 | `need:4` | layer | With `clues`: so many areas have to be clicked for one question, or all if it has fewer. An area gets greener with every question it was clicked for. |
 | `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |
 | `modes:["abbr"]` | layer | The short form `a` is the question, the place is clicked. |
