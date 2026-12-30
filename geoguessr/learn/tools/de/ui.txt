@@ -5641,3 +5641,5 @@ States of the USA: the word Alaska in the lesson now marks Alaska, not the whole
 = Bundesstaaten der USA: „Alaska“ in der Lektion markiert jetzt Alaska und nicht das ganze Land.
 States of the USA: a lesson about capitals nobody expects, like Olympia instead of Seattle.
 = Bundesstaaten der USA: eine Lektion über Hauptstädte, die kaum jemand erwartet, wie Olympia statt Seattle.
+Maps: the label of an area is no longer there twice when you point at it.
+= Karten: Die Beschriftung eines Gebiets steht nicht mehr doppelt da, wenn du darauf zeigst.

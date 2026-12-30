@@ -423,7 +423,7 @@ function layout(P) { // everything that stays while the mouse moves. Order = imp
   for (const [k, n] of P.pool) if (!P.used.has(k) && n.off !== true) { n.style.display = "none"; n.off = true; }
 }
 function overlay(P) { // what belongs to the item that is pointed at or open, and the ring around a small answer. Labels below it make room
-  const {x:X, y:Y, s} = P.t, k = shown, used = []; let html = "";
+  const {x:X, y:Y, s} = P.t, k = shown, used = []; let html = "", twin = false; /* twin: the item has its large label here, the small one goes, also when they do not touch */
   const add = (b, h, x, y, z = 1) => { used.push({b}); html += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})${z === 1 ? "" : ` scale(${z.toFixed(3)})`}">${h}</g>`; };
   if (filt && fhov && !live()) overFilter(P, add); else if (k && !live()) {
     const [px, py, r] = I[k].l[0], cx = px * s + X, cy = py * s + Y, inside = cx > 0 && cy > 0 && cx < P.w && cy < P.h;
@@ -437,12 +437,12 @@ function overlay(P) { // what belongs to the item that is pointed at or open, an
       }
       const px = r * s, ways = half ? [[0, 0], [0, -.4], [0, .4], [-.4, 0], [.4, 0], [0, -.75], [0, .75], [-.7, -.3], [.7, -.3], [-.7, .3], [.7, .3], [0, -1.15], [0, 1.15], [-1.15, 0], [1.15, 0]].map(([u, v]) => { const x = clamp(half[0] + 4, cx + u * px, P.w - half[0] - 4), y = cy + v * px; return [x, y, [x - half[0], y - half[1], x + half[0], y + half[1]]]; }) : [];
       let way = ways[0], name = null; if (town) for (const w of half ? ways : [null]) { name = cityAt(P, x, y, c[0], w ? [{b:w[2]}] : tag, 12.5); if (name) { way = w; break; } }
-      if (way) add(way[2], text, way[0], way[1], z); if (town && L.areas) for (const [, a, b, q] of together(P, [c, ...Object.keys(I).filter(q => I[q].on?.includes(k) && I[q].city).map(q => I[q].city)].map(([t, u, v]) => [t, u * s + X, v * s + Y]))) add(q.box, q.html, a, b); /* all capitals of the country */ else if (town && (name ||= cityAt(P, x, y, c[0], [], 12.5))) add(name.box, name.html, x, y);
+      if (way) { add(way[2], text, way[0], way[1], z); twin = true; } if (town && L.areas) for (const [, a, b, q] of together(P, [c, ...Object.keys(I).filter(q => I[q].on?.includes(k) && I[q].city).map(q => I[q].city)].map(([t, u, v]) => [t, u * s + X, v * s + Y]))) add(q.box, q.html, a, b); /* all capitals of the country */ else if (town && (name ||= cityAt(P, x, y, c[0], [], 12.5))) add(name.box, name.html, x, y);
     }
   }
   if (P === main) for (const a of lesson ? lesson.ring : live() && (Q.reveal || marked(Q.type)) ? Q.right : []) if (small(a)) for (const b of flocks(isles(a), 44 / s)) { const cx = (b[0] + b[2]) / 2 * s + X, cy = (b[1] + b[3]) / 2 * s + Y, r = Math.max(24, Math.hypot(b[2] - b[0], b[3] - b[1]) * s / 2 + 10), e = Math.min(cx, cy, P.w - cx, P.h - cy) - 3, at = `cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r > 24 || e < 8 ? r : clamp(12, e, r)).toFixed(1)}"`; html += `<circle class="ring back" ${at}/><circle class="ring" ${at}/>`; } // one ring for each group of islands, smaller at the edge of the map
   if (P.top !== html) P.gT.innerHTML = P.top = html;
-  for (const c of P.boxes) { const v = used.some(u => hits(u.b, c.b)) || k && !live() && P === main && c.n === P.pool.get("i" + k) && used.length > 0; if (c.n.hid !== v) { c.n.hid = v; c.n.style.visibility = v ? "hidden" : ""; } }
+  for (const c of P.boxes) { const v = used.some(u => hits(u.b, c.b)) || k && !live() && P === main && (c.n === P.pool.get("i" + k) && used.length > 0 || twin && (c.n === P.pool.get("n" + k) || c.n === P.pool.get("t" + k + ".0"))); if (c.n.hid !== v) { c.n.hid = v; c.n.style.visibility = v ? "hidden" : ""; } }
 }
 const isles = k => I[k].i || I[k].l.slice(0, 1); // where all islands of a country are
 function flocks(ps, gap) { // boxes around the points that are closer together than gap, the one with the first point comes first
