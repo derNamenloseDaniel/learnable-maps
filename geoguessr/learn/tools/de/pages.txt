@@ -5393,6 +5393,50 @@ All 32 states
 # states-usa
 Pacific
 = Pazifik
+Not the city you expect
+= Nicht die Stadt, die man erwartet
+In 33 of the 50 states the capital is not the biggest city. The capital of Washington is Olympia, not Seattle, although 4 million people live in and around Seattle.
+= In 33 der 50 Bundesstaaten ist die Hauptstadt nicht die größte Stadt. Die Hauptstadt von Washington ist Olympia, nicht Seattle, obwohl in und um Seattle 4 Millionen Menschen leben.
+Washington. Not Seattle.
+= Washington. Nicht Seattle.
+Oregon. Not Portland.
+= Oregon. Nicht Portland.
+California. Not Los Angeles.
+= California. Nicht Los Angeles.
+Nevada. Not Las Vegas.
+= Nevada. Nicht Las Vegas.
+Texas. Not Houston.
+= Texas. Nicht Houston.
+Illinois. Not Chicago.
+= Illinois. Nicht Chicago.
+Michigan. Not Detroit.
+= Michigan. Nicht Detroit.
+Louisiana. Not New Orleans.
+= Louisiana. Nicht New Orleans.
+Florida. Not Miami.
+= Florida. Nicht Miami.
+Pennsylvania. Not Philadelphia.
+= Pennsylvania. Nicht Philadelphia.
+New York. Not New York City.
+= New York. Nicht New York City.
+Alaska. Not Anchorage.
+= Alaska. Nicht Anchorage.
+The capital is Juneau, not Anchorage.
+= Die Hauptstadt ist Juneau, nicht Anchorage.
+The capital is Sacramento, not Los Angeles.
+= Die Hauptstadt ist Sacramento, nicht Los Angeles.
+The capital is Tallahassee, not Miami.
+= Die Hauptstadt ist Tallahassee, nicht Miami.
+The capital is Raleigh, not Charlotte.
+= Die Hauptstadt ist Raleigh, nicht Charlotte.
+The capital is Salem, not Portland.
+= Die Hauptstadt ist Salem, nicht Portland.
+The capital is Austin, not Houston.
+= Die Hauptstadt ist Austin, nicht Houston.
+The capital is Olympia, not Seattle.
+= Die Hauptstadt ist Olympia, nicht Seattle.
+The capital is Madison, not Milwaukee.
+= Die Hauptstadt ist Madison, nicht Milwaukee.
 Down the coast: Washington, Oregon, California. Alaska and Hawaii are drawn as insets.
 = Die Küste hinunter: Washington, Oregon, California. Alaska und Hawaii sind als eigene Kästen gezeichnet.
 Mountain

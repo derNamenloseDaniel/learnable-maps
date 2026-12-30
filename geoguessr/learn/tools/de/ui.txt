@@ -5637,3 +5637,7 @@ Quiz: city names on the map stay where they are when you answer. The label of th
 = Quiz: Städtenamen auf der Karte bleiben beim Antworten, wo sie sind. Die Beschriftung der Lösung bekommt ihren eigenen freien Platz.
 Lessons: a click on a green, already solved area no longer counts as a mistake.
 = Lektionen: Ein Klick auf ein grünes, schon gelöstes Gebiet zählt nicht mehr als Fehler.
+States of the USA: the word Alaska in the lesson now marks Alaska, not the whole country.
+= Bundesstaaten der USA: „Alaska“ in der Lektion markiert jetzt Alaska und nicht das ganze Land.
+States of the USA: a lesson about capitals nobody expects, like Olympia instead of Seattle.
+= Bundesstaaten der USA: eine Lektion über Hauptstädte, die kaum jemand erwartet, wie Olympia statt Seattle.
