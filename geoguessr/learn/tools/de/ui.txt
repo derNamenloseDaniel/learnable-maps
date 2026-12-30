@@ -5643,3 +5643,5 @@ States of the USA: a lesson about capitals nobody expects, like Olympia instead 
 = Bundesstaaten der USA: eine Lektion über Hauptstädte, die kaum jemand erwartet, wie Olympia statt Seattle.
 Maps: the label of an area is no longer there twice when you point at it.
 = Karten: Die Beschriftung eines Gebiets steht nicht mehr doppelt da, wenn du darauf zeigst.
+Lessons: tables have normal text again, without a round shade under the mouse.
+= Lektionen: Tabellen haben wieder normale Schrift, ohne runden Schimmer unter der Maus.
