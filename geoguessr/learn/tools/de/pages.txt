@@ -14086,3 +14086,128 @@ All letters
 = Alle Buchstaben
 Easy to mix up: A is Perak, D is Kelantan, R is Perlis.
 = Leicht zu verwechseln: A ist Perak, D ist Kelantan, R ist Perlis.
+## phone-codes-south-korea
+South Korea phone codes: 1st digit
+= Vorwahlen Südkorea: 1. Ziffer
+02 is Seoul, 05 is the southeast. The first digit after the 0 splits South Korea into {n} zones.
+= 02 ist Seoul, 05 der Südosten. Die erste Ziffer nach der 0 teilt Südkorea in {n} Zonen.
+South Korea phone codes: area codes
+= Vorwahlen Südkorea: alle Gebiete
+A phone number on a shop is enough: {n} codes, each one is a province or a big city of South Korea.
+= Eine Telefonnummer am Laden genügt: {n} Vorwahlen, jede ist eine Provinz oder eine Großstadt in Südkorea.
+South Korea
+= Südkorea
+e.g. 051-123-4567 or Busan
+= z. B. 051-123-4567 oder Busan
+Seoul
+= Seoul
+The southwest and Jeju
+= Der Südwesten und Jeju
+The capital, and two towns right next to it.
+= Die Hauptstadt und zwei Orte direkt daneben.
+The whole north except for Seoul.
+= Der ganze Norden außer Seoul.
+South of the area around Seoul.
+= Südlich vom Gebiet um Seoul.
+The east coast from the middle down, with Busan and Daegu.
+= Die Ostküste von der Mitte abwärts, mit Busan und Daegu.
+The southwest corner with Gwangju, and the island of Jeju.
+= Die Südwestecke mit Gwangju und die Insel Jeju.
+The only short code. Gwacheon and Gwangmyeong next to Seoul have it, too.
+= Die einzige kurze Vorwahl. Gwacheon und Gwangmyeong neben Seoul haben sie auch.
+All around Seoul.
+= Rund um Seoul.
+031 is all around Seoul. West of it on the coast is Incheon with 032, the mountains in the east have 033.
+= 031 liegt rund um Seoul. Westlich davon an der Küste ist Incheon mit 032, die Berge im Osten haben 033.
+From the west coast to the east, with Daejeon in the middle.
+= Von der Westküste nach Osten, mit Daejeon in der Mitte.
+The small one between them: Sejong.
+= Das kleine Gebiet dazwischen: Sejong.
+From Busan up the coast to Ulsan, inland to Daegu, then all around it.
+= Von Busan die Küste hoch nach Ulsan, ins Land nach Daegu, dann rundherum.
+Back in the south, west of Busan.
+= Wieder im Süden, westlich von Busan.
+From the south coast to the north, with Gwangju on the way.
+= Von der Südküste nach Norden, mit Gwangju auf dem Weg.
+The island of Jeju.
+= Die Insel Jeju.
+The only short code.
+= Die einzige kurze Vorwahl.
+On the coast, west of Seoul.
+= An der Küste, westlich von Seoul.
+The mountains in the northeast.
+= Die Berge im Nordosten.
+The west coast south of Seoul.
+= Die Westküste südlich von Seoul.
+The big city in the middle.
+= Die Großstadt in der Mitte.
+The only province without a coast.
+= Die einzige Provinz ohne Küste.
+Small, north of Daejeon.
+= Klein, nördlich von Daejeon.
+The big port in the southeast.
+= Der große Hafen im Südosten.
+On the coast, north of Busan.
+= An der Küste, nördlich von Busan.
+The big city inland.
+= Die Großstadt im Landesinneren.
+The long east coast, and all around Daegu.
+= Die lange Ostküste und alles rund um Daegu.
+The south coast, west of Busan.
+= Die Südküste, westlich von Busan.
+The southwest corner with its islands.
+= Die Südwestecke mit ihren Inseln.
+The big city inside of 061.
+= Die Großstadt mitten in 061.
+North of 061, up to the middle.
+= Nördlich von 061, bis zur Mitte.
+The island in the south.
+= Die Insel im Süden.
+The digits after the first
+= Die Ziffern nach der ersten
+are the area:
+= sind das Gebiet:
+51 is Busan,
+= 51 ist Busan,
+33 is Gangwon. Only Seoul has a short one:
+= 33 ist Gangwon. Nur Seoul hat eine kurze:
+Big cities have a code of their own, the province around them has another: Daegu is
+= Großstädte haben eine eigene Vorwahl, die Provinz rundherum hat eine andere: Daegu ist
+, all around it is
+= , rundherum ist
+is mobile,
+= ist Handy,
+internet,
+= Internet,
+free of charge: no place.
+= kostenlos: kein Ort.
+Numbers such as
+= Nummern wie
+without a 0 are for the whole country.
+= ohne 0 gelten im ganzen Land.
+Wikipedia: phone numbers in South Korea
+= Wikipedia: Telefonnummern in Südkorea
+All codes and what the other numbers are for.
+= Alle Vorwahlen und wofür die anderen Nummern sind.
+, the same as in the list of Google's
+= , ebenso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Gwangju and South Jeolla are one unit since July 2026, both lists still have two codes. Next to the big cities a few towns have the code of the city, such as Bucheon with 032. The map does not show that, and the farthest islands are left out. Borders, towns and road map:
+= . Gwangju und South Jeolla sind seit Juli 2026 eine Einheit, beide Listen haben noch zwei Vorwahlen. Neben den Großstädten haben ein paar Orte die Vorwahl der Stadt, etwa Bucheon mit 032. Die Karte zeigt das nicht, und die fernsten Inseln fehlen. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+02 is Seoul. From there the digits go south: 03 is around it, 04 the middle, 05 the southeast, 06 the southwest.
+= 02 ist Seoul. Von dort gehen die Ziffern nach Süden: 03 liegt rundherum, 04 in der Mitte, 05 im Südosten, 06 im Südwesten.
+you already know the part of the country from one digit
+= du erkennst den Landesteil schon an einer Ziffer
+the second digit gets you to the province
+= die zweite Ziffer führt dich zur Provinz
+Big cities with their own code
+= Großstädte mit eigener Vorwahl
+big cities
+= Großstädte
+Seven cities you will see most often: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu and Gwangju.
+= Sieben Städte, die du am häufigsten siehst: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu und Gwangju.
+17 codes, from 02 to 064.
+= 17 Vorwahlen, von 02 bis 064.

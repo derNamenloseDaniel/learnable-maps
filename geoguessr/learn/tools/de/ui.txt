@@ -5147,6 +5147,16 @@ The letter before the number of a small road is the state.
 = Der Buchstabe vor der Nummer einer kleinen Straße ist der Bundesstaat.
 The letter on a road sign gives the state away: Where is D 24?
 = Der Buchstabe auf dem Schild verrät den Bundesstaat: Wo liegt D 24?
+South Korea
+= Südkorea
+5 zones, then all 17 area codes.
+= 5 Zonen, dann alle 17 Vorwahlen.
+A phone number on a sign gives the area away: Where is 064?
+= Eine Telefonnummer auf dem Schild verrät die Gegend: Wo liegt die 064?
+Five zones, quick to learn
+= Fünf Zonen, schnell gelernt
+17 codes, each one is a province or a big city
+= 17 Vorwahlen, jede ist eine Provinz oder eine Großstadt
 82 roads, slow to learn
 = 82 Straßen, dauert lange
 The first digit helps, 233 roads are too many

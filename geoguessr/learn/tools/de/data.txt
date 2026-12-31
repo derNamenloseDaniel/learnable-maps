@@ -5078,3 +5078,16 @@ Thailand
 = Thailand
 Brunei
 = Brunei
+## phone-codes-south-korea
+The north
+= Der Norden
+The middle
+= Die Mitte
+The southeast
+= Der Südosten
+The southwest and Jeju
+= Der Südwesten und Jeju
+In Korean
+= Auf Koreanisch
+Jeju
+= Jeju
