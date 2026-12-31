@@ -5653,3 +5653,5 @@ Germany phone codes: München is on the map during a quiz.
 = Vorwahlen Deutschland: München steht im Quiz auf der Karte.
 World, driving side: the quiz list shows again how many you had right.
 = Welt, Fahrseite: Die Quiz-Liste zeigt wieder, wie viele du richtig hattest.
+Learn, on small phones: after a wrong click the answer is always in view.
+= Lernen auf kleinen Handys: Nach einem falschen Klick ist die Antwort immer zu sehen.
