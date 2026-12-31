@@ -146,14 +146,14 @@ if (C.lesson) (() => {
     if (t.write) return askWrite(ok); const by = ASKS[now.s.by]?.(t.key);
     $("#ask").innerHTML = `${flame(t.streak || 0)}${t.stage ? partTag(t.stage) : ""}<div id="num" class="${by ? now.s.by : t.kind === "name" ? "name" : L.ask + photoBox()}">${by ? by[0] : t.kind === "name" ? `<span>${esc(t.part.n)}</span>` : question(t.key)}</div><p class="tmsg">${ok ? `${t.kind === "item" && needOf(t.key) > 1 ? `${TASKS.image()}<br>` : ""}<span class="yes">✓ ${ok}</span>` : t.stage ? `${t.stage === 1 ? "Die Nummern kommen der Reihe nach." : "Jetzt gemischt und ohne Linien."} Klick auf das Gebiet, aus dem diese Nummer kommt.` : by ? by[1] : now.s.task || (t.kind === "name" ? `Klick ${_de.diesen((word()))} auf der Karte an.` : t.kind === "part" ? `Wo liegt das? Klick auf ${_de.den((word()))}.` : TASKS[L.ask]())}</p><div class="bar"><i style="width:${t.done / t.n * 100}%"></i></div>`; $(".tbody").scrollTop = 0; if (ok) plusOne(box.querySelector("#ask .bar"), "end"); look();
   }
-  /* the place is marked, its name is written. The field stays the same one the whole time, or the keyboard of a phone would close after every answer */
+  /* the place is marked, its name is written. The field stays the same one the whole time, or the keyboard of a phone would close after every answer. Nothing moves it either: what is said has its room above it, the hint comes below */
   function askWrite(ok) {
     const t = lesson.test, task = `${_de.Der((AREA()[0]))} ist auf der Karte markiert. Schreib den Namen${L.areas ? ` der ${L.unit[0]}` : ""}.`;
     if (!$("#ask #write")) {
-      $("#ask").innerHTML = `<p class="wtop" hidden></p><p class="tmsg"></p><form id="write"><input id="wr" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Deine Antwort" placeholder="Name"><button class="btn main">OK</button></form><div class="row"><button class="btn" id="tshow" type="button">Zeigen</button></div><div class="bar"><i></i></div>`;
+      $("#ask").innerHTML = `<p class="tmsg two"></p><form id="write"><input id="wr" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Deine Antwort" placeholder="Name"><button class="btn main">OK</button></form><div class="row"><button class="btn" id="tshow" type="button">Zeigen</button><span class="wtop"></span></div><div class="bar"><i></i></div><p class="wtip small soft"></p>`;
       $("#write").onsubmit = e => { e.preventDefault(); check($("#wr").value); }; $("#tshow").onclick = () => { if (!lesson.test.reveal) wrongWord(null); toField(); };
     }
-    $("#ask .wtop").innerHTML = flame(t.streak || 0); $("#ask .wtop").hidden = !$("#ask .flame"); $("#tshow").disabled = false; $(".tmsg").innerHTML = `${ok ? `<span class="yes">✓ ${ok}</span><br>` : ""}${task}`; $("#wr").value = ""; $("#ask .bar i").style.width = t.done / t.n * 100 + "%"; $(".tbody").scrollTop = 0;
+    $(".wtop").innerHTML = flame(t.streak || 0); $(".wtip").textContent = ""; $("#tshow").disabled = false; $(".tmsg").innerHTML = ok ? `<span class="yes">✓ ${ok}</span>` : task; $("#wr").value = ""; $("#ask .bar i").style.width = t.done / t.n * 100 + "%"; $(".tbody").scrollTop = 0;
     if (ok) plusOne(box.querySelector("#ask .bar"), "end"); toField(); look(); if (!t.right.some(inView)) fit(lesson.box());
   }
   const toField = () => $("#wr")?.focus({preventScroll:true});
@@ -164,8 +164,8 @@ if (C.lesson) (() => {
     wrongWord(ks[0]); toField();
   }
   function wrongWord(k) { // k: what was written instead, null: "Show me"
-    const t = lesson.test, tip = restOf(t.key); clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $("#ask .wtop").hidden = true; $("#tshow").disabled = true; $("#wr").value = "";
-    $(".tmsg").innerHTML = `<span class="no">${k ? `Das ist ${esc(label(k))}. ` : ""}<b>${esc(label(t.key))}</b> ist gelb markiert. Schreib den Namen, um weiterzumachen.</span>${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`; tell(); look();
+    const t = lesson.test, tip = restOf(t.key); clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = "";
+    $(".tmsg").innerHTML = `<span class="no">${k ? `Das ist ${esc(label(k))}. ` : ""}<b>${esc(label(t.key))}</b> ist gelb markiert. Schreib den Namen, um weiterzumachen.</span>`; $(".wtip").textContent = tip || ""; tell(); look();
   }
   function tap(k) {
     const t = lesson.test; if (t.got.has(k) && !t.right.includes(k)) return; /* it is green already: a slip, no answer, as in the quiz */ clearTimeout(timer); t.good = t.flash = t.road = null;

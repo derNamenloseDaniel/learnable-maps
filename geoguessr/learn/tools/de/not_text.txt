@@ -1304,8 +1304,7 @@ win
 2x #ask
 #ask #write
 #ask .bar i
-2x #ask .flame
-3x #ask .wtop
+#ask .flame
 2x #find
 #go
 #hud
@@ -1325,6 +1324,8 @@ win
 5x .tbody
 .tfoot
 8x .tmsg
+2x .wtip
+2x .wtop
 /From
 /To
 all
