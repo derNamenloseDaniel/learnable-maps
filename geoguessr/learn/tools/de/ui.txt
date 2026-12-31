@@ -5139,6 +5139,14 @@ Nine digits in a country with few other clues
 = Neun Ziffern in einem Land mit wenig anderen Hinweisen
 Only four digits, and road signs are everywhere
 = Nur vier Ziffern, und Straßenschilder stehen überall
+Twelve letters, and each one is exactly one state
+= Zwölf Buchstaben, und jeder ist genau ein Bundesstaat
+Malaysia
+= Malaysia
+The letter before the number of a small road is the state.
+= Der Buchstabe vor der Nummer einer kleinen Straße ist der Bundesstaat.
+The letter on a road sign gives the state away: Where is D 24?
+= Der Buchstabe auf dem Schild verrät den Bundesstaat: Wo liegt D 24?
 82 roads, slow to learn
 = 82 Straßen, dauert lange
 The first digit helps, 233 roads are too many

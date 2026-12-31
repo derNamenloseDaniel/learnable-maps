@@ -5067,3 +5067,14 @@ St. Martin of Tennengebirge
 ## cantons-switzerland
 Geneva, Genf
 = Genf
+## road-letters-malaysia
+Malacca
+= Malakka
+On signs
+= Auf Schildern
+Sabah
+= Sabah
+Thailand
+= Thailand
+Brunei
+= Brunei

@@ -13989,3 +13989,100 @@ tall
 = hochkant
 no
 = nein
+## road-letters-malaysia
+Road letters of Malaysia
+= Straßenbuchstaben in Malaysia
+D 24 is in Kelantan. The letter before the number of a small road names the state: {n} letters, half of them initials.
+= D 24 liegt in Kelantan. Der Buchstabe vor der Nummer nennt den Bundesstaat: {n} Buchstaben, die Hälfte sind Initialen.
+Malaysia
+= Malaysia
+e.g. Kelantan or D
+= z. B. Kelantan oder D
+No initials, but an order: from Perak down the west coast, then across and up to Kelantan.
+= Keine Initialen, aber eine Reihenfolge: von Perak die Westküste hinab, dann hinüber und hoch nach Kelantan.
+A and B on the west coast, C across to the east coast, D up at the border with Thailand.
+= A und B an der Westküste, C hinüber zur Ostküste, D oben an der Grenze zu Thailand.
+First letter of the name
+= Anfangsbuchstabe
+Johor, Kedah, Malacca, Negeri Sembilan, Penang and Terengganu have their own first letter.
+= Johor, Kedah, Malakka, Negeri Sembilan, Penang und Terengganu haben ihren Anfangsbuchstaben.
+Q and R
+= Q und R
+The two ends: Q is Sarawak on Borneo, R is Perlis, the small state in the far north.
+= Die beiden Enden: Q ist Sarawak auf Borneo, R ist Perlis, der kleine Staat ganz im Norden.
+Perak. P belongs to Penang.
+= Perak. Das P gehört Penang.
+All around Kuala Lumpur.
+= Rund um Kuala Lumpur.
+The largest state of the mainland.
+= Der größte Staat auf dem Festland.
+In the northeast. K belongs to Kedah.
+= Im Nordosten. Das K gehört Kedah.
+The southern tip, next to Singapore.
+= Die Südspitze, neben Singapur.
+Kedah in the northwest, not Kelantan.
+= Kedah im Nordwesten, nicht Kelantan.
+Small, on the west coast. On signs: Melaka.
+= Klein, an der Westküste. Auf Schildern: Melaka.
+Between Selangor and Malacca.
+= Zwischen Selangor und Malakka.
+An island and the coast opposite. On signs: Pulau Pinang.
+= Eine Insel und die Küste gegenüber. Auf Schildern: Pulau Pinang.
+The long east coast.
+= Die lange Ostküste.
+Nearly the only letter you will see on Borneo.
+= Fast der einzige Buchstabe auf Borneo.
+The smallest state. P belongs to Penang.
+= Der kleinste Staat. Das P gehört Penang.
+The letter is the state
+= Der Buchstabe ist der Bundesstaat
+Small roads have a letter before the number. It names the state. The number itself does not help.
+= Kleine Straßen haben einen Buchstaben vor der Nummer. Er nennt den Bundesstaat. Die Nummer selbst hilft nicht.
+Orange sign with six corners and the number K 642 at a village road
+= Orangefarbenes Schild mit sechs Ecken und der Nummer K 642 an einer Dorfstraße
+Kedah
+= Kedah
+Half of the letters are initials: J is Johor, T is Terengganu. The others you have to know.
+= Die Hälfte der Buchstaben sind Initialen: J ist Johor, T ist Terengganu. Die anderen muss man kennen.
+No letter
+= Kein Buchstabe
+before the number: a federal road, they are all over the country. Kuala Lumpur has no state roads, and Sabah hardly uses letters.
+= vor der Nummer: eine Bundesstraße, die gibt es überall im Land. Kuala Lumpur hat keine Staatsstraßen, und Sabah nutzt kaum Buchstaben.
+Wikipedia: state roads in Malaysia
+= Wikipedia: Staatsstraßen in Malaysia
+Which road has which number.
+= Welche Straße welche Nummer hat.
+Letters:
+= Buchstaben:
+Public Works Department (JKR)
+= Straßenbaubehörde (JKR)
+, the same in the
+= , ebenso im
+OpenStreetMap wiki
+= OpenStreetMap-Wiki
+. Numbers of real roads:
+= . Nummern echter Straßen:
+. The signs are our own drawings. Borneo is drawn smaller and closer than it is. Sabah is not in the quiz: lists name SA, but only six roads have it. Borders, towns and road map:
+= . Die Schilder sind selbst gezeichnet. Borneo ist kleiner und näher gezeichnet, als es ist. Sabah fehlt im Quiz: Listen nennen SA, aber nur sechs Straßen haben es. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The first letter of the name
+= Der Anfangsbuchstabe
+initials
+= Initialen
+J is Johor, T is Terengganu. Six states start with K or P, only two get the letter: K is Kedah, P is Penang.
+= J ist Johor, T ist Terengganu. Sechs Staaten fangen mit K oder P an, nur zwei bekommen den Buchstaben: K ist Kedah, P ist Penang.
+A, B, C, D: once around
+= A, B, C, D: einmal herum
+A to D
+= A bis D
+No initials, but an order: A is Perak, B is Selangor, C is Pahang, D is Kelantan.
+= Keine Initialen, aber eine Reihenfolge: A ist Perak, B ist Selangor, C ist Pahang, D ist Kelantan.
+Q and R: the two ends
+= Q und R: die beiden Enden
+Q is Sarawak on Borneo, R is Perlis in the far north.
+= Q ist Sarawak auf Borneo, R ist Perlis ganz im Norden.
+All letters
+= Alle Buchstaben
+Easy to mix up: A is Perak, D is Kelantan, R is Perlis.
+= Leicht zu verwechseln: A ist Perak, D ist Kelantan, R ist Perlis.

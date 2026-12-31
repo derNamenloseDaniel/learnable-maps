@@ -31,6 +31,7 @@ window.LEARN_USE = {
   "poland-roads":{"1":[2, "Nine digits on yellow signs, close to the province"]},
   "finland-roads":{"1":[2, "Nine digits in a country with few other clues"]},
   "thailand-roads":{"1":[3, "Only four digits, and road signs are everywhere"]},
+  "malaysia-roads":{"state":[3, "Twelve letters, and each one is exactly one state"]},
   "norway-highways":{"m":[1, "82 roads, slow to learn"], "r3":[1, "The first digit helps, 233 roads are too many"]},
   "france-departments":{"region":[2, "Thirteen regions, the frame for everything else in France"], "department":[1, "96 names, they pay off slowly"], "number":[2, "Postal codes are on many signs, but there are 96"]},
   "spain-provinces":{"region":[2, "Seventeen regions, the letters are on road signs"], "province":[1, "50 names that you rarely read as a province"]},
