@@ -711,7 +711,7 @@ function answer(k) {
   if (!pick && !panes[0].sees(...REG[mode][Q.key].l[0])) fit();
   score(); chips(); paint(); if (k && !pick) leadTo(REG[mode][Q.key].l);
 }
-Round.kit = {at:() => [C.id, mode, C.id + "|" + bestKey("all", false) + "|" + kind() + (Round.rush ? ".r" + Round.rush : "")], pre:() => "", name:f => areaOf(f), begin:ids => { if (typeof lesson !== "undefined" && lesson) return; begin(ids, false, "all"); }};
+Round.kit = {at:() => [C.id, mode, C.id + "|" + bestKey("all", false) + "|" + kind() + (Round.rush ? ".r" + Round.rush : "")], title:() => `Vorwahlen ${C.country}, ${mode}-stellig`, pre:() => "", name:f => areaOf(f), begin(ids) { if (typeof lesson !== "undefined" && lesson) return; const all = asked(Object.keys(REG[mode]), kind()); begin(ids.every(id => all.includes(id)) ? ids : asked([...new Set(ids.map(areaOf))], kind()) /* they were asked in another way: pieces or whole codes */, false, "all"); }};
 function finish() {
   clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], codes = [...new Set(miss.map(areaOf))], id = bestKey(Q.set, Q.row, Q.type) + Round.key(Q.rush) + Round.manyKey(Q.some), team = Duel.own(Q), fixed = !team && !["retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
   if (rec) { BEST[id] = Math.round(ms); store.set("best", BEST); }

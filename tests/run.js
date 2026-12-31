@@ -28,6 +28,7 @@ const SUITES = { // name: file, extra argument
   spa: ["spa_test.js"], // from page to page while the music goes on
   sound: ["sound_test.js"], // nothing is played, the browser is muted
   overlap_later: ["overlap_test.js", "later"], overlap_share: ["overlap_test.js", "share"], overlap_settings: ["overlap_test.js", "settings"], overlap_1: ["overlap_test.js", "proof,sound,mail,area,viewer"], overlap_8: ["overlap_test.js", "nav,tray,daily"], overlap_2: ["overlap_test.js", "codes,brazil,vietnam"], overlap_3: ["overlap_test.js", "argentina,roads"], overlap_4: ["overlap_test.js", "japan,signs,australia"], overlap_5: ["overlap_test.js", "world"], overlap_6: ["overlap_test.js", "photos,overview"], overlap_7: ["overlap_test.js", "every"], overlap_duel: ["overlap_test.js", "duel"], // nothing covers anything, on every size and in both languages. Needs the German pages
+  runs: ["runs_test.js"], // the rounds before: what is saved, the window, two devices
   sync: ["sync_test.js"], // several devices, starts the store of sync/ on this computer
   friends_1: ["friends_test.js", "even"], friends_2: ["friends_test.js", "odd"], // the same with friends
   chat: ["chat_test.js"], // messages between friends
@@ -78,7 +79,7 @@ const FILES = {
   "quiz.css": "places_layout quiz_spain signs_spain clues steady_1 overlap_1",
   "map-quiz.js": "still_3 page_ar page_vn area same four tips refs_1 refs_2 lesson_ar lesson_vn again places_names settings",
   "map-quiz.css": "page_ar page_vn area overlap_1",
-  "lesson.js": "lessons_green lesson_ar lesson_vn chapters steps", "history.js": "history best boast result_1 due points", "picker.js": "picks_1 picks_2 go many rush overlap_1", "picker.css": "picks_1 go overlap_1",
+  "lesson.js": "lessons_green lesson_ar lesson_vn chapters steps", "history.js": "history best boast result_1 due points runs", "picker.js": "picks_1 picks_2 go many rush overlap_1", "picker.css": "picks_1 go overlap_1",
   "theme.css": "overlap_1 overlap_2 overlap_8 nav eye", "nav.js": "nav spa back", "nav.css": "nav overlap_8", "settings.js": "settings nav overlap_settings", "tips.js": "tips hover pointer", "refs.js": "refs_1 refs_2", "towns.js": "dots cities places_names", "city-tips.js": "cities towntips",
   "party.js": "party party_2 load", "live.js": "live duel party load", "friends.js": "friends_1 friends_2 chat", "daily-page.js": "daily_1 daily_2 daily_3", "send.js": "boast", "home.js": "home overview", "lang.js": "language_1 german_flag motion search", "new-site.js": "search moving", "music.js": "sound spa", "sounds.js": "sound", "version.js": "version", "sync.js": "sync best friends_1",
 };

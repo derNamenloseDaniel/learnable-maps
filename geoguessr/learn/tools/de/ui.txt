@@ -5734,3 +5734,5 @@ Your rounds
 = {0} mehr richtig
 {0}× missed
 = {0}× falsch
+{0} phone codes, {1}-digit
+= Vorwahlen {0}, {1}-stellig
