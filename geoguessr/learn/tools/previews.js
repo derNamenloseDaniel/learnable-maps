@@ -12,6 +12,7 @@
    Needs Chrome and the packages of tests/ (npm ci there), see tests/browser.js: CHROME=<path> chooses a browser. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto"), G = path.join(__dirname, "../.."), SITE = require("./site.js").at;
 const FRIEND = { en: { title: "You have a friend request", text: "Open the link to accept. You then see each other’s progress and can challenge each other to duels.", open: "Open" }, de: { title: "Du hast eine Freundesanfrage", text: "Öffne den Link und nimm an. Dann seht ihr euren Fortschritt und könnt euch zum Duell herausfordern.", open: "Öffnen" } }, friend = lang => ({ page: "learnable-overview.html", lang, v: { id: "friend", file: "friend", to: "learnable-overview.html", faces: ["panda", "fox"], ...FRIEND[lang] } });
+const POINTS = /\/daily-\d+\.jpg$/; // made by daily_previews.py
 const LOOK = 2; // raise it when previews.html changes: all pictures are made again
 const LANG = { en: { locale: "en_US", site: "Learnable maps", areas: "areas", open: "Open the map" }, de: { locale: "de_DE", site: "Learnable maps", areas: "Gebiete", open: "Karte öffnen" } };
 const MARK = /<!-- previews\.js -->\n[\s\S]*?<!-- \/previews\.js -->\n/, PAGES = () => fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes)\.html$/.test(f));
@@ -81,7 +82,7 @@ function check() {
   for (const page of PAGES()) { const h = file(page); if (put(h, page, "en") !== h) bad.push(`${page}: tags out of date, ${run}`); }
   for (const f in pages) if (!fs.existsSync(path.join(G, f)) || file(f) !== pages[f]) bad.push(`${f}: missing or out of date, ${run}`);
   const own = english(); for (const f in own) if (!fs.existsSync(path.join(G, f)) || file(f) !== own[f]) bad.push(`${f}: missing or out of date, run node learn/tools/translate.js`); for (const f of written()) if (!own[f]) bad.push(`${f}: nothing makes this file`);
-  for (const f of files("go")) if (!pages[f]) bad.push(`${f}: nothing makes this file`); for (const f of files("learn/preview")) if (!pics.has(f) && f !== "learn/preview/made.json") bad.push(`${f}: nothing makes this file`); return bad;
+  for (const f of files("go")) if (!pages[f]) bad.push(`${f}: nothing makes this file`); for (const f of files("learn/preview")) if (!pics.has(f) && f !== "learn/preview/made.json" && !POINTS.test(f)) bad.push(`${f}: nothing makes this file`); return bad;
 }
 
 /* ---- pictures ---- */
@@ -115,7 +116,7 @@ function read(pick) {
   if (window.LEARN_LAND) return { map: { view: D.fit, land: B.land, borders: B.borders, items: [{ d: B.own, fill: "hsl(228 52% 56%)" }, ...Object.values(I).filter(v => v.g === D.land).map(v => ({ dot: v.l[0], name: v.n }))] } }; // the biggest cities
   const own = L.ask === "number" || L.show === "abbr" && L.ask === "name" || mode === "kanji", keys = KS.filter(k => !(I[k].on && !I[k].of) && (I[k].d || I[k].line)), items = keys.map(k => ({ d: roads ? "" : I[k].d, line: roads ? I[k].line : "", fill: tint(k), l: I[k].l?.[0], t: own ? num(k, L.ask === "number" ? codeOf(k) : mode === "kanji" ? I[k].n : I[k].a) : "", dot: mode === "capital" && I[k].city ? I[k].city.slice(1, 3) : undefined, ...(isShield() ? { shield: shieldIcon(L.shield, digits(k), 50), at: spots(k).slice(0, 12) } : {}) }));
   const map = { view: D.layers[mode].fit || D.fit, land: B.land || window.LEARN_GEO?.land, borders: B.borders, lines: B.lines, items }; if (pick) return { map, pics: pick }; if (L.ask !== "image") return { map, codes: L.ask === "number" };
-  const drawn = k => { const u = L.icons && I[k].pics || [I[k].img]; return u.find(x => x && !/\.jpg$/.test(x)); }, seen = new Set(), all = Object.keys(I).filter(k => !I[k].skip && drawn(k) && !seen.has(drawn(k)) && seen.add(drawn(k))), by = {}; for (const k of all) (by[I[k].g] ||= []).push(k); // no photos: there is no room for their author and license
+  const drawn = k => { const u = I[k].draw ? [I[k].draw] : L.icons && I[k].pics || [I[k].img]; return u.find(x => x && !/\.(jpg|webp)$/.test(x)); }, seen = new Set(), all = Object.keys(I).filter(k => !I[k].skip && drawn(k) && !seen.has(drawn(k)) && seen.add(drawn(k))), by = {}; for (const k of all) (by[I[k].g] ||= []).push(k); // no photos: there is no room for their author and license
   const some = []; for (let i = 0; some.length < Math.min(6, all.length); i++) for (const g in by) if (by[g][i] && some.length < 6) some.push(by[g][i]);
   return { map, pics: some.map(k => new URL(src(drawn(k)), location.href).href) };
 }
@@ -124,7 +125,7 @@ async function main([what, view]) {
   if (what === "check") { const bad = check(); console.log(bad.join("\n") || "link previews: up to date"); process.exitCode = bad.length ? 1 : 0; return; }
   const old = made(), all = list(), todo = all.filter(a => what === "all" || (what ? nameOf(a.page) === nameOf(what) && (!view || a.v.id === view) : old[picture(a.page, a.v, a.lang)] !== of(a.v, a.lang) || !fs.existsSync(path.join(G, picture(a.page, a.v, a.lang)))));
   if (what && !todo.length) throw Error("no such page or view: " + [what, view].join(" ")); const german = quiet => require("child_process").spawnSync(process.execPath, [path.join(__dirname, "translate.js")], { stdio: quiet ? "ignore" : "inherit" }); if (todo.length) { german(true); await draw(todo); } // the pictures are taken of the built pages
-  const pics = new Set(all.map(a => picture(a.page, a.v, a.lang))), now = made(); for (const f of files("learn/preview")) if (!pics.has(f) && !/made\.json$/.test(f)) fs.rmSync(path.join(G, f)); for (const k in now) if (!pics.has(k)) delete now[k];
+  const pics = new Set(all.map(a => picture(a.page, a.v, a.lang))), now = made(); for (const f of files("learn/preview")) if (!pics.has(f) && !/made\.json$/.test(f) && !POINTS.test(f)) fs.rmSync(path.join(G, f)); for (const k in now) if (!pics.has(k)) delete now[k];
   save(now);
   for (const page of PAGES()) { const h = file(page), n = put(h, page, "en"); if (n !== h) fs.writeFileSync(path.join(G, page), n); }
   const pages = goPages(all); for (const f of files("go")) if (!pages[f]) fs.rmSync(path.join(G, f)); for (const f in pages) { const p = path.join(G, f); fs.mkdirSync(path.dirname(p), { recursive: true }); if (!fs.existsSync(p) || file(f) !== pages[f]) fs.writeFileSync(p, pages[f]); }

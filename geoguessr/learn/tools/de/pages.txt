@@ -2022,8 +2022,8 @@ Santa Fe, Entre Ríos
 =
 From Rosario up to Santa Fe, then a simple U that ends at 345.
 = Von Rosario hinauf nach Santa Fe, dann ein einfaches U, das bei 345 endet.
-Up the left side. 346 is also between Rosario and Santa Fe, 348 near Buenos Aires.
-= Die linke Seite hinauf. 346 liegt auch zwischen Rosario und Santa Fe, 348 bei Buenos Aires.
+Up the left side. 346 is also between Rosario and Santa Fe, 348 also at Zárate, near Buenos Aires.
+= Die linke Seite hinauf. 346 liegt auch zwischen Rosario und Santa Fe, 348 auch bei Zárate, nahe Buenos Aires.
 Small spots next to Rosario and around Santa Fe.
 = Kleine Flecken neben Rosario und rund um Santa Fe.
 A spiral from the capital: top, right, left.
@@ -2374,6 +2374,64 @@ The east: Esperanza, San Justo
 = Der Osten: Esperanza, San Justo
 The north: Deán Funes
 = Der Norden: Deán Funes
+Gonzalez Catan, the south
+= Gonzalez Catan, der Süden
+Any other digit: Merlo, right beside it
+= Jede andere Ziffer: Merlo, direkt daneben
+The north: San Clemente del Tuyú, Mar de Ajó
+= Der Norden: San Clemente del Tuyú, Mar de Ajó
+The south: Pinamar, Villa Gesell
+= Der Süden: Pinamar, Villa Gesell
+José C. Paz, next to Buenos Aires
+= José C. Paz, neben Buenos Aires
+The south: Luján, Mercedes
+= Der Süden: Luján, Mercedes
+The north: San Andrés de Giles, San Antonio de Areco
+= Der Norden: San Andrés de Giles, San Antonio de Areco
+The west: Colón, Pergamino
+= Der Westen: Colón, Pergamino
+The east: Salto, Arrecifes
+= Der Osten: Salto, Arrecifes
+San Pedro, the big piece on the river
+= San Pedro, das große Stück am Fluss
+López Camelo, the tiny piece next to Buenos Aires
+= López Camelo, das winzige Stück neben Buenos Aires
+The north: Federal, Chajarí
+= Der Norden: Federal, Chajarí
+Villaguay, the southwest
+= Villaguay, der Südwesten
+Any other digit: Concordia, in the east
+= Jede andere Ziffer: Concordia, im Osten
+Marcos Juárez, the west
+= Marcos Juárez, der Westen
+Cañada de Gómez, the middle
+= Cañada de Gómez, die Mitte
+San Lorenzo, the east, near Rosario
+= San Lorenzo, der Osten, bei Rosario
+The north: Oliva, Las Varillas
+= Der Norden: Oliva, Las Varillas
+Bell Ville, the southeast
+= Bell Ville, der Südosten
+Any other digit: Villa María
+= Jede andere Ziffer: Villa María
+Morteros, the north
+= Morteros, der Norden
+Balnearia, the west
+= Balnearia, der Westen
+San Francisco, the south
+= San Francisco, der Süden
+Sampacho, the west
+= Sampacho, der Westen
+The south: Vicuña Mackenna, Adelia María
+= Der Süden: Vicuña Mackenna, Adelia María
+La Carlota, the east
+= La Carlota, der Osten
+Any other digit: the city of Río Cuarto
+= Jede andere Ziffer: die Stadt Río Cuarto
+The northeast: Caá Catí, Ituzaingó
+= Der Nordosten: Caá Catí, Ituzaingó
+Saladas, the southwest
+= Saladas, der Südwesten
 The south: Jesús María
 = Der Süden: Jesús María
 The west: Villa Dolores
@@ -3608,8 +3666,8 @@ road sign
 = Straßenschild
 road signs
 = Straßenschilder
-Six regions, each with letters of its own.
-= Sechs Regionen, jede mit eigenen Buchstaben.
+Five regions with letters of their own, and BI: only the province of Bizkaia in País Vasco.
+= Fünf Regionen mit eigenen Buchstaben, dazu BI: nur die Provinz Bizkaia in País Vasco.
 CL and CM are the two Castillas, M alone is Madrid.
 = CL und CM sind die beiden Kastilien, M allein ist Madrid.
 Catalunya, Comunitat Valenciana and Región de Murcia.
@@ -3632,14 +3690,14 @@ Motorways from Madrid
 = Autobahnen ab Madrid
 A-1 to A-6, clockwise. A-1 goes north, A-6 to the northwest.
 = A-1 bis A-6, im Uhrzeigersinn. Die A-1 führt nach Norden, die A-6 nach Nordwesten.
-Other motorways
-= Andere Autobahnen
-A and AP on blue. AP was built as a toll road.
-= A und AP auf Blau. AP wurde als Mautstraße gebaut.
-Red N roads
-= Rote N-Straßen
-N on red. The first digit is the direction from Madrid, clockwise like the motorways.
-= N auf Rot. Die erste Ziffer ist die Richtung von Madrid aus, im Uhrzeigersinn wie bei den Autobahnen.
+The first digit
+= Die erste Ziffer
+N with three digits, A and AP with two: the first digit gives the direction from Madrid, like A-1 to A-6.
+= N mit drei Ziffern, A und AP mit zwei: Die erste Ziffer zeigt die Richtung ab Madrid, wie bei A-1 bis A-6.
+Motorways along the coast
+= Autobahnen an der Küste
+7 is the Mediterranean, 8 the north coast and 9 Galicia.
+= 7 ist das Mittelmeer, 8 die Nordküste und 9 Galicien.
 AC, LU, OU and PO. DP and EP are roads of one province only.
 = AC, LU, OU und PO. DP und EP gibt es nur in je einer Provinz.
 2xxx is green and 3xxx yellow in all three provinces.
@@ -3740,14 +3798,34 @@ the islands are next
 = als Nächstes kommen die Inseln
 Six motorways start in Madrid. The numbers run clockwise.
 = Sechs Autobahnen beginnen in Madrid. Die Nummern laufen im Uhrzeigersinn.
-Motorways in the north and west
-= Autobahnen im Norden und Westen
-Motorways in the east and south
-= Autobahnen im Osten und Süden
-N roads along the coast and the border
-= N-Straßen an der Küste und der Grenze
-N roads inland
-= N-Straßen im Landesinneren
+The second digit
+= Die zweite Ziffer
+The third digit
+= Die dritte Ziffer
+Use the rule
+= Die Regel anwenden
+N with three digits: the second digit is the distance from Madrid where the road starts, in 100 km.
+= N mit drei Ziffern: Die zweite Ziffer sagt, wie weit von Madrid die Straße beginnt, in 100 km.
+Real roads. Read the direction and the distance from the number.
+= Echte Straßen. Lies Richtung und Entfernung aus der Nummer ab.
+N with three digits: the second digit says how far from Madrid the road starts. 0 is less than 100 km, 5 is 500 to 600 km. Every ring on the map is 100 km.
+= N mit drei Ziffern: Die zweite Ziffer sagt, wie weit von Madrid die Straße beginnt. 0 heißt weniger als 100 km, 5 heißt 500 bis 600 km. Jeder Ring auf der Karte sind 100 km.
+Odd numbers mostly run toward Madrid, even numbers mostly run across. Point at a sign to see the road.
+= Ungerade Nummern führen meist Richtung Madrid, gerade meist quer dazu. Zeig auf ein Schild, um die Straße zu sehen.
+Use the rule: north and east
+= Die Regel anwenden: Norden und Osten
+Use the rule: south
+= Die Regel anwenden: Süden
+Use the rule: west and north
+= Die Regel anwenden: Westen und Norden
+First digit: direction. Second digit: distance. N-211 starts between the A-2 and the A-3, 100 to 200 km from Madrid.
+= Erste Ziffer: Richtung. Zweite Ziffer: Entfernung. Die N-211 beginnt zwischen der A-2 und der A-3, 100 bis 200 km von Madrid.
+N-432 starts between the A-4 and the A-5, 300 to 400 km from Madrid.
+= Die N-432 beginnt zwischen der A-4 und der A-5, 300 bis 400 km von Madrid.
+N-550 starts between the A-5 and the A-6, 500 km from Madrid. That leaves only Galicia.
+= Die N-550 beginnt zwischen der A-5 und der A-6, 500 km von Madrid. Da bleibt nur Galicien.
+You do not have to learn every road. N with three digits, A and AP with two: the first digit gives the direction from Madrid. N-5xx is between the A-5 and the A-6.
+= Du musst nicht jede Straße lernen. N mit drei Ziffern, A und AP mit zwei: Die erste Ziffer zeigt die Richtung ab Madrid. N-5xx liegt zwischen der A-5 und der A-6.
 Valencia: count from north to south
 = Valencia: von Nord nach Süd zählen
 Castilla y León: north and east
@@ -5315,6 +5393,50 @@ All 32 states
 # states-usa
 Pacific
 = Pazifik
+Not the city you expect
+= Nicht die Stadt, die man erwartet
+In 33 of the 50 states the capital is not the biggest city. The capital of Washington is Olympia, not Seattle, although 4 million people live in and around Seattle.
+= In 33 der 50 Bundesstaaten ist die Hauptstadt nicht die größte Stadt. Die Hauptstadt von Washington ist Olympia, nicht Seattle, obwohl in und um Seattle 4 Millionen Menschen leben.
+Washington. Not Seattle.
+= Washington. Nicht Seattle.
+Oregon. Not Portland.
+= Oregon. Nicht Portland.
+California. Not Los Angeles.
+= California. Nicht Los Angeles.
+Nevada. Not Las Vegas.
+= Nevada. Nicht Las Vegas.
+Texas. Not Houston.
+= Texas. Nicht Houston.
+Illinois. Not Chicago.
+= Illinois. Nicht Chicago.
+Michigan. Not Detroit.
+= Michigan. Nicht Detroit.
+Louisiana. Not New Orleans.
+= Louisiana. Nicht New Orleans.
+Florida. Not Miami.
+= Florida. Nicht Miami.
+Pennsylvania. Not Philadelphia.
+= Pennsylvania. Nicht Philadelphia.
+New York. Not New York City.
+= New York. Nicht New York City.
+Alaska. Not Anchorage.
+= Alaska. Nicht Anchorage.
+The capital is Juneau, not Anchorage.
+= Die Hauptstadt ist Juneau, nicht Anchorage.
+The capital is Sacramento, not Los Angeles.
+= Die Hauptstadt ist Sacramento, nicht Los Angeles.
+The capital is Tallahassee, not Miami.
+= Die Hauptstadt ist Tallahassee, nicht Miami.
+The capital is Raleigh, not Charlotte.
+= Die Hauptstadt ist Raleigh, nicht Charlotte.
+The capital is Salem, not Portland.
+= Die Hauptstadt ist Salem, nicht Portland.
+The capital is Austin, not Houston.
+= Die Hauptstadt ist Austin, nicht Houston.
+The capital is Olympia, not Seattle.
+= Die Hauptstadt ist Olympia, nicht Seattle.
+The capital is Madison, not Milwaukee.
+= Die Hauptstadt ist Madison, nicht Milwaukee.
 Down the coast: Washington, Oregon, California. Alaska and Hawaii are drawn as insets.
 = Die Küste hinunter: Washington, Oregon, California. Alaska und Hawaii sind als eigene Kästen gezeichnet.
 Mountain
@@ -10262,8 +10384,6 @@ Exactly four thick stripes
 = Genau vier dicke Streifen
 
 ## clues-australia
-Western Australia
-= Western Australia
 Wikipedia: Highways in Australia
 = Wikipedia: Fernstraßen in Australien
 state
@@ -10306,8 +10426,6 @@ Blue triangle, points down
 = Blaues Dreieck, Spitze unten
 Small picture on the left
 = Links ein kleines Bild
-Short word above, no picture
-= Oben kurzes Wort, kein Bild
 Other colors
 = Andere Farben
 Four states with a color of their own. The number alone is enough.
@@ -10344,16 +10462,14 @@ The older signs. One state has nothing else, others have some of them left.
 = Die älteren Schilder. Ein Bundesstaat hat nur sie, andere haben noch einige davon.
 How to tell the states apart
 = So erkennst du den Bundesstaat
-Two things by the road name the state: the plates of the cars and the signs with the number of the road.
-= Zwei Dinge an der Straße verraten den Bundesstaat: die Kennzeichen der Autos und die Schilder mit der Straßennummer.
 Green road sign with four towns and a white shield with the number 1 above them
 = Grünes Straßenschild mit vier Orten, darüber ein weißes Wappen mit der Nummer 1
 White shield
 = Weißes Wappen
-, no letter
-= , kein Buchstabe
+Western Australia or Queensland
+= Western Australia oder Queensland
 Bahnfrend
-=
+= 
 Western Australia has no letters at all.
 = Western Australia hat gar keine Buchstaben.
 All other states have roads with an A, so an A only rules out the west.
@@ -10370,10 +10486,6 @@ Expressway: numbered roads of the north
 = Expressway: Straßennummern im Norden
 Photos of old and new signs in the Northern Territory.
 = Fotos alter und neuer Schilder im Northern Territory.
-Plates:
-= Kennzeichen:
-, compared with photos on
-= , verglichen mit Fotos auf
 . Road signs:
 = . Schilder:
 Queensland Government
@@ -10383,9 +10495,7 @@ Transport for NSW
 Main Roads Western Australia
 = Straßenbehörde von Western Australia
 Expressway
-=
-. The usual plates only: there are many others to buy. All plates and signs are our own drawings. Borders and road map:
-= . Nur die üblichen Kennzeichen: Es gibt viele andere zu kaufen. Alle Kennzeichen und Schilder sind selbst gezeichnet. Grenzen und Straßenkarte:
+= 
 , simplified.
 = , vereinfacht.
 Four plates with their own color
@@ -10406,13 +10516,26 @@ A C leaves only two states.
 = Bei C bleiben nur zwei Bundesstaaten.
 Shields instead of letters
 = Wappen statt Buchstaben
-Shields without any letter nearby: think of the west first.
-= Wappen und nirgends ein Buchstabe: Denk zuerst an den Westen.
+Western Australia has only shields. Queensland has shields and letters.
+= Western Australia hat nur Wappen. Queensland hat Wappen und Buchstaben.
 Start with the plates.
 = Fang mit den Kennzeichen an.
 Then do the road signs. Most of them fit several states, and all of these are right.
 = Dann kommen die Schilder. Die meisten passen zu mehreren Bundesstaaten, alle davon sind richtig.
-
+Every state has its own design
+= Jeder Staat hat sein eigenes Design
+So one plate tells you the state. In the game the number and the name are blurred, but the colors stay.
+= Ein Kennzeichen verrät also den Bundesstaat. Im Spiel sind Nummer und Name unscharf, die Farben bleiben.
+Bright blue, nothing else
+= Kräftiges Blau, sonst nichts
+The sign with the number of the road tells the state: look for a letter or a shield.
+= Das Schild mit der Straßennummer verrät den Bundesstaat: Achte auf einen Buchstaben oder ein Wappen.
+Plates: real ones from
+= Kennzeichen: echte von
+, author and license with each one. They are cut out and straightened, the one of Victoria is brighter. On the map and in the quiz the names are removed and the number is blurred. Colors compared with
+= , Urheber und Lizenz stehen jeweils dabei. Sie sind ausgeschnitten und gerade gerückt, das aus Victoria ist aufgehellt. Auf der Karte und im Quiz sind die Namen entfernt und die Nummern unscharf. Farben verglichen mit
+. The usual plates only: there are many others to buy. The signs are our own drawings. Borders and road map:
+= . Nur die üblichen Kennzeichen: Es gibt viele andere zu kaufen. Die Schilder sind selbst gezeichnet. Grenzen und Straßenkarte:
 ## clues-indonesia
 Regional clues of Indonesia
 = Hinweise in Indonesien
@@ -11226,8 +11349,8 @@ Ma is Mallorca, GC is Gran Canaria. The letters of a road sign tell you the isla
 = Ma ist Mallorca, GC ist Gran Canaria. Die Buchstaben auf dem Schild verraten dir die Insel.
 Spanish road signs: national
 = Schilder in Spanien: National
-The A-4 runs south from Madrid, the N-340 along the coast. Learn where {n} national roads run.
-= Die A-4 führt von Madrid nach Süden, die N-340 an der Küste entlang. Lern, wo {n} Nationalstraßen verlaufen.
+N-5xx is in the west: the first digit is the direction from Madrid. Learn the rule, not every single road.
+= N-5xx liegt im Westen: Die erste Ziffer ist die Richtung ab Madrid. Lern die Regel statt jede einzelne Straße.
 Spanish road signs: provinces
 = Schilder in Spanien: Provinzen
 TE is Teruel, SA is Salamanca. Learn {n} letter codes and a small road gives you the province.

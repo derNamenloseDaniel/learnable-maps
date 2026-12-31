@@ -740,6 +740,10 @@ Other name
 = Anderer Name
 
 ## road-letters-spain
+Only the province of Bizkaia around Bilbao, not all of País Vasco.
+= Nur die Provinz Bizkaia um Bilbao, nicht ganz País Vasco.
+only Bizkaia
+= nur Bizkaia
 A few orange roads such as A-124 and A-132 are in Álava, in País Vasco.
 = Ein paar orange Straßen wie die A-124 und die A-132 liegen in Álava, im País Vasco.
 A-2xxx on yellow is Cádiz or Aragón.
@@ -844,6 +848,72 @@ Madrid → Mérida → Badajoz
 =
 Madrid → Lugo → A Coruña
 =
+Between the A-1 and the A-2, clockwise.
+= Zwischen der A-1 und der A-2, im Uhrzeigersinn.
+Between the A-2 and the A-3, clockwise.
+= Zwischen der A-2 und der A-3, im Uhrzeigersinn.
+Between the A-3 and the A-4, clockwise.
+= Zwischen der A-3 und der A-4, im Uhrzeigersinn.
+Between the A-4 and the A-5, clockwise.
+= Zwischen der A-4 und der A-5, im Uhrzeigersinn.
+Between the A-5 and the A-6, clockwise.
+= Zwischen der A-5 und der A-6, im Uhrzeigersinn.
+Between the A-6 and the A-1, clockwise.
+= Zwischen der A-6 und der A-1, im Uhrzeigersinn.
+N-1: between the A-1 and the A-2. 1: starts at 100 to 200 km.
+= N-1: zwischen der A-1 und der A-2. 1: beginnt bei 100 bis 200 km.
+N-1: between the A-1 and the A-2. 2: starts at 200 to 300 km. 0, even: across.
+= N-1: zwischen der A-1 und der A-2. 2: beginnt bei 200 bis 300 km. 0, gerade: quer.
+N-1: between the A-1 and the A-2. 2: starts at 200 to 300 km.
+= N-1: zwischen der A-1 und der A-2. 2: beginnt bei 200 bis 300 km.
+N-2: between the A-2 and the A-3. 1: starts at 100 to 200 km. 1, odd: toward Madrid.
+= N-2: zwischen der A-2 und der A-3. 1: beginnt bei 100 bis 200 km. 1, ungerade: Richtung Madrid.
+N-2: between the A-2 and the A-3. 3: starts at 300 to 400 km. 2, even: across.
+= N-2: zwischen der A-2 und der A-3. 3: beginnt bei 300 bis 400 km. 2, gerade: quer.
+N-2: between the A-2 and the A-3. 4: starts at 400 to 500 km. 0, even: across.
+= N-2: zwischen der A-2 und der A-3. 4: beginnt bei 400 bis 500 km. 0, gerade: quer.
+N-2: between the A-2 and the A-3. 6: starts at 600 to 700 km.
+= N-2: zwischen der A-2 und der A-3. 6: beginnt bei 600 bis 700 km.
+N-3: between the A-3 and the A-4. 2: starts at 200 to 300 km. 2, even: across.
+= N-3: zwischen der A-3 und der A-4. 2: beginnt bei 200 bis 300 km. 2, gerade: quer.
+N-3: between the A-3 and the A-4. 3: starts at 300 to 400 km. 2, even: across.
+= N-3: zwischen der A-3 und der A-4. 3: beginnt bei 300 bis 400 km. 2, gerade: quer.
+N-3: between the A-3 and the A-4. 4: starts at 400 to 500 km. 0, even: across.
+= N-3: zwischen der A-3 und der A-4. 4: beginnt bei 400 bis 500 km. 0, gerade: quer.
+N-4: between the A-4 and the A-5. 0: starts at 0 to 100 km. 1, odd: toward Madrid.
+= N-4: zwischen der A-4 und der A-5. 0: beginnt bei 0 bis 100 km. 1, ungerade: Richtung Madrid.
+N-4: between the A-4 and the A-5. 0: starts at 0 to 100 km.
+= N-4: zwischen der A-4 und der A-5. 0: beginnt bei 0 bis 100 km.
+N-4: between the A-4 and the A-5. 2: starts at 200 to 300 km.
+= N-4: zwischen der A-4 und der A-5. 2: beginnt bei 200 bis 300 km.
+N-4: between the A-4 and the A-5. 3: starts at 300 to 400 km. 2, even: across.
+= N-4: zwischen der A-4 und der A-5. 3: beginnt bei 300 bis 400 km. 2, gerade: quer.
+N-5: between the A-5 and the A-6. 0: starts at 0 to 100 km.
+= N-5: zwischen der A-5 und der A-6. 0: beginnt bei 0 bis 100 km.
+N-5: between the A-5 and the A-6. 2: starts at 200 to 300 km. 5, odd: toward Madrid.
+= N-5: zwischen der A-5 und der A-6. 2: beginnt bei 200 bis 300 km. 5, ungerade: Richtung Madrid.
+N-5: between the A-5 and the A-6. 5: starts at 500 to 600 km. 0, even: across.
+= N-5: zwischen der A-5 und der A-6. 5: beginnt bei 500 bis 600 km. 0, gerade: quer.
+N-6: between the A-6 and the A-1. 1: starts at 100 to 200 km. 1, odd: toward Madrid.
+= N-6: zwischen der A-6 und der A-1. 1: beginnt bei 100 bis 200 km. 1, ungerade: Richtung Madrid.
+N-6: between the A-6 and the A-1. 3: starts at 300 to 400 km. 0, even: across.
+= N-6: zwischen der A-6 und der A-1. 3: beginnt bei 300 bis 400 km. 0, gerade: quer.
+N-6: between the A-6 and the A-1. 3: starts at 300 to 400 km. 4, even: across.
+= N-6: zwischen der A-6 und der A-1. 3: beginnt bei 300 bis 400 km. 4, gerade: quer.
+Starts less than 100 km from Madrid.
+= Beginnt weniger als 100 km von Madrid.
+Starts 100 to 200 km from Madrid.
+= Beginnt 100 bis 200 km von Madrid.
+Starts 200 to 300 km from Madrid.
+= Beginnt 200 bis 300 km von Madrid.
+Starts 300 to 400 km from Madrid.
+= Beginnt 300 bis 400 km von Madrid.
+Starts 400 to 500 km from Madrid.
+= Beginnt 400 bis 500 km von Madrid.
+Starts 500 to 600 km from Madrid.
+= Beginnt 500 bis 600 km von Madrid.
+Wikipedia: national roads of Spain
+= Wikipedia: Nationalstraßen in Spanien
 Along the Mediterranean coast.
 = An der Mittelmeerküste entlang.
 Along the Mediterranean coast, former toll road.
@@ -852,52 +922,10 @@ Along the north coast.
 = An der Nordküste entlang.
 Galicia from north to south: Ferrol → Santiago → Vigo
 = Galicia von Nord nach Süd: Ferrol → Santiago → Vigo
-Sagunto → Teruel → Zaragoza → Huesca
-=
-Alicante → Albacete
-=
-Jaén → Granada → Motril
-=
-Sevilla → Huelva → Portugal
-=
-Vigo → Ourense → Benavente
-=
-Burgos → Valladolid → Salamanca → Portugal
-=
-Gijón → León → Salamanca → Mérida → Sevilla
-=
-Bilbao → Logroño → Zaragoza
-=
-Logroño → Burgos → León → Vigo
-=
-Zaragoza → Soria → Valladolid → Zamora
-=
-Santander → Logroño → Zaragoza → Vinaròs
-=
-Tarragona → Lleida → Huesca, and Vitoria-Gasteiz → Bilbao
-= Tarragona → Lleida → Huesca, und Vitoria-Gasteiz → Bilbao
-Along the Pyrenees.
-= An den Pyrenäen entlang.
-Alicante → Teruel → Zaragoza → Huesca → France
-= Alicante → Teruel → Zaragoza → Huesca → Frankreich
-The coast from Cartagena to Valencia.
-= Die Küste von Cartagena bis Valencia.
-The coast from Cádiz to Barcelona.
-= Die Küste von Cádiz bis Barcelona.
-Córdoba → Cuenca → Teruel → Tarragona
-=
-Ávila → Toledo → Córdoba
-=
-Gijón → León → Salamanca → Cáceres → Sevilla
-=
-San Sebastián → Santander → Oviedo → Santiago
-=
 Autovía de Galicia. A number with a point, like CG-1.5, is Galicia as well.
 = Autovía de Galicia. Auch eine Nummer mit Punkt, wie CG-1.5, ist Galicia.
 Cantabria. Always three digits.
 = Cantabria. Immer drei Ziffern.
-Bizkaia, the province around Bilbao.
-= Bizkaia, die Provinz um Bilbao.
 Navarra. Three digits orange, four digits yellow.
 = Navarra. Drei Ziffern orange, vier Ziffern gelb.
 Castilla y León. Always orange.

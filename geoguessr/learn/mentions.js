@@ -80,7 +80,7 @@
     const s = V.s, r = rect(); g?.remove(); g = el("g", {class:"spots", transform:view.getAttribute("transform")}, map); /* above all labels */ for (const e of off) e.style.visibility = ""; off = [];
     const inside = (x, y, t, f) => { const w = (wide(t, f) / 2 + 6) / s, h = f / s; return [Math.max(r[0] + w, Math.min(r[2] - w, x)), Math.max(r[1] + h, Math.min(r[3] - h, y)) + f * .35 / s]; };
     const put = (x, y, t, f, a = "middle") => { el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g).textContent = t; };
-    const names = new Set(on.tags.map(t => t[0])); if (on.town) for (const c of [...CITIES, ...SMALL]) if (Math.hypot(c[1] - on.town[0], c[2] - on.town[1]) < 1.5) names.add(c[0]); /* its newer name */ for (const e of map.querySelectorAll("text")) if (!g.contains(e) && names.has(e.textContent)) { e.style.visibility = "hidden"; off.push(e); } // written once, bigger
+    const names = new Set(on.tags.map(t => t[0])); if (on.town) for (const c of [...CITIES, ...SMALL]) if (Math.hypot(c[1] - on.town[0], c[2] - on.town[1]) < 1.5) names.add(c[0]); /* its newer name */ for (const e of map.querySelectorAll("text")) if (!g.contains(e) && names.has(e.dataset.n || e.textContent)) { e.style.visibility = "hidden"; off.push(e); } // written once, bigger
     if (on.town) {
       const [x, y] = on.town, t = on.tags[0][0], w = wide(t, 16.5) + 30, left = (r[2] - x) * s < w, tight = left && (x - r[0]) * s < w; el("circle", {cx:x, cy:y, r:15 / s, class:"sp-r"}, g); el("circle", {cx:x, cy:y, r:5.5 / s, class:"sp-d"}, g);
       if (tight) put(...inside(x, y + (y - 34 / s > r[1] ? -26 : 26) / s, t, 16.5), t, 16.5); else put(x + (left ? -20 : 20) / s, y + 5.5 / s, t, 16.5, left ? "end" : "start"); return;
@@ -88,12 +88,16 @@
     for (const d of on.areas || []) el("path", {d, class:"sp-a whole"}, g); for (const c of ["back", ""]) for (const d of [...(on.areas || []), ...(on.lines || [])]) el("path", {d, class:"sp-l " + c}, g);
     if (on.round) for (const c of ["sp-a whole", "sp-l back", "sp-l"]) el("circle", {cx:on.round[0], cy:on.round[1], r:Math.max(on.round[2], 12 / s), class:c}, g);
     const lined = !on.areas?.length && !on.round, f = on.tags.length > 6 ? 13 : on.tags.length > 1 ? 15 : 17;
-    for (let [t, x, y] of on.tags) { if (lined && on.lines.length === 1) { const v = pts(on.lines[0]).filter(q => within(q, r, 40 / s)), q = v[v.length >> 1]; if (q) [x, y] = q; } put(...inside(x, y - (lined ? 17 / s : 0), t, f), t, f); }
+    const beside = ([x, y], v, t) => { // the name of a line: above it, right, left or below, where it covers the least of it
+      const w = wide(t, f) / 2 + 12, on = (a, b) => v.reduce((n, p, i) => { const q = v[i + 1] || p; for (let j = 0; j < 8; j++) if (Math.abs(p[0] + (q[0] - p[0]) * j / 8 - a) * s < w - 6 && Math.abs(p[1] + (q[1] - p[1]) * j / 8 - b + f * .35 / s) * s < f * .75) n++; return n; }, 0);
+      return [[0, -17], [w, 0], [-w, 0], [0, 25]].map(([a, b]) => inside(x + a / s, y + b / s, t, f)).map(p => [p, on(...p)]).reduce((m, p) => p[1] < m[1] ? p : m)[0];
+    };
+    for (let [t, x, y] of on.tags) { if (lined && on.lines.length === 1) { const v = pts(on.lines[0]).filter(q => within(q, r, 40 / s)), q = v[v.length >> 1]; if (q) { put(...beside(q, v, t), t, f); continue; } } put(...inside(x, y - (lined ? 17 / s : 0), t, f), t, f); }
   }
 
   const PLACELESS = /^(Postal codes?|Postal code|Phone codes?|Phone|Since 2017|Plates|Other plates)$/, town = (c, t = c[0]) => tag("c", `c|${c[1]}|${c[2]}|${t}`, esc(t));
   Object.assign(refs, {link, moved, draw, town, text:(t, where) => link(esc(t), where), items:(fs, t) => tag(kind(fs[0]), items(fs), esc(t)), group:fs => ` data-ref="${esc(items(fs))}"`,
     row:(k, r, t) => PLACELESS.test(r) ? esc(t) : r === "Official capital" && I[k].city ? town(I[k].city, t) : link(esc(t), `${full(k)}/${r}`)});
-  const read = $("#read"); if (read) for (const e of [...read.children]) if (e.tagName !== "SUMMARY") e.outerHTML = link(e.outerHTML, "/");
+  const read = $("#read"); if (read && typeof fillRead === "function") { delete read.dataset.of; fillRead(); } else if (read) for (const e of [...read.children]) if (e.tagName !== "SUMMARY") e.outerHTML = link(e.outerHTML, "/");
   if (shown) { const k = shown; shown = null; show(k); }
 })();

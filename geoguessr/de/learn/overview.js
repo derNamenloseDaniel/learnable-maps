@@ -10,9 +10,14 @@ const index = m => (window.LEARN_INDEX || {})[m.key];
 /* keys of the saved progress: phone maps of map-quiz.js save "351", quiz.js saves "<layer>/<key>" */
 const keysOf = (m, mode, g) => m.quiz ? (index(m)?.items[m.modes.find(o => o.id === mode)?.same || mode] || []).filter(x => (!g || x[3] === g) && !index(m).skip?.[mode]?.includes(x[0])).map(x => mode + "/" + x[0]) : [...new Set((index(m)?.codes || []).map(c => c[0].slice(0, mode)))];
 
+function rightIn(m) { // the scores of a map. Perfect rounds from before 2.41 are written down once, see topsOf in history.js
+  const r = load(m.store + ".right", null); if (!r || r.top) return r; let sure = true; topsOf(r, m.store, e => { const g = e.set === "all" ? undefined : e.set, o = m.modes.find(o => String(o.id) === String(e.mode)), t = e.type && !["find", "two"].includes(e.type) ? e.type + ":" : "";
+    const ks = !o ? [] : m.quiz ? keysOf(m, o.id, g).map(k => t + k) : t ? [] : keysOf(m, o.id).filter(k => !g || k.startsWith(g)); if (ks.length !== e.n) sure = false; return ks; });
+  if (sure) try { localStorage.setItem(m.store + ".right", JSON.stringify(r)); } catch {} return r; // else a round asked only the countries in the game or something else that only the page of the map knows: it writes that down
+}
 function progress(m, mode) {
-  const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), ov = overallOf(m.store), ks = keysOf(m, mode), now = Date.now();
-  return {n:ks.length, done:ks.filter(k => ov[k] >= 3).length, part:ks.filter(k => ov[k] > 0 && ov[k] < 3).length, tried:ks.filter(k => k in ov).length,
+  const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), right = rightIn(m), ov = overall(lv, right), ks = keysOf(m, mode), now = Date.now(), best = bestIn(right, "known", ks, k => ov[k] >= 3); // once all learned stays all learned
+  return {n:ks.length, ...best, part:best.again ? 0 : ks.filter(k => ov[k] > 0 && ov[k] < 3).length, tried:ks.filter(k => k in ov).length,
     due:ks.filter(k => lv[k] > 0 && seen[k] && now - seen[k] >= GAP[Math.min(5, lv[k])] * DAY).length};
 }
 const href = (m, mode, extra) => `${m.page}?mode=${mode}${extra || ""}`;
@@ -23,19 +28,19 @@ const {mapBy, nameOf} = HIST;
 /* "Continue": the part that is worth doing now. Due ones first, then parts that were started, then new ones, then everything together.
    A part is done when all of it was right the last time it was asked, the same as the ticks in "Choose a quiz" */
 function nextOf(m, o) {
-  const p = progress(m, o.id), info = (window.LEARN_PARTS || {})[m.key] || {parts:{}}, all = keysOf(m, o.id), lv = load(m.store + ".levels", {}), right = load(m.store + ".right", null)?.mixed || Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1]));
-  const to = (set, extra = "") => `${m.page}?mode=${o.id}&set=${set}${m.quiz ? "&type=find" : ""}&view=code${extra}&quiz`, ok = ks => ks.filter(k => right[k]).length;
+  const p = progress(m, o.id), info = (window.LEARN_PARTS || {})[m.key] || {parts:{}}, all = keysOf(m, o.id), lv = load(m.store + ".levels", {}), right = rightIn(m) || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1]))};
+  const to = (set, extra = "") => `${m.page}?mode=${o.id}&set=${set}${m.quiz ? "&type=find" : ""}&view=code${extra}&quiz`, ok = ks => bestIn(right, "mixed", ks);
   if (p.due) return {p, word:"Wiederholen", url:to("due"), text:`${p.due} zu wiederholen`};
   if (!p.tried) return {p, word:"Entdecken", url:`${m.page}?mode=${o.id}&view=code`, text:""}; // never tried: only the map, nothing starts. "Teach me" and "Quiz me" are there
-  const parts = all.length > 15 ? (info.parts[o.id] || []).map(([id, name]) => { const ks = m.quiz ? keysOf(m, o.id, id) : all.filter(k => k.startsWith(id)); return {id, name, n:ks.length, ok:ok(ks)}; }).filter(x => x.n > 1) : [], open = parts.filter(x => x.ok < x.n);
+  const parts = all.length > 15 ? (info.parts[o.id] || []).map(([id, name]) => { const ks = m.quiz ? keysOf(m, o.id, id) : all.filter(k => k.startsWith(id)); return {id, name, n:ks.length, ok:ok(ks).done}; }).filter(x => x.n > 1) : [], open = parts.filter(x => x.ok < x.n);
   const x = parts.length > 1 && open.length && (open.filter(x => x.ok).sort((a, b) => b.ok / b.n - a.ok / a.n)[0] || open[0]); if (x) return {p, word:"Weiter", part:x.name, url:to(x.id), text:`Als Nächstes: ${x.name}${x.ok ? `, ${x.ok} von ${x.n} richtig` : ""}`};
-  const done = ok(all), whole = parts.length < 2 || known().some(e => !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (whole && done === all.length) /* the tick in "Choose a quiz" says the same. In several parts: once all together, too */ return {p, word:"Noch mal", url:to("all"), text:"", over:true};
+  const {done, again} = ok(all), whole = parts.length < 2 || known().some(e => !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (whole && done === all.length) /* the tick in "Choose a quiz" says the same. In several parts: once all together, too */ return {p, word:"Noch mal", url:to("all"), text:toRepeat(again || p.again), over:true};
   return {p, word:"Weiter", part:`alle ${all.length}`, url:to("all"), text:`Als Nächstes: alle ${all.length} zusammen${done && done < all.length ? `, bisher ${done} richtig` : ""}`};
 }
 const setName = (m, mode, set) => { const x = (window.LEARN_PARTS || {})[m.key]; return [...x?.parts[mode] || [], ...x?.opts || []].find(p => p[0] === String(set))?.[1]; }; // in the language of the page, not of the round
 const howOf = t => t && t !== "find" && Chips.TYPE[t.replace(/w$/, "")]?.[0]; // "Flag": how you answer, unless it is the usual way
-const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, howOf(e.type), e.rush && `${e.rush} s pro Frage`, /w$/.test(e.type || "") && "geschrieben", e.row && "der Reihe nach", e.road && "Straßenkarte"].filter(Boolean).join(", "); };
-const infoOf = e => ({map:mapBy(e.store), mode:e.mode, type:e.type, set:e.set, label:e.set === "all" ? "" : setName(mapBy(e.store), e.mode, e.set) || e.l, row:e.row, road:e.road, rush:e.rush}); // for chips.js
+const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, howOf(e.type), e.rush && `${e.rush} s pro Frage`, /w$/.test(e.type || "") && "geschrieben", e.row && "der Reihe nach", e.road && "Straßenkarte", e.sv ? "nur in GeoGuessr" : e.sv === 0 && "alle Länder", e.terr && "mit Gebieten"].filter(Boolean).join(", "); };
+const infoOf = e => ({map:mapBy(e.store), mode:e.mode, type:e.type, set:e.set, label:e.set === "all" ? "" : setName(mapBy(e.store), e.mode, e.set) || e.l, row:e.row, road:e.road, rush:e.rush, scope:[e.sv ? "Nur in GeoGuessr" : e.sv === 0 && "Alle Länder", e.terr && "mit Gebieten"].filter(Boolean)}); // for chips.js
 const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
 
 /* points of all quizzes: earned in all (total), worth today (now), quizzes that lost value (low), and per level how many are there (n), completed (done), started (open) */
@@ -48,12 +53,13 @@ const stats = () => {
   return [[learned, "gelernt", "Gelernt"], [perfect, perfect === 1 ? "perfekte Runde" : "perfekte Runden", "Perfekt"], ...(parts ? [[parts, parts === 1 ? "perfekte Teilrunde" : "perfekte Teilrunden", "Teile", 1]] : []), ...(lessons ? [[lessons, lessons === 1 ? "Lektion geschafft" : "Lektionen geschafft", "Lektionen"]] : []), [days, days === 1 ? "Tag geübt" : "Tage geübt", "Tage", 2], ...(keep ? [[HIST.plural(keep, "Tag"), "längstes Gedächtnis", "Gedächtnis", 3]] : [])];
 };
 const thumb = (m, full) => { const ix = index(m), lv = overallOf(m.store); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
+const playedOn = (e, t) => { if (e.road) { const own = t.shapes.map(q => q[0]).join(""); t.road = {own, lines:own}; } return t; }; // there are no roads to draw here, but it looks like the map that was played
 function shareScore(e) {
-  const m = mapBy(e.store), p = partOf(e); HIST.share(HIST.quizCard({title:nameOf(m), tags:[p || `Alle ${e.n}`], n:e.n, missed:0, ms:e.ms, kept:e.keep, hard:e.hard, map:thumb(m, true)}), `${nameOf(m)}${p ? `, ${p}` : ""}: perfekte Runde, alle ${e.n} richtig${e.ms ? ` in ${HIST.time(e.ms)}` : ""}.${e.hard ? ` Schwierigkeit ${e.hard} von 10 ${HIST.meterText(e.hard)}` : ""} Schaffst du das auch?`, mapBy(e.store).page + HIST.link(e, true), {right:e.n, n:e.n, ms:e.ms || NaN});
+  const m = mapBy(e.store), p = partOf(e), short = partOf({...e, road:0, row:0}), hard = HIST.hardBy(e); HIST.share(HIST.quizCard({title:nameOf(m), lv:HIST.lvOf(e.store, e.mode), hot:HIST.hotOf(e, 0), tags:[short || `Alle ${e.n}`, e.row && "Der Reihe nach", e.road && "Straßenkarte"], n:e.n, missed:0, ms:e.ms, kept:e.keep, hard, map:playedOn(e, thumb(m, true))}), `${nameOf(m)}${p ? `, ${p}` : ""}: perfekte Runde, alle ${e.n} richtig${e.ms ? ` in ${HIST.time(e.ms)}` : ""}.${hard ? ` Schwierigkeit: ${HIST.meterText(hard, HIST.lvOf(e.store, e.mode))}` : ""} Schaffst du das auch?`, mapBy(e.store).page + HIST.link(e, true), {right:e.n, n:e.n, ms:e.ms || NaN});
 }
 async function shareProfile() {
   const sets = known(), list = CAT.maps.filter(index).map(m => { const p = m.modes.map(o => progress(m, o.id)), n = p.reduce((s, x) => s + x.n, 0), d = p.reduce((s, x) => s + x.done, 0), q = p.reduce((s, x) => s + x.part, 0); return {m, d, n, v:(d + q / 3) / n, star:sets.some(e => e.p && e.store === m.store && e.set === "all")}; }).sort((a, b) => b.v - a.v || b.d - a.d).filter(x => x.v), s = stats();
-  const face = await Profile.image(); HIST.share(HIST.profileCard({face, stats:[[HIST.num(score().total), "Punkte"], ...s.filter(x => !(x[3] < 3))].map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:`${nameOf(x.m).slice(x.m.country.length + 1)}, ${x.d} von ${x.n}`, star:x.star}))}), `Mein Kartenwissen für GeoGuessr: ${HIST.pts(score().total)}, ${s.filter(x => x[3] !== 1).map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
+  const face = await Profile.image(); HIST.share(HIST.profileCard({face, stats:[[HIST.num(score().total), "Punkte"], ...s.filter(x => !(x[3] < 3))].map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:nameOf(x.m).slice(x.m.country.length + 1), of:`${x.d} von ${x.n}`, star:x.star}))}), `Mein Kartenwissen für GeoGuessr: ${HIST.pts(score().total)}, ${s.filter(x => x[3] !== 1).map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
 }
 
 /* ---- categories and cards ---- */
@@ -79,7 +85,7 @@ function card(m) {
 let wanted = false, allLater = false; const FEW = () => innerWidth < 700 ? 3 : 6;
 function laterCard(v) {
   const {m, o} = Later.of(v), p = progress(m, o.id), name = `${nameOf(m)}${m.modes.length > 1 ? `, ${o.label}` : ""}`, url = href(m, o.id);
-  return `<article class="card" data-v="${esc(v)}"><a class="pic" href="${url}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${url}">${esc(m.country)}</a> <span class="small soft">${esc(m.topic)}</span></h3>${p.n && p.done === p.n ? `<p class="ldone">✓ Gelernt</p>` : ""}${lvl(m, o)}</div><button type="button" class="loff" data-off="${esc(v)}" title="Von der Merkliste nehmen" aria-label="Von der Merkliste nehmen: ${esc(name)}">×</button></article>`;
+  return `<article class="card" data-v="${esc(v)}"><a class="pic" href="${url}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${url}">${esc(m.country)}</a> <span class="small soft">${esc(m.topic)}</span></h3>${p.n && p.done === p.n ? `<p class="ldone">✓ Gelernt</p>` : ""}${lvl(m, o)}</div><button type="button" class="lrem" data-off="${esc(v)}" title="Von der Merkliste nehmen" aria-label="Von der Merkliste nehmen: ${esc(name)}">×</button></article>`;
 }
 function drawLater() {
   let e = $("#later"); if (!e) { e = document.createElement("section"); e.id = "later"; e.tabIndex = -1; e.setAttribute("aria-label", "Merkliste"); $("#cont").after(e); } const l = Later.list(), n = allLater || l.length <= FEW() + 1 ? l.length : FEW(); wanted ||= !!l.length && !e.hidden && !!e.firstChild; /* the last one was just taken off: the place stays and says how to fill it */
@@ -170,7 +176,7 @@ addEventListener("click", e => { const b = e.target.closest("#wall"); if (b) { g
 function onward() {
   const path = load("learn.path", null), m = path && mapOf(path.map), last = HIST.rounds().at(-1), n = Profile.notes(), today = !!load("learn.log", {})[day(new Date())];
   if (m && path.got < path.of && !(last && last[0] > path.at)) return {m, url:m.page + "?teach", head:"Lektion fortsetzen", say:`${path.got} von ${path.of} Sternen`, part:path.got / path.of};
-  const x = today ? n.more[0] || n.list[0] : n.list[0] || n.more[0]; return x && {m:x.m, sub:x.sub, name:x.name, set:x.e?.set, url:x.url, head:n.list.includes(x) ? "Kannst du es noch?" : x.go === "Entdecken" ? "Ein guter Einstieg" : "Weiter mit", say:x.tip || ""};
+  const x = today ? n.more[0] || n.list[0] : n.list[0] || n.more[0]; return x && {m:x.m, sub:x.sub, name:x.name, set:x.e?.set, url:x.url, head:n.list.includes(x) ? "Kannst du es noch fehlerfrei?" : x.go === "Entdecken" ? "Ein guter Einstieg" : "Weiter mit", say:x.tip || ""};
 }
 const onwardHTML = () => { const x = onward(); return x ? `<a class="cont" href="${x.url}"><span class="th">${Profile.pic(x.m, x.set)}</span><span><small>${x.head}</small><b>${esc(x.name || nameOf(x.m))}${x.sub ? `, ${esc(x.sub)}` : ""}</b>${x.say ? `<small>${esc(x.say)}</small>` : ""}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>` : ""; };
 function render() { const fresh = HIST.marks(); if (fresh.length) setTimeout(() => Cosmetics.pop(fresh)); Profile.draw(); Atlas.draw(); sections(); let e = $("#cont"); if (!e) { e = document.createElement("div"); e.id = "cont"; $("main").prepend(e); } e.innerHTML = `${onwardHTML()}<button class="btn djoin" data-join>${Duel.PARTY}<span>Party</span></button>`; drawLater(); }

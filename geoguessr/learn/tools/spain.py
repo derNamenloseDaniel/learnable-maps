@@ -13,7 +13,8 @@ import collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q
 from shapely import STRtree
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, MultiLineString, Point, Polygon
+from spain_rule import Rule, circle, way
 
 SRC, GN, LEARN = (os.path.abspath(p).replace("\\", "/") for p in sys.argv[1:4])
 P = q.Proj(-9.4, 43.9, 60)
@@ -90,10 +91,10 @@ def signs(kind, rid, most, only=None):
     return out[:most]
 
 
-def clue(key, n, g, on, sg, hint, but=None, like=False, src=None, also=None, most=6):
-    """sg = [(color, id of roads.json, pattern?), ...]: the kinds take turns, so that the first signs show all of them"""
+def clue(key, n, g, on, sg, hint, but=None, like=False, src=None, also=None, most=6, only=None):
+    """only: the clue is found in a part of the area only, said behind its name. sg = [(color, id of roads.json, pattern?), ...]: the kinds take turns, so that the first signs show all of them"""
     L = [signs(s[0], s[1], most, *s[2:]) for s in sg] if sg[0][1] in REC else [[s] for s in sg]; s = [x for i in range(most) for v in L for x in v[i:i + 1]][:max(most, len(L))]
-    return dict(key=key, n=n, g=g, on=on, sign=s, hint=hint, but=but, like=like and 1, src=src, also=also)
+    return dict(key=key, n=n, g=g, on=on, sign=s, hint=hint, but=but, like=like and 1, src=src, also=also, only=only)
 
 
 def wiki(i, t): return [t, URL[i]]
@@ -101,13 +102,13 @@ S_ = dict(GA=wiki("w_gal", "Wikipedia: roads of Galicia"), AS=wiki("w_ast", "Wik
           CT=wiki("w_cat", "Wikipedia: roads of Catalunya"), VC=wiki("w_val", "Wikipedia: roads of Valencia"), MC=wiki("w_mur", "Wikipedia: roads of Murcia"), CL=wiki("w_cyl", "Wikipedia: roads of Castilla y León"), MD=wiki("w_mad", "Wikipedia: roads of Madrid"), CM=wiki("w_clm", "Wikipedia: roads of Castilla-La Mancha"),
           EX=wiki("w_ext", "Wikipedia: roads of Extremadura"), AN=wiki("w_and", "Wikipedia: roads of Andalucía"), PV=wiki("osm_wiki", "OpenStreetMap: road levels of Spain"), IB=wiki("osm_wiki", "OpenStreetMap: road levels of Spain"), CN=wiki("osm_can", "OpenStreetMap: roads of the Canaries"), city=wiki("rd1231", "Official rule for city roads (BOE)"))
 OSM = ["OpenStreetMap", "https://www.openstreetmap.org/copyright"]
+PLAN = ["Wikipedia: national roads of Spain", "https://en.wikipedia.org/wiki/List_of_national_roads_in_Spain"]
 
 # ---- 1 national: the provinces a road runs through, by length
 NAT = [("radial", k, h) for k, h in (("A-1", "Madrid → Burgos → Vitoria-Gasteiz"), ("A-2", "Madrid → Zaragoza → Barcelona"), ("A-3", "Madrid → Valencia"), ("A-4", "Madrid → Córdoba → Sevilla → Cádiz"), ("A-5", "Madrid → Mérida → Badajoz"), ("A-6", "Madrid → Lugo → A Coruña"))] + \
-      [("motor", k, h) for k, h in (("A-7", "Along the Mediterranean coast."), ("AP-7", "Along the Mediterranean coast, former toll road."), ("A-8", "Along the north coast."), ("AP-9", "Galicia from north to south: Ferrol → Santiago → Vigo"), ("A-23", "Sagunto → Teruel → Zaragoza → Huesca"), ("A-31", "Alicante → Albacete"), ("A-44", "Jaén → Granada → Motril"),
-                                    ("A-49", "Sevilla → Huelva → Portugal"), ("A-52", "Vigo → Ourense → Benavente"), ("A-62", "Burgos → Valladolid → Salamanca → Portugal"), ("A-66", "Gijón → León → Salamanca → Mérida → Sevilla"), ("AP-68", "Bilbao → Logroño → Zaragoza"))] + \
-      [("red", k, h) for k, h in (("N-120", "Logroño → Burgos → León → Vigo"), ("N-122", "Zaragoza → Soria → Valladolid → Zamora"), ("N-232", "Santander → Logroño → Zaragoza → Vinaròs"), ("N-240", "Tarragona → Lleida → Huesca, and Vitoria-Gasteiz → Bilbao"), ("N-260", "Along the Pyrenees."), ("N-330", "Alicante → Teruel → Zaragoza → Huesca → France"),
-                                  ("N-332", "The coast from Cartagena to Valencia."), ("N-340", "The coast from Cádiz to Barcelona."), ("N-420", "Córdoba → Cuenca → Teruel → Tarragona"), ("N-502", "Ávila → Toledo → Córdoba"), ("N-630", "Gijón → León → Salamanca → Cáceres → Sevilla"), ("N-634", "San Sebastián → Santander → Oviedo → Santiago"))]
+      [("coast", k, h) for k, h in (("A-7", "Along the Mediterranean coast."), ("AP-7", "Along the Mediterranean coast, former toll road."), ("A-8", "Along the north coast."), ("AP-9", "Galicia from north to south: Ferrol → Santiago → Vigo"))]
+# the rule behind all other roads: the first digit of N with three digits and of A and AP with two. 1 = between the A-1 and the A-2, clockwise, ... 6 = between the A-6 and the A-1
+DIGIT = [(1, "the A-1 and the A-2"), (2, "the A-2 and the A-3"), (3, "the A-3 and the A-4"), (4, "the A-4 and the A-5"), (5, "the A-5 and the A-6"), (6, "the A-6 and the A-1")]
 keys = list(SH); tree = STRtree([SH[k] for k in keys]); KM = collections.defaultdict(collections.Counter); seen = set(); want = {k for _, k, _ in NAT}
 for f in glob.glob(SRC + "/geo/r_*.json"):
     for e in json.load(open(f, encoding="utf-8"))["elements"]:
@@ -125,12 +126,30 @@ for g, k, h in NAT:
     on = [p for p, d in KM[k].most_common() if d >= 10]; also = [p for p, d in KM[k].most_common() if 1 <= d < 10]; print(k, on, "also", also); assert on, k
     nat.append(clue(k.replace("-", ""), k, g, on, [["r" if k[0] == "N" else "b", k]], h, src=OSM, also=also))
 
+RULE = Rule(SRC); RULE.report(); KEY = {v: k for k, v in FILE.items()}
+for c in nat:
+    if c["g"] == "radial": c["way"] = way(RULE.W[c["n"]])
+for d, h in DIGIT:  # a sign of its own, no real one: N-550 is not in all the provinces of N-5xx
+    C = collections.Counter(p for p in keys for r, c in RAW.get(FILE.get(p, p), {}).items() if re.fullmatch(rf"AP?-{d}\d|N-{d}\d\d", r) and sum(c.values()) >= 5); on = [p for p, x in C.most_common() if x >= 3]; also = [p for p, x in C.items() if x == 2]
+    nat.append(clue(f"D{d}", f"N-{d}xx, A-{d}x", "digit", on, [["r", f"N-{d}xx"], ["b", f"A-{d}x"]], f"Between {h}, clockwise.", src=PLAN, also=also)); print(d, on, "also", also)
+main = [k for k in keys if k not in ("PM", "GC", "TF")]; disc = lambda k: Polygon(circle(k * 100).coords)
+for b in range(7):  # the second digit: rings of 100 km. A province counts for the rings with a large part of it
+    ring = disc(b + 1).difference(disc(b)) if b else disc(1); part = {k: SH[k].intersection(ring).area / SH[k].area for k in main}
+    on = sorted((k for k, x in part.items() if x >= .4), key=lambda k: -part[k]); also = [k for k, x in part.items() if .02 < x < .4]; print("ring", b, on, "also", also)
+    if on and b < 6: nat.append(clue(f"K{b}", f"N-x{b}x", "ring", on, [["r", f"N-x{b}x"]], f"Starts {b * 100} to {b * 100 + 100} km from Madrid." if b else "Starts less than 100 km from Madrid.", src=PLAN, also=also))
+for d, rs in RULE.roads(most=3, also=("N-550", "N-401", "N-211")).items():
+    for r in sorted(rs):
+        C = collections.Counter(KEY.get(p, p) for p, _, _ in RULE.W[r]); n = sum(C.values()); on = [p for p, x in C.most_common() if x >= max(6, .03 * n)]; also = [p for p in keys if p not in on and (C[p] or any(re.fullmatch(r + "[a-zA-Z]", x) for x in RAW.get(FILE.get(p, p), {})))]  # N-340a: an old piece, no mistake
+        b, c = int(r[3]), int(r[4]); x = RULE.across(r)
+        side = "" if (x < .5) != (c % 2 == 1) else  f" {c}, odd: toward Madrid." if c % 2 else f" {c}, even: across."
+        nat.append(clue(r.replace("-", ""), r, "road", on, [["r", r]], f"N-{d}: between {dict(DIGIT)[d]}. {b}: starts at {f'{b * 100} to {b * 100 + 100}' if b else '0 to 100'} km.{side}", src=PLAN, also=also)); nat[-1]["way"] = way(RULE.W[r]); print(r, on, "also", also, nat[-1]["hint"])
+
 # ---- 2 regions
 reg = [
     clue("rGA", "AG", "north", ["GA"], [("b", "AG"), ("g", "CG")], "Autovía de Galicia. A number with a point, like CG-1.5, is Galicia as well.", src=S_["GA"]),
     clue("rAS", "AS", "north", ["AS"], [("o", "AS-1"), ("g", "AS-2"), ("y", "AS-3")], "Asturias.", src=S_["AS"]),
     clue("rCB", "CA, 3 digits", "north", ["CB"], [("o", "CA-1"), ("g", "CA-2"), ("y", "CA-3")], "Cantabria. Always three digits.", "CA with four digits is Cádiz in the far south. A few roads there have three digits too, such as CA-223.", src=S_["CB"]),
-    clue("rPV", "BI", "north", ["PV"], [("o", "BI-1"), ("g", "BI-pv2"), ("y", "BI-pv3")], "Bizkaia, the province around Bilbao.", src=S_["PV"]),
+    clue("rPV", "BI", "north", ["PV"], [("o", "BI-1"), ("g", "BI-pv2"), ("y", "BI-pv3")], "Only the province of Bizkaia around Bilbao, not all of País Vasco.", src=S_["PV"], only="only Bizkaia"),
     clue("rNC", "NA", "north", ["NC"], [("o", "NA-1"), ("y", "NA-4")], "Navarra. Three digits orange, four digits yellow.", src=S_["NC"]),
     clue("rRI", "LR", "north", ["RI"], [("o", "LR-1"), ("g", "LR-2"), ("y", "LR-3")], "La Rioja.", src=S_["RI"]),
     clue("rCL", "CL", "middle", ["CL"], [("o", "CL")], "Castilla y León. Always orange.", src=S_["CL"], most=8),
@@ -188,7 +207,7 @@ for v in (reg, isl, pro, cit): print({c["n"]: " ".join(s[0] + ":" + s[1] for s i
 for c in nat + reg + isl + pro + cit:  # a hint that only repeats the name of the area says nothing new
     if any(c.get("hint", "").rstrip(".") == x["n"] for x in region(True) + province(True) + isles()): c.pop("hint")
 bx = [q.project(isle(k), P, PUT.get(k)).bounds for k in ISLE]
-q.write("spain-roads", LEARN, P, {"n": province(True) + nat, "r": region(True) + reg, "p": province(True) + pro, "c": province(True) + cit, "i": isles() + isl}, place=PUT, thumb="r",
+q.write("spain-roads", LEARN, P, {"n": province(True) + nat, "r": region(True) + reg, "p": province(True) + pro, "c": province(True) + cit, "i": isles() + isl}, place=PUT, thumb="r", rings={"n": MultiLineString([circle(k * 100) for k in range(1, 7)])},
         fits={"i": [min(b[0] for b in bx), min(b[1] for b in bx), max(b[2] for b in bx), max(b[3] for b in bx)]})
 f = f"{LEARN}/data/spain-roads.js"; t = open(f, encoding="utf-8").read(); i = t.index("{"); D = json.loads(t[i:].rstrip().rstrip(";"))
 for l in "nc":  # the same provinces three times: the page copies them from "p"
