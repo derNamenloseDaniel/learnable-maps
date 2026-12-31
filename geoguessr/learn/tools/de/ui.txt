@@ -234,6 +234,16 @@ Which {0} has both? Click it.
 = Wo gibt es beides? Klick auf {den:0}.
 Where is this found? Click {0}{1}.
 = Wo gibt es das? Klick auf {=_de.ein(AREA()[0], "a")}{1}.
+Where is this found? Click {0} {1}.
+= Wo gibt es das? Klick {0} {1} an.
+✓ {0} of {1} for {2}
+= ✓ {0} von {1} für {2}
+is green already.
+= hast du hier schon.
+Click {0} more {1}.
+= Klick noch {0} {1} an.
+Click 1 more {0}.
+= Klick noch 1 {0} an.
 that has it
 = , wo es das gibt
 Write the {0} of this flag.
@@ -358,6 +368,8 @@ is {0} capital of
 = , gelb markiert
 This is
 = Das ist
+{0} has white plates with a blue strip.
+= {0} {=_de.hat(I[k].n)} weiße Kennzeichen mit blauem Streifen.
 {0} is not right.
 = {0} stimmt nicht.
 {0}{1}. Click the right answer to go on.
@@ -396,8 +408,10 @@ All maps
 = Alle Karten
 Again
 = Noch mal
-{0}, {1}: {2} in {3}. Difficulty {4} of 10 {5} Can you {6}?
-= {0}, {1}: {2} in {3}. Schwierigkeit {4} von 10 {5} {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
+{0}, {1} ({2}): {3} in {4}. Difficulty: {5} Can you {6}?
+= {0}, {1} ({2}): {3} in {4}. Schwierigkeit: {5} {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
+{0} to repeat
+= {0} wiederholen
 {0} of {1} right at the first try
 = {0} von {1} beim ersten Versuch richtig
 perfect round, all {0} right
@@ -542,6 +556,14 @@ last try had mistakes
 = letzter Versuch mit Fehlern
 not done yet
 = noch nicht gemacht
+all right
+= alles richtig
+not all right yet
+= noch nicht alles richtig
+not tried yet
+= noch nicht versucht
+Only 3 digits: {0}
+= Nur 3 Ziffern: {0}
 not opened yet
 = noch nicht geöffnet
 Step {0} of {1}: {2}, {3}
@@ -658,8 +680,6 @@ Show all {0}
 = Alle {0} zeigen
 {0}{1}: perfect round, all {2} right{3}.{4} Can you do it too?
 = {0}{1}: perfekte Runde, alle {2} richtig{3}.{4} Schaffst du das auch?
-{0}, {1} of {2}
-= {0}, {1} von {2}
 Perfect {0}
 = Perfekt {0}
 Practiced {0}
@@ -734,6 +754,8 @@ Next: {0}
 = Weiter: {0}
 {0} codes
 = {0} Vorwahlen
+Number of 3-digit areas: {0}
+= Anzahl 3-stelliger Gebiete: {0}
 , only 3 digits
 = , nur 3 Ziffern
 Next step
@@ -788,6 +810,8 @@ Provinces
 = Provinzen
 Big cities
 = Große Städte
+Only split areas
+= Nur geteilte Gebiete
 Parts
 = Teile
 Point at an area to see it on the map.
@@ -1120,8 +1144,10 @@ Panda
 =
 Fox
 = Fuchs
-Still got it?
-= Kannst du es noch?
+Still perfect?
+= Kannst du es noch fehlerfrei?
+Still perfect? A perfect round is due again here{0}
+= Kannst du es noch fehlerfrei? Hier ist eine perfekte Runde wieder fällig{0}
 {0}{1}: perfect {2}
 = {0}{1}: {2} perfekt
 New here? Try one of these
@@ -1151,7 +1177,25 @@ Country code {0}
 Phone code {0}
 = Vorwahl {0}
 Capital of {0}
-= Hauptstadt: {0}
+= Hauptstadt des Landes {0}
+Capital of the canton of {0}
+= Hauptstadt des Kantons {0}
+Capital of the department of {0}
+= Hauptstadt des Départements {0}
+Capital of the federal state of {0}
+= Hauptstadt des Bundeslands {0}
+Capital of the kabupaten of {0}
+= Hauptstadt des Kabupaten {0}
+Capital of the prefecture of {0}
+= Hauptstadt der Präfektur {0}
+Capital of the province of {0}
+= Hauptstadt der Provinz {0}
+Capital of the region of {0}
+= Hauptstadt der Region {0}
+Capital of the state of {0}
+= Hauptstadt des Bundesstaats {0}
+Capital of the territory of {0}
+= Hauptstadt des Territoriums {0}
 Known for: {0}
 = Bekannt für: {0}
 Point at a town: people, phone code, what it is known for
@@ -1280,8 +1324,10 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
-Difficulty {0} of 10
-= Schwierigkeit {0} von 10
+now
+= jetzt
+Difficulty: {0} {1} of {2}
+= Schwierigkeit: {0} {1} von {2}
 Difficulty
 = Schwierigkeit
 End focus mode (F)
@@ -1292,8 +1338,8 @@ A shared link opens the same quiz
 = Ein geteilter Link öffnet dasselbe Quiz
 Focus mode: a button, and an icon to end it
 = Fokusmodus: ein Knopf, und ein Symbol zum Beenden
-Difficulty {0} of 10 {1}
-= Schwierigkeit {0} von 10 {1}
+Difficulty: {0}
+= Schwierigkeit: {0}
 Quiz buttons in lessons: the border shows what is done
 = Quiz-Knöpfe beim Lernen: Der Rahmen zeigt, was geschafft ist
 Part {0}
@@ -1720,8 +1766,8 @@ Days
 = Tage
 Memory
 = Gedächtnis
-{0}Still got it?
-= {0}Kannst du es noch?
+{0}Still perfect?
+= {0}Kannst du es noch fehlerfrei?
 {0}Activity
 = {0}Aktivität
 {0}Perfect scores
@@ -2164,6 +2210,8 @@ Offline
 = Offline
 Waiting for a second player
 = Warte auf den zweiten Spieler
+Invite somebody
+= Lade jemanden ein
 Not ready
 = Nicht bereit
 Ready
@@ -2390,8 +2438,8 @@ The harder the quiz, the more points.
 = Je schwerer das Quiz, desto mehr Punkte.
 After a few days,
 = Nach ein paar Tagen fragt dich
-“Still got it?”
-= „Kannst du es noch?“
+“Still perfect?”
+= „Kannst du es noch fehlerfrei?“
 asks you. Do the quiz perfectly again and it counts
 = Schaffst du das Quiz wieder perfekt, zählt es
 in full
@@ -2982,8 +3030,8 @@ Long memory
 = Langzeitgedächtnis
 Still got it
 = Immer noch da
-“Still got it?” proved {0} times
-= {0}-mal „Kannst du es noch?“ bestanden
+“Still perfect?” proved {0} times
+= {0}-mal „Kannst du es noch fehlerfrei?“ bestanden
 1 more proof
 = Noch 1 Beweis
 {0} more proofs
@@ -3968,6 +4016,18 @@ Which song plays …
 = Welcher Song läuft …
 Patch notes
 = Versionshinweise
+The first maps, lessons and quizzes
+= Die ersten Karten, Lektionen und Quizze
+Learning like a game: duels, party and badges
+= Lernen wie im Spiel: Duelle, Party und Abzeichen
+At least 1 quiz for every country in GeoGuessr
+= Mindestens 1 Quiz für jedes Land in GeoGuessr
+Every known GeoGuessr meta in a quiz
+= Jede bekannte GeoGuessr-Meta in einem Quiz
+Week {0}
+= Woche {0}
+Roadmap
+= Roadmap
 Founder
 = Gründer
 Chief designer
@@ -4243,7 +4303,7 @@ Floating texts no longer cover the result of a round.
 = Schwebende Texte verdecken das Ergebnis einer Runde nicht mehr.
 
 Perfect {0}.
-= Zuletzt fehlerfrei: {0}.
+= Fehlerfrei {0}.
 Discord has its own logo in the menu and at the bottom of the start page.
 = Discord hat im Menü und unten auf der Startseite sein eigenes Logo.
 Party: open a lobby, invite your friends and choose the quiz together. The group stays together over several quizzes.
@@ -4313,6 +4373,12 @@ Place {0} of {1}
 
 Only in GeoGuessr
 = Nur in GeoGuessr
+only in GeoGuessr
+= nur in GeoGuessr
+all countries
+= alle Länder
+Countries that never come up in the game are left out.
+= Länder, die im Spiel nie vorkommen, fehlen hier.
 
 Countries on the map
 = Länder auf der Karte
@@ -4424,16 +4490,16 @@ Can you match that?
 = Kommst du da ran?
 {0} of 30 in the quiz of the day, that is gold!
 = {0} von 30 im Quiz des Tages, das ist Gold!
-Beat me if you can!
-= Schlag mich, wenn du kannst!
+Can you get gold, too?
+= Holst du auch Gold?
 {0} of 30 in the quiz of the day, that is silver!
 = {0} von 30 im Quiz des Tages, das ist Silber!
 Can you get gold?
 = Holst du Gold?
 {0} of 30 in the quiz of the day, that was a tough one.
 = {0} von 30 im Quiz des Tages, das war knifflig.
-Bet you can’t beat it?
-= Wetten, du schaffst nicht mehr?
+The picture comes with the link.
+= Das Bild kommt mit dem Link.
 Only {0} of 30 in the quiz of the day, it caught me cold.
 = Nur {0} von 30 im Quiz des Tages, das hat mich kalt erwischt.
 Will you save my honor?
@@ -4743,8 +4809,8 @@ The letters on a road sign give the region away: Where is CL?
 The letters on a road sign give the island away: Where is GC?
 = Die Buchstaben auf dem Schild verraten die Insel: Wo steht GC?
 
-A and N roads run across the whole country: Where is the N-340?
-= A- und N-Straßen führen durchs ganze Land: Wo verläuft die N-340?
+The first digit of a road number gives the direction from Madrid: Where is the N-550?
+= Die erste Ziffer einer Straßennummer zeigt die Richtung ab Madrid: Wo verläuft die N-550?
 
 The letters on small roads give the province away: Where is TE?
 = Die Buchstaben kleiner Straßen verraten die Provinz: Wo steht TE?
@@ -5091,8 +5157,8 @@ Letters on most road signs name the region at once
 = Buchstaben auf den meisten Straßenschildern nennen sofort die Region
 Only for the islands
 = Nur für die Inseln
-Long roads that cross many provinces
-= Lange Straßen, die durch viele Provinzen führen
+The first digit gives the direction from Madrid
+= Die erste Ziffer zeigt die Richtung ab Madrid
 54 sets of letters for small roads
 = 54 Buchstabenkürzel für kleine Straßen
 Ring roads of single cities, rare in a round
@@ -5429,3 +5495,167 @@ The menu is much shorter: twelve entries instead of 36.
 = Das Menü ist viel kürzer: zwölf Einträge statt 36.
 Place names like in GeoGuessr: English, with the local spelling below. Switch them on in the settings, under Map.
 = Ortsnamen wie in GeoGuessr: auf Englisch, darunter die Schreibweise vor Ort. Du schaltest sie in den Einstellungen unter „Karte“ ein.
+Party: the chosen quiz is now at the top, with its map and all options.
+= Party: Das gewählte Quiz steht jetzt oben, mit seiner Karte und allen Optionen.
+iPhone: the bar of Safari no longer covers the links at the end of a page.
+= iPhone: Die Leiste von Safari verdeckt die Links am Ende der Seite nicht mehr.
+Settings of a party on the start page: the list of removed players no longer lies on the X.
+= Einstellungen einer Party auf der Startseite: Die Liste der entfernten Spieler liegt nicht mehr auf dem X.
+Settings of a party: the host can turn off the emojis.
+= Einstellungen einer Party: Der Gastgeber kann die Emojis abschalten.
+Party on phones: all three badges of a player can be seen.
+= Party auf Handys: Alle drei Abzeichen eines Spielers sind ganz zu sehen.
+Party in the light theme: colored names are easy to read.
+= Party im hellen Modus: Farbige Namen sind gut lesbar.
+Music comes back after you have been in another app. If your phone has stopped it, one tap is enough.
+= Die Musik kommt wieder, wenn du in einer anderen App warst. Hat das Handy sie angehalten, reicht ein Tippen.
+Picture of your map knowledge: long texts no longer overlap.
+= Bild mit deinem Kartenwissen: Lange Texte liegen nicht mehr übereinander.
+Area codes of Spain, first 2 digits: only numbers with a 9. The rare ones with an 8 come with the provinces.
+= Vorwahlen Spanien, erste 2 Ziffern: nur Nummern mit 9. Die seltenen mit 8 kommen erst bei den Provinzen.
+With an open lobby: the line at the end of the page goes down to the edge again.
+= Mit offener Lobby: Die Fußzeile geht wieder bis zum unteren Rand.
+iPhone: the colored background goes on below the clear bar of Safari.
+= iPhone: Der farbige Hintergrund geht unter der durchsichtigen Leiste von Safari weiter.
+Quiz of the day on a computer: copy text and link once, and the picture of your result comes with it
+= Quiz des Tages am Computer: einmal Text und Link kopieren, das Bild mit deinem Ergebnis kommt mit
+Friendlier words when you share the quiz of the day
+= Freundlichere Texte beim Teilen vom Quiz des Tages
+License plates: after a miss you see the ordinary plate of the country you clicked, like the one of Germany with its blue strip
+= Kennzeichen: Nach einem Fehler siehst du das normale Kennzeichen vom angeklickten Land, zum Beispiel das deutsche mit blauem Streifen
+iPhone: the colored background goes on below the bar of Safari
+= iPhone: Der farbige Hintergrund geht unter der Leiste von Safari weiter
+Australia, road signs: shields stand in Western Australia and in Queensland, the first page of the lesson now says so, too
+= Australien, Straßenschilder: Wappen gibt es in Western Australia und in Queensland, das steht jetzt auch auf der ersten Seite der Lektion
+Australia: “Play on GeoGuessr” searches for maps with signs or with license plates, whichever is open
+= Australien: „Auf GeoGuessr spielen“ sucht nach Karten mit Schildern oder mit Kennzeichen, je nachdem, was offen ist
+On the iPhone the party page has no edge in another color above and below any more.
+= Auf dem iPhone hat die Party-Seite oben und unten keinen andersfarbigen Rand mehr.
+The bubble of a town says what it is the capital of: of a country, a province, a state.
+= Beim Zeigen auf eine Stadt steht jetzt dabei, wovon sie die Hauptstadt ist: von einem Land, einer Provinz oder einem Bundesstaat.
+Phone codes of Argentina in German: “am Fluss Paraná” marks the river, not the city.
+= Vorwahlen Argentinien: „am Fluss Paraná“ markiert jetzt den Fluss statt der Stadt.
+Phone codes: “Simple view” hides the words about the pattern, too.
+= Vorwahlen: „Einfach“ blendet jetzt auch die Texte zum Muster aus.
+Phone codes of Argentina, area 34: while learning, the map shows only the cities worth remembering. Zoom in for more.
+= Vorwahlen Argentinien, Bereich 34: Beim Lernen zeigt die Karte nur noch die Städte, die sich zu merken lohnen. Zoom hinein für mehr.
+Learning phone codes: point at an area and its main cities appear, point at a 4-digit code and you see its city.
+= Vorwahlen lernen: Zeig auf ein Gebiet und seine wichtigsten Städte erscheinen, zeig auf eine vierstellige Vorwahl und du siehst ihre Stadt.
+Lessons: a step with only one or a few mistakes stays yellow instead of red. It turns green after a round without mistakes.
+= Lernen: Ein Schritt mit nur einem oder wenigen Fehlern bleibt gelb statt rot. Grün wird er nach einer Runde ohne Fehler.
+Lessons: a finished step stays green when you miss one of its codes in another step.
+= Lernen: Ein geschaffter Schritt bleibt grün, wenn du eine seiner Vorwahlen in einem anderen Schritt falsch hast.
+Phone codes: the button to practice an area sits right in its section, without scrolling.
+= Vorwahlen: Der Button zum Üben eines Gebiets steht direkt in seinem Kasten, ganz ohne Scrollen.
+Result: after a round with mistakes the button to try again stands out in yellow.
+= Ergebnis: Nach einer Runde mit Fehlern leuchtet der Button „Noch mal“ gelb.
+Phone codes: a ring around every area in the side panel shows how far you are: gray, yellow or green.
+= Vorwahlen: Ein Rand um jedes Gebiet im Seitenpanel zeigt, wie weit du bist: grau, gelb oder grün.
+Phone codes of Argentina: the 4th digit is now explained for every code that has one, for example 332, 345 and 358.
+= Vorwahlen Argentinien: Die 4. Ziffer ist jetzt bei jeder Vorwahl erklärt, die eine hat, zum Beispiel 332, 345 und 358.
+Phone codes: the switch for 4-digit codes stands at the top of its section, no scrolling needed.
+= Vorwahlen: Der Schalter für die vierstelligen Vorwahlen steht jetzt oben in seinem Bereich, ganz ohne Scrollen.
+Phone codes: an open area now says how many 3-digit areas it has.
+= Vorwahlen: Ein geöffnetes Gebiet nennt jetzt die Anzahl seiner 3-stelligen Gebiete.
+Phone codes: a running quiz shows far fewer town names, so the areas are easier to see. Zoom in for more.
+= Vorwahlen: Im laufenden Quiz stehen viel weniger Städtenamen, so erkennst du die Gebiete besser. Beim Reinzoomen kommen mehr.
+The buttons after a round and the practice button stay in view in low windows.
+= Die Knöpfe nach einer Runde und der Üben-Knopf bleiben auch in niedrigen Fenstern sichtbar.
+Sharing a result: picture and text show the level (Beginner to Pro) and whether the order was mixed.
+= Ergebnis teilen: Bild und Text zeigen die Stufe (Anfänger bis Profi) und ob die Reihenfolge gemischt war.
+Difficulty 1 to 10 now also counts how hard the quiz itself is. All 82 phone codes of Argentina in mixed order: 7 instead of 4.
+= Die Schwierigkeit 1 bis 10 berücksichtigt jetzt auch, wie schwer das Quiz selbst ist. Alle 82 Vorwahlen Argentiniens gemischt: 7 statt 4.
+A level with a perfect round that is due again shows an arrow instead of a yellow dot, and its tooltip says what it means.
+= Stufen, in denen eine perfekte Runde wieder fällig ist, haben jetzt einen Pfeil statt eines gelben Punkts, und der Tooltip erklärt ihn.
+Tooltips of the buttons at the top hang right below the button.
+= Die Tooltips der Knöpfe ganz oben hängen jetzt direkt unter dem Knopf.
+Phone codes, Split: a quiz with only the areas that come in more than one piece. It is chosen at first.
+= Vorwahlen, Split: ein Quiz nur mit den Gebieten, die aus mehreren Stücken bestehen. Es ist gleich ausgewählt.
+Party: the free seat says Invite somebody until you have invited somebody, then who you are waiting for.
+= Party: Am freien Platz steht „Lade jemanden ein“, bis du jemanden eingeladen hast, danach, auf wen du wartest.
+“Still perfect?” is the new name of “Still got it?”: only a round without a mistake counts.
+= Statt „Kannst du es noch?“ heißt es jetzt „Kannst du es noch fehlerfrei?“, denn es zählt nur eine Runde ohne Fehler.
+World maps: the result says Only in GeoGuessr in words, so it is clear why some countries are missing.
+= Weltkarten: Im Ergebnis steht jetzt ausgeschrieben „Nur in GeoGuessr“, damit klar ist, warum Länder fehlen.
+“Still perfect?” is done after a perfect round, whatever the options were: all countries or only in GeoGuessr, code map or road map, find or name.
+= „Kannst du es noch fehlerfrei?“ ist nach einer perfekten Runde erledigt, egal mit welchen Einstellungen: alle Länder oder nur in GeoGuessr, Gebiete oder Straßenkarte, Finden oder Benennen.
+Fewer reminders: one for everything you know, and none for the parts of a map you know as a whole.
+= Weniger Erinnerungen: Jedes Wissen wird nur einmal abgefragt, und Teile einer Karte nicht mehr, wenn du die ganze schon geschafft hast.
+A reminder says which countries were asked, and opens the quiz just like that.
+= Die Erinnerung sagt, welche Länder gefragt waren, und öffnet das Quiz genau so.
+With territories: a territory can be answered again after its country
+= Mit Gebieten: Ein Gebiet lässt sich wieder beantworten, auch wenn sein Land schon grün ist
+Difficulty now goes with the level: Beginner up to 4, Intermediate up to 6, Advanced up to 8, Pro up to 10. An easy quiz no longer gets a high number.
+= Die Schwierigkeit richtet sich jetzt nach der Stufe: Einsteiger bis 4, Fortgeschritten bis 6, Könner bis 8, Profi bis 10. Ein leichtes Quiz bekommt keine hohe Zahl mehr.
+The level is always beside the number, in the result and when you share: Pro 7/10.
+= Die Stufe steht immer neben der Zahl, im Ergebnis und beim Teilen: Profi 7/10.
+Roadmap: a button in the patch notes shows the goal of every week.
+= Roadmap: Ein Knopf bei den Versionshinweisen zeigt das Ziel jeder Woche.
+iPhone: the strip below the bar of Safari has the color of the page again when you come from the party.
+= iPhone: Der Streifen unter der Safari-Leiste hat wieder die Farbe der Seite, wenn du aus der Party kommst.
+Music: its last part starts only in the last quarter of a quiz. It climbs with your answers, no longer with the clock.
+= Musik: Ihr letzter Teil beginnt erst im letzten Viertel eines Quiz. Sie steigert sich mit deinen Antworten, nicht mehr mit der Uhr.
+Pause
+= Pause
+Pause (P)
+= Pause (P)
+End quiz
+= Quiz beenden
+Pause in a quiz: the button with the two bars or the key P. The clock stands still, and nothing of the quiz can be seen.
+= Pause im Quiz: der Knopf mit den zwei Strichen oder die Taste P. Die Uhr steht still, und vom Quiz ist nichts zu sehen.
+Phone codes: a town under the number of its area is written now, the number moves aside, such as Chacabuco in 235.
+= Vorwahlen: Eine Stadt unter der Zahl ihres Gebiets steht jetzt da, die Zahl rückt zur Seite, zum Beispiel Chacabuco in 235.
+Villages with the name of a capital, such as Rawson near Chacabuco, no longer have the ring of a capital.
+= Dörfer mit dem Namen einer Hauptstadt, zum Beispiel Rawson bei Chacabuco, haben keinen Hauptstadt-Ring mehr.
+Shared picture: what makes the round hard stands out, such as Road map or Mixed. A round on the road map shows the road map.
+= Bild zum Teilen: Was die Runde schwer macht, sticht hervor, zum Beispiel Straßenkarte oder Gemischt. Eine Runde auf der Straßenkarte zeigt auch die Straßenkarte.
+December 31 and January 1: fireworks instead of confetti.
+= 31. Dezember und 1. Januar: Feuerwerk statt Konfetti.
+Shared picture: on the road map of Spain and Indonesia no land is missing any more.
+= Bild zum Teilen: Auf der Straßenkarte von Spanien und Indonesien fehlt kein Land mehr.
+Maps of Spain: the land was missing on the road map and Madrid had no name. Portugal, France and Morocco are there now, too.
+= Karten von Spanien: Auf der Straßenkarte fehlte das Land, und Madrid hatte keinen Namen. Portugal, Frankreich und Marokko sind jetzt auch da.
+Some lessons wrote the place of a sign twice, such as Catalunya.
+= In manchen Lektionen stand der Ort eines Schildes doppelt, zum Beispiel Catalunya.
+Road signs of Spain: with BI it now says that it is found only in the province of Bizkaia, not in all of País Vasco. A click on País Vasco still counts.
+= Straßenschilder in Spanien: Bei BI steht jetzt dabei, dass es nur für die Provinz Bizkaia gilt, nicht für ganz País Vasco. Ein Klick auf País Vasco zählt weiterhin.
+Road signs of Spain, national roads: click four provinces for each road. Madrid alone is no longer enough. A province gets greener with every road you click it for.
+= Straßenschilder in Spanien, Nationalstraßen: Klick je Straße vier Provinzen an. Nur Madrid reicht nicht mehr. Eine Provinz wird mit jeder Straße grüner, bei der du sie anklickst.
+Road signs of Spain, national roads: learn one rule instead of 20 single roads. The first digit gives the direction from Madrid, so N-5xx and A-5x are in the west.
+= Straßenschilder in Spanien, Nationalstraßen: eine Regel statt 20 einzelner Straßen. Die erste Ziffer zeigt die Richtung ab Madrid, N-5xx und A-5x liegen also im Westen.
+Words such as Mediterranean coast now mark the coast itself, no longer a piece of the sea.
+= Wörter wie Mittelmeerküste markieren jetzt die Küste selbst und nicht mehr ein Stück Meer.
+Lessons with signs: point at an area and all its signs appear right beside it. You no longer have to scroll the list.
+= Lektionen mit Schildern: Zeig auf ein Gebiet, und alle seine Schilder erscheinen direkt daneben. Du musst die Liste nicht mehr durchscrollen.
+Maps of Germany: short town names such as Greifswald and Stade. Indonesia: no wrong direction behind West and East Nusa Tenggara.
+= Deutschland-Karten: kurze Ortsnamen wie Greifswald und Stade. Indonesien: keine falsche Richtung mehr hinter West- und Ost-Nusa Tenggara.
+Spain: you now learn the rule behind the numbers of national roads. The first digit is the direction, the second the distance from Madrid, the third whether the road runs toward Madrid.
+= Spanien: Du lernst jetzt die Regel hinter den Nummern der Nationalstraßen. Die erste Ziffer ist die Richtung, die zweite die Entfernung von Madrid, die dritte zeigt, ob die Straße Richtung Madrid führt.
+Spain: after your answer the map shows the course of the road.
+= Spanien: Nach deiner Antwort zeigt die Karte den Verlauf der Straße.
+Spain: the sign N-550 stood for all roads from N-500 to N-599. The N-550 itself is only in Galicia.
+= Spanien: Das Schild N-550 stand für alle Straßen von N-500 bis N-599. Die N-550 selbst gibt es nur in Galicien.
+Quiz: city names on the map stay where they are when you answer. The label of the answer gets its own free spot.
+= Quiz: Städtenamen auf der Karte bleiben beim Antworten, wo sie sind. Die Beschriftung der Lösung bekommt ihren eigenen freien Platz.
+Lessons: a click on a green, already solved area no longer counts as a mistake.
+= Lektionen: Ein Klick auf ein grünes, schon gelöstes Gebiet zählt nicht mehr als Fehler.
+States of the USA: the word Alaska in the lesson now marks Alaska, not the whole country.
+= Bundesstaaten der USA: „Alaska“ in der Lektion markiert jetzt Alaska und nicht das ganze Land.
+States of the USA: a lesson about capitals nobody expects, like Olympia instead of Seattle.
+= Bundesstaaten der USA: eine Lektion über Hauptstädte, die kaum jemand erwartet, wie Olympia statt Seattle.
+Maps: the label of an area is no longer there twice when you point at it.
+= Karten: Die Beschriftung eines Gebiets steht nicht mehr doppelt da, wenn du darauf zeigst.
+Lessons: tables have normal text again, without a round shade under the mouse.
+= Lektionen: Tabellen haben wieder normale Schrift, ohne runden Schimmer unter der Maus.
+Once all right stays all right: after a later mistake it says 14 of 14, 1 to repeat.
+= Einmal alles richtig bleibt alles richtig: Nach einem späteren Fehler steht dort 14 von 14, 1 wiederholen.
+Germany phone codes: München is on the map during a quiz.
+= Vorwahlen Deutschland: München steht im Quiz auf der Karte.
+World, driving side: the quiz list shows again how many you had right.
+= Welt, Fahrseite: Die Quiz-Liste zeigt wieder, wie viele du richtig hattest.
+Learn, on small phones: after a wrong click the answer is always in view.
+= Lernen auf kleinen Handys: Nach einem falschen Klick ist die Antwort immer zu sehen.
+Search engines: the German pages and the single quizzes can be found now.
+= Suchmaschinen: Die deutschen Seiten und die einzelnen Quizze sind jetzt auffindbar.
+Every quiz has a clear title in search results.
+= Jedes Quiz hat in den Suchergebnissen einen klaren Titel.

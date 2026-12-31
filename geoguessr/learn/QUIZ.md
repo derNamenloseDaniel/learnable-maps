@@ -41,7 +41,7 @@ window.LEARN = {
     state:{title:"States of the USA", text:"One or two short sentences that make curious. {n} is the number of items."}
   },
   placeholder:"e.g. Texas or TX",              // search box
-  search:"usa states",                         // words for the GeoGuessr map search
+  search:"usa states",                         // words for the GeoGuessr map search, a layer can have its own: {id:"sign", search:"australia signs"}
   layers:[{
     id:"state", label:"States",                // label = text on the switch (hidden if there is one layer)
     unit:["state", "states"],
@@ -102,6 +102,8 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 
 | `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
+| `way`, `rings` | data | `way` of a clue: the line of the road, drawn when it is pointed at, open or answered. `rings` of a layer: circles for distances, shown with groups and slides that have `rings:1`. |
+| `need:4` | layer | With `clues`: so many areas have to be clicked for one question, or all if it has fewer. An area gets greener with every question it was clicked for. |
 | `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |
 | `modes:["abbr"]` | layer | The short form `a` is the question, the place is clicked. |
 | `high` (automatic) | layer with `ask:"number"` | "Highlight": an area lights up, its number is picked from the list of all numbers (`codeList` in `picker.js`) or typed. The list always shows every number of the quiz, also when only the missed ones are asked again. `map-quiz.js` has it too, and there `split`: every separate piece of an area on its own (`293#2` is the third piece of 293), offered only where at least five areas are in pieces. |
@@ -260,7 +262,7 @@ The address bar follows every choice at once, without new entries for the back b
 
 `?mode=<layer>&set=<group>` chooses the level and the part. `&quiz` opens "Choose a quiz" with it, nothing runs yet; `&start` starts at once. `&order` = in order, `&type=<type>`, `&view=road` or `&view=code` = which map. `&show=<keep,cities,…>` = the quiz options that are on, only in shared links.
 
-Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3. In order -1, road map +2, written +2, choice of names -1, more than 30 or 100 questions +1 or +2, every help switched off +1.
+Difficulty (`hardness` in `history.js`): the level of the quiz (`lv` in `catalog.js`) is the scale. Beginner 1 to 4, Intermediate to 6, Advanced to 8, Pro to 10; a normal mixed round is 2, 3, 4, 6, a small part of a Pro quiz 4. Harder: road map 2, written 2 (names 3), more than 30 or 100 questions 1 or 2, every help switched off 1, time limit up to 3; for Beginner each counts half, for Intermediate three quarters. Easier: in order 1 (Pro 2), choice of names 1. Always written with the level ("Pro 7/10"): "4/4" alone reads like four right answers.
 
 ## Against somebody
 
@@ -296,7 +298,7 @@ Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3.
 - What was chosen is in `learn.likes` under `look` (`frame`, `title`, `color`, `badges`), as `[first, value, last change]`. So two devices merge it like the likes: the last choice counts. **No new key in the storage:** a device with an older version would delete it when it syncs.
 - Rules for a new one: it rewards something learned, never repeating the same, no luck, no fixed time. A kind of quiz has no more steps than there are quizzes. The texts say what to do in one short line.
 - A new id has to go into `LOOK` in `sync/worker.js`, otherwise others do not see it. `tests/cosmetics_test.js` compares the lists.
-- After a perfect round of everything the first button names what comes next (`picker.ways`): the next view of the same map that is not learned (`nextView`, "Russia: 3 digits"), else the next map (`nextMap`). "Other quiz" stands behind it. When the lesson of that next view is not done (`Lesson.left`), "Learn: 3 digits" comes first. More than two mistakes: "Learn: 2 digits" (only while that lesson is not done), "Try again", "Retry missed". One or two mistakes: "Retry missed" first.
+- After a perfect round of everything the first button names what comes next (`picker.ways`): the next view of the same map that is not learned (`nextView`, "Russia: 3 digits"), else the next map (`nextMap`). "Other quiz" stands behind it. When the lesson of that next view is not done (`Lesson.left`), "Learn: 3 digits" comes first. More than two mistakes: "Learn: 2 digits" (only while that lesson is not done), "Try again", "Retry missed". One or two mistakes: "Retry missed" first. After any mistake "Again" / "Try again" is yellow (`redo`) and the first button is not green, unless it is "Learn".
 - Only after a round: `HIST.markLine()` shows one line for everything that is new, `Cosmetics.pop()` does the same on pages without a result. A page with a quiz never tells about earlier things, the start page does it once (`Collection.first`).
 - To show a player: `Cosmetics.face(picture, look)`, `titleOf`, `pins`, `tint`, and in a duel `small`, `big`, `boast`, `seat`. All of them drop what they do not know, so nothing from outside gets into the page.
 
@@ -308,7 +310,7 @@ Names to go by (big cities, states) are on at first. They never show in focus mo
 
 After a group was added or renamed: `node learn/tools/parts.js`, the overview needs the names.
 
-Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was right at the first try when it was last asked. The code map and the road map have their own. Every button of "Choose a quiz" shows how much of everything behind it is right: how = all orders and maps, order = both maps, map = only the chosen order. A lesson has one score, done on the real map it counts for that one too.
+Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was right at the first try when it was last asked. The code map and the road map have their own. Every button of "Choose a quiz" shows how much of everything behind it is right: how = all orders and maps, order = both maps, map = only the chosen order. A lesson has one score, done on the real map it counts for that one too. Once a whole list was right it stays right: after a later mistake it says "14 of 14" and "1 to repeat" beside it (`bestIn` in `history.js`). `right.top` keeps for each lost item how long the list was, so "All countries" is not complete because those in the game are. The points have their own rules.
 
 ## One map for many countries
 
@@ -369,6 +371,7 @@ A list of countries at the end builds only their maps. After a change of the tex
 ## Points of a round and hints
 
 - 3 for a right answer at the first try, one less for each hint, 1 at least (`Duel.points(Q.log)`; kinds in the log: ok, hint, hint2, no, late). `sync/worker.js` counts the same way. They are for this round and for a duel, not the points of the profile.
+- In a quiz nothing on the map comes or goes with an answer, except the label of the answered place. Names of towns, states and countries are written first, then every answer label gets its place in advance (`plan` in `quiz.js`, `planOf` in `map-quiz.js`), so it lies on no name and never moves in the same view. Phone codes may write the town the solution names. `tests/still_test.js` answers whole rounds on 13 maps and compares what is written before and after.
 - A hint never holds the answer. `hintsFor` drops each one that names it, also a part of the country with its name in it or with only this one place. What is left on the map then is where to look: "south". `tests/hints_test.js` reads every hint of every quiz in both languages.
 - A combination of two clues: after the answer each clue can be pointed at and shows its areas (`cluesOf`).
 

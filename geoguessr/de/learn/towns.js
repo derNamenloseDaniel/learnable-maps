@@ -1,6 +1,6 @@
 /* made by learn/tools/translate.js from learn/towns.js and learn/tools/de/, do not edit */
 /* The dot of a city: its size follows the number of people, capitals of states and provinces (and of countries) get a second ring, like on Google Maps.
-   Loaded before quiz.js and map-quiz.js. townDot(name, thousands of people) = {r: radius, cap: has the ring, out: radius with the ring}, in pixels. */
+   Loaded before quiz.js and map-quiz.js. townDot(name, thousands of people, true = a bigger place has the same name) = {r: radius, cap: has the ring, out: radius with the ring}, in pixels. */
 {
   const CAPS = { // by the first word(s) of LEARN.key. Vietnam: the 63 provinces from before July 2025, which the area codes follow
     argentina:"Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Córdoba|Corrientes|Paraná|Formosa|San Salvador de Jujuy|Santa Rosa|La Rioja|Mendoza|Posadas|Neuquén|Viedma|Salta|San Juan|San Luis|Río Gallegos|Santa Fe|Santiago del Estero|Ushuaia|San Miguel de Tucumán|Montevideo|Asunción|Santiago",
@@ -24,8 +24,8 @@
     "Sendai|Hiroshima|Edmonton|Winnipeg|Chandigarh|Raipur|Dehradun|Thiruvananthapuram|Guwahati|Dispur|Pekanbaru|Denpasar|Padang|Pontianak|Samarinda|Banjarmasin|Serang|Bandar Lampung|Jambi|Makassar|Stuttgart|Düsseldorf|München|Denver|Boston|Austin|Columbus|Indianapolis|Oklahoma City|Nashville",
     "Hannover|Dresden|Magdeburg|Erfurt|Kiel|Wiesbaden|Mainz|Aachen|Freiburg im Breisgau|Graz|Linz|Zürich|Genève|Toyama|Takamatsu|Naha|Halifax|Quebec|Regina|Agartala|Gandhinagar|Shimla|Imphal|Aizawl|Tanjung Pinang|Mataram|Kupang|Manado|Palu|Pangkal Pinang|Palangka Raya|Banda Aceh|Bengkulu|Kendari|Atlanta|Sacramento|Honolulu|Boise|Des Moines|Baton Rouge|St. Paul|Lincoln|Raleigh|Richmond|Madison|Little Rock|Salt Lake City"].map(t => new Set(t.split("|")));
   const key = window.LEARN?.key || "", of = Object.keys(CAPS).filter(k => key.startsWith(k)).sort((a, b) => b.length - a.length)[0], caps = new Set((CAPS[of] || "").split("|"));
-  window.townDot = (name, n) => {
-    if (!n) n = [1500, 600, 200, 60][BIG.findIndex(s => s.has(name))] || 60; const r = n >= 1500 ? 5.2 : n >= 600 ? 4.4 : n >= 200 ? 3.6 : n >= 60 ? 2.9 : 2.2, cap = caps.has(name);
+  window.townDot = (name, n, twin) => {
+    if (!n) n = [1500, 600, 200, 60][BIG.findIndex(s => s.has(name))] || 60; const r = n >= 1500 ? 5.2 : n >= 600 ? 4.4 : n >= 200 ? 3.6 : n >= 60 ? 2.9 : 2.2, cap = !twin && caps.has(name);
     return {r, cap, out:r + (cap ? 2.6 : 0)};
   };
 }

@@ -3,9 +3,11 @@
    Add a language here once tools/<id>/ is there. flag: drawn 30 x 20 */
 "use strict";
 /* The logo: the pin with the cap, for some weeks dressed for the season. Drawn in learn/logo/ (all the same size, made by tools/logo/), the small one is the icon of the tab */
+window.CRAWLER = /(google|bing|apple|duckduck|yandex|seznam|petal)bot|google-inspectiontool|baiduspider|slurp/i.test(navigator.userAgent); /* a search engine reads the page: everything is the same, only the address and the title stay as they are. It takes an address that a script changes for a redirect, and its browser speaks English: without this no German page and hardly a quiz is found (December 2026) */
+window.newYear = () => { const d = new Date(window.LEARN_DAY || Date.now()), m = d.getMonth(), n = d.getDate(); return m === 11 && n === 31 || !m && n === 1; }; // December 31 and January 1, by the clock of the player: the pin with the paper horn, fireworks
 window.LEARN_LOGO = (() => {
   const dir = new URL("logo/", document.currentScript.src).href, d = new Date(window.LEARN_DAY || Date.now()), day = (d.getMonth() + 1) * 100 + d.getDate(), in_ = (a, b) => day >= a && day <= b;
-  const s = day === 1231 || day === 101 ? "-newyear" : day >= 1201 || day <= 131 ? "-winter" : in_(320, 430) ? "-spring" : in_(701, 831) ? "-summer" : in_(1025, 1031) ? "-halloween" : in_(922, 1115) ? "-autumn" : "";
+  const s = newYear() ? "-newyear" : day >= 1201 || day <= 131 ? "-winter" : in_(320, 430) ? "-spring" : in_(701, 831) ? "-summer" : in_(1025, 1031) ? "-halloween" : in_(922, 1115) ? "-autumn" : "";
   if (s) addEventListener("DOMContentLoaded", () => { const l = document.querySelector("link[rel=icon]"); if (l) l.href = `${dir}icon${s}.svg`; });
   window.LEARN_HEAD = `<img class="head" src="${dir}icon${s}.svg" width="40" height="40" alt="">`; // only the pin with the cap
   return `<img class="logo" src="${dir}logo${s}.svg" width="883" height="128" alt="Learnable maps">`;
@@ -35,7 +37,7 @@ if (/^http/.test(location.protocol)) for (const f of ["", "-italic"]) { const l 
   const to = l => (now.id === "en" ? "" : "../") + (l.id === "en" ? "" : l.id + "/") + file() + location.search + location.hash; // the same page with the same address
   let chosen = null; try { chosen = localStorage.getItem("learn.lang"); } catch {}
   const want = LANGS.find(l => l.id === chosen) || (navigator.languages || [navigator.language || ""]).map(s => LANGS.find(l => l.id === s.slice(0, 2).toLowerCase())).find(Boolean); // nothing chosen yet: the first language of the browser that is there. A choice with the flag always wins
-  if (want && want !== now && !("both" in root.dataset)) { /* data-both: one page for all languages (move.html) */ root.style.visibility = "hidden"; location.replace(to(want)); return; }
+  if (want && want !== now && !CRAWLER && !("both" in root.dataset)) { /* data-both: one page for all languages (move.html) */ root.style.visibility = "hidden"; location.replace(to(want)); return; }
 
   const flag = l => `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${l.flag}</svg>`;
   function start() {
@@ -57,7 +59,7 @@ if (/^http/.test(location.protocol)) for (const f of ["", "-italic"]) { const l 
    at: where the site is now. The move is this one value: at:"https://learnablemaps.com/"
    old: where it was before, progress may only come from there. It stays the same for good
    next: where it goes   notice: true = the old site says that it is going to move (notice.js) */
-window.SITE = {at:"https://dernamenlosedaniel.github.io/random/geoguessr/", old:"https://dernamenlosedaniel.github.io/random/geoguessr/", next:"https://learnablemaps.com/", notice:false};
+window.SITE = {at:"https://learnablemaps.com/", old:"https://dernamenlosedaniel.github.io/random/geoguessr/", next:"https://learnablemaps.com/", notice:false};
 if (location.protocol === "http:" && SITE.at.startsWith(`https://${location.host}/`)) location.replace("https:" + location.href.slice(5)); // progress lies in the browser, for http and https apart
 document.documentElement.dataset.site = SITE.at === SITE.old ? "old" : "new";
 if (SITE.notice && SITE.at === SITE.old) addEventListener("DOMContentLoaded", () => { const s = document.createElement("script"); s.src = "learn/notice.js"; document.head.append(s); });
