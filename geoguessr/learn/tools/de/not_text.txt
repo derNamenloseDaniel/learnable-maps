@@ -510,22 +510,27 @@ close
 2x copy
 en
 3x evenodd
-6x find
+8x find
+hint
+hint2
 hsl({0} 68% 45%)
 known
 land
+late
 learnable-maps.png
 lesson
 2x m-yes
 2x mixed
 mixed.road
 mode
+no
 nonzero
+ok
 2x order
 place
 quiz:{0}:{1}
 right
-2x road
+3x road
 save
 3x set
 2x share
@@ -748,7 +753,7 @@ wheel
 .order
 .road
 afterend
-7x all
+9x all
 asked
 b-big
 3x b-big in
@@ -1030,7 +1035,7 @@ taught
 .sv
 .terr
 afterend
-7x all
+9x all
 an
 3x asked
 b-case
@@ -1141,11 +1146,13 @@ text
 ## round.js
 afterbegin
 2x asked
+2x button
 2x cheered
 count
 cur
 dealt
 deg
+2x div
 en
 2x from
 go

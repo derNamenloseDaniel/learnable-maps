@@ -23,6 +23,15 @@ is
 ## live.js
 /party
 = /party
+## round.js
+faster
+= schneller
+slow
+= langsam
+slower
+= langsamer
+written
+= geschrieben
 ## *
 user#{0} has been asked.
 = Die Anfrage an user#{0} ist verschickt.
@@ -5691,3 +5700,37 @@ USA lesson: exercises for flags that look alike and for the two letters.
 = USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel.
 New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones.
 = Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil.
+Best time from before: {0}
+= Bestzeit von früher: {0}
+Best time with mistakes
+= Bestzeit mit Fehlern
+Best time without mistakes
+= Bestzeit ohne Fehler
+Best time with mistakes:
+= Bestzeit mit Fehlern:
+Best time without mistakes:
+= Bestzeit ohne Fehler:
+Closest: {0}
+= Am nächsten dran: {0}
+Missed
+= Falsch
+Not yet
+= Noch keine
+None
+= Keine
+Practice these
+= Diese üben
+Round: {0}
+= Runde: {0}
+Since your first round:
+= Seit deiner ersten Runde:
+This still gets stuck
+= Hier hakt es noch
+Your rounds
+= Deine Runden
+{0} faster per question
+= {0} schneller pro Frage
+{0} more right
+= {0} mehr richtig
+{0}× missed
+= {0}× falsch
