@@ -581,8 +581,8 @@ Last time you missed
 = Letztes Mal falsch:
 Still to repeat:
 = Noch zu wiederholen:
-Part {0} of 2
-= Teil {0} von 2
+Part {0} of {1}
+= Teil {0} von {1}
 ✓ {0} of {1}
 = ✓ {0} von {1}
 Try again
@@ -5668,8 +5668,8 @@ Search engines: the German pages and the single quizzes can be found now.
 = Suchmaschinen: Die deutschen Seiten und die einzelnen Quizze sind jetzt auffindbar.
 Every quiz has a clear title in search results.
 = Jedes Quiz hat in den Suchergebnissen einen klaren Titel.
-First you click, then the place is marked and you write its name. Only what you can write down is really learned.
-= Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen. Nur was du aufschreiben kannst, hast du wirklich gelernt.
+First you click, then the place is marked and you write its name or number. Only what you can write down is really learned.
+= Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
 New content
@@ -5734,3 +5734,13 @@ Your rounds
 = {0} mehr richtig
 {0}× missed
 = {0}× falsch
+No area here has the number \u201c{0}\u201d. Write another one.
+= Die Nummer „{0}“ gibt es hier nicht. Schreib eine andere.
+Number
+= Nummer
+The area is marked on the map. Write its number.
+= Das Gebiet ist auf der Karte markiert. Schreib seine Nummer.
+{0}The area is marked on the map. Write its number.
+= {0}Das Gebiet ist auf der Karte markiert. Schreib seine Nummer.
+The area is marked, you write its number. This chapter needs both.
+= Das Gebiet ist markiert, du schreibst seine Nummer. Das Kapitel braucht beides.

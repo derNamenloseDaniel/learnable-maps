@@ -78,14 +78,14 @@ window.LEARN = {
   key:"usa-phone", id:"uscodes", country:"USA",
   placeholder:"e.g. (214) 555-0123 or Dallas", search:"usa phone", landLayer:"all",
   layers:[{
-    id:"state", label:"States", unit:["area", "areas"], ask:"number", show:"abbr", beside:true, modes:["find", "name", "high"],
+    id:"state", twins:true, label:"States", unit:["area", "areas"], ask:"number", show:"abbr", beside:true, modes:["find", "name", "high"],
     groups:{
       s1:{n:"One area, one state", h:214, s:72, k:"Here the area code is the state. The old code always has a 0 in the middle."},
       s2:{n:"Two areas", h:28, s:82, k:"Seven states. Mostly one area around the biggest city, and one for the rest."},
       s3:{n:"Three areas", h:140, s:46, k:"Six states. Mostly one area is in the middle, and the other two lie around it."}
     }, hints:hints("state")
   }, {
-    id:"city", label:"Big cities", unit:["area", "areas"], ask:"number", show:"abbr", beside:true, dots:true, modes:["find", "name", "high"],
+    id:"city", twins:true, label:"Big cities", unit:["area", "areas"], ask:"number", show:"abbr", beside:true, dots:true, modes:["find", "name", "high"],
     groups:{
       west:{n:"West", h:28, s:82, k:"From the Pacific to Denver and Albuquerque."},
       south:{n:"Texas to Tennessee", h:350, s:66, k:"Six of them are in Texas."},
@@ -93,7 +93,7 @@ window.LEARN = {
       east:{n:"East", h:140, s:46, k:"New York City has two areas: Manhattan, and everything else."}
     }, hints:hints("city")
   }, {
-    id:"all", label:"All codes", unit:["area", "areas"], ask:"number", show:"abbr", dots:true, modes:["find", "name"],
+    id:"all", twins:true, label:"All codes", unit:["area", "areas"], ask:"number", show:"abbr", dots:true, modes:["find", "name"],
     groups:{
       nw:{n:"Northwest, Alaska, Hawaii", h:200, s:64, k:"Washington has five areas, Oregon two, all others one."},
       can:{n:"Northern California", h:46, s:84, k:"Five small areas around San Francisco, five large ones around them."},

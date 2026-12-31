@@ -504,6 +504,10 @@ ws
 .road
 ?mode={0}&set={1}{2}{3}{4}{5}{6}{7}&view={8}&quiz
 4x all
+argentina-phone
+brazil-phone
+brazil-states
+britain-roads
 4x center
 close
 3x code
@@ -511,15 +515,27 @@ close
 en
 3x evenodd
 8x find
+finland-roads
+france-departments
+france-phone
+germany-phone
+germany-states
 hint
 hint2
 hsl({0} 68% 45%)
+indonesia-provinces
+ireland-roads
+italy-phone
+japan-phone
+japan-prefectures
 known
 land
 late
 learnable-maps.png
 lesson
 2x m-yes
+mexico-phone
+mexico-states
 2x mixed
 mixed.road
 mode
@@ -527,19 +543,35 @@ no
 nonzero
 ok
 2x order
+peru-provinces
+philippines-provinces
 place
+poland-roads
 quiz:{0}:{1}
 right
 3x road
+russia-phone
 save
 3x set
 2x share
+south-africa-phone
+spain-phone
+spain-provinces
 steps
+switzerland-cantons
 2x text
+thailand-phone
+thailand-roads
+turkey-phone
 two
 type
+usa-phone
 usa-states
+vietnam-phone
+vietnam-phone-old
+vietnam-provinces
 2x view
+world
 
 ## journey.js
 en
@@ -575,26 +607,33 @@ storage
 synced
 
 ## lesson.js
-#ask
-#ask .flame
+2x #ask
+#ask #write
+#ask .bar i
+2x #ask .flame
+3x #ask .wtop
 3x #learn
 #read .anat
 #stage
 #tb
 2x #tmap
 2x #tn
+3x #tshow
 #tt
 #tx
 4x #ty
+5x #wr
+#write
 2x #zh
-.tmsg
+4x .tmsg
 aside
+6x asked
 auto
-5x bad
+6x bad
 2x beforeend
 2x dim
 3x done
-end
+2x end
 4x good
 header
 height
@@ -605,7 +644,7 @@ none
 ok
 path
 steps
-4x target
+5x target
 text
 todo
 top
