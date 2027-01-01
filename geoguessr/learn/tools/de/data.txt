@@ -2,6 +2,10 @@
 # "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages
 
 ## *
+Thailand
+= Thailand
+Gulf of Thailand
+= Golf von Thailand
 Oki Islands
 = Oki-Inseln
 Andaman Islands
@@ -5970,3 +5974,81 @@ The lowlands
 = Das Tiefland
 The valleys in the south
 = Die Täler im Süden
+
+## phone-codes-laos
+Golden Triangle
+= Goldenen Dreieck
+Vientiane Province
+= Provinz Vientiane
+
+## road-numbers-cambodia
+Phnom Penh to Bavet
+= Phnom Penh bis Bavet
+Phnom Penh to Takeo
+= Phnom Penh bis Takeo
+Phnom Penh to Kampot
+= Phnom Penh bis Kampot
+Phnom Penh to Sihanoukville
+= Phnom Penh bis Sihanoukville
+Phnom Penh to Poipet
+= Phnom Penh bis Poipet
+Phnom Penh to Siem Reap
+= Phnom Penh bis Siem Reap
+Skuon to Stung Treng
+= Skuon bis Stung Treng
+
+## phone-codes-bangladesh
+Khulna and Barishal
+= Khulna und Barishal
+Rangpur and Bogura
+= Rangpur und Bogura
+Rajshahi and Kushtia
+= Rajshahi und Kushtia
+Sylhet and Cumilla
+= Sylhet und Kumilla
+Chattogram
+= Chittagong
+Cumilla
+= Kumilla
+Mymensingh
+= Maimansingh
+Around Dhaka
+= Rund um Dhaka
+Bay of Bengal
+= Golf von Bengalen
+India
+= Indien
+
+## phone-codes-bhutan
+Thimphu and Punakha
+= Thimphu und Punakha
+Trongsa and Bumthang
+= Trongsa und Bumthang
+Trashigang and Mongar
+= Trashigang und Mongar
+Phuentsholing and Samtse
+= Phuentsholing und Samtse
+Gelephu and Tsirang
+= Gelephu und Tsirang
+Paro and Haa
+= Paro und Haa
+India
+= Indien
+
+## phone-codes-nepal
+Biratnagar and Dharan
+= Biratnagar und Dharan
+Rajbiraj and Lahan
+= Rajbiraj und Lahan
+Birgunj and Bharatpur
+= Birgunj und Bharatpur
+Butwal and Lumbini
+= Butwal und Lumbini
+Nepalgunj and Surkhet
+= Nepalgunj und Surkhet
+India
+= Indien
+
+## phone-codes-sri-lanka
+India
+= Indien
