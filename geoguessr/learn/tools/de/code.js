@@ -49,6 +49,7 @@ const PLACES = { // towns and regions with a name of their own in German
   kyrgyzstan:{"Bishkek":"Bischkek", "Osh":"Osch", "Chüy":"Tschüi", "Jalal-Abad":"Dschalal-Abad", "Cholpon-Ata":"Tscholponata", "Kazakhstan":"Kasachstan", "Uzbekistan":"Usbekistan", "Tajikistan":"Tadschikistan"},
   georgia:{"Tbilisi":"Tiflis", "Kutaisi":"Kutaissi", "Rustavi":"Rustawi", "Zugdidi":"Sugdidi", "Telavi":"Telawi", "Akhaltsikhe":"Achalziche", "Chiatura":"Tschiatura", "Ozurgeti":"Osurgeti", "Zestaponi":"Sestaponi", "Borjomi":"Bordschomi", "Mtskheta":"Mzcheta", "Tsageri":"Zageri", "Abkhazia":"Abchasien", "Azerbaijan":"Aserbaidschan", "Armenia":"Armenien", "Russia":"Russland", "Turkey":"Türkei"},
   jordan:{"Aqaba":"Akaba", "Salt":"Salt", "Jerash":"Dscharasch", "Ajloun":"Adschlun", "Saudi Arabia":"Saudi-Arabien", "Syria":"Syrien", "Iraq":"Irak", "Egypt":"Ägypten"},
+  lebanon:{"Tyre":"Tyros", "Zahle":"Zahlé", "Jounieh":"Dschunija", "Nabatieh":"Nabatija", "Syria":"Syrien"},
   portugal:{"Lisbon":"Lissabon", "Azores":"Azoren", "Spain":"Spanien", "Tagus":"Tejo"},
   germany:{"Saxony":"Sachsen", "Saxony-Anhalt":"Sachsen-Anhalt", "Thuringia":"Thüringen", "Hesse":"Hessen", "North Rhine-Westphalia":"Nordrhein-Westfalen", "Rhineland-Palatinate":"Rheinland-Pfalz", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "Lower Saxony":"Niedersachsen", "Bavaria":"Bayern"}
 };

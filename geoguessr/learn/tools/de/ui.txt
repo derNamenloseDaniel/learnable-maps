@@ -78,6 +78,8 @@ Israel
 = Israel
 Jordan
 = Jordanien
+Lebanon
+= Libanon
 Kazakhstan
 = Kasachstan
 Kyrgyzstan
@@ -102,6 +104,10 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+06 is the north, 07 the south, 08 the Bekaa. Four more lie in and around Beirut.
+= 06 ist der Norden, 07 der Süden, 08 die Bekaa. Vier weitere liegen in und um Beirut.
+The digit after the 0 gives the part of Lebanon: Where is 06?
+= Die Ziffer nach der 0 verrät den Teil des Libanon: Wo ist 06?
 Only four codes: the north, the south, the capital and the towns around it.
 = Nur vier Vorwahlen: der Norden, der Süden, die Hauptstadt und die Orte darum herum.
 The digit after the 0 gives the part of the country: Where is 03?
@@ -6321,6 +6327,8 @@ One rule from south to north, on most road signs
 = Eine Regel von Süd nach Nord, auf den meisten Straßenschildern
 Only four codes, but most signs show cell phones
 = Nur vier Vorwahlen, aber auf den meisten Schildern stehen Handys
+Splits a tiny country into seven, cell phones say nothing
+= Teilt ein winziges Land in sieben Teile, Handys sagen nichts
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map

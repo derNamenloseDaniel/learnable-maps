@@ -15950,6 +15950,115 @@ libphonenumber
 = libphonenumber
 Amman
 = Amman
+## phone-codes-lebanon
+Phone codes of Lebanon
+= Vorwahlen im Libanon
+06 is the north, 07 the south, 08 the Bekaa behind the mountains. {n} area codes split a tiny country.
+= 06 ist der Norden, 07 der Süden, 08 die Bekaa hinter den Bergen. {n} Vorwahlen teilen ein winziges Land.
+Lebanon
+= Libanon
+e.g. 06 432 123 or Tripoli
+= z. B. 06 432 123 oder Tripoli
+Area codes
+= Vorwahlen
+Beirut
+= Beirut
+Metn
+= Metn
+Baabda, Aley, Chouf
+= Baabda, Aley, Chouf
+The north
+= Der Norden
+The south
+= Der Süden
+The Bekaa
+= Die Bekaa
+Keserwan and Byblos
+= Keserwan und Byblos
+Only the capital and its suburbs.
+= Nur die Hauptstadt und ihre Vororte.
+The mountains right behind Beirut, with Broummana.
+= Die Berge direkt hinter Beirut, mit Broummana.
+The mountains southeast of Beirut, with Aley.
+= Die Berge südöstlich von Beirut, mit Aley.
+Tripoli and everything up to the border.
+= Tripoli und alles bis zur Grenze.
+Sidon, Tyre and Nabatieh.
+= Sidon, Tyros und Nabatija.
+The valley behind the mountains, with Zahle and Baalbek.
+= Das Tal hinter den Bergen, mit Zahlé und Baalbek.
+The coast north of Beirut, with Jounieh and Byblos.
+= Die Küste nördlich von Beirut, mit Dschunija und Byblos.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the part of the country: 0
+= Die Ziffer nach der 0 ist der Teil des Landes: 0
+is the north with Tripoli, 0
+= ist der Norden mit Tripoli, 0
+the south with Sidon and Tyre, 0
+= der Süden mit Sidon und Tyros, 0
+the Bekaa with Zahle.
+= die Bekaa mit Zahlé.
+is Beirut, the capital. 0
+= ist Beirut, die Hauptstadt. 0
+and 0
+= und 0
+lie around it.
+= liegen darum herum.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 01,
+= ist 01,
+is 06,
+= ist 06,
+is 07,
+= ist 07,
+is 08.
+= ist 08.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+A 2 in between is a new line:
+= Eine 2 dazwischen ist ein neuer Anschluss:
+is the same place as 06.
+= ist derselbe Ort wie 06.
+is a cell phone, also
+= ist ein Handy, ebenso
+to
+= bis
+with six more digits: no place.
+= mit sechs weiteren Ziffern: kein Ort.
+Wikipedia: phone numbers in Lebanon
+= Wikipedia: Telefonnummern im Libanon
+All codes, cell phones too.
+= Alle Vorwahlen, auch die der Handys.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+, which also has the new form with a 2. Around Beirut every place has the code of the nearest town, so the borders between 04, 05 and 09 are not exact. Towns:
+= , in der auch die neue Form mit einer 2 steht. Rund um Beirut hat jeder Ort die Vorwahl der nächsten Stadt, deshalb sind die Grenzen zwischen 04, 05 und 09 nicht genau. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+North, south, Bekaa: 06, 07, 08
+= Nord, Süd, Bekaa: 06, 07, 08
+06 is the north with Tripoli, 07 the south with Sidon and Tyre. 08 is the long valley behind the mountains: Zahle and Baalbek.
+= 06 ist der Norden mit Tripoli, 07 der Süden mit Sidon und Tyros. 08 ist das lange Tal hinter den Bergen: Zahlé und Baalbek.
+Around Beirut: 01, 04, 05, 09
+= Rund um Beirut: 01, 04, 05, 09
+01 is only Beirut. Around it from north to south: 09 is Jounieh and Byblos, 04 is Metn, 05 is Aley and the Chouf.
+= 01 ist nur Beirut. Darum herum von Nord nach Süd: 09 ist Dschunija und Byblos, 04 ist Metn, 05 ist Aley und der Chouf.
+All area codes
+= Alle Vorwahlen
+Along the coast from north to south: 06, 09, 04, 01, 05, 07. Only 08 has no coast.
+= An der Küste von Nord nach Süd: 06, 09, 04, 01, 05, 07. Nur 08 hat keine Küste.
+Ready for the quiz
+= Bereit fürs Quiz
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer

@@ -5377,6 +5377,17 @@ Zarqa, Salt, Madaba
 = Zarqa, Salt, Madaba
 Amman
 = Amman
+## phone-codes-lebanon
+The north
+= Der Norden
+The south
+= Der Süden
+The Bekaa
+= Die Bekaa
+Keserwan and Byblos
+= Keserwan und Byblos
+Israel
+= Israel
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
