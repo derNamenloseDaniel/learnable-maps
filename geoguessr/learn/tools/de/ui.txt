@@ -22,6 +22,10 @@ The number of an N road gives the region away: Where is the N337?
 = Die Nummer einer N-Straße verrät die Region: Wo ist die N337?
 The number of a small N road gives the province away: Where is the N470?
 = Die Nummer einer kleinen N-Straße verrät die Provinz: Wo ist die N470?
+9 provinces: the first digit of an N road names one.
+= 9 Provinzen: Die erste Ziffer einer N-Straße nennt eine.
+The first digit of an N road gives the province away: Where is the N92?
+= Die erste Ziffer einer N-Straße verrät die Provinz: Wo ist die N92?
 ## quiz.js
 from
 = von
@@ -5740,3 +5744,8 @@ Four blocks, and the number is on most signs
 = Vier Blöcke, und die Nummer steht auf den meisten Schildern
 The exact province, but on fewer signs
 = Die genaue Provinz, aber auf weniger Schildern
+Nine digits lead to the province
+= Neun Ziffern führen zur Provinz
+## towns.js
+Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
+= Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

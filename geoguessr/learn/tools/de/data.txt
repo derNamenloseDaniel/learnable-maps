@@ -3640,6 +3640,8 @@ Belarus
 = Belarus
 Lithuania
 = Litauen
+Police
+= Police
 ## road-numbers-finland
 The southwest
 = Der Südwesten
@@ -5141,3 +5143,24 @@ North Holland
 = Nordholland
 North Brabant
 = Nordbrabant
+## road-numbers-belgium
+Antwerp
+= Antwerpen
+Brussels
+= Brüssel
+Liège
+= Lüttich
+In French
+= Auf Französisch
+Today
+= Heute
+Spa
+= Spa
+As
+= As
+Hainaut
+= Hennegau
+West Flanders
+= Westflandern
+East Flanders
+= Ostflandern

@@ -51,7 +51,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-124x all
+125x all
 asia
 7x continents
 2x country
@@ -2432,3 +2432,14 @@ Young
 ## road-letters-malaysia
 CC0 1.0
 Wiki Farazi
+
+## road-numbers-belgium
+Anvers
+Brabant
+Flandre-Occidentale
+Flandre-Orientale
+Hainaut
+Limbourg
+Liège
+Luxembourg
+Namur

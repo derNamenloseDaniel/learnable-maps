@@ -14415,3 +14415,90 @@ From Drenthe to Friesland, then across: N853 is in Drenthe, N910 in Friesland, N
 = Von Drenthe nach Friesland, dann hinüber: Die N853 ist in Drenthe, die N910 in Friesland, die N983 in Groningen.
 The same order as before: west, south, east, north.
 = Die gleiche Reihenfolge wie vorhin: Westen, Süden, Osten, Norden.
+## road-numbers-belgium
+Road numbers of Belgium
+= Straßennummern in Belgien
+N33 and N303 are both in West Flanders. The first digit of an N road tells you which of {n} provinces you are in.
+= N33 und N303 sind beide in Westflandern. Die erste Ziffer einer N-Straße verrät dir, in welcher von {n} Provinzen du bist.
+e.g. Namur or 303
+= z. B. Namur oder 303
+The north: signs in Dutch
+= Der Norden: Schilder auf Niederländisch
+From west to east: 3, 4, 1, 7.
+= Von Westen nach Osten: 3, 4, 1, 7.
+The middle: around Brussels
+= Die Mitte: rund um Brüssel
+Brabant has three parts today, but the 2 is still for all of it.
+= Brabant hat heute drei Teile, aber die 2 gilt weiter für alle.
+The south: signs mostly in French
+= Der Süden: Schilder meist auf Französisch
+From west to east: 5, 9, 6. And 8 in the far south.
+= Von Westen nach Osten: 5, 9, 6. Und die 8 ganz im Süden.
+The north, up to the Netherlands.
+= Der Norden, bis zu den Niederlanden.
+Brussels and all around it.
+= Brüssel und alles ringsum.
+The coast.
+= Die Küste.
+Around Gent.
+= Rund um Gent.
+The southwest, with Mons and Charleroi.
+= Der Südwesten mit Mons und Charleroi.
+The east, up to Germany.
+= Der Osten, bis nach Deutschland.
+The northeast, around Hasselt.
+= Der Nordosten, rund um Hasselt.
+The far south, next to the country of Luxembourg.
+= Ganz im Süden, neben dem Land Luxemburg.
+Between Hainaut and Luxembourg.
+= Zwischen dem Hennegau und Luxemburg.
+How to read a road number
+= So liest du eine Straßennummer
+N roads have white numbers on blue. With
+= N-Straßen haben weiße Nummern auf Blau. Mit
+two or three digits
+= zwei oder drei Ziffern
+: the first one is the province.
+= : Die erste ist die Provinz.
+are both in West Flanders.
+= sind beide in Westflandern.
+The order is the alphabet, with the French names:
+= Die Reihenfolge ist das Alphabet, mit den französischen Namen:
+No help:
+= Keine Hilfe:
+N1 to N9
+= N1 bis N9
+start in Brussels, clockwise like a star.
+= beginnen in Brüssel, im Uhrzeigersinn wie ein Stern.
+and so on link two provinces.
+= und so weiter verbinden zwei Provinzen.
+Wikipedia: N roads in Belgium
+= Wikipedia: N-Straßen in Belgien
+All numbers with their towns, in Dutch.
+= Alle Nummern mit ihren Orten, auf Niederländisch.
+Digits: Wikipedia in
+= Ziffern: Wikipedia auf
+Dutch
+= Niederländisch
+and in
+= und auf
+, compared with roads in the list of the
+= , verglichen mit Straßen in der Liste der
+federal police
+= föderalen Polizei
+. The questions are numbers of real roads. A road through two provinces has the digit of the one with most of it. The signs are our own drawings. Borders, towns and road map:
+= . Gefragt werden Nummern echter Straßen. Eine Straße durch zwei Provinzen hat die Ziffer der Provinz mit dem längeren Stück. Die Schilder sind selbst gezeichnet. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 3, 4, 1, 7
+= Der Norden: 3, 4, 1, 7
+Signs in Dutch. N33 is at the coast, N44 in East Flanders, N14 in Antwerp, N75 in Limburg.
+= Schilder auf Niederländisch. Die N33 ist an der Küste, die N44 in Ostflandern, die N14 in Antwerpen, die N75 in Limburg.
+The south: 5, 9, 6, 8
+= Der Süden: 5, 9, 6, 8
+Signs mostly in French. N53 is in Hainaut, N92 in Namur, N62 in Liège, N84 in Luxembourg.
+= Schilder meist auf Französisch. Die N53 ist im Hennegau, die N92 in Namur, die N62 in Lüttich, die N84 in Luxemburg.
+All digits
+= Alle Ziffern
+The 2 is in the middle and on both sides of the language border: N25 runs from Leuven to Nivelles.
+= Die 2 ist in der Mitte und auf beiden Seiten der Sprachgrenze: Die N25 führt von Leuven nach Nivelles.
