@@ -843,7 +843,7 @@ function pictureOf(k, key) {
 /* a country with nothing special: its picture from the layer that has one for every country, and what it is called. The same in the quiz of the day: tools/daily.js */
 const PLAIN = {white:"White center line", yellow:"Yellow center line", both:"White or yellow center line"};
 
-function wrongHas(k) { const p = pictureOf(k, Q.key), n = esc(I[p?.[0] || k].n); return p?.[1].includes("plate-usual") ? `${n} has white plates with a blue strip. ` : p?.[2] && p[2].length + I[p[0]].n.length < 62 ? `${n} has: ${esc(p[2])}. ` : `${esc(I[k].n)} is not right. `; }
+function wrongHas(k) { const p = pictureOf(k, Q.key), n = esc(I[p?.[0] || k].n); return p?.[1].includes("plate-usual") ? `${n} has white plates with a blue strip. ` : p?.[2] && p[2].length + I[p[0]].n.length < 62 ? `${n} has: ${esc(p[2].replace(/\.$/, "" /* Cra. */))}. ` : `${esc(I[k].n)} is not right. `; }
 function beside(k, key) { // it stands beside the question. The box keeps its height, so nothing moves
   const e = $("#num"), p = pictureOf(k, key); e.style.height ||= e.offsetHeight + "px"; e.querySelectorAll(":scope>.own").forEach(o => o.remove()); e.classList.toggle("mine", !!p); if (!p) return; const n = esc(I[p[0]].n);
   e.insertAdjacentHTML("beforeend", `<small class="own">Asked:</small><small class="own">${byFlag(Q?.type) ? `${n} has this flag:` : Q?.type.startsWith("shape") ? `${n} has this outline:` : C.daily && I[p[0]].n.length > 24 ? "You clicked:" : L.thing === "clue" ? `${n} has this:` : `${n} has this one:`}</small>${p[1].replace(" ", ' class="own" ')}`);
@@ -959,7 +959,7 @@ function answerTwo(id) { // one of two answers
   const c = I[Q.key], ok = id === sideOf(Q.key), say = `<b>${esc(c.n)}</b>: ${sayOf(sideOf(Q.key))}`, on = () => { Q.at = performance.now(); Q.flash = c.vs ? null /* the next question may have the same two countries */ : Q.key; ask(say); if (live()) wait = setTimeout(() => { if (!live()) return; Q.flash = null; restyle(); frame(); }, 700); };
   if (Q.reveal) return ok ? on() : undefined; Q.asked++; Round.note(Q, Q.f, ok);
   if (ok) { Q.good++; Q.streak++; record(Q.f, Q.hinted ? null : true, Q.row, Q.missed.has(Q.f)); Q.solved.add(Q.f); return on(); }
-  Q.rival?.see?.(Q.f, id || ""); Q.reveal = true; Q.streak = 0; if (c.vs) { Q.wrong = id; beside(id, Q.key); } Q.missed.add(Q.f); record(Q.f, false, Q.row); later(Q.f); $("#hint").disabled = $("#skip").disabled = true; $("#msg").className = id ? "bad" : ""; $("#msg").innerHTML = `${say}. ${C.daily ? "Click the yellow one to go on." : "Click the green answer to go on."}${c.vs && hintOf(Q.key) ? `<br><span class="small soft">${refs.text(hintOf(Q.key), full(Q.key))}</span>` : ""}`; score(); restyle(); reach(c.vs ? c.on[0] : Q.key);
+  Q.rival?.see?.(Q.f, id || ""); Q.reveal = true; Q.streak = 0; if (c.vs) { Q.wrong = id; beside(id, Q.key); } Q.missed.add(Q.f); record(Q.f, false, Q.row); later(Q.f); $("#hint").disabled = $("#skip").disabled = true; $("#msg").className = id ? "bad" : ""; $("#msg").innerHTML = `${c.vs && id ? wrongHas(id) : ""}${say}. ${C.daily ? "Click the yellow one to go on." : "Click the green answer to go on."}${c.vs && hintOf(Q.key) ? `<br><span class="small soft">${refs.text(hintOf(Q.key), full(Q.key))}</span>` : ""}`; score(); restyle(); reach(c.vs ? c.on[0] : Q.key);
 }
 function answerTo(k) {
   clearTimeout(wait); Q.flash = null; if (Q.type === "two") return answerTwo(k); const land = k && I[k].t && !Q.right.includes(k) && Q.right.includes(I[k].t) ? k : null; if (land) k = I[k].t; // Greenland counts for Denmark

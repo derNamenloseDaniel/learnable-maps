@@ -86,7 +86,7 @@ Daily.page = (() => {
   function start() {
     const e = document.createElement("section"); e.id = "dpage"; e.setAttribute("aria-label", "Quiz des Tages"); $d("main").after(e); const r = D.of(day);
     if (!r && list().length < 10) { show(true); e.innerHTML = `<div class="dbox">${D.CAL}<h2>Die Fragen wurden nicht geladen.</h2><p>Prüf deine Verbindung und versuch es noch einmal.</p><div class="dbtns"><button class="btn main" id="dagain">Neu laden</button></div></div>`; $d("#dagain").onclick = () => location.reload(); return; }
-    D.clock(() => { if (!Q || Q.over) location.reload(); }); addEventListener("daily", () => { if (!Q || Q.over) result(); });
+    D.clock(() => { if (Q && !Q.over) return; const w = document.querySelector("#dcalw"); if (w) w.addEventListener("close", () => location.reload()); else location.reload(); }); /* the calendar stays open */ addEventListener("daily", () => { if (!Q || Q.over) result(); });
     if (run) return play(TEN, run); if (!r) return asks.has("start") ? play(TEN, null) : before(); news(); if (list().length < 10) return result(); const no = D.missed(r); if (asks.has("practice") && no.length) play(no); else result();
   }
   function before() {

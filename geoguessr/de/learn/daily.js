@@ -57,15 +57,15 @@ window.Daily = (() => {
   const monthOf = d => { const t = new Date(d * 864e5); return t.getUTCFullYear() * 12 + t.getUTCMonth(); }, firstOf = m => Date.UTC(Math.floor(m / 12), m % 12) / 864e5, say = (d, o) => new Date(d * 864e5).toLocaleDateString(lang, {timeZone:"UTC", ...o}); let win = null, month = 0, picked = 0;
   function calendar() {
     if (win) return; const back = document.activeElement, e = win = document.createElement("dialog"); e.id = "dcalw"; e.className = "notebox"; e.setAttribute("aria-labelledby", "dcalt"); picked = today(); month = monthOf(picked);
-    e.onclose = () => { e.remove(); win = null; if (back?.isConnected) back.focus({preventScroll:true}); }; e.onkeydown = v => v.stopPropagation(); document.body.append(e);
+    e.onclose = () => { e.remove(); win = null; (back?.isConnected && back !== document.body ? back : document.querySelector("[data-dcal]"))?.focus({preventScroll:true}); }; /* what opened it may be drawn again meanwhile */ e.onkeydown = v => v.stopPropagation(); document.body.append(e);
     e.onclick = v => { const b = v.target.closest("button"); if (!b) { if (window.clickedBeside?.(e, v)) e.close(); return; } if (b.dataset.c === "x") return e.close(); if (b.dataset.to) { month += +b.dataset.to; const l = Object.keys(all().d).map(Number).filter(d => monthOf(d) === month); picked = month === monthOf(today()) ? today() : l.length ? Math.max(...l) : 0; } else if (b.dataset.day) picked = +b.dataset.day; sheet(); };
     sheet(); e.showModal(); e.querySelector(".x").focus({preventScroll:true});
   }
   function sheet() {
-    if (!win) return; const o = all().d, s = streak(o), now = today(), run = open()?.d, from = firstOf(month), end = firstOf(month + 1), lead = (from + 3) % 7, held = d => d >= FIRST && d <= now && (s.on(d) || s.safe.has(d)), had = document.activeElement?.dataset || {}, sel = had.to ? `[data-to="${had.to}"]` : had.day ? `[data-day="${had.day}"]` : ".x";
+    if (!win) return; const run = open()?.d, /* first: it may close an old attempt */ o = all().d, s = streak(o), now = today(), y = win.querySelector(".dcb")?.scrollTop || 0, from = firstOf(month), end = firstOf(month + 1), lead = (from + 3) % 7, held = d => d >= FIRST && d <= now && (s.on(d) || s.safe.has(d)), had = document.activeElement?.dataset || {}, sel = had.to ? `[data-to="${had.to}"]` : had.day ? `[data-day="${had.day}"]` : ".x";
     const what = d => o[d] ? `${medal(points(o[d].m))[2]}, ${points(o[d].m)} von 30 Punkten` : d === run ? "Noch nicht fertig" : s.safe.has(d) ? "Geschützt, deine Serie geht weiter" : d === now ? "Heute noch offen" : "Nicht gespielt";
     const cell = d => {
-      if (d < from || d >= end) return "<li></li>"; const n = `<small>${d - from + 1}</small>`, h = held(d); if (d < FIRST || d > now) return `<li class="later">${n}</li>`;
+      if (d < from || d >= end) return "<li></li>"; const n = `<small>${d - from + 1}</small>`, h = held(d); if (d < FIRST || d > now) return `<li class="off">${n}</li>`;
       return `<li class="${h ? "run" : ""}${h && !held(d - 1) ? " first" : ""}${h && !held(d + 1) ? " last" : ""}${d === now ? " today" : ""}"><button type="button" data-day="${d}" aria-pressed="${d === picked}" aria-label="${esc(say(d, {day:"numeric", month:"long"}))}: ${what(d)}">${n}${o[d] ? badge(points(o[d].m)) : s.safe.has(d) ? SHIELD : "<i></i>"}</button></li>`;
     };
     const mine = Object.keys(o).map(Number).filter(d => d >= from && d < end), r = o[picked];
@@ -74,7 +74,7 @@ window.Daily = (() => {
       <ol class="dcw" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6].map(i => `<li>${esc(say(4 + i, {weekday:"short"}).replace(".", "").slice(0, 2))}</li>`).join("")}</ol><ol class="dcd">${Array.from({length:42}, (_, i) => cell(from - lead + i)).join("")}</ol>
       <div class="dct" role="status">${picked ? `<p><b>${esc(say(picked, {weekday:"long", day:"numeric", month:"long"}))}</b><span>${what(picked)}</span></p>${r ? `<p class="dsq" aria-hidden="true">${[...r.m].map(c => `<i class="${c === "3" ? "d3" : c === "0" ? "d0" : "d1"}"></i>`).join("")}</p>` : ""}` : ""}</div>
       <ul class="dcl">${MEDALS.map(([p, , n]) => `<li>${badge(p)}<b>${mine.filter(d => medal(points(o[d].m))[0] === p).length}</b><small>${n}</small></li>`).join("")}</ul></div>`;
-    if (win.open) (win.querySelector(`${sel}:not([disabled])`) || win.querySelector(".x")).focus({preventScroll:true});
+    win.querySelector(".dcb").scrollTop = y; if (win.open) (win.querySelector(`${sel}:not([disabled])`) || had.to && win.querySelector("[data-to]:not([disabled])") || win.querySelector(".x")).focus({preventScroll:true});
   }
   document.addEventListener("click", v => { if (v.target.closest?.("[data-dcal]")) calendar(); }); for (const t of ["daily", "synced"]) addEventListener(t, sheet);
   /* among the friends who have finished, too. What the store said last is in learn.friends (friends.js), so it is there at once. Before I have finished it says nothing */
