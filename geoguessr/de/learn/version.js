@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.56", at:"2027-01-01T15:31+01:00", list:[["fixed", "iPhone mit iOS 26: Das Menü geht wieder ganz auf, vorher war nur ein schmaler Streifen zu sehen"]]},
     {v:"2.55", at:"2027-01-01T15:21+01:00", list:[["new", "Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“"]]},
     {v:"2.54", at:"2027-01-01T15:14+01:00", list:[["new", "Vorwahlen in Griechenland. Die ersten zwei Ziffern verraten dir eine von 8 Zonen: 21 ist Athen, 28 ist Kreta"], ["new", "Vorwahlen in Portugal. Die ersten zwei Ziffern verraten dir eine von 9 Zonen: 21 ist Lissabon, 22 ist Porto"]]},
     {v:"2.53", at:"2027-01-01T14:55+01:00", list:[["new", "Neue Quizze tragen „Neu“, bis du sie zum ersten Mal öffnest. Auch Land, Thema und Menü auf dem Weg dorthin zeigen es"], ["better", "Das empfohlene Quiz auf der Startseite steht jetzt kurz da, mit einem Bild für neu, Wiederholung oder weiter"]]},

@@ -67,6 +67,8 @@ slower
 written
 = geschrieben
 ## *
+iPhone with iOS 26: the menu opens in full again, before only a thin strip was to be seen
+= iPhone mit iOS 26: Das Menü geht wieder ganz auf, vorher war nur ein schmaler Streifen zu sehen
 Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app
 = Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“
 Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete
