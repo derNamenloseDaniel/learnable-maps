@@ -3733,6 +3733,8 @@ The east
 down to Höfn
 = bis Höfn
 ## road-numbers-ireland
+Hospital
+= Hospital
 Dublin and the northeast
 = Dublin und der Nordosten
 The northwest
@@ -5395,6 +5397,46 @@ Zarqa, Salt, Madaba
 = Zarqa, Salt, Madaba
 Amman
 = Amman
+## phone-codes-lebanon
+The north
+= Der Norden
+The south
+= Der Süden
+The Bekaa
+= Die Bekaa
+Keserwan and Byblos
+= Keserwan und Byblos
+Israel
+= Israel
+## phone-codes-oman
+The south
+= Der Süden
+Muscat
+= Maskat
+The interior and the east
+= Das Landesinnere und der Osten
+The north coast and Musandam
+= Die Nordküste und Musandam
+## phone-codes-united-arab-emirates
+Sharjah, Ajman, Umm Al Quwain
+= Schardscha, Adschman, Umm al-Qaiwain
+Ras Al Khaimah
+= Ras al-Chaima
+Fujairah and the east coast
+= Fudschaira und die Ostküste
+Sharjah
+= Schardscha
+Oman
+= Oman
+## phone-codes-cyprus
+Nicosia
+= Nikosia
+Paralimni and Ayia Napa
+= Paralimni und Agia Napa
+Larnaca
+= Larnaka
+0392
+= 0392
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
