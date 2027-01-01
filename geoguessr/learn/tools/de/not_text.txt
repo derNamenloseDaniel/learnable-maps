@@ -99,6 +99,7 @@ how
 island
 2x letters
 2x lines
+mail
 num
 pairs
 part
@@ -1448,6 +1449,8 @@ title
 
 ## towns.js
 /learn/
+Abuja|Ikeja|Abeokuta|Ibadan|Osogbo|Akure|Ado Ekiti|Benin City|Asaba|Yenagoa|Port...#bac767
+Accra|Kumasi|Tamale|Takoradi|Cape Coast|Koforidua|Sunyani|Ho|Bolgatanga|Wa
 Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
 Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Se...#269df4
 Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip...#5cb01e
@@ -1473,6 +1476,7 @@ Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mér
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Podgorica|Nikšić|Cetinje|Bar|Herceg Novi|Kotor|Budva|Bijelo Polje|Berane|Pljevlja
+Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Nyeri|Kakamega|Garissa|Embu
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Reykjavík
 Riga|Valmiera|Cēsis|Alūksne|Rēzekne|Daugavpils|Jēkabpils|Jelgava|Liepāja|Ventspi...#aa00d5
@@ -1589,7 +1593,6 @@ Plate
 ## data highway-signs-canada
 Eyre and Clyde
 Prince Edward Island
-Rivers
 The Pas
 United Townships of Dysart
 Viking
@@ -1674,8 +1677,6 @@ Choya
 4x Tierra del Fuego
 
 ## data phone-codes-brazil
-Central
-Central de Minas
 Morro Cabeça no Tempo
 
 ## data phone-codes-colombia
@@ -1851,7 +1852,6 @@ Date
 ## data provinces-canada
 Eyre and Clyde
 Prince Edward Island
-Rivers
 The Pas
 United Townships of Dysart
 Viking
@@ -1917,9 +1917,6 @@ Stone
 Street
 Vale of Leven
 
-## data road-numbers-finland
-Box
-
 ## data road-numbers-ireland
 Newmarket on Fergus
 Swords
@@ -1942,8 +1939,6 @@ See
 Vienna
 
 ## data states-brazil
-Central
-Central de Minas
 Morro Cabeça no Tempo
 
 ## data states-germany
@@ -2550,3 +2545,18 @@ Limbourg
 Liège
 Luxembourg
 Namur
+
+## states-nigeria
+ED
+FC
+KW
+LA EN
+OG
+ON
+OY
+RI
+dlbc
+
+## data states-nigeria
+Ife
+4x Osogbo

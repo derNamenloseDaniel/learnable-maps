@@ -2,6 +2,38 @@
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
 ## catalog.js
+Ghana
+= Ghana
+10 area codes, and the letters of addresses.
+= 10 Vorwahlen und die Buchstaben der Adressen.
+Address codes
+= Adressen
+Kenya
+= Kenia
+10 zones, then the first three digits. They stand on the boards of schools and churches.
+= 10 Zonen, dann die ersten drei Ziffern. Sie stehen auf den Schildern von Schulen und Kirchen.
+First digit
+= Erste Ziffer
+First 3 digits
+= Erste 3 Ziffern
+States and capitals
+= Bundesstaaten und Hauptstädte
+Nigeria
+= Nigeria
+36 states and the capital, by name and by their main town.
+= 36 Staaten und die Hauptstadt, mit Namen und Hauptort.
+Three digits of a landline number give the region away: Where is 0322?
+= Drei Ziffern einer Festnetznummer verraten die Region: Wo ist 0322?
+The first letter of an address gives the region away: Where is AK-039-5028?
+= Der erste Buchstabe einer Adresse verrät die Region: Wo ist AK-039-5028?
+The first digit of a postal code gives the region away: Where is 40200?
+= Die erste Ziffer der Postleitzahl verrät die Region: Wo ist 40200?
+Three digits of a postal code lead you to the town: Where is 10100?
+= Drei Ziffern der Postleitzahl führen dich zum Ort: Wo ist 10100?
+Boards at the road name the state: Where is Ogun?
+= Schilder an der Straße nennen den Staat: Wo ist Ogun?
+The town on a board is often a state capital: Where is Akure?
+= Der Ort auf einem Schild ist oft eine Hauptstadt: Wo ist Akure?
 Letters
 = Buchstaben
 Sweden
@@ -154,6 +186,10 @@ parts
 Saved
 = Gemerkt
 ## teach.js
+The area is marked on the map. Write its letter.
+= Das Gebiet ist auf der Karte markiert. Schreib seinen Buchstaben.
+Letter
+= Buchstabe
 is
 = ist
 {0}{1} marked in yellow. Click it to go on.
@@ -6129,6 +6165,18 @@ The plate on a pole gives the place away: Where does it start with H?
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
 ## use.js
+Ten areas, on boards of offices, schools and banks
+= Zehn Gebiete, auf Schildern von Ämtern, Schulen und Banken
+Only ten letters, but the plates are small
+= Nur zehn Buchstaben, aber die Tafeln sind klein
+Nearly every school, church and office board has one
+= Fast jedes Schild einer Schule, Kirche oder Firma hat eine
+Three digits lead to the town, but there are 50
+= Drei Ziffern führen zum Ort, aber es sind 50
+State names stand on many boards at the road
+= Namen der Staaten stehen auf vielen Schildern an der Straße
+Towns on boards are often capitals of states
+= Orte auf Schildern sind oft Hauptstädte der Staaten
 Nine zones, and numbers stand on most shops
 = Neun Zonen, und an den meisten Läden steht eine Nummer
 Eight zones, and every landline number shows one
