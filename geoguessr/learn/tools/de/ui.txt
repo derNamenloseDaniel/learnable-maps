@@ -10,8 +10,12 @@ Sweden
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
 Greece
 = Griechenland
+Croatia
+= Kroatien
 8 zones: the first two digits give you the part of the country.
 = 8 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+5 zones, then all 20 area codes.
+= 5 Zonen, dann alle 20 Vorwahlen.
 The first two digits give the region away: Where is 2410?
 = Die ersten zwei Ziffern verraten die Region: Wo ist 2410?
 Portugal
@@ -22,8 +26,16 @@ The first two digits give the region away: Where is 253?
 = Die ersten zwei Ziffern verraten die Region: Wo ist 253?
 The first digit after the 0 gives the region away: Where is 0480?
 = Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
+Every county has its own area code: Where is 021?
+= Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+4 areas: the first of three digits gives you the part of the country.
+= 4 Gebiete: Die erste von drei Ziffern verrät dir den Landesteil.
+Denmark
+= Dänemark
+The first of three digits gives the region away: Where is road 329?
+= Die erste von drei Ziffern verrät den Landesteil: Wo ist Straße 329?
 4 blocks of numbers, then one block for each province.
 = 4 Nummernblöcke, danach ein Block pro Provinz.
 N175 to N399
@@ -93,6 +105,10 @@ slower
 written
 = geschrieben
 ## *
+Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give you the county
+= Vorwahlen in Kroatien: 01 ist Zagreb, 02 ist Dalmatien, und alle 20 Vorwahlen verraten dir den Bezirk
+Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland
+= Straßennummern in Dänemark: Bei drei Ziffern auf weißem Schild ist 2 Seeland, 3 Fünen, 4 und 5 sind Jütland
 Phone codes of Czechia: the first digit gives you one of 4 zones, two digits one of 14 regions. 2 is Prague, 37 is Plzeň
 = Vorwahlen in Tschechien: Die erste Ziffer verrät dir eine von 4 Zonen, zwei Ziffern eine von 14 Regionen. 2 ist Prag, 37 ist Plzeň
 Phone codes of Slovakia: 02 is Bratislava, 03 the west, 04 the middle, 05 the east. Then all 25 area codes, 052 is the Tatras around Poprad
@@ -5294,6 +5310,8 @@ Nine digits split Italy from north to south
 = 71 Gebiete, dauert lange
 Eight zones, quick to learn
 = Acht Zonen, schnell gelernt
+20 codes, each one is a county
+= 20 Vorwahlen, jede steht für einen Bezirk
 A code on a shop leads to one province
 = Eine Vorwahl am Laden führt zu einer einzigen Provinz
 Nine digits split Japan, and numbers are everywhere
@@ -6011,6 +6029,8 @@ Four blocks, and the number is on most signs
 = Vier Blöcke, und die Nummer steht auf den meisten Schildern
 The exact province, but on fewer signs
 = Die genaue Provinz, aber auf weniger Schildern
+Four areas, and the number is on most white signs
+= Vier Gebiete, und die Nummer steht auf den meisten weißen Schildern
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map
