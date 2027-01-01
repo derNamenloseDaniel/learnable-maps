@@ -6,7 +6,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q
 from portugal_phone import put  # where the Azores and Madeira are drawn
 OUT, KEY = sys.argv[1:3]; HERE = os.path.dirname(os.path.abspath(__file__))
-P = {"new-zealand-roads": (q.Proj(166.2, -34.2, 50), {
+P = {"czechia-phone": (q.Proj(11.9, 51.2, 90), {
+    "Prague": (14.43, 50.08), "Brno": (16.61, 49.2), "Plzeň": (13.38, 49.74), "Ostrava": (18.29, 49.83), "Karlovy Vary": (12.87, 50.23), "České Budějovice": (14.47, 48.97), "Ústí nad Labem": (14.03, 50.66), "Pardubice": (15.77, 50.04), "Jihlava": (15.59, 49.4), "Zlín": (17.67, 49.23),
+    "South Moravia": "2/51", "Moravia-Silesia": "2/59", "Germany": (12.25, 50.85, 40), "Poland": (17.3, 50.75, 50), "Slovakia": (18.35, 48.75, 40)}),
+  "slovakia-phone": (q.Proj(16.6, 49.75, 110), {
+    "Bratislava": (17.11, 48.145), "Košice": (21.26, 48.72), "Prešov": (21.24, 49.0), "Žilina": (18.74, 49.22), "Nitra": (18.085, 48.31), "Banská Bystrica": (19.145, 48.735), "Trnava": (17.585, 48.375), "Trenčín": (18.04, 48.89), "Poprad": (20.3, 49.055), "Zvolen": (19.135, 48.575), "Martin": (18.92, 49.065), "Topoľčany": (18.175, 48.56), "Liptovský Mikuláš": (19.61, 49.08),
+    "Senec": (17.4, 48.22), "Galanta": (17.73, 48.19), "Piešťany": (17.83, 48.585), "Komárno": (18.13, 47.765), "Štúrovo": (18.72, 47.8), "Zlaté Moravce": (18.395, 48.38), "Čadca": (18.79, 49.44), "Ružomberok": (19.31, 49.08), "Žiar nad Hronom": (18.855, 48.59), "Brezno": (19.64, 48.805), "Sabinov": (21.1, 49.1),
+    "Danube": [(17.05, 48.15), (17.25, 48.01), (17.5, 47.87), (17.8, 47.75), (18.13, 47.75), (18.5, 47.755), (18.72, 47.8), (18.83, 47.82)], "Váh": [(18.74, 49.22), (18.45, 49.12), (18.16, 48.98), (18.04, 48.89), (17.83, 48.6), (17.8, 48.4), (17.87, 48.15), (18.02, 47.9), (18.13, 47.76)],
+    "High Tatras": (20.15, 49.17, 18), "Tatras": (20.0, 49.17, 30), "Czechia": (17.2, 49.35, 40), "Poland": (20.3, 49.68, 50), "Ukraine": (22.65, 48.75, 25), "Hungary": (19.8, 47.9, 50), "Austria": (16.72, 48.3, 15)}),
+  "new-zealand-roads": (q.Proj(166.2, -34.2, 50), {
     "Northland": (173.8, -35.4, 90), "Auckland": (174.76, -36.85), "Waikato": (175.3, -37.8, 55), "Coromandel": (175.6, -36.95, 45), "Tauranga": (176.17, -37.69), "Rotorua": (176.25, -38.14), "East Cape": (178.55, -37.69, 15), "Taranaki": (174.2, -39.3, 50),
     "Napier": (176.91, -39.49), "Wellington": (174.78, -41.29), "Nelson": (173.28, -41.27), "Blenheim": (173.96, -41.51), "Westport": (171.6, -41.75), "Canterbury": (171.6, -43.6, 110), "West Coast": (170.8, -42.9, 110), "Otago": "1/8", "Southland": "1/9",
     "Hamilton": (175.28, -37.79), "Mount Cook": (170.14, -43.6), "Oamaru": (170.97, -45.1), "Whangārei": (174.32, -35.73), "Dargaville": (173.88, -35.94), "Thames": (175.54, -37.14), "Whakatāne": (176.99, -37.95), "Gisborne": (178.02, -38.66),

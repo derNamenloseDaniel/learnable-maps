@@ -170,11 +170,11 @@ if (C.lesson) (() => {
     const t = lesson?.test; if (!t?.write) return; if (!text.trim()) return toField(); const num = L.ask === "number", ks = num ? byNumber(text) : meantBy(text), say = h => { $(".tmsg").innerHTML = h; $("#wr").select(); tell(); };
     if (t.right.some(k => ks.includes(k))) return tap(t.key); if (t.reveal) return say(`Noch nicht. Schreib <b>${esc(num ? codeOf(t.key) : I[t.key].n)}</b> , um weiterzumachen.`);
     if (!ks.length) return say(num ? `Die Nummer „${esc(text.trim())}“ gibt es hier nicht. Schreib eine andere.` : `„${esc(text.trim())}“ gibt es hier nicht. Prüf die Schreibweise oder schreib etwas anderes.`); // no mistake: probably a typo
-    wrongWord(ks[0]); toField();
+    wrongWord(ks[0], text.trim()); toField();
   }
-  function wrongWord(k) { // k: what was written instead, null: "Show me"
+  function wrongWord(k, text) { // k: the place that was written instead, text: as it was typed. null: "Show me"
     const t = lesson.test, short = k => L.ask === "number" ? codeOf(k) : label(k), towns = label(t.key).slice(short(t.key).length + 2), tip = [towns, restOf(t.key)].filter(Boolean).join(". "); /* the towns of a number stand below: two lists of them would push the field */ clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = "";
-    $(".tmsg").innerHTML = `<span class="no">${!k ? "" : L.ask === "number" ? `Das ist ${esc(short(k))}.<br>` /* "6. 5" looks like one number */ : `Das ist ${esc(short(k))}. `}<b>${esc(short(t.key))}</b> ist gelb markiert. Schreib es, um weiterzumachen.</span>`; $(".wtip").textContent = tip; tell(); look();
+    $(".tmsg").innerHTML = `<span class="no">${k ? typedNo(text, k, short(k)) : ""}<b>${esc(short(t.key))}</b> ist gelb markiert. Schreib es, um weiterzumachen.</span>`; snug($(".tmsg")); $(".wtip").textContent = tip; tell(); look();
   }
   function tap(k) {
     const t = lesson.test; if (t.got.has(k) && !t.right.includes(k)) return; /* it is green already: a slip, no answer, as in the quiz */ clearTimeout(timer); t.good = t.flash = t.road = null;
