@@ -5693,7 +5693,7 @@ Now write it
 The {0} is marked, you write the name. This chapter needs both.
 = {Der:0} ist markiert, du schreibst den Namen. Das Kapitel braucht beides.
 is marked in yellow. Write it to go on.
-= ist gelb markiert. Schreib den Namen, um weiterzumachen.
+= ist gelb markiert. Schreib es, um weiterzumachen.
 USA lesson: after clicking, you also write the names of the states and capitals.
 = USA-Lektion: Nach dem Anklicken schreibst du die Namen der Staaten und Hauptstädte auch.
 USA lesson: exercises for flags that look alike and for the two letters.

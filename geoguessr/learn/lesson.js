@@ -165,7 +165,7 @@ if (C.lesson) (() => {
   }
   function wrongNumber(k) { // k: what was written instead, null: "Show me"
     const t = lesson.test; clearTimeout(timer); wipe(); clearCls("asked"); t.missed.add(t.key); record(t.key, false, false); t.queue.splice(Math.min(2, t.queue.length), 0, t.ask); t.reveal = true; t.streak = 0; lesson.told = null; if (k) mark(k, "bad"); mark(t.key, "target"); lesson.labels = [k, t.key].filter(Boolean);
-    $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = ""; $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${k}. ` : ""}<b>${t.key}</b> is marked in yellow. Write it to go on.</span>`; paint();
+    $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = ""; $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${k}.<br>` : ""}<b>${t.key}</b> is marked in yellow. Write it to go on.</span>`; paint();
   }
   function tap(k) {
     const t = lesson.test; if (!t || !k || !t.key || k !== t.key && t.green.has(k)) return; /* green: solved already, a slip and no answer, as in the quiz */ clearTimeout(timer); wipe();
