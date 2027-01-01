@@ -55,6 +55,8 @@ slower
 written
 = geschrieben
 ## *
+{0}, {1} of {2} learned
+= {0}, {1} von {2} gelernt
 New quizzes say New until you open them for the first time. The country, the topic and the menu that lead there say so, too
 = Neue Quizze tragen „Neu“, bis du sie zum ersten Mal öffnest. Auch Land, Thema und Menü auf dem Weg dorthin zeigen es
 The recommended quiz on the start page is short now, with a picture for new, repeat or continue
