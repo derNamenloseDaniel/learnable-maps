@@ -32,6 +32,7 @@ window.LEARN_USE = {
   "britain-roads":{"1":[2, "Neun Ziffern passen zu jeder A- und B-Straße"]},
   "poland-roads":{"1":[2, "Neun Ziffern auf gelben Schildern, nah an der Provinz"]},
   "finland-roads":{"1":[2, "Neun Ziffern in einem Land mit wenig anderen Hinweisen"]},
+  "new-zealand-roads":{"1":[2, "Neun Blöcke der Reihe nach, und die Nummer verrät die Insel"]},
   "thailand-roads":{"1":[3, "Nur vier Ziffern, und Straßenschilder stehen überall"]},
   "malaysia-roads":{"state":[3, "Zwölf Buchstaben, und jeder ist genau ein Bundesstaat"]},
   "norway-highways":{"m":[1, "82 Straßen, dauert lange"], "r3":[1, "Die erste Ziffer hilft, 233 Straßen sind zu viele"]},

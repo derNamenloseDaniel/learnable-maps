@@ -31,6 +31,7 @@ window.LEARN_USE = {
   "britain-roads":{"1":[2, "Nine digits fit on every A and B road"]},
   "poland-roads":{"1":[2, "Nine digits on yellow signs, close to the province"]},
   "finland-roads":{"1":[2, "Nine digits in a country with few other clues"]},
+  "new-zealand-roads":{"1":[2, "Nine blocks in order, and the number tells the island"]},
   "thailand-roads":{"1":[3, "Only four digits, and road signs are everywhere"]},
   "malaysia-roads":{"state":[3, "Twelve letters, and each one is exactly one state"]},
   "norway-highways":{"m":[1, "82 roads, slow to learn"], "r3":[1, "The first digit helps, 233 roads are too many"]},

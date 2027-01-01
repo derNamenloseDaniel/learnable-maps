@@ -3609,6 +3609,17 @@ Ireland
 = Irland
 France
 = Frankreich
+## road-numbers-new-zealand
+Northland and Auckland
+= Northland und Auckland
+From Rotorua to the East Cape
+= Von Rotorua bis zum East Cape
+Taranaki and the volcanoes
+= Taranaki und die Vulkane
+From Napier to Wellington
+= Von Napier bis Wellington
+to the West Coast
+= bis zur Westküste
 ## road-numbers-poland
 The northwest
 = Der Nordwesten

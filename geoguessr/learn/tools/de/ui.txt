@@ -1962,6 +1962,12 @@ First digit of road numbers
 = 4 Gebiete: Eine Ziffer verrät den Landesteil.
 7 areas: one digit gives you the part of the country.
 = 7 Gebiete: Eine Ziffer verrät den Landesteil.
+Tens of the state highways
+= Zehner der State Highways
+9 areas: the tens count from north to south.
+= 9 Gebiete: Die Zehner zählen von Nord nach Süd.
+Tens
+= Zehner
 9 areas: one digit gives you the part of the country.
 = 9 Gebiete: Eine Ziffer verrät den Landesteil.
 United Kingdom
@@ -4767,6 +4773,9 @@ An R with two digits is a main road between towns: Where does the R62 run?
 The first digit of a long R number gives the region away: Where is the R318?
 = Bei drei Ziffern verrät die erste den Landesteil: Wo liegt die R318?
 
+Two digits on a red shield count from north to south: Where is State Highway 45?
+= Zwei Ziffern auf rotem Schild zählen von Nord nach Süd: Wo liegt der State Highway 45?
+
 The first digit gives the region away: Where is the R639?
 = Die erste Ziffer verrät den Landesteil: Wo liegt die R639?
 
@@ -5129,6 +5138,8 @@ Fifteen roads carry much of the coverage
 = 57 Straßen ohne klares Muster
 229 roads, the first digit is enough
 = 229 Straßen, die erste Ziffer genügt
+Nine blocks in order, and the number tells the island
+= Neun Blöcke der Reihe nach, und die Nummer verrät die Insel
 Seven digits, road signs are frequent in Ireland
 = Sieben Ziffern, Straßenschilder sind in Irland häufig
 Nine digits fit on every A and B road

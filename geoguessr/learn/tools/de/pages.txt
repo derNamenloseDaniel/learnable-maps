@@ -8347,6 +8347,123 @@ Cornwall, near Plymouth
 = Cornwall, nahe Plymouth
 Bill Booth
 = Bill Booth
+## road-numbers-new-zealand
+State highways of New Zealand
+= State Highways in Neuseeland
+Highway 85 is in Otago. The tens count from north to south and give you one of {n} parts of New Zealand.
+= Der Highway 85 liegt in Otago. Die Zehner zählen von Nord nach Süd und verraten dir einen von {n} Teilen Neuseelands.
+New Zealand
+= Neuseeland
+e.g. 45 or Dunedin
+= z. B. 45 oder Dunedin
+Digit map
+= Ziffernkarte
+Tens
+= Zehner
+area
+= Gebiet
+areas
+= Gebiete
+The first of two digits decides.
+= Die erste von zwei Ziffern entscheidet.
+Northland and Auckland
+= Northland und Auckland
+Waikato, Coromandel, Tauranga
+= Waikato, Coromandel, Tauranga
+From Rotorua to the East Cape
+= Von Rotorua bis zum East Cape
+Taranaki and the volcanoes
+= Taranaki und die Vulkane
+From Napier to Wellington
+= Von Napier bis Wellington
+Nelson, Blenheim, Westport
+= Nelson, Blenheim, Westport
+Canterbury, to the West Coast
+= Canterbury, bis zur Westküste
+Otago
+= Otago
+Southland
+= Southland
+20 is an exception: it stays in Auckland.
+= Die 20 ist eine Ausnahme: Sie bleibt in Auckland.
+31 and 39 are in the west, south of Hamilton.
+= 31 und 39 liegen im Westen, südlich von Hamilton.
+73 crosses the mountains to the West Coast.
+= Die 73 führt über die Berge zur Westküste.
+80 goes up to Mount Cook, 83 comes from the coast north of Oamaru.
+= Die 80 führt zum Mount Cook, die 83 kommt von der Küste nördlich von Oamaru.
+How to read a highway number
+= So liest du eine Highway-Nummer
+State highways have a white number on a
+= State Highways haben eine weiße Nummer auf
+red shield
+= rotem Schild
+. With
+= . Bei
+two digits
+= zwei Ziffern
+, the first one gives you the part of the country:
+= verrät die erste den Landesteil: Die
+is in Otago.
+= liegt in Otago.
+Green sign for a junction with the numbers 65 and 7 on red shields
+= Grünes Schild an einer Kreuzung mit den Nummern 65 und 7 auf roten Schildern
+5 to Nelson, 7 to Christchurch
+= 5 nach Nelson, 7 nach Christchurch
+Springs Junction, in the north of the South Island
+= Springs Junction, im Norden der Südinsel
+MattyJ44
+= MattyJ44
+The tens count from north to south:
+= Die Zehner zählen von Nord nach Süd:
+10 to 59
+= 10 bis 59
+are on the North Island,
+= liegen auf der Nordinsel,
+60 to 99
+= 60 bis 99
+on the South Island.
+= auf der Südinsel.
+One digit is a long road:
+= Eine Ziffer ist eine lange Straße: Die
+is on both islands,
+= gibt es auf beiden Inseln,
+2 to 5
+= 2 bis 5
+on the North Island,
+= auf der Nordinsel,
+6 to 8
+= 6 bis 8
+Plonk It guide: New Zealand
+= Plonk-It-Guide: Neuseeland
+All other clues for the country.
+= Alle anderen Hinweise zum Land.
+Blocks of numbers:
+= Nummernblöcke:
+NZ Transport Agency
+= NZ Transport Agency
+(CC BY-SA 4.0), December 2026, there also where every highway starts and ends. Lines of the roads, coast, towns, rivers and lakes:
+= (CC BY-SA 4.0), Dezember 2026, dort auch Anfang und Ende jedes Highways. Verlauf der Straßen, Küste, Orte, Flüsse und Seen:
+. The areas are no official borders: every place has the tens that most highways around it have. Not in the quiz: very short highways, and 32 and 47, because our map has a gap there.
+= . Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Zehner, die die meisten Highways um ihn herum haben. Nicht im Quiz: sehr kurze Highways sowie 32 und 47, weil unsere Karte dort eine Lücke hat.
+North Island: 10 to 59
+= Nordinsel: 10 bis 59
+North Island
+= Nordinsel
+Count from north to south. 10, 12 and 16 are around Auckland and north of it. 53, 58 and 59 are close to Wellington, the capital.
+= Zähle von Nord nach Süd. 10, 12 und 16 liegen bei Auckland und nördlich davon. 53, 58 und 59 liegen nah an Wellington, der Hauptstadt.
+South Island: 60 to 99
+= Südinsel: 60 bis 99
+South Island
+= Südinsel
+The count goes on from north to south. 60 starts near Nelson, 75 in Christchurch and 88 in Dunedin. 94 ends at Milford Sound.
+= Es geht von Nord nach Süd weiter. Die 60 beginnt bei Nelson, die 75 in Christchurch und die 88 in Dunedin. Die 94 endet am Milford Sound.
+Both islands
+= Beide Inseln
+both islands
+= beide Inseln
+Ready for the quiz
+= Bereit für das Quiz
 ## road-numbers-poland
 Road numbers of Poland
 = Straßennummern in Polen
