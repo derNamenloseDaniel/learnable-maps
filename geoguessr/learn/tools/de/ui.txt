@@ -287,6 +287,14 @@ slower
 written
 = geschrieben
 ## *
+Cambodia: road numbers. The first digit is the big road: 4 goes to Sihanoukville, 6 to Siem Reap
+= Kambodscha: Straßennummern. Die erste Ziffer ist die große Straße: 4 führt nach Sihanoukville, 6 nach Siem Reap
+Laos: phone codes. 071 is Luang Prabang, 021 is Vientiane
+= Laos: Vorwahlen. 071 ist Luang Prabang, 021 ist Vientiane
+Nepal: phone codes. The digit after the 0 climbs from 2 in the east to 9 in the far west, and 061 is Pokhara
+= Nepal: Vorwahlen. Die Ziffer nach der 0 steigt von 2 im Osten bis 9 im fernen Westen, und 061 ist Pokhara
+Sri Lanka, Bangladesh and Bhutan: phone codes. 021 in Sri Lanka is Jaffna, in the far north
+= Sri Lanka, Bangladesch und Bhutan: Vorwahlen. 021 ist in Sri Lanka Jaffna, ganz im Norden
 Privacy: the text now says party, as everywhere else, no longer live duel
 = Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell
 Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú
