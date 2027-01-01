@@ -102,7 +102,8 @@ window.LEARN = {
   lesson:[
     {intro:1},
     {t:"The north and the middle", ch:"regions", keys:["hdf", "nor", "idf", "ges", "bre", "pdl", "cvl"]},
-    {t:"The south", keys:["bfc", "naq", "ara", "occ", "pac", "cor"], play:["you know every region of France", "the departments are next"]},
+    {t:"The south", keys:["bfc", "naq", "ara", "occ", "pac", "cor"]},
+    {t:"All regions", ch:"all regions", html:`Now all at once. What you miss comes again.`, play:["you know every region of France", "the departments are next"]},
     {layer:"department", g:"idf", ch:"departments"}, ...["nor", "hdf", "bre", "pdl", "cvl", "ges", "bfc", "naq", "ara", "occ"].map(g => ({layer:"department", g})), {layer:"department", g:["pac", "cor"], t:"Provence and Corsica"},
     {layer:"department", t:"All departments", ch:"all departments", html:"Now all at once. What you miss comes again.", plain:1, play:["you know every department by name", "the numbers are next"]},
     {layer:"number", t:"The ten largest cities", ch:"numbers", keys:["75", "13", "69", "31", "06", "44", "34", "67", "33", "59"], html:"Start with these: Paris, Marseille, Lyon, Toulouse, Nice, Nantes, Montpellier, Strasbourg, Bordeaux and Lille."},
