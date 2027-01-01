@@ -16144,6 +16144,105 @@ All area codes
 = 23 ist der Süden, mehr als das halbe Land. 24 ist nur Maskat, 26 die Küste nordwestlich davon und die Spitze im Norden. 25 ist alles dazwischen.
 Ready for the quiz
 = Bereit fürs Quiz
+## phone-codes-united-arab-emirates
+Phone codes of the Emirates
+= Vorwahlen in den Emiraten
+Nearly every emirate has its own code: 04 is Dubai, 06 Sharjah and Ajman, 09 the east coast. {n} area codes in all.
+= Fast jedes Emirat hat seine Vorwahl: 04 ist Dubai, 06 Schardscha, 09 die Ostküste. Insgesamt {n} Vorwahlen.
+United Arab Emirates
+= Vereinigte Arabische Emirate
+e.g. 04 321 4567 or Dubai
+= z. B. 04 321 4567 oder Dubai
+Area codes
+= Vorwahlen
+Abu Dhabi
+= Abu Dhabi
+Al Ain
+= Al Ain
+Dubai
+= Dubai
+Sharjah, Ajman, Umm Al Quwain
+= Schardscha, Adschman, Umm al-Qaiwain
+Ras Al Khaimah
+= Ras al-Chaima
+Fujairah and the east coast
+= Fudschaira und die Ostküste
+The capital and the desert west of it, down to Liwa.
+= Die Hauptstadt und die Wüste westlich davon, bis hinunter nach Liwa.
+The oasis on the border with Oman.
+= Die Oase an der Grenze zum Oman.
+Only Dubai, with Hatta in the mountains.
+= Nur Dubai, mit Hatta in den Bergen.
+The three emirates right after Dubai.
+= Die drei Emirate gleich nach Dubai.
+The northern tip.
+= Die Nordspitze.
+The coast on the other side of the mountains.
+= Die Küste auf der anderen Seite der Berge.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the emirate: 0
+= Die Ziffer nach der 0 ist das Emirat: 0
+is Abu Dhabi, the capital, 0
+= ist Abu Dhabi, die Hauptstadt, 0
+is Dubai, 0
+= ist Dubai, 0
+is Ras Al Khaimah.
+= ist Ras al-Chaima.
+Two do not fit: Al Ain belongs to Abu Dhabi but has its own code, 0
+= Zwei passen nicht: Al Ain gehört zu Abu Dhabi, hat aber eine eigene Vorwahl, 0
+. And Khor Fakkan belongs to Sharjah (0
+= . Und Chor Fakkan gehört zu Schardscha (0
+) but has 0
+= ), hat aber 0
+, like the whole east coast.
+= , wie die ganze Ostküste.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 02,
+= ist 02,
+is 03,
+= ist 03,
+is 04,
+= ist 04,
+is 06,
+= ist 06,
+is 07,
+= ist 07,
+is 09.
+= ist 09.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone,
+= ist ein Handy,
+and
+= und
+are service numbers: no place.
+= sind Servicenummern: kein Ort.
+Wikipedia: phone numbers in the Emirates
+= Wikipedia: Telefonnummern in den Emiraten
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+. Only Wikipedia has 08 for the far west, but hotels in Liwa and hospitals in Ruwais and Ghayathi have 02, so it is 02 here. 09 for Khor Fakkan: the numbers of hotels and schools there. Every place in Abu Dhabi has the code of the nearest town, so the border between 02 and 03 is not exact. Towns:
+= . Nur Wikipedia nennt 08 für den äußersten Westen, aber Hotels in Liwa und Krankenhäuser in Ruwais und Ghayathi haben 02, deshalb ist es hier 02. 09 für Chor Fakkan: die Nummern von Hotels und Schulen dort. Jeder Ort in Abu Dhabi hat die Vorwahl der nächsten Stadt, deshalb ist die Grenze zwischen 02 und 03 nicht genau. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+From the west along the coast: 02, 04, 06, 07. Then 09 on the other side of the mountains. 03 is Al Ain, inland.
+= Von Westen an der Küste entlang: 02, 04, 06, 07. Dann 09 auf der anderen Seite der Berge. 03 ist Al Ain im Landesinneren.
+Ready for the quiz
+= Bereit fürs Quiz
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer

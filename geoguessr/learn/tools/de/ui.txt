@@ -82,6 +82,8 @@ Lebanon
 = Libanon
 Oman
 = Oman
+United Arab Emirates
+= Vereinigte Arabische Emirate
 Kazakhstan
 = Kasachstan
 Kyrgyzstan
@@ -106,6 +108,10 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+Nearly every emirate has its own code. Al Ain has one, too, and so has the east coast.
+= Fast jedes Emirat hat seine Vorwahl. Auch Al Ain hat eine und die Ostküste.
+The digit after the 0 gives the emirate: Where is 09?
+= Die Ziffer nach der 0 verrät das Emirat: Wo ist 09?
 A landline starts with 2, the next digit is the region.
 = Ein Festnetz beginnt mit 2, die nächste Ziffer ist die Region.
 The second digit gives the region: Where is 23?
@@ -6337,6 +6343,8 @@ Splits a tiny country into seven, cell phones say nothing
 = Teilt ein winziges Land in sieben Teile, Handys sagen nichts
 Four big regions, but most signs show cell phones
 = Vier große Gebiete, aber auf den meisten Schildern stehen Handys
+Signs in two languages, landlines lead to the emirate
+= Schilder in zwei Sprachen, das Festnetz führt zum Emirat
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map

@@ -5399,6 +5399,17 @@ The interior and the east
 = Das Landesinnere und der Osten
 The north coast and Musandam
 = Die Nordküste und Musandam
+## phone-codes-united-arab-emirates
+Sharjah, Ajman, Umm Al Quwain
+= Schardscha, Adschman, Umm al-Qaiwain
+Ras Al Khaimah
+= Ras al-Chaima
+Fujairah and the east coast
+= Fudschaira und die Ostküste
+Sharjah
+= Schardscha
+Oman
+= Oman
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund

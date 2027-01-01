@@ -147,6 +147,7 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 - Phone codes of Jordan: `learn/tools/jordan_phone.py`. Codes: Wikipedia and libphonenumber. Areas: the governorates of Natural Earth, put together. Towns: GeoNames.
 - Phone codes of Lebanon: `learn/tools/lebanon_phone.py`. Codes: Wikipedia and libphonenumber. Areas: the governorates of Natural Earth, around Beirut divided by the nearest town. Towns: GeoNames.
 - Phone codes of Oman: `learn/tools/oman_phone.py`. Codes: Wikipedia and libphonenumber. Areas: the governorates of Natural Earth, put together. Towns: GeoNames.
+- Phone codes of the United Arab Emirates: `learn/tools/emirates_phone.py`. Codes: Wikipedia and libphonenumber. Areas: the emirates of Natural Earth, Abu Dhabi divided by the nearest town. Towns: GeoNames.
 - Road numbers of the Netherlands: `learn/tools/netherlands_roads.py`. Blocks: Wikipedia, up to N399 also in the wiki of OpenStreetMap, from N401 on in its forum. Borders, lake, towns and roads: Natural Earth. The course of single roads is not drawn.
 - Road numbers of Belgium: `learn/tools/belgium_roads.py`. Digits: Wikipedia in Dutch and French, compared with roads in the list of the federal police. Borders, towns and roads: Natural Earth. The course of single roads is not drawn.
 - Road numbers of Hungary: `learn/tools/hungary_roads.py`. Rule: decree 65/2006 and the lists of main roads on Wikipedia, checked with 634 roads. Sectors: cut along the main roads, which are drawn through their towns (Wikipedia, GeoNames). Borders and roads: Natural Earth.
