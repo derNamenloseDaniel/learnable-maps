@@ -3729,6 +3729,8 @@ The east
 down to Höfn
 = bis Höfn
 ## road-numbers-ireland
+Hospital
+= Hospital
 Dublin and the northeast
 = Dublin und der Nordosten
 The northwest
@@ -5388,6 +5390,15 @@ Keserwan and Byblos
 = Keserwan und Byblos
 Israel
 = Israel
+## phone-codes-oman
+The south
+= Der Süden
+Muscat
+= Maskat
+The interior and the east
+= Das Landesinnere und der Osten
+The north coast and Musandam
+= Die Nordküste und Musandam
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund

@@ -27,5 +27,5 @@ if __name__ == "__main__":
     A = {f["properties"]["name"]: make_valid(q.shape(f["geometry"])) for f in q.rd(f"{SRC}/ne_10m_admin_1_states_provinces.geojson")["features"] if f["properties"]["adm0_a3"] == "OMN"}
     items = [dict(key=k, n=n, a=k, g=k[1], geom=unary_union([A[x].buffer(.003) for x in a.split(",")]).buffer(-.003).simplify(.01), city=xy[c]) for k, (n, a, c) in C.items()]
     F = q.rd(f"{SRC}/ne_10m_admin_0_countries.geojson")["features"]; nb = unary_union([make_valid(q.shape(f["geometry"])).intersection(view) for f in F if f["properties"]["ADM0_A3"] != "OMN"]).simplify(.015)
-    D = q.write(KEY, LEARN, P, {"1": items}, base=dict(land=nb, names=[("Saudi Arabia", 52.6, 21.0), ("United Arab Emirates", 53.6, 23.6), ("Iran", 57.9, 26.9), ("Yemen", 51.4, 17.2)], cities=CITIES), minarea=1)
+    D = q.write(KEY, LEARN, P, {"1": items}, base=dict(land=nb, names=[("Saudi Arabia", 52.6, 21.0), ("UAE", 54.1, 23.6), ("Iran", 57.9, 26.9), ("Yemen", 51.4, 17.2)], cities=CITIES), minarea=1)
     print(D["fit"], {k: (v["b"], v["l"]) for k, v in D["layers"]["1"]["items"].items()}, os.path.getsize(f"{LEARN}/data/{KEY}.js") // 1000, "KB")

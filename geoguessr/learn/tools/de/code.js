@@ -50,6 +50,7 @@ const PLACES = { // towns and regions with a name of their own in German
   georgia:{"Tbilisi":"Tiflis", "Kutaisi":"Kutaissi", "Rustavi":"Rustawi", "Zugdidi":"Sugdidi", "Telavi":"Telawi", "Akhaltsikhe":"Achalziche", "Chiatura":"Tschiatura", "Ozurgeti":"Osurgeti", "Zestaponi":"Sestaponi", "Borjomi":"Bordschomi", "Mtskheta":"Mzcheta", "Tsageri":"Zageri", "Abkhazia":"Abchasien", "Azerbaijan":"Aserbaidschan", "Armenia":"Armenien", "Russia":"Russland", "Turkey":"Türkei"},
   jordan:{"Aqaba":"Akaba", "Salt":"Salt", "Jerash":"Dscharasch", "Ajloun":"Adschlun", "Saudi Arabia":"Saudi-Arabien", "Syria":"Syrien", "Iraq":"Irak", "Egypt":"Ägypten"},
   lebanon:{"Tyre":"Tyros", "Zahle":"Zahlé", "Jounieh":"Dschunija", "Nabatieh":"Nabatija", "Syria":"Syrien"},
+  oman:{"Muscat":"Maskat", "Salalah":"Salala", "Sohar":"Suhar", "Khasab":"Chasab", "Al Buraimi":"Al-Buraimi", "Saudi Arabia":"Saudi-Arabien", "UAE":"Emirate", "Iran":"Iran", "Yemen":"Jemen"},
   portugal:{"Lisbon":"Lissabon", "Azores":"Azoren", "Spain":"Spanien", "Tagus":"Tejo"},
   germany:{"Saxony":"Sachsen", "Saxony-Anhalt":"Sachsen-Anhalt", "Thuringia":"Thüringen", "Hesse":"Hessen", "North Rhine-Westphalia":"Nordrhein-Westfalen", "Rhineland-Palatinate":"Rheinland-Pfalz", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "Lower Saxony":"Niedersachsen", "Bavaria":"Bayern"}
 };

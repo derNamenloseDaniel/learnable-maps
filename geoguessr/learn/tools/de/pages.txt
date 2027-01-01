@@ -16059,6 +16059,91 @@ Along the coast from north to south: 06, 09, 04, 01, 05, 07. Only 08 has no coas
 = An der Küste von Nord nach Süd: 06, 09, 04, 01, 05, 07. Nur 08 hat keine Küste.
 Ready for the quiz
 = Bereit fürs Quiz
+## phone-codes-oman
+Phone codes of Oman
+= Vorwahlen im Oman
+A landline starts with 2, the next digit is the region: 23 is Salalah in the far south. Only {n} areas.
+= Ein Festnetz beginnt mit 2, die nächste Ziffer ist die Region: 23 ist Salala tief im Süden. Nur {n} Gebiete.
+Oman
+= Oman
+e.g. 2329 1234 or Salalah
+= z. B. 2329 1234 oder Salala
+Area codes
+= Vorwahlen
+The south
+= Der Süden
+Muscat
+= Maskat
+The interior and the east
+= Das Landesinnere und der Osten
+The north coast and Musandam
+= Die Nordküste und Musandam
+Salalah and the empty desert north of it.
+= Salala und die leere Wüste nördlich davon.
+Only the capital and its surroundings.
+= Nur die Hauptstadt und ihre Umgebung.
+Behind the mountains: Nizwa, Ibri, Al Buraimi. And Sur in the east.
+= Hinter den Bergen: Nizwa, Ibri, Al-Buraimi. Und Sur im Osten.
+The coast northwest of Muscat with Sohar, and Khasab at the very top.
+= Die Küste nordwestlich von Maskat mit Suhar, und Chasab ganz oben.
+How to read a number
+= So liest du eine Nummer
+A landline has eight digits and starts with 2. The second digit is the region: 2
+= Ein Festnetz hat acht Ziffern und beginnt mit 2. Die zweite Ziffer ist die Region: 2
+is the south with Salalah, 2
+= ist der Süden mit Salala, 2
+the north coast with Sohar.
+= die Nordküste mit Suhar.
+Between them are 2
+= Dazwischen liegen 2
+, the capital Muscat, and 2
+= , die Hauptstadt Maskat, und 2
+, the interior with Nizwa and the east with Sur.
+= , das Landesinnere mit Nizwa und der Osten mit Sur.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 23,
+= ist 23,
+is 24,
+= ist 24,
+is 25,
+= ist 25,
+is 26.
+= ist 26.
+There is no 0 in front. From abroad it is
+= Vorn steht keine 0. Aus dem Ausland steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+or
+= oder
+in front is a cell phone: no place.
+= vorn ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Oman
+= Wikipedia: Telefonnummern im Oman
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+. Al Buraimi is in neither of them: its hospital and a
+= . Al-Buraimi steht in keiner von beiden: Sein Krankenhaus und eine
+list of towns
+= Liste der Städte
+have 25. Numbers with 22 are newer and say nothing about the place. Towns:
+= haben 25. Nummern mit 22 sind neuer und sagen nichts über den Ort. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+23 is the south, more than half of the country. 24 is only Muscat, 26 the coast northwest of it and the tip in the north. 25 is everything between.
+= 23 ist der Süden, mehr als das halbe Land. 24 ist nur Maskat, 26 die Küste nordwestlich davon und die Spitze im Norden. 25 ist alles dazwischen.
+Ready for the quiz
+= Bereit fürs Quiz
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
