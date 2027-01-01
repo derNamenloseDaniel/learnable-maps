@@ -61,22 +61,22 @@ Research of December 2026. All clues with scores, reasons and sources are in `co
 | Senegal | N roads | Where does the N2 run? | 7 | medium | one |
 | Tunisia | First two digits of a phone number | Where do numbers start with 74? | 8 | small | two |
 | **Asia** | | | | | |
-| Bangladesh | N1 to N8: the first digit is the direction from Dhaka | Where is the road N704? | 8 | small | one |
-| Bhutan | First digit 2 to 8 | Where is 03? | 7 | small | one |
-| Cambodia | The one-digit main roads around Phnom Penh | Where does main road 6 run? | 8 | medium | two |
+| Bangladesh | Old area codes: first digits 2 to 9 | Where is 0821? | 8 | small | two |
+| Bhutan | First digit 2 to 8 | Where is 03? | 7 | small | two |
+| Cambodia | The first digit of the road number | Where is road 57? | 7 | medium | two |
 | Georgia | Area codes: 3 is east, 4 is west | Is 0422 in the east or in the west, and which town is it? | 10 | small | one |
 | Israel | Road numbers rise from south to north | Is road 25 in the south, the middle or the north? | 3 | small | two |
 | Jordan | Area codes 02, 03, 05, 06 | Where is 03? | 4 | small | one |
 | Kazakhstan | Area codes 710 to 729 | Where is 8 (712)? | 18 | small | one |
 | Kyrgyzstan | Area codes 31 to 39 | Where is 0352? | 7 | small | one |
-| Laos | Area codes of the five covered towns | Which town has 071? | 5 | small | one |
+| Laos | Area codes | Where is 071? | 17 | small | two |
 | Lebanon | Area codes 01 to 09 | Where is 06? | 7 | small | one |
 | Malaysia | Letter of the state road | Which state has road D 23? | 13 | small | two |
 | Mongolia | Gear on the pickup gives the region | Where does the car look like this? | 5 | large | two |
-| Nepal | Area codes rise from east to west | Where is 071? | 9 | small | one |
+| Nepal | Area codes rise from east to west | Where is 071? | 9 | small | two |
 | Oman | Landlines: 23, 24, 25, 26 | Where is a number that starts with 23? | 4 | small | one |
 | South Korea | Area codes | Where in South Korea is 054? | 17 | small | one |
-| Sri Lanka | Area codes 011 to 091 | Where is 055? | 29 | small | one |
+| Sri Lanka | Area codes 011 to 091 | Where is 055? | 29 | small | two |
 | Taiwan | Pole plates: the first letter is a block on the map | Where is a pole that starts with H? | 25 | medium | two |
 | United Arab Emirates | Six area codes | Where is 09? | 6 | small | one |
 | **Europe** | | | | | |

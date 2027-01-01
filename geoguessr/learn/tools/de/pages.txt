@@ -19852,3 +19852,691 @@ All main roads
 = Alle Hauptstraßen
 Towns with two roads are the best places to know: Coronel Oviedo has PY02 and PY08, San Estanislao PY03 and PY08, Concepción PY05 and PY22.
 = Städte mit zwei Straßen helfen am meisten: Coronel Oviedo hat PY02 und PY08, San Estanislao PY03 und PY08, Concepción PY05 und PY22.
+
+## phone-codes-laos
+Phone codes of Laos
+= Vorwahlen in Laos
+021 is Vientiane, 071 is Luang Prabang: {n} codes, one for each province, and the first digit is the part of the country.
+= 021 ist Vientiane, 071 ist Luang Prabang: {n} Vorwahlen, eine für jede Provinz, und die erste Ziffer ist der Landesteil.
+Laos
+= Laos
+e.g. 071 212 345 or Pakse
+= z. B. 071 212 345 oder Pakse
+02 is Vientiane, 05 is east of it along the Mekong.
+= 02 ist Vientiane, 05 liegt östlich davon am Mekong.
+03 and 04, from Savannakhet down to Cambodia.
+= 03 und 04, von Savannakhet bis hinunter nach Kambodscha.
+06 is the east, 07 is around Luang Prabang, 08 is the top.
+= 06 ist der Osten, 07 liegt um Luang Prabang, 08 ganz oben.
+The capital and a small area around it.
+= Die Hauptstadt und ein kleines Gebiet darum.
+North of the capital, with Vang Vieng.
+= Nördlich der Hauptstadt, mit Vang Vieng.
+From the Mekong to Vietnam, with Thakhek.
+= Vom Mekong bis Vietnam, mit Thakhek.
+East of the capital, along the Mekong.
+= Östlich der Hauptstadt, am Mekong entlang.
+The southwest corner, with Pakse.
+= Die Ecke im Südwesten, mit Pakse.
+North of Pakse, from Thailand to Vietnam.
+= Nördlich von Pakse, von Thailand bis Vietnam.
+The southeast corner.
+= Die Ecke im Südosten.
+Between Salavan and Attapeu, at Vietnam.
+= Zwischen Salavan und Attapeu, an Vietnam.
+The wide part in the south.
+= Das breite Stück im Süden.
+The high plain in the east, with Phonsavan.
+= Die Hochebene im Osten, mit Phonsavan.
+The northeast corner.
+= Die Ecke im Nordosten.
+The old royal town, in the middle of the north.
+= Die alte Königsstadt, in der Mitte des Nordens.
+West of the Mekong, a long strip at Thailand.
+= Westlich des Mekong, ein langer Streifen an Thailand.
+North of Luang Prabang.
+= Nördlich von Luang Prabang.
+At the Golden Triangle, between Thailand and Myanmar.
+= Am Goldenen Dreieck, zwischen Thailand und Myanmar.
+The northwest, at China and Myanmar.
+= Der Nordwesten, an China und Myanmar.
+The top, between China and Vietnam.
+= Ganz oben, zwischen China und Vietnam.
+The first
+= Die ersten
+are the area code, one for each province. Two of them already show the part of the country:
+= sind die Vorwahl, eine für jede Provinz. Zwei davon zeigen schon den Landesteil:
+is Vientiane,
+= ist Vientiane,
+is east of it: 051 is Thakhek.
+= liegt östlich davon: 051 ist Thakhek.
+are the south: 031 is Pakse, 041 is Savannakhet.
+= sind der Süden: 031 ist Pakse, 041 ist Savannakhet.
+are the north: 071 is Luang Prabang.
+= sind der Norden: 071 ist Luang Prabang.
+Most numbers on signs start with
+= Die meisten Nummern auf Schildern beginnen mit
+: a mobile phone, no place.
+= : ein Handy, kein Ort.
+is no place either. From abroad the 0 is missing: +856 21.
+= ist auch kein Ort. Aus dem Ausland fehlt die 0: +856 21.
+Wikipedia: phone numbers in Laos
+= Wikipedia: Telefonnummern in Laos
+All codes with their provinces.
+= Alle Vorwahlen mit ihren Provinzen.
+Codes and their provinces:
+= Vorwahlen und ihre Provinzen:
+. Compared with real numbers from every province: the
+= . Verglichen mit echten Nummern aus jeder Provinz: den
+airports
+= Flughäfen
+, the
+= , den
+offices of the provinces
+= Ämtern der Provinzen
+and a hotel in Vang Vieng. Xaisomboun is a new province: it has the code of Vientiane Province, 023, and is not on this map. Places with Street View:
+= und einem Hotel in Vang Vieng. Xaisomboun ist eine neue Provinz: Sie hat die Vorwahl der Provinz Vientiane, 023, und ist nicht auf dieser Karte. Orte mit Street View:
+. Borders, towns and road map:
+= . Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Five towns with Street View
+= Fünf Städte mit Street View
+Until now, most of the Street View pictures are from five towns: 21 Vientiane, 23 Vang Vieng, 31 Pakse, 41 Savannakhet, 71 Luang Prabang.
+= Bisher kommen die meisten Bilder von Street View aus fünf Städten: 21 Vientiane, 23 Vang Vieng, 31 Pakse, 41 Savannakhet, 71 Luang Prabang.
+you already know the five towns
+= du kennst schon die fünf Städte
+the next ones are around them
+= die nächsten liegen um sie herum
+The middle and the south
+= Die Mitte und der Süden
+031 to 054
+= 031 bis 054
+Down the Mekong: 54 Paksan, 51 Thakhek, 41 Savannakhet, 31 Pakse. Behind Pakse, from north to south: 34, 38, 36.
+= Den Mekong hinunter: 54 Paksan, 51 Thakhek, 41 Savannakhet, 31 Pakse. Hinter Pakse, von Nord nach Süd: 34, 38, 36.
+you already know half of the country
+= du kennst schon das halbe Land
+the next ones are in the mountains of the north
+= die nächsten liegen in den Bergen im Norden
+061 to 088
+= 061 bis 088
+6 is the east: 61 Phonsavan, 64 Xam Neua. 7 is the middle: 71 Luang Prabang, 74 west of it. 8 is the top: 81, 84, 86, 88.
+= 6 ist der Osten: 61 Phonsavan, 64 Xam Neua. 7 ist die Mitte: 71 Luang Prabang, 74 westlich davon. 8 ist ganz oben: 81, 84, 86, 88.
+Codes that end in 1 are the towns to know first: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.
+= Vorwahlen mit einer 1 am Ende sind die Städte, die man zuerst kennen sollte: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.
+
+## road-numbers-cambodia
+Road numbers of Cambodia
+= Straßennummern in Kambodscha
+57 starts on main road 5, 33 on main road 3. The first digit tells you which of {n} main roads is near.
+= Die 57 beginnt an Hauptstraße 5, die 33 an der 3. Die erste Ziffer sagt, welche von {n} Hauptstraßen nahe ist.
+Cambodia
+= Kambodscha
+e.g. 57 or Battambang
+= z. B. 57 oder Battambang
+Digit map
+= Ziffernkarte
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Road 1: Phnom Penh to Bavet
+= Straße 1: Phnom Penh bis Bavet
+Road 2: Phnom Penh to Takeo
+= Straße 2: Phnom Penh bis Takeo
+Road 3: Phnom Penh to Kampot
+= Straße 3: Phnom Penh bis Kampot
+Road 4: Phnom Penh to Sihanoukville
+= Straße 4: Phnom Penh bis Sihanoukville
+Road 5: Phnom Penh to Poipet
+= Straße 5: Phnom Penh bis Poipet
+Road 6: Phnom Penh to Siem Reap
+= Straße 6: Phnom Penh bis Siem Reap
+Road 7: Skuon to Stung Treng
+= Straße 7: Skuon bis Stung Treng
+Southeast to Vietnam. Road 11 goes north through Prey Veng.
+= Nach Südosten bis Vietnam. Straße 11 führt nach Norden durch Prey Veng.
+Straight south to Vietnam. Road 21 follows the river Bassac.
+= Gerade nach Süden bis Vietnam. Straße 21 folgt dem Fluss Bassac.
+To the coast. Road 33 goes on past Kep.
+= An die Küste. Straße 33 führt weiter an Kep vorbei.
+To the big port. Road 48 goes west to Koh Kong.
+= Zum großen Hafen. Straße 48 führt nach Westen bis Koh Kong.
+South of the big lake, to Thailand. Road 57 goes to Pailin.
+= Südlich des großen Sees, bis Thailand. Straße 57 führt nach Pailin.
+North of the big lake. Road 62 goes to Preah Vihear.
+= Nördlich des großen Sees. Straße 62 führt nach Preah Vihear.
+The whole east, up to Laos. Roads 76 and 78 go into the hills.
+= Der ganze Osten, bis hinauf nach Laos. Die Straßen 76 und 78 führen in die Hügel.
+How to read a road number
+= So liest du eine Straßennummer
+Main roads
+= Hauptstraßen
+have one digit. They leave Phnom Penh clockwise:
+= haben eine Ziffer. Sie verlassen Phnom Penh im Uhrzeigersinn:
+southeast,
+= nach Südosten,
+south,
+= nach Süden,
+and
+= und
+to the coast,
+= an die Küste,
+northwest,
+= nach Nordwesten,
+north,
+= nach Norden,
+northeast.
+= nach Nordosten.
+A road with
+= Eine Straße mit
+two digits
+= zwei Ziffern
+belongs to the main road with its
+= gehört zur Hauptstraße mit ihrer
+first digit
+= ersten Ziffer
+leaves road
+= verlässt Straße
+in Battambang,
+= in Battambang,
+in Kampot,
+= in Kampot,
+in Snuol.
+= in Snuol.
+The number is on white stones with a red top, one every kilometer.
+= Die Nummer steht auf weißen Steinen mit roter Spitze, einer pro Kilometer.
+Three digits
+= Drei Ziffern
+follow another order: no area. They are not asked.
+= folgen einer anderen Ordnung: kein Gebiet. Sie werden nicht gefragt.
+Wikipedia: roads in Cambodia
+= Wikipedia: Straßen in Kambodscha
+The main roads with their start and end.
+= Die Hauptstraßen mit Anfang und Ende.
+The main roads:
+= Die Hauptstraßen:
+and its pages about the single roads. The roads with two digits: pages about districts and provinces in the English and the
+= und die Seiten dort über die einzelnen Straßen. Die Straßen mit zwei Ziffern: Seiten über Bezirke und Provinzen in der englischen und der
+Khmer Wikipedia
+= Khmer-Wikipedia
+, and reports about road works by the Asian Development Bank, JICA, Xinhua and China Daily. Checked with 20 roads: all of them belong to the main road with their first digit. One road breaks the rule: the new road 10 from Koh Kong to Battambang. The short road 8 in the southeast is left out. The areas are no official borders: every place has the digit that most roads around it have. The roads are drawn through their towns (
+= , und Berichte über Straßenbau von der Asiatischen Entwicklungsbank, JICA, Xinhua und China Daily. Geprüft mit 20 Straßen: Alle gehören zur Hauptstraße mit ihrer ersten Ziffer. Eine Straße bricht die Regel: die neue Straße 10 von Koh Kong nach Battambang. Die kurze Straße 8 im Südosten fehlt. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer der meisten Straßen um ihn herum. Die Straßen sind durch ihre Orte gezeichnet (
+, CC BY 4.0), so they are not exact. Borders, towns and road map:
+= , CC BY 4.0), also nicht genau. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The south: 1 to 4
+= Der Süden: 1 bis 4
+From Vietnam to the coast: 1, 2, 3, 4. The coast has two digits: Kampot and Kep 3, Sihanoukville and Koh Kong 4.
+= Von Vietnam bis zur Küste: 1, 2, 3, 4. Die Küste hat zwei Ziffern: Kampot und Kep 3, Sihanoukville und Koh Kong 4.
+you already know the south
+= du kennst schon den Süden
+the next ones go around the big lake
+= die nächsten führen um den großen See
+The north: 5 to 7
+= Der Norden: 5 bis 7
+The big lake is between 5 and 6. Both end in the west, close to Thailand. Road 7 is the only one that does not start in Phnom Penh: it leaves road 6 in Skuon.
+= Der große See liegt zwischen 5 und 6. Beide enden im Westen, nahe an Thailand. Nur Straße 7 beginnt nicht in Phnom Penh: Sie verlässt Straße 6 in Skuon.
+All digits
+= Alle Ziffern
+All main roads meet in Phnom Penh, so there the number says little. Samraong in the north is reached by two: 56 from Sisophon and 68 from road 6.
+= Alle Hauptstraßen treffen sich in Phnom Penh, dort sagt die Nummer wenig. Nach Samraong im Norden führen zwei: 56 von Sisophon und 68 von Straße 6.
+
+## phone-codes-bangladesh
+Phone codes of Bangladesh
+= Vorwahlen in Bangladesch
+031 is Chattogram, 0821 is Sylhet. The digit after the 0 gives you one of {n} parts of the country.
+= 031 ist Chittagong, 0821 ist Sylhet. Die Ziffer nach der 0 verrät dir einen von {n} Landesteilen.
+Bangladesh
+= Bangladesch
+e.g. 0821 712 345 or Khulna
+= z. B. 0821 712 345 oder Khulna
+Dhaka
+= Dhaka
+The southeast
+= Der Südosten
+The southwest
+= Der Südwesten
+The north
+= Der Norden
+The west
+= Der Westen
+The east
+= Der Osten
+Around Dhaka
+= Rund um Dhaka
+North of Dhaka
+= Nördlich von Dhaka
+Only the capital and the towns at its edge.
+= Nur die Hauptstadt und die Orte an ihrem Rand.
+From Noakhali and Feni down to Cox's Bazar: 031 is Chattogram.
+= Von Noakhali und Feni bis Cox's Bazar: 031 ist Chittagong.
+The whole southwest, up to Jashore: 041 is Khulna, 0431 is Barishal.
+= Der ganze Südwesten, hinauf bis Jashore: 041 ist Khulna, 0431 ist Barishal.
+The northwest corner: 051 is Bogura, 0521 is Rangpur.
+= Die Nordwestecke: 051 ist Bogura, 0521 ist Rangpur.
+All around the capital: 0631 is Faridpur.
+= Rings um die Hauptstadt: 0631 ist Faridpur.
+Along the border with India: 0721 is Rajshahi, 071 is Kushtia.
+= Entlang der Grenze zu Indien: 0721 ist Rajshahi, 071 ist Kushtia.
+From Cumilla up to Sylhet: 081 and 0821.
+= Von Kumilla bis hinauf nach Sylhet: 081 und 0821.
+091 is Mymensingh, 0921 is Tangail.
+= 091 ist Maimansingh, 0921 ist Tangail.
+The
+= Die
+digit after the 0
+= Ziffer nach der 0
+is the part of the country:
+= ist der Landesteil:
+is Chattogram,
+= ist Chittagong,
+is Khulna,
+= ist Khulna,
+is Rangpur,
+= ist Rangpur,
+is Rajshahi,
+= ist Rajshahi,
+is Sylhet.
+= ist Sylhet.
+is a mobile phone: no place. Most numbers on signs are like that.
+= ist ein Handy: kein Ort. Die meisten Nummern auf Schildern sind so.
+is Dhaka only on old signs, with up to eight more digits. New numbers have 02 and
+= ist nur auf alten Schildern Dhaka, mit bis zu acht weiteren Ziffern. Neue Nummern haben 02 und
+nine
+= neun
+more, in the whole country.
+= weitere, im ganzen Land.
+Many signs have Bengali digits. From 0 to 9:
+= Viele Schilder haben bengalische Ziffern. Von 0 bis 9:
+From abroad the 0 is missing: +880 31.
+= Aus dem Ausland fehlt die 0: +880 31.
+Wikipedia: phone numbers in Bangladesh
+= Wikipedia: Telefonnummern in Bangladesch
+The old codes with their districts.
+= Die alten Vorwahlen mit ihren Distrikten.
+, compared with the phone list of
+= , verglichen mit der Telefonliste von
+libphonenumber
+= libphonenumber
+. Only codes that are the same in both are asked. Magura and Gopalganj have two different codes in these lists. Since 2020 the numbers are changed step by step (
+= . Gefragt werden nur Vorwahlen, die in beiden gleich sind. Magura und Gopalganj haben in diesen Listen zwei verschiedene Vorwahlen. Seit 2020 werden die Nummern nach und nach umgestellt (
+The Business Standard
+= The Business Standard
+), so the codes here help with old signs. The areas are estimated: inside a division every place has the digit of the nearest town. Close to a line the real code can differ. Places with Street View:
+= ), die Vorwahlen hier helfen also bei alten Schildern. Die Gebiete sind geschätzt: In einer Division hat jeder Ort die Ziffer der nächsten Stadt. Nahe an einer Linie kann die echte Vorwahl anders sein. Orte mit Street View:
+. Borders and road map:
+= . Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+(CC BY 4.0).
+= (CC BY 4.0).
+The south and the middle: 02, 03, 04, 06
+= Der Süden und die Mitte: 02, 03, 04, 06
+2 is Dhaka, 6 is the land around it. The coast has two digits: 3 in the east with Chattogram, 4 in the west with Khulna and Barishal.
+= 2 ist Dhaka, 6 das Land darum herum. Die Küste hat zwei Ziffern: 3 im Osten mit Chittagong, 4 im Westen mit Khulna und Barishal.
+you already know the south
+= den Süden kennst du schon
+the next ones are the north and the borders
+= als Nächstes kommen der Norden und die Ränder
+The north and the borders: 05, 07, 08, 09
+= Der Norden und die Ränder: 05, 07, 08, 09
+From west to east: 7 Rajshahi, 5 Bogura and Rangpur, 9 Mymensingh, 8 Sylhet. 8 is long: it goes down to Cumilla, next to the 3 of Chattogram.
+= Von West nach Ost: 7 Rajshahi, 5 Bogura und Rangpur, 9 Maimansingh, 8 Sylhet. Die 8 ist lang: Sie reicht hinunter bis Kumilla, neben die 3 von Chittagong.
+All digits
+= Alle Ziffern
+The digit does not follow the divisions: Bogura is in the division Rajshahi, but has 051. Kushtia is in the division Khulna, but has 071.
+= Die Ziffer folgt nicht den Divisionen: Bogura liegt in der Division Rajshahi, hat aber 051. Kushtia liegt in der Division Khulna, hat aber 071.
+
+## phone-codes-sri-lanka
+Phone codes of Sri Lanka
+= Vorwahlen in Sri Lanka
+021 is Jaffna, 081 is Kandy: {n} area codes on shop signs, and the first digit is the part of the island.
+= 021 ist Jaffna, 081 ist Kandy: {n} Vorwahlen auf Ladenschildern, und die erste Ziffer ist der Teil der Insel.
+Sri Lanka
+= Sri Lanka
+e.g. 081 2 234 567 or Galle
+= z. B. 081 2 234 567 oder Galle
+The north
+= Der Norden
+The south
+= Der Süden
+The east
+= Der Osten
+The hills
+= Das Bergland
+Around Colombo
+= Rund um Colombo
+02, from the top down: 021 is Jaffna, 027 is Polonnaruwa.
+= 02, von oben nach unten: 021 ist Jaffna, 027 ist Polonnaruwa.
+011 is Colombo. 03 is the coast and the land around it.
+= 011 ist Colombo. 03 sind die Küste und das Land darum herum.
+04 and 09: the south coast and Ratnapura.
+= 04 und 09: die Südküste und Ratnapura.
+05 and 08: Kandy, tea hills and the land east of them.
+= 05 und 08: Kandy, die Teeberge und das Land östlich davon.
+06 is the east coast. Only Matale is inland.
+= 06 ist die Ostküste. Nur Matale liegt im Inneren.
+The biggest city and its suburbs.
+= Die größte Stadt und ihre Vororte.
+The top of the island, with Kilinochchi and Mullaitivu.
+= Die Spitze der Insel, mit Kilinochchi und Mullaitivu.
+The northwest coast, close to India.
+= Die Nordwestküste, nahe an Indien.
+Inland, between Jaffna and Anuradhapura.
+= Im Inneren, zwischen Jaffna und Anuradhapura.
+The wide dry land in the north, with the old royal city.
+= Das weite trockene Land im Norden, mit der alten Königsstadt.
+On the east coast, but with a 2.
+= An der Ostküste, aber mit einer 2.
+Inland, the second old royal city.
+= Im Inneren, die zweite alte Königsstadt.
+The coast at the airport.
+= Die Küste beim Flughafen.
+The long west coast north of Negombo, up to Puttalam.
+= Die lange Westküste nördlich von Negombo, bis hinter Puttalam.
+Inland, northeast of Colombo.
+= Im Inneren, nordöstlich von Colombo.
+The coast south of Panadura, with Beruwala.
+= Die Küste südlich von Panadura, mit Beruwala.
+Between Colombo and Kandy.
+= Zwischen Colombo und Kandy.
+The east end of the Colombo district.
+= Das Ostende des Distrikts Colombo.
+Inland, northwest of Kandy.
+= Im Inneren, nordwestlich von Kandy.
+The coast right south of Colombo.
+= Die Küste direkt südlich von Colombo.
+The southern tip.
+= Die Südspitze.
+Inland, the land of gems.
+= Im Inneren, das Land der Edelsteine.
+The dry southeast coast.
+= Die trockene Südostküste.
+The southwest corner, with a digit of its own.
+= Die Südwestecke, mit einer eigenen Ziffer.
+Tea hills, west of Nuwara Eliya.
+= Teeberge, westlich von Nuwara Eliya.
+The highest town.
+= Die höchste Stadt.
+South of Kandy, in the same district.
+= Südlich von Kandy, im selben Distrikt.
+The east of the hills and the land below them, with Monaragala.
+= Der Osten des Berglands und das Land darunter, mit Monaragala.
+South of Badulla, with Ella.
+= Südlich von Badulla, mit Ella.
+The old royal city in the middle, with a digit of its own.
+= Die alte Königsstadt in der Mitte, mit einer eigenen Ziffer.
+Inland in the east.
+= Im Osten, nicht an der Küste.
+The coast with long lagoons.
+= Die Küste mit langen Lagunen.
+North of Kandy, in the middle of the island.
+= Nördlich von Kandy, mitten auf der Insel.
+A short piece of coast south of Batticaloa.
+= Ein kurzes Stück Küste südlich von Batticaloa.
+The first
+= Die ersten
+are the area code. Two of them already show the part of the island:
+= sind die Vorwahl. Schon zwei davon zeigen den Teil der Insel:
+is the north: 021 is Jaffna, 025 is Anuradhapura.
+= ist der Norden: 021 ist Jaffna, 025 ist Anuradhapura.
+is Colombo,
+= ist Colombo,
+is around it: 031 is Negombo.
+= liegt darum herum: 031 ist Negombo.
+are the south: 041 is Matara, 091 is Galle.
+= sind der Süden: 041 ist Matara, 091 ist Galle.
+are the hills: 052 is Nuwara Eliya, 081 is Kandy.
+= sind das Bergland: 052 ist Nuwara Eliya, 081 ist Kandy.
+is the east: 065 is Batticaloa.
+= ist der Osten: 065 ist Batticaloa.
+is a mobile phone: no place. From abroad the 0 is missing: +94 81.
+= ist ein Handy: kein Ort. Aus dem Ausland fehlt die 0: +94 81.
+Wikipedia: phone numbers in Sri Lanka
+= Wikipedia: Telefonnummern in Sri Lanka
+All codes with their districts.
+= Alle Vorwahlen mit ihren Distrikten.
+, compared with the phone list of
+= , verglichen mit der Telefonliste von
+libphonenumber
+= libphonenumber
+and the numbers of the
+= und den Nummern der
+district offices
+= Distriktämter
+. 021 for Kilinochchi and Mullaitivu comes from these offices. Seven districts have two or three codes. Nobody publishes the lines between them, so every place there has the code of the nearest town. Places with Street View:
+= . 021 für Kilinochchi und Mullaitivu kommt von diesen Ämtern. Sieben Distrikte haben zwei oder drei Vorwahlen. Niemand veröffentlicht die Linien dazwischen, deshalb hat dort jeder Ort die Vorwahl der nächsten Stadt. Orte mit Street View:
+. Borders and road map:
+= . Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+(CC BY 4.0).
+= (CC BY 4.0).
+The north: 02
+= Der Norden: 02
+021 to 027
+= 021 bis 027
+From the top down: 21 Jaffna, 23 Mannar, 24 Vavuniya, 25 Anuradhapura, 26 Trincomalee, 27 Polonnaruwa.
+= Von oben nach unten: 21 Jaffna, 23 Mannar, 24 Vavuniya, 25 Anuradhapura, 26 Trincomalee, 27 Polonnaruwa.
+you already know the north
+= den Norden kennst du schon
+the next ones are around Colombo
+= als Nächstes geht es rund um Colombo
+Around Colombo: 01 and 03
+= Rund um Colombo: 01 und 03
+011 to 038
+= 011 bis 038
+On the coast, from north to south: 32 Chilaw, 31 Negombo, 11 Colombo, 38 Panadura, 34 Kalutara. Inland: 33 Gampaha, 36 Avissawella, 35 Kegalle, 37 Kurunegala.
+= An der Küste, von Nord nach Süd: 32 Chilaw, 31 Negombo, 11 Colombo, 38 Panadura, 34 Kalutara. Im Inneren: 33 Gampaha, 36 Avissawella, 35 Kegalle, 37 Kurunegala.
+you already know the north and the west
+= den Norden und den Westen kennst du schon
+the next ones are the south and the east
+= als Nächstes kommen der Süden und der Osten
+The south and the east: 04, 09, 06
+= Der Süden und der Osten: 04, 09, 06
+041 to 067, 091
+= 041 bis 067, 091
+On the south coast, from west to east: 91 Galle, 41 Matara, 47 Hambantota. On the east coast, from south to north: 67 Kalmunai, 65 Batticaloa. 66 breaks the rule: Matale is next to Kandy.
+= An der Südküste, von West nach Ost: 91 Galle, 41 Matara, 47 Hambantota. An der Ostküste, von Süd nach Nord: 67 Kalmunai, 65 Batticaloa. 66 bricht die Regel: Matale liegt neben Kandy.
+you already know all coasts
+= alle Küsten kennst du schon
+the next ones are in the hills
+= als Nächstes geht es ins Bergland
+The hills: 05 and 08
+= Das Bergland: 05 und 08
+051 to 057, 081
+= 051 bis 057, 081
+From Kandy to the south and then east: 81 Kandy, 54 Nawalapitiya, 51 Hatton, 52 Nuwara Eliya, 57 Bandarawela, 55 Badulla.
+= Von Kandy nach Süden und dann nach Osten: 81 Kandy, 54 Nawalapitiya, 51 Hatton, 52 Nuwara Eliya, 57 Bandarawela, 55 Badulla.
+Two towns are not where their digit is: Trincomalee, 26, is on the east coast. Matale, 66, is in the middle.
+= Zwei Städte liegen nicht dort, wo ihre Ziffer ist: Trincomalee, 26, liegt an der Ostküste. Matale, 66, liegt in der Mitte.
+
+## phone-codes-bhutan
+Phone codes of Bhutan
+= Vorwahlen in Bhutan
+02 is Thimphu, 08 is Paro. The first digit of a landline number gives you one of {n} areas.
+= 02 ist Thimphu, 08 ist Paro. Die erste Ziffer einer Festnetznummer verrät dir eins von {n} Gebieten.
+Bhutan
+= Bhutan
+e.g. 08 271 234 or Thimphu
+= z. B. 08 271 234 oder Thimphu
+Around the capital
+= Rund um die Hauptstadt
+The capital, and the valleys of Punakha and Wangdue east of it.
+= Die Hauptstadt und östlich davon die Täler von Punakha und Wangdue.
+Also Zhemgang, down to the south.
+= Auch Zhemgang, bis hinunter in den Süden.
+Four districts, up to China.
+= Vier Distrikte, bis hinauf nach China.
+The main gate to India.
+= Das wichtigste Tor nach Indien.
+Along the border with India, and the hills above it.
+= Entlang der Grenze zu Indien, und die Hügel darüber.
+The southeast corner, with Pemagatshel.
+= Die Südostecke, mit Pemagatshel.
+The valley with the airport, and the north of Chhukha.
+= Das Tal mit dem Flughafen und der Norden von Chhukha.
+A landline number starts with
+= Eine Festnetznummer beginnt mit
+0 and one digit
+= 0 und einer Ziffer
+, then come six more:
+= , dann kommen sechs weitere:
+In the north, from west to east:
+= Im Norden, von West nach Ost:
+is Thimphu,
+= ist Thimphu,
+is Trongsa,
+= ist Trongsa,
+is Trashigang.
+= ist Trashigang.
+At the border with India, from west to east:
+= An der Grenze zu Indien, von West nach Ost:
+is Phuentsholing,
+= ist Phuentsholing,
+is Gelephu,
+= ist Gelephu,
+is Samdrup Jongkhar.
+= ist Samdrup Jongkhar.
+is Paro, in the west.
+= ist Paro, im Westen.
+Eight digits that start with
+= Acht Ziffern mit
+are a mobile phone: no place. From abroad the 0 is missing: +975 2.
+= am Anfang sind ein Handy: kein Ort. Aus dem Ausland fehlt die 0: +975 2.
+Wikipedia: phone numbers in Bhutan
+= Wikipedia: Telefonnummern in Bhutan
+All codes with their places.
+= Alle Vorwahlen mit ihren Orten.
+, compared with the phone list of
+= , verglichen mit der Telefonliste von
+libphonenumber
+= libphonenumber
+. The district Chhukha has two codes, 05 in the south and 08 in the north. Nobody publishes the line between them, so every place there has the code of the nearest town. Two small corners are not shown: Panbang has 06 and Lhamoizingkha has 05. Places with Street View:
+= . Der Distrikt Chhukha hat zwei Vorwahlen, 05 im Süden und 08 im Norden. Niemand veröffentlicht die Linie dazwischen, deshalb hat dort jeder Ort die Vorwahl der nächsten Stadt. Zwei kleine Ecken fehlen: Panbang hat 06 und Lhamoizingkha 05. Orte mit Street View:
+. Borders and road map:
+= . Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+(CC BY 4.0).
+= (CC BY 4.0).
+The north: 08, 02, 03, 04
+= Der Norden: 08, 02, 03, 04
+From west to east: 8 Paro, 2 Thimphu, 3 Trongsa, 4 Trashigang. Only Paro does not fit into the row.
+= Von West nach Ost: 8 Paro, 2 Thimphu, 3 Trongsa, 4 Trashigang. Nur Paro passt nicht in die Reihe.
+you already know the north
+= den Norden kennst du schon
+the next ones are at the border with India
+= als Nächstes geht es an die Grenze zu Indien
+The south: 05, 06, 07
+= Der Süden: 05, 06, 07
+Three towns at the border with India, from west to east: 5 Phuentsholing, 6 Gelephu, 7 Samdrup Jongkhar.
+= Drei Städte an der Grenze zu Indien, von West nach Ost: 5 Phuentsholing, 6 Gelephu, 7 Samdrup Jongkhar.
+2 3 4 above, 5 6 7 below, both from west to east. 8 is Paro.
+= 2 3 4 oben, 5 6 7 unten, beide von West nach Ost. 8 ist Paro.
+
+## phone-codes-nepal
+Phone codes of Nepal
+= Vorwahlen in Nepal
+061 is Pokhara, 021 is Biratnagar. The digit after the 0 rises from east to west, one of {n} areas.
+= 061 ist Pokhara, 021 ist Biratnagar. Die Ziffer nach der 0 steigt von Ost nach West und verrät eins von {n} Gebieten.
+Nepal
+= Nepal
+e.g. 061 523 456 or Butwal
+= z. B. 061 523 456 oder Butwal
+The capital
+= Die Hauptstadt
+The east end
+= Ganz im Osten
+Southeast of the capital
+= Südöstlich der Hauptstadt
+South of the capital
+= Südlich der Hauptstadt
+West of the capital
+= Westlich der Hauptstadt
+The south in the middle
+= Der Süden in der Mitte
+The west end
+= Ganz im Westen
+01 is the valley with Patan and Bhaktapur. 010 and 011 are around it.
+= 01 ist das Tal mit Patan und Bhaktapur. 010 und 011 liegen darum herum.
+021 is Biratnagar, 025 is Dharan, 027 is Ilam.
+= 021 ist Biratnagar, 025 ist Dharan, 027 ist Ilam.
+031 is Rajbiraj, 033 is Lahan.
+= 031 ist Rajbiraj, 033 ist Lahan.
+041 is Janakpur, 046 is Malangawa.
+= 041 ist Janakpur, 046 ist Malangawa.
+051 is Birgunj at the border, 056 is Bharatpur at the national park.
+= 051 ist Birgunj an der Grenze, 056 ist Bharatpur am Nationalpark.
+061 is Pokhara, 069 is Jomsom in the high mountains.
+= 061 ist Pokhara, 069 ist Jomsom im Hochgebirge.
+071 is Butwal and Lumbini, 075 is Tansen.
+= 071 ist Butwal und Lumbini, 075 ist Tansen.
+From the plain to the mountains: 081 is Nepalgunj, 083 is Surkhet.
+= Von der Ebene bis ins Gebirge: 081 ist Nepalgunj, 083 ist Surkhet.
+091 is Dhangadhi, 099 is Mahendranagar.
+= 091 ist Dhangadhi, 099 ist Mahendranagar.
+The
+= Die
+digit after the 0
+= Ziffer nach der 0
+rises from
+= steigt von
+east to west
+= Ost nach West
+is Biratnagar,
+= ist Biratnagar,
+is Janakpur,
+= ist Janakpur,
+is Pokhara,
+= ist Pokhara,
+is Nepalgunj,
+= ist Nepalgunj,
+is Dhangadhi.
+= ist Dhangadhi.
+Only
+= Nur
+does not fit: it is Kathmandu, between 4 and 5.
+= passt nicht: Das ist Kathmandu, zwischen 4 und 5.
+Ten digits that start with
+= Zehn Ziffern mit
+are a mobile phone: no place. Many numbers on signs are like that.
+= am Anfang sind ein Handy: kein Ort. Viele Nummern auf Schildern sind so.
+Many signs have Nepali digits. From 0 to 9:
+= Viele Schilder haben nepalesische Ziffern. Von 0 bis 9:
+From abroad the 0 is missing: +977 61.
+= Aus dem Ausland fehlt die 0: +977 61.
+Wikipedia: phone numbers in Nepal
+= Wikipedia: Telefonnummern in Nepal
+The codes with their towns.
+= Die Vorwahlen mit ihren Städten.
+, compared with the lists of
+= , verglichen mit den Listen von
+Prokerala
+= Prokerala
+Top Nepali
+= Top Nepali
+and with numbers of airline offices. The first digit follows the 14 zones that Nepal had until 2015. Checked with 33 codes: all of them are in the zone of their digit. The high northwest has few numbers, there the 8 comes only from the two lists. Places with Street View:
+= und mit Nummern von Büros der Fluglinien. Die erste Ziffer folgt den 14 Zonen, die Nepal bis 2015 hatte. Geprüft mit 33 Vorwahlen: Alle liegen in der Zone ihrer Ziffer. Der hohe Nordwesten hat wenige Nummern, dort kommt die 8 nur aus den beiden Listen. Orte mit Street View:
+. Borders and road map:
+= . Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+(CC BY 4.0).
+= (CC BY 4.0).
+From the east to the capital: 02, 03, 04, 01
+= Vom Osten zur Hauptstadt: 02, 03, 04, 01
+From the east: 2 Biratnagar, 3 Lahan, 4 Janakpur. Then comes Kathmandu with its own digit, 1.
+= Von Osten: 2 Biratnagar, 3 Lahan, 4 Janakpur. Dann kommt Kathmandu mit seiner eigenen Ziffer, 1.
+you already know the east
+= den Osten kennst du schon
+the next ones are the west
+= als Nächstes kommt der Westen
+From the capital to the west: 05 to 09
+= Von der Hauptstadt nach Westen: 05 bis 09
+5 is south of Kathmandu: Birgunj and Bharatpur. 6 and 7 are one above the other: 6 Pokhara in the mountains, 7 Butwal in the south. 8 Nepalgunj and 9 Dhangadhi are the west.
+= 5 liegt südlich von Kathmandu: Birgunj und Bharatpur. 6 und 7 liegen übereinander: 6 Pokhara in den Bergen, 7 Butwal im Süden. 8 Nepalgunj und 9 Dhangadhi sind der Westen.
+All digits
+= Alle Ziffern
+2 3 4, then 1 for Kathmandu, then 5 6 7 8 9: that is the whole country from east to west.
+= 2 3 4, dann 1 für Kathmandu, dann 5 6 7 8 9: Das ist das ganze Land von Ost nach West.

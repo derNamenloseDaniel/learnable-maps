@@ -26,20 +26,20 @@ window.Atlas = (() => {
   }
   for (const k in A.items) B[k] = A.items[k][3];
 
-  /* ---- the names: small countries choose their place first, a name without room is left out ---- */
-  function place() {
+  /* ---- the names: small countries choose their place first, a name without room is left out.
+     Is a big country without one (India, between its small neighbors), it chooses first and the others again ---- */
+  function place(before = []) {
     const W = map.clientWidth, H = map.clientHeight, own = map.getBoundingClientRect(), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     const taken = ["#wquiz", "#akey", "#azoom"].map(s => $(s).getBoundingClientRect()).filter(r => r.width).map(r => [r.left - own.left - 4, r.top - own.top - 4, r.right - own.left + 4, r.bottom - own.top + 4]);
-    const at = k => { const b = B[k]; return [b[0] * V.s + V.x, b[1] * V.s + V.y, b[2] * V.s + V.x, b[3] * V.s + V.y]; }, size = k => (B[k][2] - B[k][0]) * (B[k][3] - B[k][1]), all = Object.keys(tags), first = k => (k === open ? 0 : k === now ? 1 : found.includes(k) ? 2 : /some|done/.test(tags[k].className) ? 2.5 /* started: the name with its percent comes before the new ones */ : 3);
-    const roomy = {}; for (const k of all) { // the middle of the country is free and has room for its name: it stands there before small neighbors take the place, as Oman did with India
-      const b = at(k), w = tags[k].offsetWidth, h = tags[k].offsetHeight, x = (b[0] + b[2] - w) / 2, y = (b[1] + b[3] - h) / 2, r = [x, y, x + w, y + h];
-      roomy[k] = b[2] - b[0] > w * 1.2 && b[3] - b[1] > h * 3 && E[k].isPointInFill(new DOMPoint((r[0] + w / 2 - V.x) / V.s, (r[1] + h / 2 - V.y) / V.s)) && !taken.some(o => hit(r, o)) && !withMaps.some(o => o !== k && size(o) < 9000 && hit(r, at(o))); }
-    for (const k of all.sort((a, b) => first(a) - first(b) || roomy[b] - roomy[a] || size(a) - size(b))) {
+    const at = k => { const b = B[k]; return [b[0] * V.s + V.x, b[1] * V.s + V.y, b[2] * V.s + V.x, b[3] * V.s + V.y]; }, size = k => (B[k][2] - B[k][0]) * (B[k][3] - B[k][1]), all = Object.keys(tags), first = k => (k === open ? 0 : k === now ? 1 : found.includes(k) ? 2 : /some|done/.test(tags[k].className) ? 2.5 /* started: the name with its percent comes before the new ones */ : 3), rank = k => before.includes(k) ? Math.min(first(k), 2.4) : first(k), lost = [];
+    for (const k of all.sort((a, b) => rank(a) - rank(b) || size(a) - size(b))) {
       const t = tags[k], w = t.offsetWidth, h = t.offsetHeight, b = at(k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, big = b[2] - b[0] > w * .7 && b[3] - b[1] > h * .9;
       const q = (x, y) => [x, y, x + w, y + h], tries = [...big ? [q(cx - w / 2, cy - h / 2), q(cx - w / 2, cy + 4), q(cx - w / 2, cy - h - 4)] : [], q(b[2] + 5, cy - h / 2), q(b[0] - w - 5, cy - h / 2), q(cx - w / 2, b[1] - h - 4), q(cx - w / 2, b[3] + 4), q(b[2] + 3, b[1] - h), q(b[0] - w - 3, b[1] - h), q(b[2] + 3, b[3]), q(b[0] - w - 3, b[3])];
       const small = withMaps.filter(o => o !== k && size(o) < 9000).map(at), bare = narrow() && settled && first(k) > 2 /* a small map as a whole: names would cover the countries, the list below has them all. They come when one zooms in */, free = r => r[0] > 2 && r[1] > 2 && r[2] < W - 2 && r[3] < H - 2 && !taken.some(o => hit(r, o)) && !small.some(o => hit(r, o)), spot = !bare && tries.find(free), r = bare ? null : spot || k === open && q(clamp(4, cx - w / 2, W - w - 4), clamp(4, cy - h / 2, H - h - 4)) || k === hover && q(clamp(4, cx - w / 2, W - w - 4), clamp(4, b[1] - h - 6, H - h - 4)); t.tight = !spot; // no room, as for Austria: the name comes when you zoom in or point at the country
       t.style.visibility = r ? "" : "hidden"; if (r) { t.style.transform = `translate(${Math.round(r[0])}px,${Math.round(r[1])}px)`; t.at = r; if (spot || k === open) taken.push([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3]); }
+      if (!spot && !bare && b[2] - b[0] > w * 1.2 && b[3] - b[1] > h * 3) lost.push(k);
     }
+    if (lost.length && !before.length) place(lost);
   }
   function frame() { g.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`); map.classList.toggle("near", !settled); $("#aout").disabled = settled; place(); hang(); }
 
