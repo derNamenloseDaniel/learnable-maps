@@ -255,6 +255,8 @@ slower
 written
 = geschrieben
 ## *
+Peru, Spain, the Philippines, Indonesia, France, the USA, Turkey and Australia: the lessons now end with the whole map at once, clicked and written
+= Peru, Spanien, Philippinen, Indonesien, Frankreich, USA, Türkei und Australien: Die Lektionen enden jetzt mit der ganzen Karte auf einmal, angeklickt und geschrieben
 Georgia: phone codes. 3 is the east and 4 the west: 0341 is Rustavi, 0431 is Kutaisi, 0422 is Batumi
 = Georgien: Vorwahlen. 3 ist der Osten und 4 der Westen: 0341 ist Rustawi, 0431 ist Kutaissi, 0422 ist Batumi
 Israel: road numbers. They climb from south to north: 12 is at Eilat, 44 at Tel Aviv, 75 at Haifa
@@ -6170,6 +6172,10 @@ First you click, then the place is marked and you write its name or number. Only
 = Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
+Lessons: at the end the whole map at once
+= Lektionen: am Ende die ganze Karte auf einmal
+After the last part the whole map comes once, everything in one round. Only then do you really know it.
+= Nach dem letzten Teil kommt die ganze Karte dran, alles in einer Runde. Erst dann kannst du sie wirklich.
 Lessons: the big rounds are written, too
 = Lektionen: Auch die großen Runden werden geschrieben
 Where a lesson asks the whole map at once, you now write the answers as well. Only what you can write down is really learned.
