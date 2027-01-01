@@ -30,8 +30,14 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
-4 areas: the first of three digits gives you the part of the country.
-= 4 Gebiete: Die erste von drei Ziffern verrät dir den Landesteil.
+4 areas by the first of three digits. After a 1, the second one decides.
+= 4 Gebiete nach der ersten von drei Ziffern. Nach einer 1 entscheidet die zweite.
+201 to 597
+= 201 bis 597
+150 to 195
+= 150 bis 195
+After a 1, the second digit decides: Where is road 184?
+= Nach einer 1 entscheidet die zweite Ziffer: Wo ist Straße 184?
 Denmark
 = Dänemark
 The first of three digits gives the region away: Where is road 329?
@@ -6027,6 +6033,8 @@ The exact province, but on fewer signs
 = Die genaue Provinz, aber auf weniger Schildern
 Four areas, and the number is on most white signs
 = Vier Gebiete, und die Nummer steht auf den meisten weißen Schildern
+Three areas, on the longer roads
+= Drei Gebiete, an den längeren Straßen
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map

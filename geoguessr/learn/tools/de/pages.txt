@@ -14761,8 +14761,6 @@ e.g. 207 or Odense
 = z. B. 207 oder Odense
 Digit map
 = Ziffernkarte
-1st digit
-= 1. Ziffer
 The first of three digits decides.
 = Die erste von drei Ziffern entscheidet.
 Zealand, Lolland, Falster, Møn
@@ -14799,14 +14797,6 @@ are the islands,
 = sind die Inseln,
 are Jutland.
 = sind Jütland.
-Numbers that start with
-= Nummern mit
-do not belong to this:
-= gehören nicht dazu:
-is on Funen,
-= ist auf Fünen,
-in Jutland. They are not asked here.
-= in Jütland. Sie werden hier nicht gefragt.
 On
 = Auf
 yellow
@@ -14825,8 +14815,12 @@ in Danish (CC BY-SA 4.0), January 2027. 149 of the 157 numbers could be placed b
 = auf Dänisch (CC BY-SA 4.0), Januar 2027. 149 der 157 Nummern ließen sich über ihre Orte einordnen, und alle passen. Dieselben Ziffern stehen in
 Marcel Monterie's list
 = der Liste von Marcel Monterie
-. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no road from 201 on. Towns:
-= . Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine Straße ab 201. Orte:
+. That the second digit decides after a 1 was counted in the same way (31 of 32 numbers), the
+= . Dass nach einer 1 die zweite Ziffer entscheidet, ist genauso nachgezählt (31 von 32 Nummern), der
+Plonk It guide
+= Guide von Plonk It
+says it as well. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no such road. Towns:
+= sagt es auch. Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine solche Straße. Orte:
 ). Coast and road map:
 = ). Küste und Straßenkarte:
 , simplified.
@@ -14853,6 +14847,40 @@ Copenhagen
 = Kopenhagen
 How to read a road number
 = So liest du eine Straßennummer
+Denmark road numbers: 150 to 195
+= Dänemarks Straßen 150 bis 195
+With a 1 in front, the second digit decides: 167 is on Funen, 184 in Jutland. {n} parts of Denmark, quick to learn.
+= Steht vorn eine 1, entscheidet die zweite Ziffer: 167 ist auf Fünen, 184 in Jütland. {n} Teile Dänemarks, schnell gelernt.
+201 to 597
+= 201 bis 597
+150 to 195
+= 150 bis 195
+After a 1, the second digit decides.
+= Nach einer 1 entscheidet die zweite Ziffer.
+Zealand and Lolland
+= Seeland und Lolland
+Funen
+= Fünen
+Jutland
+= Jütland
+The island in the middle, with Odense. Only 161 starts a little west of it, in Jutland.
+= Die Insel in der Mitte, mit Odense. Nur die 161 beginnt etwas westlich davon, in Jütland.
+Everything that is not an island.
+= Alles, was keine Insel ist.
+After a
+= Nach einer
+the second digit decides, in the same order: 1
+= entscheidet die zweite Ziffer, in derselben Reihenfolge: 1
+7 is on Funen, 1
+= 7 ist auf Fünen, 1
+4 in Jutland.
+= 4 in Jütland.
+the numbers that start with 1 are left
+= es fehlen noch die Nummern mit 1 am Anfang
+Numbers that start with 1
+= Nummern mit 1 am Anfang
+Now the second digit decides: 153 is on Lolland, 167 on Funen, 184 and 195 in Jutland. Two exceptions: 158 and 159 are on Bornholm, an island far in the east.
+= Jetzt entscheidet die zweite Ziffer: 153 ist auf Lolland, 167 auf Fünen, 184 und 195 in Jütland. Zwei Ausnahmen: 158 und 159 sind auf Bornholm, einer Insel weit im Osten.
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer

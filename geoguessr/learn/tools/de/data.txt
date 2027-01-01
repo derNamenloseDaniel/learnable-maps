@@ -5215,6 +5215,8 @@ Funen
 = Fünen
 Jutland
 = Jütland
+Zealand and Lolland
+= Seeland und Lolland
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
