@@ -5881,3 +5881,71 @@ Greece
 = Griechenland
 Kosovo
 = Kosovo
+
+## phone-codes-botswana
+Francistown and the mines
+= Francistown und die Minen
+Palapye and Serowe
+= Palapye und Serowe
+The south
+= Der Süden
+around Gaborone
+= rund um Gaborone
+The north and the west
+= Der Norden und der Westen
+Orapa and Tutume
+= Orapa und Tutume
+Lobatse and Ramotswa
+= Lobatse und Ramotswa
+Kasane and Nata
+= Kasane und Nata
+Ghanzi and the Kalahari
+= Ghanzi und die Kalahari
+
+## phone-codes-eswatini
+The south
+= Der Süden
+The east
+= Der Osten
+The northwest
+= Der Nordwesten
+The center
+= Die Mitte
+
+## phone-codes-namibia
+Around Windhoek
+= Rund um Windhoek
+The south
+= Der Süden
+The coast
+= Die Küste
+The north
+= Der Norden
+The northeast
+= Der Nordosten
+Between Windhoek and the north
+= Zwischen Windhoek und dem Norden
+Angola
+= Angola
+
+## road-numbers-botswana
+The east
+= Der Osten
+along the A1
+= entlang der A1
+The south and southwest
+= Der Süden und Südwesten
+The north
+= Der Norden
+
+## road-numbers-namibia
+Around Windhoek
+= Rund um Windhoek
+The south
+= Der Süden
+Swakopmund coast to Etosha
+= Von Swakopmund bis Etosha
+The far north
+= Ganz im Norden
+Angola
+= Angola
