@@ -172,8 +172,8 @@ if (C.lesson) (() => {
     wrongWord(ks[0]); toField();
   }
   function wrongWord(k) { // k: what was written instead, null: "Show me"
-    const t = lesson.test, tip = restOf(t.key); clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = "";
-    $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${esc(label(k))}. ` : ""}<b>${esc(label(t.key))}</b> is marked in yellow. Write it to go on.</span>`; $(".wtip").textContent = tip || ""; tell(); look();
+    const t = lesson.test, short = k => L.ask === "number" ? codeOf(k) : label(k), towns = label(t.key).slice(short(t.key).length + 2), tip = [towns, restOf(t.key)].filter(Boolean).join(". "); /* the towns of a number stand below: two lists of them would push the field */ clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = "";
+    $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${esc(short(k))}. ` : ""}<b>${esc(short(t.key))}</b> is marked in yellow. Write it to go on.</span>`; $(".wtip").textContent = tip; tell(); look();
   }
   function tap(k) {
     const t = lesson.test; if (t.got.has(k) && !t.right.includes(k)) return; /* it is green already: a slip, no answer, as in the quiz */ clearTimeout(timer); t.good = t.flash = t.road = null;

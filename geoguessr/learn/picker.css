@@ -115,6 +115,7 @@ i.redo{flex:none;margin:0;overflow:visible;display:grid;place-items:center;width
 
 .teach #map .r:is(.asked,.target){paint-order:stroke} /* else the line hides a small area like St Petersburg */
 #ask #wr{font-size:17px;font-weight:700}
+@media (max-width:559px) and (max-height:700px){#teach:has(#write) h2{display:none}} /* else "Show me" is cut off on a small phone */
 
 /* ---- where things are on a map page. The rules behind it: "Layout" in QUIZ.md ----
    phone (narrow() in the scripts): question, map, a bar with the buttons of the map, the hint, the panel, one below the other. Nothing lies on the map */
