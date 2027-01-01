@@ -255,6 +255,8 @@ slower
 written
 = geschrieben
 ## *
+Privacy: the text now says party, as everywhere else, no longer live duel
+= Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell
 Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú
 = Uruguay: Vorwahlen. 47 ist der Nordwesten, und 4722 ist Paysandú
 Bolivia: phone codes. 2 is the high west, and 25 is Oruro
@@ -2699,8 +2701,6 @@ Waiting for {0}
 = Warte auf {0}
 Waiting for your rival
 = Warte auf deinen Gegner
-Live duel
-= Live-Duell
 Both play at the same time, on two devices.
 = Beide spielen gleichzeitig, auf zwei Geräten.
 This party is over. Open a new one.
@@ -2713,8 +2713,6 @@ Against {0}
 = Gegen {0}
 Get ready
 = Mach dich bereit
-Live duel
-= Live-Duell
 Ready
 = Bereit
 Ready
@@ -2739,8 +2737,6 @@ You are ready.
 = Du bist bereit.
 Party: {0}.
 = Party: {0}.
-Live duel
-= Live-Duell
 The two devices have different versions of this map. Please reload the page on both.
 = Die beiden Geräte haben verschiedene Versionen dieser Karte. Bitte lade die Seite auf beiden neu.
 Type the code of a party.
@@ -2753,8 +2749,6 @@ Duel
 = Duell
 Party: everybody plays at the same time, each on their own device
 = Party: Alle spielen gleichzeitig, jeder auf seinem Gerät
-Live duel
-= Live-Duell
 Live duel on two devices: both press Ready, 3 seconds, go
 = Live-Duell auf zwei Geräten: beide drücken Bereit, 3 Sekunden, los
 Done together
@@ -3433,8 +3427,8 @@ No title
 = Kein Titel
 Name color
 = Namensfarbe
-Emotes for live duels
-= Emotes für Live-Duelle
+Emotes for the party
+= Emotes für die Party
 Normal
 = Normal
 Collection
