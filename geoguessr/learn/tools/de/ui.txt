@@ -67,6 +67,16 @@ slower
 written
 = geschrieben
 ## *
+You typed: {0}
+= Du hast eingegeben: {0}
+{0} (red) is wrong.
+= {0} (rot) ist falsch.
+{0} is wrong.
+= {0} ist falsch.
+You mean {0} (red), that is wrong.
+= Du meinst {0} (rot), das ist falsch.
+You mean {0}, that is wrong.
+= Du meinst {0}, das ist falsch.
 Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete
 = Vorwahlen in Griechenland. Die ersten zwei Ziffern verraten dir eine von 8 Zonen: 21 ist Athen, 28 ist Kreta
 Phone codes of Portugal. The first two digits give you one of 9 zones: 21 is Lisbon, 22 is Porto

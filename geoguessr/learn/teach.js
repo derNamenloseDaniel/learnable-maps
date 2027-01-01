@@ -169,11 +169,11 @@ if (C.lesson) (() => {
     const t = lesson?.test; if (!t?.write) return; if (!text.trim()) return toField(); const num = L.ask === "number", ks = num ? byNumber(text) : meantBy(text), say = h => { $(".tmsg").innerHTML = h; $("#wr").select(); tell(); };
     if (t.right.some(k => ks.includes(k))) return tap(t.key); if (t.reveal) return say(`Not yet. Write <b>${esc(num ? codeOf(t.key) : I[t.key].n)}</b> to go on.`);
     if (!ks.length) return say(num ? `No area here has the number \u201c${esc(text.trim())}\u201d. Write another one.` : `No ${esc(L.unit[0])} is called \u201c${esc(text.trim())}\u201d. Check the spelling or write another one.`); // no mistake: probably a typo
-    wrongWord(ks[0]); toField();
+    wrongWord(ks[0], text.trim()); toField();
   }
-  function wrongWord(k) { // k: what was written instead, null: "Show me"
+  function wrongWord(k, text) { // k: the place that was written instead, text: as it was typed. null: "Show me"
     const t = lesson.test, short = k => L.ask === "number" ? codeOf(k) : label(k), towns = label(t.key).slice(short(t.key).length + 2), tip = [towns, restOf(t.key)].filter(Boolean).join(". "); /* the towns of a number stand below: two lists of them would push the field */ clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = "";
-    $(".tmsg").innerHTML = `<span class="no">${!k ? "" : L.ask === "number" ? `That is ${esc(short(k))}.<br>` /* "6. 5" looks like one number */ : `That is ${esc(short(k))}. `}<b>${esc(short(t.key))}</b> is marked in yellow. Write it to go on.</span>`; $(".wtip").textContent = tip; tell(); look();
+    $(".tmsg").innerHTML = `<span class="no">${k ? typedNo(text, k, short(k)) : ""}<b>${esc(short(t.key))}</b> is marked in yellow. Write it to go on.</span>`; $(".wtip").textContent = tip; tell(); look();
   }
   function tap(k) {
     const t = lesson.test; if (t.got.has(k) && !t.right.includes(k)) return; /* it is green already: a slip, no answer, as in the quiz */ clearTimeout(timer); t.good = t.flash = t.road = null;
