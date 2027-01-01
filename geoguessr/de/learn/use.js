@@ -20,6 +20,7 @@ window.LEARN_USE = {
   "japan-phone":{"1":[3, "Neun Ziffern teilen Japan auf, und Nummern stehen überall"], "2":[2, "60 Gebiete, der übliche nächste Schritt für Japan"], "3":[1, "347 Vorwahlen, nur für Spezialisten"]},
   "czechia-phone":{"1":[2, "Vier Zonen, in zwei Minuten gelernt"], "2":[3, "Zwei Ziffern führen zu einer von 14 Regionen"]},
   "slovakia-phone":{"1":[2, "Westen, Mitte oder Osten an einer Ziffer"], "2":[3, "25 kleine Gebiete, jedes ein paar Bezirke groß"]},
+  "kazakhstan-phone":{"1":[3, "18 Vorwahlen der Reihe nach, und Läden zeigen sie in jeder Stadt"]},
   "south-korea-phone":{"1":[2, "Fünf Zonen, schnell gelernt"], "2":[3, "17 Vorwahlen, jede ist eine Provinz oder eine Großstadt"]},
   "russia-phone":{"2":[2, "Nichts teilt das größte Land der Welt so schnell auf"], "3":[1, "87 Vorwahlen, viel Arbeit"]},
   "south-africa-phone":{"1":[2, "Fünf Ziffern teilen das Land auf"], "2":[1, "36 Gebiete, außerhalb von Orten sind Nummern selten"]},

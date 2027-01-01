@@ -3,7 +3,7 @@ key = usa-states (also for usa-signs), canada-provinces (also for canada-signs),
 ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, new-zealand-roads and iceland-roads (roads and towns: new_zealand_roads.py, iceland_roads.py),
 denmark-roads (towns: denmark_roads.py), netherlands-roads, belgium-roads, sweden-phone, chile-roads, taiwan-poles, romania-phone, bulgaria-roads, hungary-roads, greece-phone, portugal-phone and croatia-phone (towns: greece_phone.py, portugal_phone.py, croatia_phone.py), czechia-phone and slovakia-phone (towns: wikidata_towns.py),
 turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
-australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
+kazakhstan-phone (towns: kazakhstan_phone.py), australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
 geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
@@ -28,6 +28,7 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5)), "indonesia-provinces": (q.Proj(95, 6.1, 40), "IDN", "ID", 5, .3, 40, (85, -18, 150, 14)),
        "australia-clues": (q.Proj(112.8, -9.8, 20), "AUS", "AU", 5, .3, 40, (95, -52, 176, 5)),
        "malaysia-roads": (q.Proj(99.6, 7.45, 80), "MYS", "MY", 9, .3, 40, (85, -14, 136, 22)),
+       "kazakhstan-phone": (q.Proj(46.4, 55.5, 22), "KAZ", "KZ", 5, .35, 120, (38, 34, 96, 62)),
        "south-korea-phone": (q.Proj(125.0, 38.75, 95), "KOR", "KR", 5, .3, 40, (118, 28, 137, 44)),
        "philippines-provinces": (q.Proj(116.7, 21.2, 60), "PHL", "PH", 5, .3, 40, (108, -2, 135, 27)),
        "spain-provinces": (q.Proj(-9.4, 43.9, 60), "ESP", "ES", 5, .35, 60, (-25, 22, 14, 52)),
@@ -168,7 +169,7 @@ if FILES:
             used |= {c(p) for p in pts}
         R[n] = out
 else:
-    BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "GRC": [(19, 34, 30, 42), "Road"], "HRV": [(13, 42, 20, 47), "Road"], "DNK": [(8, 54.5, 15.3, 57.9), "Road"], "PRT": [(-10, 36, -6, 43), "Road"], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)], "CZE": [(11.9, 48.4, 19, 51.2), "Road"], "SVK": [(16.7, 47.6, 22.7, 49.7), "Road"]}; mine = own.buffer(1)
+    BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "GRC": [(19, 34, 30, 42), "Road"], "HRV": [(13, 42, 20, 47), "Road"], "KAZ": [(38, 34, 96, 62), "Road"], "DNK": [(8, 54.5, 15.3, 57.9), "Road"], "PRT": [(-10, 36, -6, 43), "Road"], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)], "CZE": [(11.9, 48.4, 19, 51.2), "Road"], "SVK": [(16.7, 47.6, 22.7, 49.7), "Road"]}; mine = own.buffer(1)
     BARE["HUN"] = [(16, 45.5, 23, 48.7), "Road", "Unknown"]
     BARE["BGR"] = [(22, 41, 29, 44.5), "Road", "Unknown"]
     BARE["ROU"] = [(20, 43.5, 30, 48.5), "Road", "Unknown"]

@@ -2366,6 +2366,8 @@ Uzbekistan
 = Usbekistan
 Kyrgyzstan
 = Kirgisistan
+Turkmenistan
+= Turkmenistan
 Tajikistan
 = Tadschikistan
 India
@@ -5217,6 +5219,21 @@ Jutland
 = Jütland
 Zealand and Lolland
 = Seeland und Lolland
+## phone-codes-kazakhstan
+West Kazakhstan
+= Westkasachstan
+North Kazakhstan
+= Nordkasachstan
+East Kazakhstan
+= Ostkasachstan
+Zhezkazgan and Balkhash
+= Scheskasgan und Balchasch
+Aktobe
+= Aktobe
+Karaganda
+= Karaganda
+Shymkent and Turkistan
+= Schymkent und Turkistan
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund

@@ -19,6 +19,7 @@ window.LEARN_USE = {
   "japan-phone":{"1":[3, "Nine digits split Japan, and numbers are everywhere"], "2":[2, "60 areas, the usual next step for Japan"], "3":[1, "347 codes, for specialists only"]},
   "czechia-phone":{"1":[2, "Four zones, learned in two minutes"], "2":[3, "Two digits lead to one of 14 regions"]},
   "slovakia-phone":{"1":[2, "West, middle or east from one digit"], "2":[3, "25 small areas, each one a few districts"]},
+  "kazakhstan-phone":{"1":[3, "18 codes in order, and shops show them in every town"]},
   "south-korea-phone":{"1":[2, "Five zones, quick to learn"], "2":[3, "17 codes, each one is a province or a big city"]},
   "russia-phone":{"2":[2, "Nothing else splits the biggest country so fast"], "3":[1, "87 codes, a lot of work"]},
   "south-africa-phone":{"1":[2, "Five digits split the country"], "2":[1, "36 areas, numbers are rare outside towns"]},

@@ -32,6 +32,7 @@
     philippines:"Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombong|Boac|Bongao|Bontoc|Borongan|Buluan|Cabadbaran|Cabarroguis|Cagayan de Oro|Calapan|Catarman|Catbalogan|Cebu City|Daet|Datu Odin Sinsuat|Digos|Dipolog|Dumaguete|Iba|Ilagan|Iloilo City|Imus|Ipil|Isulan|Jolo|Jordan|Kabugao|Kalibo|Kidapawan|Koronadal|La Trinidad|Lagawe|Lamitan|Laoag|Legazpi|Lingayen|Lucena|Maasin|Malaybalay|Malita|Malolos|Mambajao|Mamburao|Marawi|Masbate City|Mati|Nabunturan|Naval|Oroquieta|Pagadian|Palayan|Pili|Prosperidad|Puerto Princesa|Romblon|Roxas City|San Fernando|San Jose|Santa Cruz|Siquijor|Sorsogon City|Surigao City|Tabuk|Tacloban|Tagbilaran|Tagum|Tandag|Tarlac City|Tubod|Tuguegarao|Vigan|Virac",
     malaysia:"Kuala Lumpur|George Town|Alor Setar|Kangar|Ipoh|Shah Alam|Seremban|Malacca City|Johor Bahru|Kuantan|Kuala Terengganu|Kota Bharu|Kuching|Kota Kinabalu",
     taiwan:"Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chiayi|Tainan|Kaohsiung|Pingtung|Hengchun|Taitung|Hualien|Magong",
+    kazakhstan:"Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Semey|Atyrau|Kostanay|Petropavl|Kokshetau|Aktau|Taldykorgan|Zhezkazgan|Balkhash|Turkistan",
     "south-korea":"Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheon|Daejeon|Sejong|Daegu|Ulsan|Busan|Gwangju",
     japan:"Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha"
   };
