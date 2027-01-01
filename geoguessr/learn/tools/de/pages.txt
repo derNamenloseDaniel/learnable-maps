@@ -14296,3 +14296,122 @@ All zones
 = Alle Zonen
 Easy to get wrong: Gotland has 0498, like the south. Örebro has 019, but most towns around it have 05.
 = Leicht zu verwechseln: Gotland hat 0498 wie der Süden. Örebro hat 019, die meisten Orte ringsum aber 05.
+## road-numbers-netherlands
+Road numbers of the Netherlands
+= Straßennummern der Niederlande
+N337 is in the east. The number of an N road tells you which of {n} parts of the Netherlands you are in.
+= Die N337 ist im Osten. Die Nummer einer N-Straße verrät dir, in welchem von {n} Teilen der Niederlande du bist.
+Netherlands road numbers: provinces
+= N-Straßen Niederlande: Provinzen
+From N401 on, every number belongs to one province: {n} blocks, in an order that is easy to learn.
+= Ab N401 gehört jede Nummer zu einer Provinz: {n} Blöcke in einer Reihenfolge, die leicht zu lernen ist.
+e.g. Zeeland or 337
+= z. B. Zeeland oder 337
+N175 to N399
+= N175 bis N399
+From N401
+= Ab N401
+block
+= Block
+blocks
+= Blöcke
+The east and Flevoland
+= Der Osten und Flevoland
+Amsterdam, Rotterdam, Den Haag, Utrecht.
+= Amsterdam, Rotterdam, Den Haag, Utrecht.
+From the sea to Maastricht.
+= Vom Meer bis Maastricht.
+Zwolle, Arnhem, and the new land around Lelystad.
+= Zwolle, Arnhem und das neue Land rund um Lelystad.
+Groningen, Leeuwarden, Assen.
+= Groningen, Leeuwarden, Assen.
+The small one in the middle.
+= Die kleine in der Mitte.
+The coast with Rotterdam and Den Haag.
+= Die Küste mit Rotterdam und Den Haag.
+Amsterdam, and the coast north of it.
+= Amsterdam und die Küste nördlich davon.
+The narrow one in the southeast.
+= Die schmale im Südosten.
+The wide one in the south, around Eindhoven.
+= Die breite im Süden, rund um Eindhoven.
+The islands in the southwest.
+= Die Inseln im Südwesten.
+The new land around Lelystad.
+= Das neue Land rund um Lelystad.
+Around Zwolle, up to Germany.
+= Rund um Zwolle, bis nach Deutschland.
+The wide one in the east, around Arnhem.
+= Die breite im Osten, rund um Arnhem.
+South of Groningen.
+= Südlich von Groningen.
+The northwest, around Leeuwarden.
+= Der Nordwesten, rund um Leeuwarden.
+The corner in the northeast.
+= Die Ecke im Nordosten.
+How to read a road number
+= So liest du eine Straßennummer
+N roads have black numbers on yellow. With
+= N-Straßen haben schwarze Nummern auf Gelb. Mit
+three digits
+= drei Ziffern
+, the number tells you where you are.
+= : Die Nummer verrät dir, wo du bist.
+: four blocks, in the order west, south, east, north.
+= : vier Blöcke, in der Reihenfolge Westen, Süden, Osten, Norden.
+the same order starts again, now with one province for each block. These are smaller roads, and not every sign shows their number.
+= beginnt die gleiche Reihenfolge von vorn, jetzt mit einer Provinz pro Block. Das sind kleinere Straßen, und nicht jedes Schild nennt ihre Nummer.
+Up to N174
+= Bis N174
+: long roads through several provinces. And a few break the rule: N396 is in the south.
+= : lange Straßen durch mehrere Provinzen. Und ein paar brechen die Regel: Die N396 ist im Süden.
+Wikipedia: provincial roads
+= Wikipedia: Provinzstraßen
+All blocks of numbers, in Dutch.
+= Alle Nummernblöcke, auf Niederländisch.
+Blocks:
+= Blöcke:
+, the same in the
+= , ebenso im
+forum of OpenStreetMap
+= Forum von OpenStreetMap
+. The questions are numbers of real roads. A road can go on into the province next to it with the same number. The signs are our own drawings. Borders, towns and road map:
+= . Gefragt werden Nummern echter Straßen. Eine Straße kann mit gleicher Nummer in die Nachbarprovinz weiterlaufen. Die Schilder sind selbst gezeichnet. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Four blocks: 175 to 399
+= Vier Blöcke: 175 bis 399
+175 to 399
+= 175 bis 399
+West, south, east, north: N201 is in the west, N261 in the south, N337 in the east, N355 in the north.
+= Westen, Süden, Osten, Norden: Die N201 ist im Westen, die N261 im Süden, die N337 im Osten, die N355 im Norden.
+you already know the part of the country from one number
+= du kennst den Teil des Landes schon an einer Nummer
+from N401 on it gets you to the province
+= ab N401 kommst du bis zur Provinz
+The west: 401 to 550
+= Der Westen: 401 bis 550
+401 to 550
+= 401 bis 550
+From Utrecht to the coast, then up: N402 is in Utrecht, N470 in South Holland, N508 in North Holland.
+= Von Utrecht an die Küste, dann hoch: Die N402 ist in Utrecht, die N470 in Südholland, die N508 in Nordholland.
+The south: 551 to 700
+= Der Süden: 551 bis 700
+551 to 700
+= 551 bis 700
+From Limburg to the sea: N570 is in Limburg, N605 in North Brabant, N659 in Zeeland.
+= Von Limburg ans Meer: Die N570 ist in Limburg, die N605 in Nordbrabant, die N659 in Zeeland.
+The east: 701 to 850
+= Der Osten: 701 bis 850
+701 to 850
+= 701 bis 850
+From the new land to the east, then south: N702 is in Flevoland, N733 in Overijssel, N795 in Gelderland.
+= Vom neuen Land nach Osten, dann nach Süden: Die N702 ist in Flevoland, die N733 in Overijssel, die N795 in Gelderland.
+The north: 851 to 999
+= Der Norden: 851 bis 999
+851 to 999
+= 851 bis 999
+From Drenthe to Friesland, then across: N853 is in Drenthe, N910 in Friesland, N983 in Groningen.
+= Von Drenthe nach Friesland, dann hinüber: Die N853 ist in Drenthe, die N910 in Friesland, die N983 in Groningen.
+The same order as before: west, south, east, north.
+= Die gleiche Reihenfolge wie vorhin: Westen, Süden, Osten, Norden.

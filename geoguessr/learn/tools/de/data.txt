@@ -5112,3 +5112,32 @@ Norway
 = Norwegen
 Lake Vänern
 = Vänern
+## road-numbers-netherlands
+The west
+= Der Westen
+The south
+= Der Süden
+The east and Flevoland
+= Der Osten und Flevoland
+The north
+= Der Norden
+On signs
+= Auf Schildern
+Goes
+= Goes
+Best
+= Best
+Made
+= Made
+Heel
+= Heel
+Well
+= Well
+America
+= America
+South Holland
+= Südholland
+North Holland
+= Nordholland
+North Brabant
+= Nordbrabant

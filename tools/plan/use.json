@@ -61,6 +61,8 @@
   "britain-roads/1": { "use": 2, "why": "Nine digits fit on every A and B road" },
   "poland-roads/1": { "use": 2, "why": "Nine digits on yellow signs, close to the province" },
   "finland-roads/1": { "use": 2, "why": "Nine digits in a country with few other clues" },
+  "netherlands-roads/block": { "use": 3, "why": "Four blocks, and the number is on most signs" },
+  "netherlands-roads/province": { "use": 2, "why": "The exact province, but on fewer signs" },
   "thailand-roads/1": { "use": 3, "why": "Only four digits, and road signs are everywhere" },
   "malaysia-roads/state": { "use": 3, "why": "Twelve letters, and each one is exactly one state" },
   "norway-highways/m": { "use": 1, "why": "82 roads, slow to learn" },

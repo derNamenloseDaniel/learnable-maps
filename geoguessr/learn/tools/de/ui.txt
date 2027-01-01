@@ -10,6 +10,18 @@ Sweden
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
 The first digit after the 0 gives the region away: Where is 0480?
 = Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
+Road numbers
+= Straßennummern
+4 blocks of numbers, then one block for each province.
+= 4 Nummernblöcke, danach ein Block pro Provinz.
+N175 to N399
+= N175 bis N399
+From N401
+= Ab N401
+The number of an N road gives the region away: Where is the N337?
+= Die Nummer einer N-Straße verrät die Region: Wo ist die N337?
+The number of a small N road gives the province away: Where is the N470?
+= Die Nummer einer kleinen N-Straße verrät die Provinz: Wo ist die N470?
 ## quiz.js
 from
 = von
@@ -5724,3 +5736,7 @@ South Korea. The first digits of a phone number give the province away: 5 zones,
 ## use.js
 Eight zones in a country that looks the same everywhere
 = Acht Zonen in einem Land, das überall gleich aussieht
+Four blocks, and the number is on most signs
+= Vier Blöcke, und die Nummer steht auf den meisten Schildern
+The exact province, but on fewer signs
+= Die genaue Provinz, aber auf weniger Schildern
