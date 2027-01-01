@@ -16732,8 +16732,8 @@ From Utena to Belarus, and a piece south of Vilnius.
 = Von Utena bis Belarus, dazu ein Stück südlich von Vilnius.
 The biggest city of the north.
 = Die größte Stadt im Norden.
-All around Šiauliai.
-= Rund um Šiauliai.
+A ring from Latvia down to the middle of the country.
+= Ein Ring von Lettland bis hinunter in die Mitte des Landes.
 From Latvia down to the border with Russia.
 = Von Lettland bis hinunter zur Grenze mit Russland.
 Up to the border with Latvia.
@@ -17005,8 +17005,8 @@ Riga and the north
 = 45 bis 86, von der Grenze mit Russland hinunter nach Daugavpils und an der Daugava entlang zurück.
 87 to 131, from Bauska to Ventspils.
 = 87 bis 131, von Bauska bis Ventspils.
-Around the capital.
-= Rund um die Hauptstadt.
+From the sea to Sigulda.
+= Vom Meer bis Sigulda.
 Along Estonia, from the sea to Valka.
 = An Estland entlang, vom Meer bis Valka.
 Between Riga and Gulbene.
