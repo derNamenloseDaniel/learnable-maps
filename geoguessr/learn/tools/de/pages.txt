@@ -8353,6 +8353,135 @@ All zones
 = Alle Zonen
 Easy to get wrong: Évora has 266, but Beja has 284. Portalegre is close to Spain, but has 245.
 = Leicht zu verwechseln: Évora hat 266, Beja aber 284. Portalegre liegt nah an Spanien, hat aber 245.
+## phone-codes-croatia
+Croatia phone codes: 1st digit
+= Vorwahlen Kroatien: 1. Ziffer
+02 is Dalmatia, 03 is Slavonia. The first digit after the 0 splits Croatia into {n} zones.
+= 02 ist Dalmatien, 03 Slawonien. Die erste Ziffer nach der 0 teilt Kroatien in {n} Zonen.
+Croatia phone codes: area codes
+= Vorwahlen Kroatien: alle Gebiete
+A phone number on a shop is enough: {n} area codes of Croatia, each one is a county.
+= Eine Telefonnummer am Laden genügt: {n} Vorwahlen in Kroatien, jede steht für einen Bezirk.
+Croatia
+= Kroatien
+e.g. 021 123 456 or Split
+= z. B. 021 123 456 oder Split
+Zagreb
+= Zagreb
+Dalmatia
+= Dalmatien
+Slavonia
+= Slawonien
+Around Zagreb
+= Rund um Zagreb
+Rijeka, Istria and Lika
+= Rijeka, Istrien und Lika
+Only the capital and the county around it.
+= Nur die Hauptstadt und der Bezirk rundherum.
+The long coast in the south, from Zadar to Dubrovnik.
+= Die lange Küste im Süden, von Zadar bis Dubrovnik.
+The flat land in the east.
+= Das flache Land im Osten.
+All around Zagreb, from Varaždin to Karlovac.
+= Rund um Zagreb, von Varaždin bis Karlovac.
+The coast in the northwest and the mountains behind it.
+= Die Küste im Nordwesten und die Berge dahinter.
+The only short code. The city and the county around it share it.
+= Die einzige kurze Vorwahl. Die Stadt und der Bezirk rundherum teilen sie sich.
+Up the coast: Dubrovnik, Split, Šibenik, Zadar.
+= Die Küste hoch: Dubrovnik, Split, Šibenik, Zadar.
+The east: Osijek, then Vukovar south of it.
+= Der Osten: Osijek, südlich davon Vukovar.
+West of it, from north to south: Virovitica, Požega, Slavonski Brod.
+= Westlich davon, von Nord nach Süd: Virovitica, Požega, Slavonski Brod.
+From the far north around Zagreb: Čakovec, Varaždin, Bjelovar, Sisak, Karlovac.
+= Von ganz oben rund um Zagreb: Čakovec, Varaždin, Bjelovar, Sisak, Karlovac.
+Back in the north: Koprivnica in the east, Krapina in the west.
+= Wieder im Norden: Koprivnica im Osten, Krapina im Westen.
+051 is Rijeka with the big islands. West of it is Istria with 052, south of it Lika with 053.
+= 051 ist Rijeka mit den großen Inseln. Westlich davon liegt Istrien mit 052, südlich Lika mit 053.
+The only short code.
+= Die einzige kurze Vorwahl.
+The far south, with the islands of Korčula and Mljet.
+= Ganz im Süden, mit den Inseln Korčula und Mljet.
+The middle of Dalmatia, with the islands of Brač and Hvar.
+= Die Mitte von Dalmatien, mit den Inseln Brač und Hvar.
+Between Zadar and Split, inland to Knin.
+= Zwischen Zadar und Split, ins Land bis Knin.
+The north of Dalmatia, with many long islands.
+= Der Norden von Dalmatien, mit vielen langen Inseln.
+The northeast corner.
+= Die Nordostecke.
+The eastern tip. Vinkovci is the biggest town, Vukovar the capital.
+= Die Ostspitze. Vinkovci ist die größte Stadt, Vukovar die Hauptstadt.
+On the border with Hungary.
+= An der Grenze zu Ungarn.
+The middle of Slavonia.
+= Die Mitte von Slawonien.
+The narrow one on the border with Bosnia.
+= Der schmale Streifen an der Grenze zu Bosnien.
+The small one at the very top.
+= Das kleine Gebiet ganz oben.
+South of 040.
+= Südlich von 040.
+East of Zagreb.
+= Östlich von Zagreb.
+Southeast of Zagreb, on the border with Bosnia.
+= Südöstlich von Zagreb, an der Grenze zu Bosnien.
+Southwest of Zagreb.
+= Südwestlich von Zagreb.
+Northeast of Zagreb, on the border with Hungary.
+= Nordöstlich von Zagreb, an der Grenze zu Ungarn.
+North of Zagreb, on the border with Slovenia.
+= Nördlich von Zagreb, an der Grenze zu Slowenien.
+The coast around Rijeka, with Krk, Cres and Rab.
+= Die Küste um Rijeka, mit Krk, Cres und Rab.
+The peninsula in the west.
+= Die Halbinsel im Westen.
+Mountains with few people, and the lakes of Plitvice.
+= Berge mit wenigen Menschen und die Plitvicer Seen.
+The digits after the first
+= Die Ziffern nach der ersten
+are the area:
+= sind das Gebiet:
+21 is Split,
+= 21 ist Split,
+31 is Osijek. Only Zagreb has a short one:
+= 31 ist Osijek. Nur Zagreb hat eine kurze:
+The first digit is the part of the country, both together are the county: 0
+= Die erste Ziffer ist der Landesteil, beide zusammen sind der Bezirk: 0
+is Dalmatia, and 0
+= ist Dalmatien, und 0
+is Dubrovnik.
+= ist Dubrovnik.
+is mobile,
+= ist Handy,
+and
+= und
+are for the whole country: no place.
+= gelten im ganzen Land: kein Ort.
+Wikipedia: phone numbers in Croatia
+= Wikipedia: Telefonnummern in Kroatien
+All codes and what the other numbers are for.
+= Alle Vorwahlen und wofür die anderen Nummern sind.
+, the same as in the list of Google's
+= , ebenso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. The borders of the counties are not exact: every place has the county of the nearest of 1,215 towns and villages from
+= . Die Grenzen der Bezirke sind nicht genau: Jeder Punkt hat den Bezirk des nächsten von 1215 Orten aus
+). The farthest islands are left out. Coast and road map:
+= ). Die fernsten Inseln fehlen. Küste und Straßenkarte:
+, simplified.
+= , vereinfacht.
+01 is Zagreb, 02 the coast in the south, 03 the east, 04 the land around Zagreb, 05 the northwest coast with Istria.
+= 01 ist Zagreb, 02 die Küste im Süden, 03 der Osten, 04 das Land rund um Zagreb, 05 die Küste im Nordwesten mit Istrien.
+you already know the part of the country from one digit
+= du erkennst den Landesteil schon an einer Ziffer
+the second digit gets you to the county
+= die zweite Ziffer führt dich zum Bezirk
+Easy to get wrong: Karlovac is on the way to Rijeka, but has 047. There is no 041, 045 or 046.
+= Leicht zu verwechseln: Karlovac liegt auf dem Weg nach Rijeka, hat aber 047. 041, 045 und 046 gibt es nicht.
 ## road-numbers-iceland
 Road numbers of Iceland
 = Straßennummern in Island

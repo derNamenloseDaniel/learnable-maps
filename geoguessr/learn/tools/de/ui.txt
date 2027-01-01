@@ -10,8 +10,12 @@ Sweden
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
 Greece
 = Griechenland
+Croatia
+= Kroatien
 8 zones: the first two digits give you the part of the country.
 = 8 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+5 zones, then all 20 area codes.
+= 5 Zonen, dann alle 20 Vorwahlen.
 The first two digits give the region away: Where is 2410?
 = Die ersten zwei Ziffern verraten die Region: Wo ist 2410?
 Portugal
@@ -22,6 +26,8 @@ The first two digits give the region away: Where is 253?
 = Die ersten zwei Ziffern verraten die Region: Wo ist 253?
 The first digit after the 0 gives the region away: Where is 0480?
 = Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
+Every county has its own area code: Where is 021?
+= Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
 4 blocks of numbers, then one block for each province.
@@ -5220,6 +5226,8 @@ Nine digits split Italy from north to south
 = 71 Gebiete, dauert lange
 Eight zones, quick to learn
 = Acht Zonen, schnell gelernt
+20 codes, each one is a county
+= 20 Vorwahlen, jede steht für einen Bezirk
 A code on a shop leads to one province
 = Eine Vorwahl am Laden führt zu einer einzigen Provinz
 Nine digits split Japan, and numbers are everywhere

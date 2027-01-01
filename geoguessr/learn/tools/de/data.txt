@@ -3615,6 +3615,25 @@ Madeira and the Azores
 = Madeira und die Azoren
 Madeira
 = Madeira
+## phone-codes-croatia
+Zagreb, city and county
+= Zagreb, Stadt und Bezirk
+Around Zagreb
+= Rund um Zagreb
+Rijeka, Istria and Lika
+= Rijeka, Istrien und Lika
+Dalmatia
+= Dalmatien
+Slavonia
+= Slawonien
+Split-Dalmatia
+= Split-Dalmatien
+Požega-Slavonia
+= Požega-Slawonien
+Vukovar-Srijem
+= Vukovar-Syrmien
+Istria
+= Istrien
 ## road-numbers-iceland
 The south
 = Der Süden
