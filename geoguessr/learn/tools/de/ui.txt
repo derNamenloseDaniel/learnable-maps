@@ -4548,6 +4548,30 @@ Bronze
 = Bronze
 No medal
 = Keine Medaille
+Calendar
+= Kalender
+{0}Calendar
+= {0}Kalender
+{0}. Calendar
+= {0}. Kalender
+{0}, {1} of 30 points
+= {0}, {1} von 30 Punkten
+In a row
+= Am Stück
+Longest streak
+= Längste Serie
+Days played
+= Tage gespielt
+Previous month
+= Voriger Monat
+Next month
+= Nächster Monat
+Not finished yet
+= Noch nicht fertig
+Still open today
+= Heute noch offen
+Protected, your streak goes on
+= Geschützt, deine Serie geht weiter
 1 day in a row
 = 1 Tag am Stück
 {0} days in a row
@@ -5715,3 +5739,5 @@ Malaysia. The letter on a small road gives the state away: learn all 12.
 = Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12.
 South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
 = Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
+Quiz of the day: a calendar with your medal for every day and your streak.
+= Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.

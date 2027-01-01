@@ -372,19 +372,19 @@ world-{0}
 ## daily.js
 2x 2-digit
 bronze
-2x daily
+3x daily
 en
 gold
 learn.dailyrun
 learnable-daily.html
-long
+5x long
 net
 none
-numeric
+4x numeric
 platinum
-short
+2x short
 silver
-synced
+2x synced
 {0}?day={1}&got={2}
 
 ## duel.js
