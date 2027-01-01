@@ -61,6 +61,32 @@ slower
 written
 = geschrieben
 ## *
+Your rounds: every quiz keeps your last 5 rounds and two best times, one without mistakes and one with. Click the clock beside your progress.
+= Deine Runden: Jedes Quiz merkt sich deine letzten 5 Runden und zwei Bestzeiten, eine ohne Fehler und eine mit. Klick auf die Uhr neben deinem Fortschritt.
+Your rounds show what still gets stuck, and you can practice just that.
+= Deine Runden zeigen, wo es noch hakt, und du kannst genau das üben.
+Our plan in the patch notes shows the one big goal we work on and how far we are
+= „Unser Plan“ in den Neuigkeiten zeigt das große Ziel, an dem wir arbeiten, und wie weit wir sind
+{0} of {1} countries
+= {0} von {1} Ländern
+Recognize all {0} countries and territories, even Christmas Island
+= Alle {0} Länder und Gebiete erkennen, sogar die Weihnachtsinsel
+Learnable Maps as an app on your phone
+= Learnable Maps als App auf dem Handy
+A quiz for every country
+= Ein Quiz für jedes Land
+After that
+= Danach
+On the side
+= Nebenbei
+Our goal right now
+= Unser Ziel gerade
+Our plan
+= Unser Plan
+New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself.
+= Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst.
+Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east.
+= Island: Die erste Ziffer einer Straße läuft im Uhrzeigersinn um die Insel, von der 2 im Süden bis zur 9 im Osten.
 Quiz of the day: a calendar with your medal for every day and your streak.
 = Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.
 Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця.
@@ -1387,8 +1413,6 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
-now
-= jetzt
 Difficulty: {0} {1} of {2}
 = Schwierigkeit: {0} {1} von {2}
 Difficulty
@@ -4087,18 +4111,6 @@ Which song plays …
 = Welcher Song läuft …
 Patch notes
 = Versionshinweise
-The first maps, lessons and quizzes
-= Die ersten Karten, Lektionen und Quizze
-Learning like a game: duels, party and badges
-= Lernen wie im Spiel: Duelle, Party und Abzeichen
-At least 1 quiz for every country in GeoGuessr
-= Mindestens 1 Quiz für jedes Land in GeoGuessr
-Every known GeoGuessr meta in a quiz
-= Jede bekannte GeoGuessr-Meta in einem Quiz
-Week {0}
-= Woche {0}
-Roadmap
-= Roadmap
 Founder
 = Gründer
 Chief designer
@@ -5862,6 +5874,8 @@ Malaysia. The letter on a small road gives the state away: learn all 12.
 = Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12.
 South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
 = Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
+{0} phone codes, {1}-digit
+= Vorwahlen {0}, {1}-stellig
 ## use.js
 Eight zones, and every landline number shows one
 = Acht Zonen, und jede Festnetznummer zeigt eine

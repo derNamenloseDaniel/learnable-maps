@@ -380,7 +380,7 @@ A list of countries at the end builds only their maps. After a change of the tex
 
 ## The rounds before
 
-`learn.runs` (`addRun` in `history.js`, the window is `past` in `round.js`) keeps for every way to play a whole quiz the last 5 rounds, the fastest one without a mistake, the fastest one with mistakes and the numbers of the first one. Only whole quizzes count, mixed and played alone: no part, nothing in order, no "Retry missed", no review, no party, no lesson. It changes no points. A page gives its part with `Round.kit`. The clock is in the result, beside "x of n learned" and in the choice of the quiz, and only there once a round is saved. Two devices are put together in `both` of `sync.js`.
+`learn.runs` (`addRun` in `history.js`, the window is `past` in `round.js`) keeps for every way to play a whole quiz the last 5 rounds, the fastest one without a mistake, the fastest one with mistakes and the numbers of the first one. Only whole quizzes count, mixed and played alone: no part, nothing in order, no "Retry missed", no review, no party, no lesson. It changes no points. A page gives its part with `Round.kit`. The first round of a list also takes over what `learn.rounds` and the old best time know: only rounds with as many questions, so no part. A rush round has its own list and says `r5` in `learn.rounds`, a live duel `live`. The clock is in the result, beside "x of n learned" and in the choice of the quiz, and only there once a round is saved. The result opens the list of its round, the choice of the quiz only that of what is chosen, the side panel the one played last if there is none of what is chosen. Two devices are put together in `both` of `sync.js`.
 
 ## Quiz of the day
 

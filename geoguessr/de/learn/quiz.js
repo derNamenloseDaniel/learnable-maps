@@ -1002,7 +1002,7 @@ function wrote(t) {
   const other = L.areas && ks.find(q => I[q].of === I[Q.key].of); if (other) return say(`<b>${esc(I[other].n)}</b> ist auch eine Hauptstadt dieses Landes${I[other].role ? ` (${esc(I[other].role)})` : ""}. Gesucht ist: ${esc(I[Q.key].role || "die Hauptstadt")}.`);
   answer(ks[0]); toWrite(); $("#wr")?.select();
 }
-Round.kit = {at:() => [C.id, mode, C.id + "|" + bestKey("all", false) + "|" + type + (Round.rush ? ".r" + Round.rush : "")], pre:() => mode + "/", name:f => itemOf(f)?.n || keyOf(f), begin:ids => { if (typeof lesson !== "undefined" && lesson) return; begin(ids, false, "all"); }};
+Round.kit = {at:() => [C.id, mode, C.id + "|" + bestKey("all", false) + "|" + type + (Round.rush ? ".r" + Round.rush : "")], title:() => C.views[mode].title, pre:() => mode + "/", name:f => itemOf(f)?.n || keyOf(f), begin:ids => { if (typeof lesson !== "undefined" && lesson) return; begin(ids, false, "all"); }};
 function finish() {
   if (C.daily) { clearInterval(tick); clearTimeout(wait); Round.stop(); Q.over = true; Q.reveal = false; Q.flash = null; document.body.classList.remove("quiz"); return C.daily.finish(Q); }
   clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], key = bestKey(Q.set, Q.row) + Round.key(Q.rush) + Round.manyKey(Q.some), team = Duel.own(Q), fixed = !team && !["retry", "due"].includes(Q.set), old = BEST[key], rec = fixed && (!old || ms < old); if (rec) { BEST[key] = Math.round(ms); store.set("best", BEST); }
