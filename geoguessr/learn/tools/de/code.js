@@ -11,6 +11,8 @@ const NOUNS = { // noun: gender, plural
 };
 /* names in the texts that are written differently on the English pages. Together with data.txt: English name -> German name */
 const NAMES = { Tenerife:"Teneriffa",
+  "Paraguay River":"Río Paraguay", "Paraná River":"Río Paraná", "Uruguay River":"Río Uruguay",
+  Galilee:"Galiläa", "Sea of Galilee":"See Genezareth", "Mount Hermon":"Berg Hermon", "Dead Sea":["Totes Meer", "Tote Meer", "Toten Meer"], "Kiryat Shmona":"Kirjat Schmona",
   Tyrol:"Tirol", Carinthia:"Kärnten", Styria:"Steiermark", Vienna:"Wien", "Lower Austria":"Niederösterreich", "Upper Austria":"Oberösterreich", Bavaria:"Bayern", Hesse:"Hessen", Saxony:"Sachsen", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "North Rhine-Westphalia":"Nordrhein-Westfalen",
   "Black Forest":"Schwarzwald", "Lake Constance":"Bodensee", "Lake Erie":"Eriesee", "Lake Huron":"Huronsee", "Lake Michigan":"Michigansee", "Lake Ontario":["Ontariosee", "Ontariosees"], "North Sea":"Nordsee", "Lake Lucerne":"Vierwaldstättersee", "Lake Zug":["Zugersee", "Zugersees"], Emirates:["Emirate", "Emiraten"], Rhine:["Rhein", "Rheins"], Alps:"Alpen", Andes:"Anden", Patagonia:"Patagonien",
   Atlantic:"Atlantik", "Atlantic provinces":"Atlantikprovinzen", "Pacific coast":"Pazifikküste", Pacific:["Pazifik", "Pazifikseite", "Pazifikküste"], Caribbean:"Karibik", Gulf:["Golf", "Golfs"], "Gulf coast":"Golfküste", "Gulf of Mexico":["Golf von Mexiko", "Golfs von Mexiko"], "Indian Ocean":["Indischen Ozean", "Indischer Ozean"], "Caspian Sea":["Kaspischen Meer", "Kaspisches Meer", "Kaspische Meer", "Kaspischen Meeres"],
