@@ -15861,6 +15861,91 @@ Wikipedia
 = Wikipedia
 Jerusalem
 = Jerusalem
+## phone-codes-jordan
+Phone codes of Jordan
+= Vorwahlen in Jordanien
+02 on a shop is the north of Jordan, 03 the whole south. Only {n} area codes, learned in a minute.
+= 02 an einem Laden ist der Norden Jordaniens, 03 der ganze Süden. Nur {n} Vorwahlen, in einer Minute gelernt.
+Jordan
+= Jordanien
+e.g. 03 201 4567 or Aqaba
+= z. B. 03 201 4567 oder Akaba
+Area codes
+= Vorwahlen
+The north and the east
+= Der Norden und der Osten
+The south
+= Der Süden
+Zarqa, Salt, Madaba
+= Zarqa, Salt, Madaba
+Irbid, Jerash, Ajloun and Mafraq, with the desert up to Iraq.
+= Irbid, Dscharasch, Adschlun und Mafraq, mit der Wüste bis zum Irak.
+Everything south of the capital: Karak, Petra, Ma'an, Aqaba.
+= Alles südlich der Hauptstadt: Karak, Petra, Ma'an, Akaba.
+The towns around the capital.
+= Die Städte rund um die Hauptstadt.
+Only the capital and its surroundings.
+= Nur die Hauptstadt und ihre Umgebung.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the part of the country: 0
+= Die Ziffer nach der 0 ist der Teil des Landes: 0
+is the north with Irbid, 0
+= ist der Norden mit Irbid, 0
+the south with Petra and Aqaba.
+= der Süden mit Petra und Akaba.
+The middle has two: 0
+= Die Mitte hat zwei: 0
+is Amman, the capital, 0
+= ist Amman, die Hauptstadt, 0
+are the towns around it: Zarqa, Salt and Madaba.
+= sind die Städte darum herum: Zarqa, Salt und Madaba.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 02,
+= ist 02,
+is 03,
+= ist 03,
+is 05,
+= ist 05,
+is 06.
+= ist 06.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone: no place.
+= ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Jordan
+= Wikipedia: Telefonnummern in Jordanien
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+. Wikipedia names only Zarqa for 05. That Salt and Madaba have it too is in libphonenumber and on
+= . Wikipedia nennt für 05 nur Zarqa. Dass auch Salt und Madaba sie haben, steht in libphonenumber und auf
+Maps of World
+= Maps of World
+. Towns:
+= . Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+all
+= alle
+From north to south: 02, then 05 and 06 in the middle, then 03. The south is the biggest area, from Karak to the Red Sea.
+= Von Nord nach Süd: 02, dann 05 und 06 in der Mitte, dann 03. Der Süden ist das größte Gebiet, von Karak bis zum Roten Meer.
+Ready for the quiz
+= Bereit fürs Quiz
+libphonenumber
+= libphonenumber
+Amman
+= Amman
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer

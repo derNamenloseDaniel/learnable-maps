@@ -271,6 +271,6 @@ if __name__ == "__main__":
     ask = [n for n in W if n not in SKIP and far[n] <= 2]; print(len(ask), "asked,", sum(W[n].length > .001 for n in ask), "with a line")
     items = [dict(key=d, n=n, g=d, geom=Z[d], city=xy[c]) for d, (n, c) in DIGIT.items()]; view = box(30, 26, 40, 37)
     F = q.rd(f"{SRC}/ne_10m_admin_0_countries.geojson")["features"]; nb = unary_union([make_valid(q.shape(f["geometry"])).intersection(view) for f in F if f["properties"]["ADM0_A3"] not in ("ISR", "PSX")] + [A["PSX", "Gaza Strip"]]).difference(land.buffer(.002)).simplify(.004)
-    D = q.write(KEY, LEARN, P, {"1": items}, base=dict(land=nb, names=[("Egypt", 34.05, 30.4), ("Jordan", 35.95, 31.2), ("Lebanon", 35.4, 33.35), ("Syria", 36.1, 32.9)], cities=CITIES), minarea=.5)
+    D = q.write(KEY, LEARN, P, {"1": items}, base=dict(land=nb, names=[("Egypt", 34.05, 30.4), ("Jordan", 35.95, 31.2), ("Lebanon", 35.24, 33.37), ("Syria", 36.22, 32.95)], cities=CITIES), minarea=.5)
     D["ways"] = {n: q.line_path(q.project(W[n], P).simplify(.3)) if W[n].length > .001 else "M%.1f %.1fh.1" % q.project(Point(W[n].coords[0]), P).coords[0] for n in ask}; D["roads"] = {d: " ".join(n for n in ask if n[0] == d) for d in DIGIT}
     q.write_js(f"{LEARN}/data/{KEY}.js", "window.LEARN_DATA", D); print(D["roads"], D["fit"], {k: v["l"] for k, v in D["layers"]["1"]["items"].items()}, os.path.getsize(f"{LEARN}/data/{KEY}.js") // 1000, "KB")

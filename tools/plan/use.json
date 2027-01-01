@@ -42,6 +42,7 @@
   "kyrgyzstan-phone/1": { "use": 2, "why": "Only seven codes, each one is a province" },
   "georgia-phone/1": { "use": 3, "why": "One digit halves the country, ten areas with the second" },
   "israel-roads/1": { "use": 3, "why": "One rule from south to north, on most road signs" },
+  "jordan-phone/1": { "use": 2, "why": "Only four codes, but most signs show cell phones" },
   "south-korea-phone/1": { "use": 2, "why": "Five zones, quick to learn" },
   "south-korea-phone/2": { "use": 3, "why": "17 codes, each one is a province or a big city" },
   "colombia-phone/1": { "use": 3, "why": "Seven zones, and many shops show the digit" },

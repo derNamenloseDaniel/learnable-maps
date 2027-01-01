@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-160x all
+161x all
 asia
 7x continents
 2x country
@@ -1451,6 +1451,7 @@ title
 /learn/
 Abuja|Ikeja|Abeokuta|Ibadan|Osogbo|Akure|Ado Ekiti|Benin City|Asaba|Yenagoa|Port...#bac767
 Accra|Kumasi|Tamale|Takoradi|Cape Coast|Koforidua|Sunyani|Ho|Bolgatanga|Wa
+Amman|Irbid|Zarqa|Aqaba|Petra|Salt|Madaba|Mafraq|Ma'an|Karak|Jerash|Ajloun|Tafilah|Azraq|Wadi Musa
 Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
 Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Se...#269df4
 Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip...#5cb01e

@@ -46,6 +46,8 @@ Georgia
 = Georgien
 Israel
 = Israel
+Jordan
+= Jordanien
 Kazakhstan
 = Kasachstan
 Kyrgyzstan
@@ -70,6 +72,10 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+Only four codes: the north, the south, the capital and the towns around it.
+= Nur vier Vorwahlen: der Norden, der Süden, die Hauptstadt und die Orte darum herum.
+The digit after the 0 gives the part of the country: Where is 03?
+= Die Ziffer nach der 0 verrät den Teil des Landes: Wo ist 03?
 The numbers climb from south to north: the first digit is a strip of the country.
 = Die Nummern steigen von Süd nach Nord: Die erste Ziffer ist ein Streifen des Landes.
 The numbers climb from south to north: Where is road 75?
@@ -6233,6 +6239,8 @@ One digit halves the country, ten areas with the second
 = Eine Ziffer halbiert das Land, mit der zweiten sind es zehn Gebiete
 One rule from south to north, on most road signs
 = Eine Regel von Süd nach Nord, auf den meisten Straßenschildern
+Only four codes, but most signs show cell phones
+= Nur vier Vorwahlen, aber auf den meisten Schildern stehen Handys
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map

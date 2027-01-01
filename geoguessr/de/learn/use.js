@@ -32,6 +32,7 @@ window.LEARN_USE = {
   "kyrgyzstan-phone":{"1":[2, "Nur sieben Vorwahlen, jede ist eine Provinz"]},
   "georgia-phone":{"1":[3, "Eine Ziffer halbiert das Land, mit der zweiten sind es zehn Gebiete"]},
   "israel-roads":{"1":[3, "Eine Regel von Süd nach Nord, auf den meisten Straßenschildern"]},
+  "jordan-phone":{"1":[2, "Nur vier Vorwahlen, aber auf den meisten Schildern stehen Handys"]},
   "south-korea-phone":{"1":[2, "Fünf Zonen, schnell gelernt"], "2":[3, "17 Vorwahlen, jede ist eine Provinz oder eine Großstadt"]},
   "russia-phone":{"2":[2, "Nichts teilt das größte Land der Welt so schnell auf"], "3":[1, "87 Vorwahlen, viel Arbeit"]},
   "south-africa-phone":{"1":[2, "Fünf Ziffern teilen das Land auf"], "2":[1, "36 Gebiete, außerhalb von Orten sind Nummern selten"]},

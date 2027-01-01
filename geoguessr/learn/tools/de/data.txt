@@ -5368,6 +5368,15 @@ Netanya
 = Netanja
 Akko
 = Akko
+## phone-codes-jordan
+The north and the east
+= Der Norden und der Osten
+The south
+= Der Süden
+Zarqa, Salt, Madaba
+= Zarqa, Salt, Madaba
+Amman
+= Amman
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
