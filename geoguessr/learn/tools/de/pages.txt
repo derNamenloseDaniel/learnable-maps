@@ -15364,3 +15364,118 @@ All digits
 = Alle Ziffern
 Roads 1, 6 and 8 meet in Sofia. Montana has an 8 although it is far north: road 81 comes from Sofia.
 = In Sofia treffen sich 1, 6 und 8. Montana hat eine 8, obwohl es weit im Norden liegt: Die 81 kommt aus Sofia.
+## road-numbers-hungary
+Road numbers of Hungary
+= Straßennummern in Ungarn
+44 and 4601 are both in the southeast. The first digit is one of {n} sectors, clockwise around Budapest.
+= 44 und 4601 liegen beide im Südosten. Die erste Ziffer ist einer von {n} Sektoren, im Uhrzeigersinn um Budapest.
+Hungary
+= Ungarn
+e.g. 44 or Szeged
+= z. B. 44 oder Szeged
+Digit map
+= Ziffernkarte
+sector
+= Sektor
+sectors
+= Sektoren
+The first digit decides.
+= Die erste Ziffer entscheidet.
+The Danube in the northwest
+= Die Donau im Nordwesten
+The north
+= Der Norden
+The northeast
+= Der Nordosten
+The east and the southeast
+= Der Osten und der Südosten
+The south
+= Der Süden
+South of Lake Balaton
+= Südlich vom Plattensee
+North and west of Lake Balaton
+= Nördlich und westlich vom Plattensee
+The west
+= Der Westen
+From road 1 to road 2: a narrow strip along the Danube.
+= Von der 1 bis zur 2: ein schmaler Streifen an der Donau.
+From road 2 to road 3, with Eger and Salgótarján.
+= Von der 2 bis zur 3, mit Eger und Salgótarján.
+From road 3 to road 4, with Jászberény and Tokaj.
+= Von der 3 bis zur 4, mit Jászberény und Tokaj.
+From road 4 to road 5, the biggest one, with Békéscsaba.
+= Von der 4 bis zur 5, der größte, mit Békéscsaba.
+From road 5 to road 6, with Baja.
+= Von der 5 bis zur 6, mit Baja.
+From road 6 to road 7, with Kaposvár.
+= Von der 6 bis zur 7, mit Kaposvár.
+From road 7 to road 8, with Keszthely and Zalaegerszeg.
+= Von der 7 bis zur 8, mit Keszthely und Zalaegerszeg.
+From road 8 back to road 1, with Szombathely and Sopron.
+= Von der 8 zurück zur 1, mit Szombathely und Sopron.
+How to read a road number
+= So liest du eine Straßennummer
+Main roads
+= Die Hauptstraßen
+to
+= bis
+leave Budapest like a star, clockwise: 1 goes northwest, 4 east, 7 southwest. Road
+= gehen wie ein Stern von Budapest ab, im Uhrzeigersinn: 1 nach Nordwesten, 4 nach Osten, 7 nach Südwesten. Die
+starts a little later, in Székesfehérvár.
+= beginnt etwas später, in Székesfehérvár.
+They cut Hungary into
+= Sie teilen Ungarn in
+eight sectors
+= acht Sektoren
+. Every other road starts with the digit of its sector:
+= . Jede andere Straße beginnt mit der Ziffer ihres Sektors:
+are all between road 4 and road 5.
+= liegen alle zwischen der 4 und der 5.
+So each sector lies
+= Jeder Sektor liegt also
+clockwise after
+= im Uhrzeigersinn nach
+its main road, up to the next one.
+= seiner Hauptstraße, bis zur nächsten.
+Motorways (
+= Autobahnen (
+) run along the main road with the same digit.
+= ) verlaufen neben der Hauptstraße mit derselben Ziffer.
+Wikipedia: roads in Hungary
+= Wikipedia: Straßen in Ungarn
+All main roads with their towns.
+= Alle Hauptstraßen mit ihren Orten.
+The rule: the
+= Die Regel: der
+decree about road numbers
+= Erlass über Straßennummern
+and the main roads on Wikipedia in
+= und die Hauptstraßen bei Wikipedia auf
+Hungarian
+= Ungarisch
+and
+= und
+English
+= Englisch
+. Checked with 634 real roads: 620 are in the sector of their first digit. The roads are drawn through their towns (Wikipedia), so they and the borders of the sectors are not exact. Towns:
+= . Geprüft an 634 echten Straßen: 620 liegen im Sektor ihrer ersten Ziffer. Die Straßen sind durch ihre Orte gezeichnet (Wikipedia), also sind sie und die Grenzen der Sektoren nicht genau. Orte:
+(CC BY 4.0). Borders and road map:
+= (CC BY 4.0). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north and the east
+= Der Norden und der Osten
+1 is at the top left. Then clockwise: 2 and 3 in the north, 4 in the east.
+= 1 ist oben links. Dann im Uhrzeigersinn: 2 und 3 im Norden, 4 im Osten.
+The south and the west
+= Der Süden und der Westen
+5 is in the south. 6 and 7 are on both sides of Lake Balaton, 8 is the west.
+= 5 ist im Süden. 6 und 7 liegen auf beiden Seiten vom Plattensee, 8 ist der Westen.
+All sectors
+= Alle Sektoren
+Road 1 runs through Győr, but roads 81, 82 and 83 end there: everything south of road 1 is the 8. Road 13 breaks the rule, it is in the 8.
+= Die 1 führt durch Győr, aber 81, 82 und 83 enden dort: Alles südlich der 1 ist die 8. Die 13 bricht die Regel, sie liegt in der 8.
+1 to 4
+= 1 bis 4
+5 to 8
+= 5 bis 8

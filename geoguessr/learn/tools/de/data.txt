@@ -5302,3 +5302,20 @@ Belovo
 = Belovo
 Ivanovo
 = Ivanovo
+## road-numbers-hungary
+The Danube in the northwest
+= Die Donau im Nordwesten
+The north
+= Der Norden
+The northeast
+= Der Nordosten
+The east and the southeast
+= Der Osten und der Südosten
+The south
+= Der Süden
+South of Lake Balaton
+= Südlich vom Plattensee
+North and west of Lake Balaton
+= Nördlich und westlich vom Plattensee
+The west
+= Der Westen
