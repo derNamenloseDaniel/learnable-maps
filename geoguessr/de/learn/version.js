@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.58", at:"2027-01-01T16:11+01:00", list:[["better", "Falsch eingetippt: Jetzt steht da, was du eingegeben hast, und darunter, welchen Ort du meinst und wo er liegt"]]},
     {v:"2.57", at:"2027-01-01T15:43+01:00", list:[["new", "Straßenbuchstaben in Chile: Der Buchstabe auf einer kleinen Straße nennt das Gebiet, von A im Norden bis Y im Süden"], ["new", "Mastbuchstaben in Taiwan: Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte, B ist Taipeh"], ["new", "Vorwahlen in Rumänien: Zwei Ziffern nennen den Kreis, und die Vorwahlen laufen einmal rund um das Land"], ["new", "Straßennummern in Bulgarien: Alle Nummern wachsen aus neun Hauptstraßen, also nennt die erste Ziffer das Gebiet"], ["new", "Straßennummern in Ungarn: Hauptstraßen gehen wie ein Stern von Budapest ab, und die erste Ziffer ist der Sektor, im Uhrzeigersinn"]]},
     {v:"2.56", at:"2027-01-01T15:31+01:00", list:[["fixed", "iPhone mit iOS 26: Das Menü geht wieder ganz auf, vorher war nur ein schmaler Streifen zu sehen"]]},
     {v:"2.55", at:"2027-01-01T15:21+01:00", list:[["new", "Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“"]]},

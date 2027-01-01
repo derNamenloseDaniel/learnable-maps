@@ -1401,7 +1401,7 @@ win
 #write
 5x .tbody
 .tfoot
-8x .tmsg
+9x .tmsg
 2x .wtip
 2x .wtop
 /From
