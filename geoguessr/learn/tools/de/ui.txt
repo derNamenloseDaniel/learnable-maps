@@ -207,6 +207,28 @@ slower
 written
 = geschrieben
 ## *
+Ukraine: T 2502 is in the Chernihiv region, the first two digits of a T road give you one of 25 regions
+= Ukraine: Die T 2502 ist in der Region Tschernihiw, die ersten zwei Ziffern einer T-Straße verraten eine von 25 Regionen
+Ecuador: E35 runs through the Andes, E15 along the coast. Green signs work too: E491 is between E30 and E40
+= Ecuador: Die E35 führt durch die Anden, die E15 an der Küste entlang. Auch grüne Schilder helfen: Die E491 liegt zwischen E30 und E40
+Colombia: (4) on a shop is Medellín, (5) is the Caribbean coast
+= Kolumbien: (4) an einem Laden ist Medellín, (5) die Karibikküste
+Kenya: a school sign says P.O. Box 231 - 40200? 4 is Lake Victoria, 402 is Kisii
+= Kenia: Am Schild einer Schule steht P.O. Box 231 - 40200? 4 ist der Victoriasee, 402 ist Kisii
+Ghana: 0322 is Kumasi, and the address AK-039-5028 is there, too
+= Ghana: 0322 ist Kumasi, und auch die Adresse AK-039-5028 liegt dort
+Nigeria: all states and their capitals. Akure on a sign? That is Ondo
+= Nigeria: alle Bundesstaaten und ihre Hauptstädte. Akure auf einem Schild? Das ist Ondo
+Latvia: P55 is in the east at Rēzekne, the P numbers run once around the country
+= Lettland: Die P55 liegt im Osten bei Rēzekne, die P-Nummern laufen einmal rund ums Land
+Lithuania, Bosnia, Montenegro and North Macedonia: 8 46 is Klaipėda, 051 is Banja Luka, 03 is the coast of Montenegro, 046 is Ohrid
+= Litauen, Bosnien, Montenegro und Nordmazedonien: 8 46 ist Klaipėda, 051 ist Banja Luka, 03 ist die Küste von Montenegro, 046 ist Ohrid
+Kazakhstan and Kyrgyzstan: 8 (7172) is Astana, 8 (727) is Almaty, 0312 is Bishkek
+= Kasachstan und Kirgisistan: 8 (7172) ist Astana, 8 (727) ist Almaty, 0312 ist Bischkek
+Road numbers of Denmark: now also those with a 1 in front. 153 is on Lolland, 167 on Funen, 184 in Jutland
+= Straßennummern in Dänemark: jetzt auch die mit einer 1 vorn. 153 ist auf Lolland, 167 auf Fünen, 184 in Jütland
+On phones, the number after an answer stands beside the dot of the town, no longer on it
+= Auf dem Handy steht die Nummer nach einer Antwort neben dem Punkt der Stadt, nicht mehr darauf
 Phone codes of Serbia and Slovenia: 021 on a shop sign is Novi Sad, 05 is the Slovenian coast
 = Vorwahlen in Serbien und Slowenien: 021 am Laden ist Novi Sad, 05 ist die slowenische Küste
 Road numbers of Estonia: each county has its own block of two digits, so 43 is in Tartu and 78 on Saaremaa

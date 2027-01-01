@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-149x all
+158x all
 asia
 7x continents
 2x country
@@ -1475,8 +1475,8 @@ Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo
 Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
-Podgorica|Nikšić|Cetinje|Bar|Herceg Novi|Kotor|Budva|Bijelo Polje|Berane|Pljevlja
 Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Nyeri|Kakamega|Garissa|Embu
+Podgorica|Nikšić|Cetinje|Bar|Herceg Novi|Kotor|Budva|Bijelo Polje|Berane|Pljevlja
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Reykjavík
 Riga|Valmiera|Cēsis|Alūksne|Rēzekne|Daugavpils|Jēkabpils|Jelgava|Liepāja|Ventspi...#aa00d5
@@ -1935,7 +1935,6 @@ Warsaw
 ## data states-austria
 Hall in Tirol
 Hard
-See
 Vienna
 
 ## data states-brazil
