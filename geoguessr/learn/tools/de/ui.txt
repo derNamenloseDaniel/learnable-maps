@@ -4,6 +4,28 @@
 ## catalog.js
 Letters
 = Buchstaben
+Sweden
+= Schweden
+8 zones: one digit gives you the part of the country.
+= 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
+The first digit after the 0 gives the region away: Where is 0480?
+= Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
+Road numbers
+= Straßennummern
+4 blocks of numbers, then one block for each province.
+= 4 Nummernblöcke, danach ein Block pro Provinz.
+N175 to N399
+= N175 bis N399
+From N401
+= Ab N401
+The number of an N road gives the region away: Where is the N337?
+= Die Nummer einer N-Straße verrät die Region: Wo ist die N337?
+The number of a small N road gives the province away: Where is the N470?
+= Die Nummer einer kleinen N-Straße verrät die Provinz: Wo ist die N470?
+9 provinces: the first digit of an N road names one.
+= 9 Provinzen: Die erste Ziffer einer N-Straße nennt eine.
+The first digit of an N road gives the province away: Where is the N92?
+= Die erste Ziffer einer N-Straße verrät die Provinz: Wo ist die N92?
 ## quiz.js
 from
 = von
@@ -33,6 +55,12 @@ slower
 written
 = geschrieben
 ## *
+Phone codes of Sweden. One digit after the 0 gives you the part of the country: 08 is Stockholm, 09 is the far north.
+= Vorwahlen in Schweden. Eine Ziffer nach der 0 verrät dir den Teil des Landes: 08 ist Stockholm, 09 der hohe Norden.
+Road numbers of the Netherlands. N337 is in the east: four blocks of numbers, and from N401 on one block for each province.
+= Straßennummern der Niederlande. Die N337 ist im Osten: vier Nummernblöcke, und ab N401 ein Block pro Provinz.
+Road numbers of Belgium. The first digit of an N road is the province: N33 and N303 are both in West Flanders.
+= Straßennummern in Belgien. Die erste Ziffer einer N-Straße ist die Provinz: N33 und N303 sind beide in Westflandern.
 user#{0} has been asked.
 = Die Anfrage an user#{0} ist verschickt.
 {0}, all right
@@ -5760,3 +5788,15 @@ Your rounds
 = {0}× falsch
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
+## use.js
+Eight zones in a country that looks the same everywhere
+= Acht Zonen in einem Land, das überall gleich aussieht
+Four blocks, and the number is on most signs
+= Vier Blöcke, und die Nummer steht auf den meisten Schildern
+The exact province, but on fewer signs
+= Die genaue Provinz, aber auf weniger Schildern
+Nine digits lead to the province
+= Neun Ziffern führen zur Provinz
+## towns.js
+Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
+= Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre
