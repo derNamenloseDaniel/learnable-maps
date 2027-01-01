@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.66", at:"2027-01-01T21:53+01:00", list:[["new", "Georgien: Vorwahlen. 3 ist der Osten und 4 der Westen: 0341 ist Rustawi, 0431 ist Kutaissi, 0422 ist Batumi"], ["new", "Israel: Straßennummern. Sie steigen von Süd nach Nord: 12 ist bei Eilat, 44 bei Tel Aviv, 75 bei Haifa"], ["new", "Jordanien: Vorwahlen. 02 ist der Norden mit Irbid, 03 der Süden mit Petra und Akaba"]]},
     {v:"2.65", at:"2027-01-01T21:26+01:00", list:[["new", "Botsuana: Straßennummern und Telefonnummern. Die A33 liegt im Norden, und 686 1234 ist eine Nummer in Maun"], ["new", "Namibia: C-Straßen und Vorwahlen. Die C12 liegt im Süden, die C46 ganz im Norden, und 064 ist die Küste"], ["new", "Eswatini: Telefonnummern. 2404 ist Mbabane, 2505 ist Manzini"]]},
     {v:"2.64", at:"2027-01-01T21:19+01:00", list:[["fixed", "Nigeria: Die Lektion endet jetzt mit allen Staaten und allen Hauptstädten auf einmal, angeklickt und geschrieben"]]},
     {v:"2.63", at:"2027-01-01T20:28+01:00", list:[["new", "Lektionen: Die ganze Karte auf einmal, in einer Runde. Bei Alle 34 Provinzen in Vietnam klickst du alle 34, dann schreibst du sie. Eine Pause behält, was du gefunden hast, und nur was falsch war, kommt noch mal"], ["better", "Kannst du die ganze Karte, schickt dich die Lektion zuerst auf GeoGuessr. Mittendrin bietet sie es nur an"], ["fixed", "Estland: Beim Schreiben zählt jede Nummer eines Blocks, die 25 genauso wie die 26"]]},

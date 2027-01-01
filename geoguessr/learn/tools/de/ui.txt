@@ -255,6 +255,12 @@ slower
 written
 = geschrieben
 ## *
+Georgia: phone codes. 3 is the east and 4 the west: 0341 is Rustavi, 0431 is Kutaisi, 0422 is Batumi
+= Georgien: Vorwahlen. 3 ist der Osten und 4 der Westen: 0341 ist Rustawi, 0431 ist Kutaissi, 0422 ist Batumi
+Israel: road numbers. They climb from south to north: 12 is at Eilat, 44 at Tel Aviv, 75 at Haifa
+= Israel: Straßennummern. Sie steigen von Süd nach Nord: 12 ist bei Eilat, 44 bei Tel Aviv, 75 bei Haifa
+Jordan: phone codes. 02 is the north with Irbid, 03 the south with Petra and Aqaba
+= Jordanien: Vorwahlen. 02 ist der Norden mit Irbid, 03 der Süden mit Petra und Akaba
 Botswana: road numbers and phone codes. The A33 is in the north, and 686 1234 is a number in Maun
 = Botsuana: Straßennummern und Telefonnummern. Die A33 liegt im Norden, und 686 1234 ist eine Nummer in Maun
 Namibia: C roads and phone codes. C12 is in the south, C46 in the far north, and 064 is the coast
