@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.66", at:"2027-01-01T21:53+01:00", list:[["new", "Georgia: phone codes. 3 is the east and 4 the west: 0341 is Rustavi, 0431 is Kutaisi, 0422 is Batumi"], ["new", "Israel: road numbers. They climb from south to north: 12 is at Eilat, 44 at Tel Aviv, 75 at Haifa"], ["new", "Jordan: phone codes. 02 is the north with Irbid, 03 the south with Petra and Aqaba"]]},
     {v:"2.65", at:"2027-01-01T21:26+01:00", list:[["new", "Botswana: road numbers and phone codes. The A33 is in the north, and 686 1234 is a number in Maun"], ["new", "Namibia: C roads and phone codes. C12 is in the south, C46 in the far north, and 064 is the coast"], ["new", "Eswatini: phone codes. 2404 is Mbabane, 2505 is Manzini"]]},
     {v:"2.64", at:"2027-01-01T21:19+01:00", list:[["fixed", "Nigeria: the lesson now ends with all states and all capitals at once, clicked and written"]]},
     {v:"2.63", at:"2027-01-01T20:28+01:00", list:[["new", "Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again"], ["better", "When you know the whole map, the lesson sends you to GeoGuessr first. Halfway through it only offers it"], ["fixed", "Estonia: every number of a block counts when you write it, 25 as well as 26"]]},
@@ -171,7 +172,7 @@
     {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: map of the provinces with a search"]]}
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
-  const COUNTRIES = [64, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
+  const COUNTRIES = [67, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
   const PLAN = {goal:"A quiz for every country", done:COUNTRIES, side:[], next:`Recognize all ${ALL} countries and territories, even Christmas Island`};
   const KINDS = [["new", "M8 2v12M2 8h12", "New"], ["better", "M8 14V3M3 8l5-5 5 5", "Better"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Fixed"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
