@@ -3,6 +3,9 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.56", at:"2027-01-01T15:31+01:00", list:[["fixed", "iPhone with iOS 26: the menu opens in full again, before only a thin strip was to be seen"]]},
+    {v:"2.55", at:"2027-01-01T15:21+01:00", list:[["new", "Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app"]]},
+    {v:"2.54", at:"2027-01-01T15:14+01:00", list:[["new", "Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete"], ["new", "Phone codes of Portugal. The first two digits give you one of 9 zones: 21 is Lisbon, 22 is Porto"]]},
     {v:"2.53", at:"2027-01-01T14:55+01:00", list:[["new", "New quizzes say New until you open them for the first time. The country, the topic and the menu that lead there say so, too"], ["better", "The recommended quiz on the start page is short now, with a picture for new, repeat or continue"]]},
     {v:"2.52", at:"2027-01-01T14:32+01:00", list:[["new", "Your rounds: every quiz keeps your last 5 rounds and two best times, one without mistakes and one with. Click the clock beside your progress."], ["new", "Your rounds show what still gets stuck, and you can practice just that."]]},
     {v:"2.51", at:"2027-01-01T14:23+01:00", list:[["new", "Our plan in the patch notes shows the one big goal we work on and how far we are"]]},
@@ -160,7 +163,7 @@
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
   const COUNTRIES = [36, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
-  const PLAN = {goal:"A quiz for every country", done:COUNTRIES, side:["Learnable Maps as an app on your phone"], next:`Recognize all ${ALL} countries and territories, even Christmas Island`};
+  const PLAN = {goal:"A quiz for every country", done:COUNTRIES, side:[], next:`Recognize all ${ALL} countries and territories, even Christmas Island`};
   const KINDS = [["new", "M8 2v12M2 8h12", "New"], ["better", "M8 14V3M3 8l5-5 5 5", "Better"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Fixed"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
   const bars = list => `<span class="nbars">${KINDS.map(([k, , t]) => [k, t, list.filter(q => q[0] === k).length]).filter(q => q[2]).map(([k, t, n]) => `<span class="${k}" style="flex-grow:${n}">${icon(k)}<b>${n}</b> ${t}</span>`).join("")}</span>`;
