@@ -15922,8 +15922,8 @@ and the list of Google's
 = und die Liste von Googles
 . Wikipedia names only Zarqa for 05. That Salt and Madaba have it too is in libphonenumber and on
 = . Wikipedia nennt für 05 nur Zarqa. Dass auch Salt und Madaba sie haben, steht in libphonenumber und auf
-Maps of World
-= Maps of World
+mapsofworld.com
+= mapsofworld.com
 . Towns:
 = . Orte:
 ). Borders and road map:
