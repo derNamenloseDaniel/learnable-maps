@@ -1026,6 +1026,7 @@ taught
 #5b8fd6
 #ffd500
 8x #fff
+$1.svg
 &find=
 &quiz
 .order

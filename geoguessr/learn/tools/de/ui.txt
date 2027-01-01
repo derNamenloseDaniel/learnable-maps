@@ -372,6 +372,14 @@ This is
 = {0} {=_de.hat(I[k].n)} weiße Kennzeichen mit blauem Streifen.
 {0} is not right.
 = {0} stimmt nicht.
+{0} has: {1}.
+= {0} hat: {1}.
+White center line
+= Weiße Mittellinie
+Yellow center line
+= Gelbe Mittellinie
+White or yellow center line
+= Weiße oder gelbe Mittellinie
 {0}{1}. Click the right answer to go on.
 = {0}{1}. Klick auf die richtige Antwort, um weiterzumachen.
 , not {0} (red)
@@ -5743,3 +5751,5 @@ Quiz of the day: a calendar with your medal for every day and your streak.
 = Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.
 Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця.
 = Ähnliche Länder: Nach einem Fehler steht neben dem Wort für Straße das Wort des anderen Landes, etwa улица und вулиця.
+Arrow signs and road lines: after a miss you see what the country you clicked has, as a picture and in words.
+= Pfeiltafeln und Straßenlinien: Nach einem Fehler siehst du, was das angeklickte Land hat, als Bild und in Worten.
