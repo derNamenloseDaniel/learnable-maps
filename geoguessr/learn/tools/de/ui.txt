@@ -207,6 +207,12 @@ slower
 written
 = geschrieben
 ## *
+Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again
+= Lektionen: Die ganze Karte auf einmal, in einer Runde. Bei Alle 34 Provinzen in Vietnam klickst du alle 34, dann schreibst du sie. Eine Pause behält, was du gefunden hast, und nur was falsch war, kommt noch mal
+When you know the whole map, the lesson sends you to GeoGuessr first. Halfway through it only offers it
+= Kannst du die ganze Karte, schickt dich die Lektion zuerst auf GeoGuessr. Mittendrin bietet sie es nur an
+Estonia: every number of a block counts when you write it, 25 as well as 26
+= Estland: Beim Schreiben zählt jede Nummer eines Blocks, die 25 genauso wie die 26
 Ukraine: T 2502 is in the Chernihiv region, the first two digits of a T road give you one of 25 regions
 = Ukraine: Die T 2502 ist in der Region Tschernihiw, die ersten zwei Ziffern einer T-Straße verraten eine von 25 Regionen
 Ecuador: E35 runs through the Andes, E15 along the coast. Green signs work too: E491 is between E30 and E40
