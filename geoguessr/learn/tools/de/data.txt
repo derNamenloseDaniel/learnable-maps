@@ -5190,6 +5190,23 @@ In Korean
 = Auf Koreanisch
 Jeju
 = Jeju
+## road-numbers-denmark
+Zealand, Lolland, Falster, Møn
+= Seeland, Lolland, Falster, Møn
+Funen and Langeland
+= Fünen und Langeland
+The south of Jutland
+= Der Süden von Jütland
+The north of Jutland
+= Der Norden von Jütland
+Copenhagen
+= Kopenhagen
+Zealand
+= Seeland
+Funen
+= Fünen
+Jutland
+= Jütland
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund

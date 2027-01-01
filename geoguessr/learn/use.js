@@ -37,6 +37,7 @@ window.LEARN_USE = {
   "poland-roads":{"1":[2, "Nine digits on yellow signs, close to the province"]},
   "finland-roads":{"1":[2, "Nine digits in a country with few other clues"]},
   "new-zealand-roads":{"1":[2, "Nine blocks in order, and the number tells the island"]},
+  "denmark-roads":{"1":[3, "Four areas, and the number is on most white signs"]},
   "netherlands-roads":{"block":[3, "Four blocks, and the number is on most signs"], "province":[2, "The exact province, but on fewer signs"]},
   "belgium-roads":{"1":[3, "Nine digits lead to the province"]},
   "thailand-roads":{"1":[3, "Only four digits, and road signs are everywhere"]},

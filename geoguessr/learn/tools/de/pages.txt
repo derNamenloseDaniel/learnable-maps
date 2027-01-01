@@ -14750,6 +14750,109 @@ Seven cities: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu and Gwangju.
 = Sieben Städte: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu und Gwangju.
 17 codes, from 02 to 064.
 = 17 Vorwahlen, von 02 bis 064.
+## road-numbers-denmark
+Road numbers of Denmark
+= Straßennummern in Dänemark
+Road 207 is on Zealand, 329 on Funen. With three digits, the first one gives you one of {n} parts of Denmark.
+= Straße 207 ist auf Seeland, 329 auf Fünen. Bei drei Ziffern verrät dir die erste einen von {n} Teilen Dänemarks.
+Denmark
+= Dänemark
+e.g. 207 or Odense
+= z. B. 207 oder Odense
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+The first of three digits decides.
+= Die erste von drei Ziffern entscheidet.
+Zealand, Lolland, Falster, Møn
+= Seeland, Lolland, Falster, Møn
+Funen and Langeland
+= Fünen und Langeland
+The south of Jutland
+= Der Süden von Jütland
+The north of Jutland
+= Der Norden von Jütland
+The islands in the east, with Copenhagen.
+= Die Inseln im Osten, mit Kopenhagen.
+The island in the middle, with Odense.
+= Die Insel in der Mitte, mit Odense.
+From Germany up to Herning and Aarhus.
+= Von Deutschland bis Herning und Aarhus.
+From Herning and Aarhus up to Skagen.
+= Von Herning und Aarhus bis Skagen.
+A black number on
+= Eine schwarze Nummer auf
+white
+= Weiß
+has three digits. The first one gives you the part of the country:
+= hat drei Ziffern. Die erste verrät dir den Teil des Landes:
+07 is on Zealand,
+= 07 ist auf Seeland,
+29 on Funen.
+= 29 auf Fünen.
+The digits go from east to west, then north:
+= Die Ziffern gehen von Ost nach West, dann nach Norden:
+and
+= und
+are the islands,
+= sind die Inseln,
+are Jutland.
+= sind Jütland.
+Numbers that start with
+= Nummern mit
+do not belong to this:
+= gehören nicht dazu:
+is on Funen,
+= ist auf Fünen,
+in Jutland. They are not asked here.
+= in Jütland. Sie werden hier nicht gefragt.
+On
+= Auf
+yellow
+= Gelb
+the numbers go from 6 to 59. These are the main roads, often through several parts of the country: no help.
+= gehen die Nummern von 6 bis 59. Das sind die Hauptstraßen, oft durch mehrere Landesteile: keine Hilfe.
+Wikipedia: roads with three digits
+= Wikipedia: Straßen mit drei Ziffern
+All numbers, most with their towns, in Danish.
+= Alle Nummern, die meisten mit ihren Orten, auf Dänisch.
+The digits: counted over the roads in the
+= Die Ziffern: nachgezählt an den Straßen in der
+list of Wikipedia
+= Liste der Wikipedia
+in Danish (CC BY-SA 4.0), January 2027. 149 of the 157 numbers could be placed by their towns, and all of them fit. The same digits are in
+= auf Dänisch (CC BY-SA 4.0), Januar 2027. 149 der 157 Nummern ließen sich über ihre Orte einordnen, und alle passen. Dieselben Ziffern stehen in
+Marcel Monterie's list
+= der Liste von Marcel Monterie
+. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no road from 201 on. Towns:
+= . Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine Straße ab 201. Orte:
+). Coast and road map:
+= ). Küste und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The islands: 2 and 3
+= Die Inseln: 2 und 3
+2 and 3
+= 2 und 3
+201 and 211 are close to Copenhagen, the capital. 2 is also on the islands south of Zealand: 283 is on Lolland, 287 on Møn. 3 is Funen, and 305 is on Langeland.
+= 201 und 211 sind nahe der Hauptstadt Kopenhagen. Die 2 gilt auch auf den Inseln südlich von Seeland: 283 ist auf Lolland, 287 auf Møn. Die 3 ist Fünen, und 305 ist auf Langeland.
+Jutland: 4 and 5
+= Jütland: 4 und 5
+4 and 5
+= 4 und 5
+401 is close to Germany, 541 in the far north. The border runs from Herning to Aarhus: 451 goes south from Aarhus, 505 north.
+= 401 ist nahe an Deutschland, 541 ganz im Norden. Die Grenze geht von Herning nach Aarhus: 451 führt von Aarhus nach Süden, 505 nach Norden.
+All first digits
+= Alle ersten Ziffern
+2 to 5
+= 2 bis 5
+you know the part of the country from most white numbers
+= du erkennst den Landesteil an den meisten weißen Nummern
+Copenhagen
+= Kopenhagen
+How to read a road number
+= So liest du eine Straßennummer
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer

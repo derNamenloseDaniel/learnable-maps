@@ -30,6 +30,12 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+4 areas: the first of three digits gives you the part of the country.
+= 4 Gebiete: Die erste von drei Ziffern verrät dir den Landesteil.
+Denmark
+= Dänemark
+The first of three digits gives the region away: Where is road 329?
+= Die erste von drei Ziffern verrät den Landesteil: Wo ist Straße 329?
 4 blocks of numbers, then one block for each province.
 = 4 Nummernblöcke, danach ein Block pro Provinz.
 N175 to N399
@@ -5939,6 +5945,8 @@ Four blocks, and the number is on most signs
 = Vier Blöcke, und die Nummer steht auf den meisten Schildern
 The exact province, but on fewer signs
 = Die genaue Provinz, aber auf weniger Schildern
+Four areas, and the number is on most white signs
+= Vier Gebiete, und die Nummer steht auf den meisten weißen Schildern
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 ## towns.js
