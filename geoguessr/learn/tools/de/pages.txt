@@ -14955,7 +14955,7 @@ Nearly every pole has a plate with its place. The first letter is a
 , then
 = , dann
 Green power boxes at a street, a white field with the red code G6227A AE6014
-= Grüne Stromkästen an einer Straße, ein weißes Feld mit dem roten Code G6227A AE6014
+= Grüne Stromkästen an einer Straße, ein weißes Feld mit der roten Nummer G6227A AE6014
 near Taichung
 = bei Taichung
 Then four digits, both from 00 to 99: the first two count from

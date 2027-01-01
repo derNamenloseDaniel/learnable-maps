@@ -5213,6 +5213,8 @@ Bolivia
 = Bolivien
 Peru
 = Peru
+Tierra del Fuego
+= Feuerland
 ## pole-letters-taiwan
 Hsinchu and Miaoli
 = Hsinchu und Miaoli
@@ -5242,6 +5244,8 @@ Northern Penghu
 = Nördliches Penghu
 Southern Penghu
 = Südliches Penghu
+China
+= Chinas
 ## phone-codes-romania
 Bucharest and Ilfov
 = Bukarest und Ilfov
@@ -5271,6 +5275,12 @@ Ostrov
 = Ostrov
 Hangu
 = Hangu
+Moldova
+= Republik Moldau
+Serbia
+= Serbien
+Transylvania
+= Siebenbürgens
 ## road-numbers-bulgaria
 Vidin to Kulata
 = Vidin bis Kulata
@@ -5302,6 +5312,14 @@ Belovo
 = Belovo
 Ivanovo
 = Ivanovo
+Greece
+= Griechenland
+Serbia
+= Serbien
+Turkey
+= Türkei
+Balkan Mountains
+= Balkangebirge
 ## road-numbers-hungary
 The Danube in the northwest
 = Die Donau im Nordwesten
@@ -5319,3 +5337,5 @@ North and west of Lake Balaton
 = Nördlich und westlich vom Plattensee
 The west
 = Der Westen
+Lake Balaton
+= Plattensee
