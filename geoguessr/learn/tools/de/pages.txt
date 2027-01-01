@@ -15631,6 +15631,325 @@ libphonenumber
 = libphonenumber
 24.kg
 = 24.kg
+## phone-codes-georgia
+Phone codes of Georgia
+= Vorwahlen in Georgien
+0341 on a shop is in the east of Georgia, 0431 in the west. Two digits give you one of {n} parts of the country.
+= 0341 an einem Laden ist im Osten Georgiens, 0431 im Westen. Zwei Ziffern verraten dir einen von {n} Teilen des Landes.
+Georgia
+= Georgien
+e.g. 0431 24 15 50 or Batumi
+= z. B. 0431 24 15 50 oder Batumi
+Area codes
+= Vorwahlen
+The east: 3
+= Der Osten: 3
+The west: 4
+= Der Westen: 4
+Only the capital. Seven digits follow, everywhere else six.
+= Nur die Hauptstadt. Danach kommen sieben Ziffern, sonst überall sechs.
+The high mountains in the north, and Rustavi next to the capital.
+= Das Hochgebirge im Norden, und Rustawi neben der Hauptstadt.
+The far east, and the towns south of the capital.
+= Der äußerste Osten, und die Orte südlich der Hauptstadt.
+The south, on the border with Turkey and Armenia.
+= Der Süden, an der Grenze zur Türkei und zu Armenien.
+West of the capital. 0372 is Gardabani in the southeast.
+= Westlich der Hauptstadt. 0372 ist Gardabani im Südosten.
+The northwest, from the plain up to Mestia in the high mountains.
+= Der Nordwesten, von der Ebene bis nach Mestia im Hochgebirge.
+The south of the Black Sea coast, next to Turkey.
+= Der Süden der Schwarzmeerküste, an der Türkei.
+The middle of the west, around Kutaisi.
+= Die Mitte des Westens, rund um Kutaissi.
+Three separate pieces: 0472 is Tsageri, 0473 Oni, 0479 Chiatura.
+= Drei getrennte Stücke: 0472 ist Zageri, 0473 Oni, 0479 Tschiatura.
+Near the coast, and some towns around Kutaisi.
+= Nahe der Küste, und einige Orte rund um Kutaissi.
+How to read a number
+= So liest du eine Nummer
+The first digit after the 0 cuts Georgia in two:
+= Die erste Ziffer nach der 0 teilt Georgien in zwei Hälften:
+is the east,
+= ist der Osten,
+is the west.
+= der Westen.
+41 is Rustavi and 0
+= 41 ist Rustawi und 0
+50 Telavi, both in the east. 0
+= 50 Telawi, beide im Osten. 0
+31 is Kutaisi and 0
+= 31 ist Kutaissi und 0
+22 Batumi, both in the west.
+= 22 Batumi, beide im Westen.
+The second digit gives you the part: 0
+= Die zweite Ziffer verrät dir den Teil: 0
+2 Batumi and 0
+= 2 Batumi und 0
+6 Kobuleti are neighbors on the coast.
+= 6 Kobuleti sind Nachbarn an der Küste.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone: no place.
+= ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Georgia
+= Wikipedia: Telefonnummern in Georgien
+The code of every town.
+= Die Vorwahl jeder Stadt.
+Codes:
+= Vorwahlen:
+, town by town the same as in the list of Google's
+= , Ort für Ort dieselben wie in der Liste von Googles
+. The borders between the codes are not official: every place has the code of the nearest town. Not in the quiz: 44, the code of Abkhazia. Places of the towns:
+= . Die Grenzen zwischen den Vorwahlen sind nicht amtlich: Jeder Punkt hat die Vorwahl der nächsten Stadt. Nicht im Quiz: 44, die Vorwahl von Abchasien. Lage der Orte:
+and
+= und
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+east
+= Osten
+west
+= Westen
+032 is Tbilisi, the capital. Around it are 34, 35 and 37: 0341 Rustavi, 0350 Telavi, 0370 Gori. 36 is the south: 0365 is Akhaltsikhe.
+= 032 ist Tiflis, die Hauptstadt. Darum herum liegen 34, 35 und 37: 0341 Rustawi, 0350 Telawi, 0370 Gori. 36 ist der Süden: 0365 ist Achalziche.
+The coast from north to south: 0415 is Zugdidi, 0493 Poti, 0422 Batumi. 0431 is Kutaisi, in the middle of the west.
+= Die Küste von Nord nach Süd: 0415 ist Sugdidi, 0493 Poti, 0422 Batumi. 0431 ist Kutaissi, in der Mitte des Westens.
+All area codes
+= Alle Vorwahlen
+all
+= alle
+If you forget the second digit, 3 or 4 still gives you half of the country.
+= Wenn du die zweite Ziffer vergisst, verrät dir die 3 oder 4 immer noch das halbe Land.
+Ready for the quiz
+= Bereit fürs Quiz
+libphonenumber
+= libphonenumber
+Tbilisi
+= Tiflis
+## road-numbers-israel
+Road numbers of Israel
+= Straßennummern in Israel
+The numbers climb from south to north: Road 12 is at Eilat, 75 at Haifa. The first digit gives you one of {n} strips.
+= Die Nummern steigen nach Norden: 12 ist bei Eilat, 75 bei Haifa. Die erste Ziffer verrät dir einen von {n} Streifen.
+Israel
+= Israel
+e.g. 75 or Haifa
+= z. B. 75 oder Haifa
+Digit map
+= Ziffernkarte
+First digit
+= Erste Ziffer
+With two, three or four digits, the first one decides.
+= Bei zwei, drei oder vier Ziffern entscheidet die erste.
+Eilat and the far south
+= Eilat und der äußerste Süden
+The middle of the Negev
+= Die Mitte des Negev
+Beersheba to Jerusalem
+= Be'er Scheva bis Jerusalem
+Tel Aviv to Jerusalem
+= Tel Aviv bis Jerusalem
+Netanya and Nablus
+= Netanja und Nablus
+Hadera to Beit She'an
+= Hadera bis Bet Sche'an
+Haifa, Nazareth, Tiberias
+= Haifa, Nazareth, Tiberias
+Akko and Safed
+= Akko und Safed
+Kiryat Shmona and the Golan
+= Kirjat Schmona und der Golan
+The desert at the southern tip.
+= Die Wüste an der Südspitze.
+The desert around Dimona, and the land along Gaza.
+= Die Wüste rund um Dimona, und das Land entlang von Gaza.
+From Beersheba and Ashkelon up to the hills south of Jerusalem.
+= Von Be'er Scheva und Aschkelon bis zu den Hügeln südlich von Jerusalem.
+The strip with Tel Aviv, the airport and Jerusalem.
+= Der Streifen mit Tel Aviv, dem Flughafen und Jerusalem.
+North of Tel Aviv, from the coast to the Jordan River.
+= Nördlich von Tel Aviv, von der Küste bis zum Fluss Jordan.
+From Hadera on the coast through the plain at Afula.
+= Von Hadera an der Küste durch die Ebene bei Afula.
+Haifa and the south of Galilee.
+= Haifa und der Süden von Galiläa.
+The north of Galilee, from Akko to the Sea of Galilee.
+= Der Norden von Galiläa, von Akko bis zum See Genezareth.
+The northeast corner, up to Mount Hermon.
+= Die Ecke im Nordosten, bis zum Berg Hermon.
+How to read a road number
+= So liest du eine Straßennummer
+The numbers climb from
+= Die Nummern steigen von
+south to north
+= Süd nach Nord
+. So the first digit is a strip of the country:
+= . Die erste Ziffer ist also ein Streifen des Landes:
+2 is at Eilat,
+= 2 ist bei Eilat,
+4 at Tel Aviv,
+= 4 bei Tel Aviv,
+5 at Haifa,
+= 5 bei Haifa,
+9 at Mount Hermon.
+= 9 am Berg Hermon.
+It works with
+= Das gilt bei
+two, three and four digits
+= zwei, drei und vier Ziffern
+84 and
+= 84 und
+513 are all in the same strip.
+= 513 liegen alle im selben Streifen.
+One digit
+= Eine Ziffer
+is different. These are the long roads: 1 goes from Tel Aviv to Jerusalem, 2 from Tel Aviv to Haifa.
+= ist anders. Das sind die langen Straßen: Die 1 führt von Tel Aviv nach Jerusalem, die 2 von Tel Aviv nach Haifa.
+The last digit gives the direction: most
+= Die letzte Ziffer verrät die Richtung: Die meisten
+even
+= geraden
+numbers go from south to north, most
+= Nummern führen von Süd nach Nord, die meisten
+odd
+= ungeraden
+ones from west to east.
+= von West nach Ost.
+Wikipedia: list of highways
+= Wikipedia: Liste der Straßen
+Where every road starts and ends.
+= Wo jede Straße anfängt und aufhört.
+The rule:
+= Die Regel:
+(CC BY-SA 4.0), and counted again in January 2027 over the 218 roads that have a place in
+= (CC BY-SA 4.0), im Januar 2027 nachgezählt über die 218 Straßen, für die es einen Ort in
+or in the
+= oder in der
+list of Wikipedia
+= Liste der Wikipedia
+. 9 of 10 are in the strip of their first digit. Not in the quiz: roads that are not (16, 20, 22, 23 and 80) and roads through many strips (10, 40, 50, 60, 90, 92). The direction holds for 46 of 55 roads. The borders of the strips are not official: every place has the digit that most roads around it have. The colors show road numbers, they say nothing about the borders of countries: the same numbers are used in the West Bank and on the Golan Heights. After an answer you see the line of the road if we have it, otherwise a place on it. Lines, borders and road map:
+= gibt. 9 von 10 liegen im Streifen ihrer ersten Ziffer. Nicht im Quiz: Straßen, bei denen das nicht stimmt (16, 20, 22, 23 und 80), und Straßen durch viele Streifen (10, 40, 50, 60, 90, 92). Die Richtung stimmt bei 46 von 55 Straßen. Die Grenzen der Streifen sind nicht amtlich: Jeder Punkt hat die Ziffer, die die meisten Straßen darum herum haben. Die Farben zeigen Straßennummern und sagen nichts über Staatsgrenzen: Dieselben Nummern gelten im Westjordanland und auf den Golanhöhen. Nach einer Antwort siehst du die Linie der Straße, wenn wir sie haben, sonst einen Punkt auf ihr. Linien, Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+The south: 1 to 3
+= Der Süden: 1 bis 3
+1 to 3
+= 1 bis 3
+12 starts in Eilat, 204 ends in Dimona, 31 ends at the Dead Sea. 40 and 90 break the rule: they run through the whole south.
+= Die 12 beginnt in Eilat, die 204 endet in Dimona, die 31 am Toten Meer. 40 und 90 brechen die Regel: Sie führen durch den ganzen Süden.
+The middle: 4 to 6
+= Die Mitte: 4 bis 6
+4 to 6
+= 4 bis 6
+44 starts next to Tel Aviv, 417 in Jerusalem, the capital. 57 starts in Netanya, 65 in Hadera.
+= Die 44 beginnt bei Tel Aviv, die 417 in Jerusalem, der Hauptstadt. Die 57 beginnt in Netanja, die 65 in Hadera.
+The north: 7 to 9
+= Der Norden: 7 bis 9
+7 to 9
+= 7 bis 9
+75 and 77 cross the south of Galilee, 85 starts in Akko. 99 goes from Kiryat Shmona to the Golan.
+= 75 und 77 queren den Süden von Galiläa, die 85 beginnt in Akko. Die 99 führt von Kirjat Schmona auf den Golan.
+The whole country
+= Das ganze Land
+all
+= alle
+1 is the south, 9 the north, and 5 is just north of Tel Aviv.
+= 1 ist der Süden, 9 der Norden, und 5 liegt direkt nördlich von Tel Aviv.
+Ready for the quiz
+= Bereit fürs Quiz
+Wikipedia
+= Wikipedia
+Jerusalem
+= Jerusalem
+## phone-codes-jordan
+Phone codes of Jordan
+= Vorwahlen in Jordanien
+02 on a shop is the north of Jordan, 03 the whole south. Only {n} area codes, learned in a minute.
+= 02 an einem Laden ist der Norden Jordaniens, 03 der ganze Süden. Nur {n} Vorwahlen, in einer Minute gelernt.
+Jordan
+= Jordanien
+e.g. 03 201 4567 or Aqaba
+= z. B. 03 201 4567 oder Akaba
+Area codes
+= Vorwahlen
+The north and the east
+= Der Norden und der Osten
+The south
+= Der Süden
+Zarqa, Salt, Madaba
+= Zarqa, Salt, Madaba
+Irbid, Jerash, Ajloun and Mafraq, with the desert up to Iraq.
+= Irbid, Dscharasch, Adschlun und Mafraq, mit der Wüste bis zum Irak.
+Everything south of the capital: Karak, Petra, Ma'an, Aqaba.
+= Alles südlich der Hauptstadt: Karak, Petra, Ma'an, Akaba.
+The towns around the capital.
+= Die Städte rund um die Hauptstadt.
+Only the capital and its surroundings.
+= Nur die Hauptstadt und ihre Umgebung.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the part of the country: 0
+= Die Ziffer nach der 0 ist der Teil des Landes: 0
+is the north with Irbid, 0
+= ist der Norden mit Irbid, 0
+the south with Petra and Aqaba.
+= der Süden mit Petra und Akaba.
+The middle has two: 0
+= Die Mitte hat zwei: 0
+is Amman, the capital, 0
+= ist Amman, die Hauptstadt, 0
+are the towns around it: Zarqa, Salt and Madaba.
+= sind die Städte darum herum: Zarqa, Salt und Madaba.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 02,
+= ist 02,
+is 03,
+= ist 03,
+is 05,
+= ist 05,
+is 06.
+= ist 06.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone: no place.
+= ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Jordan
+= Wikipedia: Telefonnummern in Jordanien
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+. Wikipedia names only Zarqa for 05. That Salt and Madaba have it too is in libphonenumber and on
+= . Wikipedia nennt für 05 nur Zarqa. Dass auch Salt und Madaba sie haben, steht in libphonenumber und auf
+mapsofworld.com
+= mapsofworld.com
+. Towns:
+= . Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+all
+= alle
+From north to south: 02, then 05 and 06 in the middle, then 03. The south is the biggest area, from Karak to the Red Sea.
+= Von Nord nach Süd: 02, dann 05 und 06 in der Mitte, dann 03. Der Süden ist das größte Gebiet, von Karak bis zum Roten Meer.
+Ready for the quiz
+= Bereit fürs Quiz
+libphonenumber
+= libphonenumber
+Amman
+= Amman
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
