@@ -26,6 +26,10 @@ The number of a small N road gives the province away: Where is the N470?
 = 9 Provinzen: Die erste Ziffer einer N-Straße nennt eine.
 The first digit of an N road gives the province away: Where is the N92?
 = Die erste Ziffer einer N-Straße verrät die Provinz: Wo ist die N92?
+25 letters from A in the north to Y in the south.
+= 25 Buchstaben von A im Norden bis Y im Süden.
+The letter on a small road sign gives the area away: Where is the S-40?
+= Der Buchstabe auf einem kleinen Straßenschild verrät das Gebiet: Wo ist die S-40?
 ## quiz.js
 from
 = von
@@ -5752,6 +5756,8 @@ The exact province, but on fewer signs
 = Die genaue Provinz, aber auf weniger Schildern
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
+On nearly every small road, and the alphabet follows the map
+= Auf fast jeder kleinen Straße, und das Alphabet folgt der Karte
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

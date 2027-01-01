@@ -5164,3 +5164,16 @@ West Flanders
 = Westflandern
 East Flanders
 = Ostflandern
+## road-letters-chile
+Tarapacá and Arica
+= Tarapacá und Arica
+Metropolitan Region
+= Hauptstadtregion
+Chiloé and Palena
+= Chiloé und Palena
+Argentina
+= Argentinien
+Bolivia
+= Bolivien
+Peru
+= Peru

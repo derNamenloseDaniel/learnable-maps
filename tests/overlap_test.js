@@ -143,6 +143,7 @@ const PARTS = {
   area:[["states-germany", [...QUIZ, ...type(0, "name"), ...LESSON], ALL]], codes:[["phone-codes-germany", [...QUIZ, ...LESSON], ALL]], brazil:[["phone-codes-brazil", [...QUIZ, ...type(0, "high")], FEW]],
   argentina:[["phone-codes-argentina", [...AR, ...LESSON], ALL]], vietnam:[["phone-codes-vietnam", [...AR, ...LESSON], FEW]], japan:[["prefectures-japan", [...QUIZ, ...LESSON], ALL]],
   asia:[["road-letters-malaysia", [...QUIZ, ...LESSON], FEW], ["phone-codes-south-korea", [...QUIZ, ...LESSON], FEW]],
+  southam:[["road-letters-chile", [...QUIZ, ...LESSON], FEW]],
   europe:[["phone-codes-sweden", [...QUIZ, ...LESSON], FEW], ["road-numbers-netherlands", [...QUIZ, ...LESSON], FEW], ["road-numbers-belgium", [...QUIZ, ...LESSON], FEW]],
   roads:[["highways-usa", QUIZ, FEW], ["road-letters-spain", QUIZ, FEW]], signs:[["highway-signs-usa", [...QUIZ, ...LESSON], [...FEW, "1024x768"]], ["clues-india", QUIZ, FEW]], australia:[["clues-australia", [...START, ...PICK, ...INTRO, ...QUIZ, ...LESSON], ["320x568", "390x844", "768x1024", "1366x768"]]],
   world:[["world", [...QUIZ, ...type(0, "flag"), ...type(0, "shape")], ALL], ["writing-world", [...QUIZ, ...LESSON], FEW]], photos:[["cities-world", [...QUIZ, ...LESSON], [...FEW, "568x320"]], ["departments-france", [...QUIZ, ...LESSON], FEW], ["pairs-world", [...QUIZ, ...LESSON], [...FEW, "1024x768"]], ["bollards-world", [...QUIZ, ...LESSON], FEW], ["road-lines-world", [...PICK, ["ask", js(() => { picker.close(true); begin(); })]], FEW]],

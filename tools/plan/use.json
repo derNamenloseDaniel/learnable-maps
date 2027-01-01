@@ -66,6 +66,7 @@
   "belgium-roads/1": { "use": 3, "why": "Nine digits lead to the province" },
   "thailand-roads/1": { "use": 3, "why": "Only four digits, and road signs are everywhere" },
   "malaysia-roads/state": { "use": 3, "why": "Twelve letters, and each one is exactly one state" },
+  "chile-roads/letter": { "use": 3, "why": "On nearly every small road, and the alphabet follows the map" },
   "norway-highways/m": { "use": 1, "why": "82 roads, slow to learn" },
   "norway-highways/r3": { "use": 1, "why": "The first digit helps, 233 roads are too many" },
   "france-departments/region": { "use": 2, "why": "Thirteen regions, the frame for everything else in France" },

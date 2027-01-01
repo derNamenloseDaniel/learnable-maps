@@ -1,6 +1,6 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
-ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, netherlands-roads, belgium-roads, sweden-phone,
+ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, netherlands-roads, belgium-roads, sweden-phone, chile-roads, taiwan-poles, romania-phone, bulgaria-roads, hungary-roads,
 turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
 australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
@@ -37,6 +37,7 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "poland-roads": (q.Proj(14.0, 54.95, 75), "POL", "PL", 5, .35, 45, (1, 43, 37, 60)),
        "finland-roads": (q.Proj(19.0, 70.15, 32), "FIN", "FI", 5, .35, 45, (-8, 54, 60, 74)),
        "sweden-phone": (q.Proj(10.8, 69.1, 30), "SWE", "SE", 5, .35, 45, (-8, 48, 45, 75)), "netherlands-roads": (q.Proj(3.2, 53.65, 128), "NLD", "NL", 5, .35, 45, (-1, 48.5, 12, 56)), "belgium-roads": (q.Proj(2.4, 51.6, 150), "BEL", "BE", 5, .35, 45, (-1, 47, 11, 54)),
+       "chile-roads": (q.Proj(-73.75, -31.95, 59), "CHL", "CL", 6, .3, 40, (-78, -57, -64, -16)),
        "thailand-roads": (q.Proj(97.2, 20.6, 50), "THA", "TH", 5, .35, 45, (80, -3, 123, 28)),
        "turkey-phone": (q.Proj(25.5, 42.3, 42), "TUR", "TR", 5, .35, 45, (8, 26, 62, 50)),
        "thailand-phone": (q.Proj(97.2, 20.6, 50), "THA", "TH", 5, .35, 45, (80, -3, 123, 28)),
@@ -54,6 +55,8 @@ if KEY == "usa-states":
 if KEY == "spain-provinces": _x, _y = P(-18.2, 29.45); INSET = dict.fromkeys(("GC", "TF"), (.92, 556 - _x * .92, 508 - _y * .92))  # the Canaries, as in spain.py
 
 if KEY == "malaysia-roads": from malaysia_roads import PLACE; INSET = {"Q": PLACE}  # Borneo is drawn smaller and next to the mainland
+
+if KEY == "chile-roads": from chile_roads import PLACE as INSET, NORTH, SOUTH, back  # three pieces side by side
 
 exact = lambda lo, la: ((lo - P.lon0) * P.s, (P.y0 - merc(la)) * P.s)  # not rounded: the two carriageways of a motorway would fall on each other and break into pieces
 lines = lambda g: [l for l in (g.geoms if hasattr(g, "geoms") else [g]) if l.geom_type == "LineString" and l.length]
@@ -76,7 +79,7 @@ def towns(have):
     for l in open(GN, encoding="utf-8"):
         f = l.rstrip("\n").split("\t")
         if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW") or CC == "RU" and re.search("[А-я]", f[1]) or sunk(f[1], float(f[5])) or f[1] in ("Budta", "Malingao", "Iligan City"): continue  # two villages with over a million people in GeoNames, one city twice
-        lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get("GC" if CC == "ES" and f[10] == "53" else "Q" if CC == "MY" and lon > 108 else f[10]); x, y = P(lon - 360 if put and lon > 0 and CC == "US" else lon, lat)
+        lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = (NORTH if lat > -32.1 else SOUTH if lat < -40.35 else None) if CC == "CL" else INSET.get("GC" if CC == "ES" and f[10] == "53" else "Q" if CC == "MY" and lon > 108 else f[10]); x, y = P(lon - 360 if put and lon > 0 and CC == "US" else lon, lat)
         if put: s, dx, dy = put; x, y = round(x * s + dx, 1), round(y * s + dy, 1)
         if D["fit"][0] - 9 < x < D["fit"][2] + 9 and D["fit"][1] - 9 < y < D["fit"][3] + 9: rows.append([NAMES.get(f[1], f[1]) if CC != "RU" else q.ru_town(f[1]), x, y, pop])
     rows.sort(key=lambda r: (-r[3], len(r[0]))); big = []
@@ -110,6 +113,7 @@ if WORLD is None: # the page of the phone codes has the same projection and ever
     write(KEY, dict(roads=old["roads"], rivers=old["rivers"], lakes=old["lakes"], lines=borders(), towns=json.JSONDecoder().raw_decode(t, t.index("[", t.index("LEARN_GEO.towns")))[0])); sys.exit()
 
 m = 60; F = D["fit"]; view = box(F[0] - F[2] * .35, F[1] - F[3] * .35, F[2] * 1.35, F[3] * 1.35); world = box(*WORLD); own = unary_union([poly(v["d"]) for k, v in ITEMS.items() if k not in INSET])
+if KEY == "chile-roads": view = box(-60, -5, 269, 652)  # only the middle piece
 def flat(g): # to the map, with the insets
     o = [q.project(g, P)]
     for s, dx, dy in INSET.values(): o.append(affine_transform(o[0], [s, 0, 0, s, dx, dy]))
@@ -156,7 +160,8 @@ if FILES:
         R[n] = out
 else:
     BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)]}; mine = own.buffer(1)
-    if A3 == "MYS": mine = own.buffer(1).union(AREA["Q"])
+    BARE["CHL"] = [(-76.5, -56, -66, -17), "Road", "Unknown"]
+    if A3 in ("MYS", "CHL"): mine = unary_union([own.buffer(1), *AREA.values()])
     for f in rd(os.path.join(G, "ne_roads.geojson"))["features"]:
         p = f["properties"]; n = (p["name"] or "").strip()
         if A3 in BARE: # Natural Earth has neither the country nor a number there, only the lines

@@ -14506,3 +14506,160 @@ All digits
 = Alle Ziffern
 The 2 is in the middle and on both sides of the language border: N25 runs from Leuven to Nivelles.
 = Die 2 ist in der Mitte und auf beiden Seiten der Sprachgrenze: Die N25 führt von Leuven nach Nivelles.
+## road-letters-chile
+Road letters of Chile
+= Straßenbuchstaben in Chile
+A-27 is in the far north, Y-85 in the far south: {n} letters in order from north to south.
+= Die A-27 ist ganz im Norden, die Y-85 ganz im Süden: {n} Buchstaben, der Reihe nach von Nord nach Süd.
+e.g. Temuco or S
+= z. B. Temuco oder S
+The desert north: A to D
+= Der Norden, die Wüste: A bis D
+Four large areas, one below the other.
+= Vier große Gebiete, eins unter dem anderen.
+Around Santiago: E to I
+= Rund um Santiago: E bis I
+F is the coast at Valparaíso, G is Santiago.
+= F ist die Küste bei Valparaíso, G ist Santiago.
+South of Santiago: J to N
+= Südlich von Santiago: J bis N
+The towns along Ruta 5, in order: Curicó, Talca, Linares, Chillán. M is off to the west.
+= Die Städte an der Ruta 5 der Reihe nach: Curicó, Talca, Linares, Chillán. M liegt abseits im Westen.
+Concepción to Valdivia: O to T
+= Concepción bis Valdivia: O bis T
+O and P are the coast, Q is inland. R, S and T follow below.
+= O und P sind die Küste, Q liegt im Landesinneren. R, S und T folgen darunter.
+The far south: U to Y
+= Ganz im Süden: U bis Y
+Three small ones, then two huge ones.
+= Drei kleine, dann zwei riesige.
+Arica, Iquique, up to Peru.
+= Arica, Iquique, bis nach Peru.
+The Atacama Desert with Antofagasta and Calama.
+= Die Atacama-Wüste mit Antofagasta und Calama.
+Copiapó. The region is called Atacama.
+= Copiapó. Die Region heißt Atacama.
+La Serena and Ovalle.
+= La Serena und Ovalle.
+Inland north of Santiago: San Felipe, Los Andes.
+= Im Landesinneren nördlich von Santiago: San Felipe, Los Andes.
+Valparaíso and Viña del Mar.
+= Valparaíso und Viña del Mar.
+Santiago, and San Antonio at the coast.
+= Santiago, und San Antonio an der Küste.
+Rancagua.
+= Rancagua.
+San Fernando, and Pichilemu at the coast.
+= San Fernando, und Pichilemu an der Küste.
+Curicó, from the Andes to the sea.
+= Curicó, von den Anden bis ans Meer.
+Talca, from the Andes to the sea.
+= Talca, von den Anden bis ans Meer.
+Linares, inland.
+= Linares, im Landesinneren.
+Cauquenes, the smallest one here.
+= Cauquenes, das kleinste Gebiet hier.
+Chillán.
+= Chillán.
+Concepción.
+= Concepción.
+The coast south of Concepción.
+= Die Küste südlich von Concepción.
+Los Ángeles, inland.
+= Los Ángeles, im Landesinneren.
+Angol and Victoria.
+= Angol und Victoria.
+Temuco. Not Santiago.
+= Temuco. Nicht Santiago.
+Valdivia.
+= Valdivia.
+Osorno.
+= Osorno.
+Puerto Montt. Not Valparaíso, not Valdivia.
+= Puerto Montt. Nicht Valparaíso, nicht Valdivia.
+The island Chiloé and the coast opposite.
+= Die Insel Chiloé und die Küste gegenüber.
+Around the Carretera Austral: Coyhaique.
+= Rund um die Carretera Austral: Coyhaique.
+Punta Arenas and Tierra del Fuego.
+= Punta Arenas und Feuerland.
+The alphabet runs from north to south
+= Das Alphabet läuft von Norden nach Süden
+Small roads have a letter, then two or three digits. The letter is the area.
+= Kleine Straßen haben einen Buchstaben, dann zwei oder drei Ziffern. Der Buchstabe ist das Gebiet.
+is at the border with Peru,
+= liegt an der Grenze zu Peru,
+at the southern tip.
+= an der Südspitze.
+Shield with the words II REGION and the number B-245 at a dirt road in the desert
+= Schild mit den Worten II REGION und der Nummer B-245 an einer Schotterstraße in der Wüste
+The letters are
+= Die Buchstaben sind
+no initials
+= keine Anfangsbuchstaben
+: S is Temuco, not Santiago. V is Puerto Montt, not Valparaíso.
+= : S ist Temuco, nicht Santiago. V ist Puerto Montt, nicht Valparaíso.
+Two digits
+= Zwei Ziffern
+also tell the side of Ruta 5, the long road from north to south.
+= verraten auch die Seite der Ruta 5, der langen Straße von Norden nach Süden.
+Even
+= Gerade
+is the side of the sea: F-90.
+= ist die Seite zum Meer: F-90.
+Odd
+= Ungerade
+is the side of the Andes: G-25.
+= ist die Seite der Anden: G-25.
+Two letters, as in N-48-O: the road starts in N and goes to O. You are in the first one.
+= Zwei Buchstaben wie in N-48-O: Die Straße beginnt in N und führt nach O. Du bist im ersten.
+Wikipedia: regional roads of Chile
+= Wikipedia: Regionalstraßen in Chile
+The letters and the rules for the numbers, in Spanish.
+= Die Buchstaben und die Regeln für die Nummern, auf Spanisch.
+Letters and rules:
+= Buchstaben und Regeln:
+and the
+= und das
+decree of 1969
+= Dekret von 1969
+, which gave the letters to the provinces of that time. The questions are numbers of real roads, from Wikipedia and the
+= , das den damaligen Provinzen die Buchstaben gab. Gefragt werden Nummern echter Straßen, aus Wikipedia und vom
+Ministry of Public Works
+= Ministerium für öffentliche Arbeiten
+. The signs are our own drawings. Real ones also have the number of the region on top, ours do not: it would give the answer away. Their green is the one on Wikipedia, the sign on the photo is dark blue. The three parts of the map have different scales. Easter Island (IPA) is not in the quiz. Provinces:
+= . Die Schilder sind selbst gezeichnet. Echte haben oben auch die Nummer der Region, unsere nicht: Sie würde die Antwort verraten. Ihr Grün ist das von Wikipedia, das Schild auf dem Foto ist dunkelblau. Die drei Teile der Karte haben verschiedene Maßstäbe. Die Osterinsel (IPA) ist nicht im Quiz. Provinzen:
+, simplified. Neighbors, towns and road map:
+= , vereinfacht. Nachbarländer, Orte und Straßenkarte:
+A to D
+= A bis D
+Dry and nearly without trees. A-27 starts in Arica, B-245 is near San Pedro de Atacama.
+= Trocken und fast ohne Bäume. Die A-27 beginnt in Arica, die B-245 ist bei San Pedro de Atacama.
+E to I
+= E bis I
+G-25 goes up into the Andes, F-90 down to the sea.
+= Die G-25 führt hinauf in die Anden, die F-90 hinunter ans Meer.
+J to N
+= J bis N
+Vineyards and fields. K-60 is at Talca, N-45 near Chillán.
+= Weinberge und Felder. Die K-60 ist bei Talca, die N-45 bei Chillán.
+O to T
+= O bis T
+Easy to mix up: S is Temuco, T is Valdivia. Q-45 goes from Los Ángeles into the Andes.
+= Leicht zu verwechseln: S ist Temuco, T ist Valdivia. Die Q-45 führt von Los Ángeles in die Anden.
+U to Y
+= U bis Y
+Green and wet. W is Chiloé, X is the Carretera Austral, Y is Patagonia down to the end.
+= Grün und nass. W ist Chiloé, X ist die Carretera Austral, Y ist Patagonien bis ans Ende.
+Ask yourself first: top, middle or bottom of the alphabet? That is the part of the country.
+= Frag dich zuerst: Anfang, Mitte oder Ende des Alphabets? Das ist der Teil des Landes.
+, simplified.
+= , vereinfacht.
+All letters
+= Alle Buchstaben
+Letters
+= Buchstaben
+area
+= Gebiet
+areas
+= Gebiete

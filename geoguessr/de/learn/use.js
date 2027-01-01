@@ -37,6 +37,7 @@ window.LEARN_USE = {
   "belgium-roads":{"1":[3, "Neun Ziffern führen zur Provinz"]},
   "thailand-roads":{"1":[3, "Nur vier Ziffern, und Straßenschilder stehen überall"]},
   "malaysia-roads":{"state":[3, "Zwölf Buchstaben, und jeder ist genau ein Bundesstaat"]},
+  "chile-roads":{"letter":[3, "Auf fast jeder kleinen Straße, und das Alphabet folgt der Karte"]},
   "norway-highways":{"m":[1, "82 Straßen, dauert lange"], "r3":[1, "Die erste Ziffer hilft, 233 Straßen sind zu viele"]},
   "france-departments":{"region":[2, "Dreizehn Regionen, der Rahmen für alles andere in Frankreich"], "department":[1, "96 Namen, sie zahlen sich erst spät aus"], "number":[2, "Postleitzahlen stehen auf vielen Schildern, aber es sind 96"]},
   "spain-provinces":{"region":[2, "Siebzehn Regionen, ihre Buchstaben stehen auf Straßenschildern"], "province":[1, "50 Namen, die du selten als Provinz liest"]},
