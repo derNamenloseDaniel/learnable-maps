@@ -121,6 +121,10 @@ slower
 written
 = geschrieben
 ## *
+Phone codes of Serbia and Slovenia: 021 on a shop sign is Novi Sad, 05 is the Slovenian coast
+= Vorwahlen in Serbien und Slowenien: 021 am Laden ist Novi Sad, 05 ist die slowenische Küste
+Road numbers of Estonia: each county has its own block of two digits, so 43 is in Tartu and 78 on Saaremaa
+= Straßennummern in Estland: Jeder Landkreis hat seinen eigenen Block mit zwei Ziffern, also ist die 43 in Tartu und die 78 auf Saaremaa
 Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give you the county
 = Vorwahlen in Kroatien: 01 ist Zagreb, 02 ist Dalmatien, und alle 20 Vorwahlen verraten dir den Bezirk
 Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland
