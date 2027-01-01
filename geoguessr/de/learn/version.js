@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.71", at:"2027-01-01T23:53+01:00", list:[["fixed", "Masten in Rosa oder Grün stehen in Guatemala. Bei uns standen sie in Costa Rica, das war falsch. Costa Rica hat ein gelbes Feld mit Zahlen"], ["better", "Costa Rica oder Panama? Rote Taxis sind Costa Rica, gelbe Panama"]]},
     {v:"2.70", at:"2027-01-01T22:57+01:00", list:[["new", "Kambodscha: Straßennummern. Die erste Ziffer ist die große Straße: 4 führt nach Sihanoukville, 6 nach Siem Reap"], ["new", "Laos: Vorwahlen. 071 ist Luang Prabang, 021 ist Vientiane"], ["new", "Nepal: Vorwahlen. Die Ziffer nach der 0 steigt von 2 im Osten bis 9 im fernen Westen, und 061 ist Pokhara"], ["new", "Sri Lanka, Bangladesch und Bhutan: Vorwahlen. 021 ist in Sri Lanka Jaffna, ganz im Norden"]]},
     {v:"2.69", at:"2027-01-01T22:32+01:00", list:[["fixed", "Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell"]]},
     {v:"2.68", at:"2027-01-01T22:24+01:00", list:[["new", "Uruguay: Vorwahlen. 47 ist der Nordwesten, und 4722 ist Paysandú"], ["new", "Bolivien: Vorwahlen. 2 ist der hohe Westen, und 25 ist Oruro"], ["new", "Paraguay: die Hauptstraßen. Die PY02 führt von Asunción nach Ciudad del Este"]]},
@@ -177,7 +178,7 @@
     {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: Karte der Provinzen mit Suche"]]}
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
-  const COUNTRIES = [76, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
+  const COUNTRIES = [76, 87], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
   const PLAN = {goal:"Ein Quiz für jedes Land", done:COUNTRIES, side:[], next:`Alle ${ALL} Länder und Gebiete erkennen, sogar die Weihnachtsinsel`};
   const KINDS = [["new", "M8 2v12M2 8h12", "Neu"], ["better", "M8 14V3M3 8l5-5 5 5", "Besser"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Behoben"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
