@@ -25,6 +25,9 @@ TOWNS = {"1": [(22.87, 43.99), (22.73, 43.74), (22.79, 43.61), (23.02, 43.52), (
          "4": [(24.1, 43.03), (24.25, 42.98), (24.42, 43.0), (24.7, 42.99), (25.1, 43.02), (25.62, 43.08), (25.9, 43.1), (26.42, 43.11), (26.57, 43.25), (26.93, 43.27)]}
 
 
+SHORT = set()  # the page names too few towns: less than half of the road would be drawn, so it is not asked
+
+
 def course(x):  # the part of a page that tells the way
     i = re.search(r"Пътят (?:започва|се|запо|води)|Той започва|Започва", x); return re.split(r"\n\{\||\n==|\n\*|\n'''|\n(?:По протежение|Общо в|Директно|От пътя|Преди|До \d)|Път[яа]т? има", x[i.start() if i else x.find("}}\n") + 2:])[0]
 def lines(pages, places):  # {number: places on the road in order}
@@ -42,7 +45,10 @@ def lines(pages, places):  # {number: places on the road in order}
         L = [c[:2] for c in min(best, key=lambda z: z[0])[1]]; L = [c for i, c in enumerate(L) if not i or c != L[i - 1]]; real = re.search(r"дължина\s*=\s*'*\s*([\d ]+(?:,\d+)?)", x)
         off = lambda i: km(L[i - 1], L[i]) + km(L[i], L[i + 1]) - km(L[i - 1], L[i + 1]) if 0 < i < len(L) - 1 else km(L[i], L[1 if i == 0 else -2]) - 17
         while len(L) > 2 and max(map(off, range(len(L)))) > 28: del L[max(range(len(L)), key=off)]  # only named, not on the road
-        if real and sum(km(a, b) for a, b in zip(L, L[1:])) > 1.3 * float(real[1].replace(" ", "").replace(",", ".")) + 5: continue
+        if real:
+            r = sum(km(a, b) for a, b in zip(L, L[1:])) / max(1, float(real[1].replace(" ", "").replace(",", ".")))
+            if r > 1.3 and r * float(real[1].replace(" ", "").replace(",", ".")) > 5: continue
+            if r < .5: SHORT.add(t.split("-")[-1])
         out[t.split("-")[-1]] = L
     return out
 def check(pages):  # the rule, with the sentences "leaves II-86 to the right at km 106.9"
@@ -68,7 +74,7 @@ if __name__ == "__main__":
     view = box(18, 38, 33, 48); nb = [make_valid(q.shape(f["geometry"])).intersection(view) for f in q.rd(f"{SRC}/ne_10m_admin_0_countries.geojson")["features"] if f["properties"]["ADM0_A3"] in ("ROU", "SRB", "MKD", "GRC", "TUR", "KOS", "MDA", "UKR", "ALB", "MNE", "HUN")]
     D = q.write(KEY, LEARN, P, {"1": items}, base=dict(land=unary_union(nb).simplify(.005), names=[("Romania", 25.0, 44.05), ("Serbia", 22.2, 43.35), ("North Macedonia", 22.3, 41.75), ("Greece", 24.3, 41.2), ("Turkey", 27.2, 41.75), ("Black Sea", 28.5, 42.9)],
         cities=[("Sofia", 23.32, 42.7, 1190), ("Plovdiv", 24.75, 42.15, 347), ("Varna", 27.91, 43.21, 311), ("Burgas", 27.47, 42.5, 189), ("Ruse", 25.97, 43.85, 123), ("Stara Zagora", 25.63, 42.43, 121), ("Pleven", 24.61, 43.42, 90), ("Blagoevgrad", 23.09, 42.02, 69), ("Veliko Tarnovo", 25.63, 43.08, 59), ("Vidin", 22.87, 43.99, 40), ("Targovishte", 26.57, 43.25, 34), ("Yambol", 26.5, 42.48, 60), ("Haskovo", 25.56, 41.93, 71), ("Kardzhali", 25.37, 41.64, 44), ("Silistra", 27.26, 44.12, 28), ("Shumen", 26.93, 43.27, 67)]), minarea=1)
-    L = {n: l for n, l in {**L, **way}.items() if len(l) > 1 and n not in ("8009", "822")}; num = sorted(L, key=lambda n: (len(n), n))  # 8009 leaves road 55 and 822 leaves 62: the only two that break the rule
+    L = {n: l for n, l in {**L, **way}.items() if len(l) > 1 and n not in SHORT - set(ROAD) and n not in ("8009", "822")}; num = sorted(L, key=lambda n: (len(n), n))  # 8009 leaves road 55 and 822 leaves 62: the only two that break the rule
     D["ways"] = {n: q.line_path(q.project(q.MultiLineString([L[n]]), P).simplify(.8 if n in way else .3)) for n in num}  # drawn after an answer, and all of them with an open area
     D["roads"] = {k: " ".join(n for n in num if n[0] == k and len(n) > 1) for k in ROAD}  # real numbers, for the questions
     q.write_js(f"{LEARN}/data/{KEY}.js", "window.LEARN_DATA", D); print(D["fit"], {k: len(v.split()) for k, v in D["roads"].items()}, os.path.getsize(f"{LEARN}/data/{KEY}.js") // 1000, "KB")
