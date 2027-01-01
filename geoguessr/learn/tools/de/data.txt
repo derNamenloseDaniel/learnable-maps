@@ -104,6 +104,18 @@ Now in
 = Heute in
 
 # neighboring countries
+Burkina Faso
+= Burkina Faso
+Togo
+= Togo
+Uganda
+= Uganda
+Somalia
+= Somalia
+Benin
+= Benin
+Niger
+= Niger
 Germany
 = Deutschland
 France
@@ -3569,6 +3581,65 @@ Geomastr: bollards
 = Geomastr: Leitpfosten
 Signlore: bollards
 = Signlore: Leitpfosten
+## phone-codes-ghana
+## postal-codes-kenya
+Nairobi and around
+= Nairobi und Umgebung
+South and west of Mount Kenya
+= Südlich und westlich vom Mount Kenya
+Narok and Maralal
+= Narok und Maralal
+Eldoret and the northwest
+= Eldoret und der Nordwesten
+Around Lake Victoria
+= Rund um den Victoriasee
+with Kisumu
+= mit Kisumu
+The west
+= Der Westen
+with Kakamega
+= mit Kakamega
+East of Mount Kenya and up to Ethiopia
+= Östlich vom Mount Kenya und bis Äthiopien
+The northeast
+= Der Nordosten
+with Garissa
+= mit Garissa
+The coast
+= Die Küste
+with Mombasa
+= mit Mombasa
+Southeast of Nairobi
+= Südöstlich von Nairobi
+with Machakos
+= mit Machakos
+## states-nigeria
+Biggest city
+= Größte Stadt
+Taxis
+= Taxis
+yellow and red
+= gelb und rot
+yellow
+= gelb
+two black stripes
+= zwei schwarze Streifen
+green
+= grün
+white stripes
+= weiße Streifen
+yellow and green
+= gelb und grün
+light blue and yellow
+= hellblau und gelb
+brown
+= braun
+yellow roof
+= gelbes Dach
+yellow stripes
+= gelbe Streifen
+blue and white
+= blau und weiß
 ## phone-codes-greece
 Athens and Piraeus
 = Athen und Piräus

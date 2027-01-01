@@ -8163,6 +8163,526 @@ on a slanted black band
 = auf schrägem schwarzem Band
 Sebastian Rittau
 = Sebastian Rittau
+## phone-codes-ghana
+Greater Accra
+= Greater Accra
+Western
+= Western
+Ashanti
+= Ashanti
+Central
+= Central
+Eastern
+= Eastern
+Brong Ahafo
+= Brong Ahafo
+Volta
+= Volta
+Northern
+= Northern
+Upper East
+= Upper East
+Upper West
+= Upper West
+Ghana phone codes
+= Vorwahlen Ghana
+032 is Kumasi, 037 is Tamale. The first three digits of a landline number lead to one of {n} areas.
+= 032 ist Kumasi, 037 ist Tamale. Die ersten drei Ziffern einer Festnetznummer führen zu einem von {n} Gebieten.
+Ghana address codes
+= Adressen in Ghana
+AK-039-5028 on a wall? A is Ashanti. The first letter of an address in Ghana names one of {n} areas.
+= AK-039-5028 an einer Wand? A ist Ashanti. Der erste Buchstabe einer Adresse in Ghana nennt eines von {n} Gebieten.
+Ghana
+= Ghana
+e.g. 0322 012345, AK-039 or Tamale
+= z. B. 0322 012345, AK-039 oder Tamale
+Accra
+= Accra
+Main town
+= Hauptort
+The capital, and the coast from Tema to Ada.
+= Die Hauptstadt und die Küste von Tema bis Ada.
+The far southwest, on the border with Ivory Coast.
+= Ganz im Südwesten, an der Grenze zur Elfenbeinküste.
+The middle of the south, all around Kumasi.
+= Die Mitte des Südens, rund um Kumasi.
+The coast west of Accra.
+= Die Küste westlich von Accra.
+North of Accra, up to Lake Volta.
+= Nördlich von Accra, bis zum Voltasee.
+Between Kumasi and the north.
+= Zwischen Kumasi und dem Norden.
+East of Lake Volta, on the border with Togo.
+= Östlich vom Voltasee, an der Grenze zu Togo.
+The largest area. Dry land with few trees.
+= Das größte Gebiet. Trockenes Land mit wenigen Bäumen.
+The northeast corner, on the border with Burkina Faso.
+= Die Ecke im Nordosten, an der Grenze zu Burkina Faso.
+The northwest corner, on the border with Burkina Faso.
+= Die Ecke im Nordwesten, an der Grenze zu Burkina Faso.
+Address codes
+= Adressen
+letter
+= Buchstabe
+The first letter decides.
+= Der erste Buchstabe entscheidet.
+Ashanti. Kumasi is AK.
+= Ashanti. Kumasi ist AK.
+Brong Ahafo. Sunyani is BS.
+= Brong Ahafo. Sunyani ist BS.
+Central lies on the coast, not in the center. Cape Coast is CC.
+= Central liegt an der Küste, nicht in der Mitte. Cape Coast ist CC.
+Eastern. Koforidua is EN.
+= Eastern. Koforidua ist EN.
+Greater Accra. Accra is GA, Tema is GT.
+= Greater Accra. Accra ist GA, Tema ist GT.
+Northern. Tamale is NT.
+= Northern. Tamale ist NT.
+Upper East. Bolgatanga is UB.
+= Upper East. Bolgatanga ist UB.
+Volta. Ho is VH.
+= Volta. Ho ist VH.
+Western. Takoradi is WS.
+= Western. Takoradi ist WS.
+Upper West: U belongs to Upper East, W to Western. Wa is XW.
+= Upper West: U gehört zu Upper East, W zu Western. Wa ist XW.
+Two codes on walls and boards
+= Zwei Hinweise an Wänden und Schildern
+Phone numbers:
+= Telefonnummern:
+offices, schools, hotels and banks often have a landline. It begins with 03, and the third digit is the area:
+= Ämter, Schulen, Hotels und Banken haben oft Festnetz. Die Nummer beginnt mit 03, die dritte Ziffer ist das Gebiet:
+is Kumasi,
+= ist Kumasi,
+is Tamale.
+= ist Tamale.
+are mobile: no place. Small shops mostly have these.
+= sind Mobilfunk: kein Ort. Kleine Läden haben meistens diese.
+Boards painted before 2010 can show old codes: 021 was Accra, 051 Kumasi and 071 Tamale.
+= Schilder von vor 2010 können alte Vorwahlen zeigen: 021 war Accra, 051 Kumasi und 071 Tamale.
+Addresses:
+= Adressen:
+since 2017 every house has a code like
+= Seit 2017 hat jedes Haus eine Adresse wie
+AK-039-5028
+= AK-039-5028
+. It stands on small plates at the wall and on many boards, sometimes after “GPS”. The first letter is the area, the second the district:
+= . Sie steht auf kleinen Tafeln an der Wand und auf vielen Schildern, manchmal hinter „GPS“. Der erste Buchstabe ist das Gebiet, der zweite der Bezirk:
+is Ashanti, AK is Kumasi.
+= ist Ashanti, AK ist Kumasi.
+Ghana has 16 regions since 2019. Both codes still follow the ten regions from before, so these are on the map.
+= Ghana hat seit 2019 16 Regionen. Beide Hinweise folgen noch den zehn Regionen von früher, deshalb zeigt die Karte diese.
+Plonk It guide: Ghana
+= Plonk-It-Guide: Ghana
+Phone codes:
+= Vorwahlen:
+, the same in the list of Google's
+= , genauso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Address codes:
+= . Buchstaben der Adressen:
+, compared with
+= , verglichen mit
+ghana-regions-districts-cities-gps
+= ghana-regions-districts-cities-gps
+(MIT). That list also has H, M, O, S, T and Y for the regions made in 2019, the other does not, so they are not asked. Borders, and road map:
+= (MIT). Diese Liste hat auch H, M, O, S, T und Y für die Regionen von 2019, die andere nicht, deshalb fragt das Quiz sie nicht ab. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The coast: 030, 031, 033
+= Die Küste: 030, 031, 033
+coast
+= Küste
+0302 is Accra and 0303 is Tema next to it. Then the coast goes west: 0332 is Cape Coast, 0312 is Takoradi.
+= 0302 ist Accra und 0303 ist Tema daneben. Dann geht es an der Küste nach Westen: 0332 ist Cape Coast, 0312 ist Takoradi.
+Inland: 032, 034, 035, 036
+= Im Land: 032, 034, 035, 036
+inland
+= im Land
+0322 is Kumasi, the second largest city. 0342 is Koforidua, 0352 is Sunyani, 0362 is Ho.
+= 0322 ist Kumasi, die zweitgrößte Stadt. 0342 ist Koforidua, 0352 ist Sunyani, 0362 ist Ho.
+The north: 037, 038, 039
+= Der Norden: 037, 038, 039
+0372 is Tamale, 0382 is Bolgatanga, 0392 is Wa. The dry north has only these three.
+= 0372 ist Tamale, 0382 ist Bolgatanga, 0392 ist Wa. Der trockene Norden hat nur diese drei.
+Easy to get wrong: 033 is the coast, 034 lies behind it. 038 is east of 039.
+= Leicht zu verwechseln: 033 ist die Küste, 034 liegt dahinter. 038 liegt östlich von 039.
+you know every area code of Ghana
+= du kennst jede Vorwahl von Ghana
+the letters of the addresses are next
+= als Nächstes kommen die Buchstaben der Adressen
+Letters: the south
+= Buchstaben: der Süden
+GA-184-5021 is in Accra, CC-012-3456 in Cape Coast. The name helps: Greater Accra, Central, Western, Eastern.
+= GA-184-5021 liegt in Accra, CC-012-3456 in Cape Coast. Der Name hilft: Greater Accra, Central, Western, Eastern.
+Letters: the middle
+= Buchstaben: die Mitte
+AK is Kumasi, BS is Sunyani, VH is Ho. A is Ashanti and not Accra.
+= AK ist Kumasi, BS ist Sunyani, VH ist Ho. A ist Ashanti und nicht Accra.
+Letters: the north
+= Buchstaben: der Norden
+NT is Tamale, UB is Bolgatanga, XW is Wa. Only X is no initial: Upper West had to be different from Upper East.
+= NT ist Tamale, UB ist Bolgatanga, XW ist Wa. Nur X ist kein Anfangsbuchstabe: Upper West musste sich von Upper East unterscheiden.
+All letters
+= Alle Buchstaben
+all letters
+= alle Buchstaben
+Only the first letter counts: XW is in Upper West and WS in Western.
+= Nur der erste Buchstabe zählt: XW liegt in Upper West und WS in Western.
+
+## postal-codes-kenya
+Kenya postal codes: 1 digit
+= Postleitzahlen Kenia: 1 Ziffer
+P.O. Box 231 - 40200 on a school sign? 4 is Lake Victoria. The first digit splits Kenya into {n} zones.
+= P.O. Box 231 - 40200 am Schild einer Schule? 4 ist der Victoriasee. Die erste Ziffer teilt Kenia in {n} Zonen.
+Kenya postal codes: 3 digits
+= Postleitzahlen Kenia: 3 Ziffern
+402 is Kisii, 801 is Mombasa. The first three digits of a postal code lead to one of {n} towns and the area around it.
+= 402 ist Kisii, 801 ist Mombasa. Die ersten drei Ziffern führen zu einem von {n} Orten und seiner Umgebung.
+Kenya
+= Kenia
+e.g. 40200, Kisii or Nyeri
+= z. B. 40200, Kisii oder Nyeri
+Nairobi
+= Nairobi
+First digit
+= Erste Ziffer
+The postal code decides.
+= Die Postleitzahl entscheidet.
+Nairobi and around
+= Nairobi und Umgebung
+South and west of Mount Kenya
+= Südlich und westlich vom Mount Kenya
+Nakuru, Kericho, Narok and Maralal
+= Nakuru, Kericho, Narok und Maralal
+Eldoret and the northwest
+= Eldoret und der Nordwesten
+Around Lake Victoria, with Kisumu
+= Rund um den Victoriasee mit Kisumu
+The west, with Kakamega
+= Der Westen mit Kakamega
+East of Mount Kenya and up to Ethiopia
+= Östlich vom Mount Kenya und bis Äthiopien
+The northeast, with Garissa
+= Der Nordosten mit Garissa
+The coast, with Mombasa
+= Die Küste mit Mombasa
+Southeast of Nairobi, with Machakos
+= Südöstlich von Nairobi mit Machakos
+Nairobi, Thika and Kajiado, and down to the border at Namanga.
+= Nairobi, Thika und Kajiado, hinunter bis zur Grenze bei Namanga.
+Nyeri, Murang’a, Kerugoya and Nanyuki.
+= Nyeri, Murang’a, Kerugoya und Nanyuki.
+Nakuru, Naivasha, Kericho, Narok, and far north to Maralal.
+= Nakuru, Naivasha, Kericho, Narok und weit nach Norden bis Maralal.
+Eldoret, Kitale, Lodwar: the Rift Valley up to Lake Turkana.
+= Eldoret, Kitale, Lodwar: das Rift Valley bis zum Turkanasee.
+Kisumu, Kisii, Homa Bay and Migori.
+= Kisumu, Kisii, Homa Bay und Migori.
+Kakamega, Bungoma and Busia.
+= Kakamega, Bungoma und Busia.
+Embu, Meru, Isiolo, Marsabit and Moyale.
+= Embu, Meru, Isiolo, Marsabit und Moyale.
+Garissa, Wajir and Mandera, along Somalia.
+= Garissa, Wajir und Mandera, entlang der Grenze zu Somalia.
+Mombasa, Malindi and Lamu, and inland to Voi.
+= Mombasa, Malindi und Lamu, ins Land bis Voi.
+Machakos, Makueni, Kitui and Mwingi.
+= Machakos, Makueni, Kitui und Mwingi.
+First 3 digits
+= Erste 3 Ziffern
+Main town
+= Hauptort
+How to read an address
+= So liest du eine Adresse
+Schools, churches and companies in Kenya paint their address on a board:
+= Schulen, Kirchen und Firmen in Kenia schreiben ihre Adresse auf ein Schild:
+P.O. Box 231 - 40200
+= P.O. Box 231 - 40200
+. The second number is the postal code.
+= . Die zweite Zahl ist die Postleitzahl.
+Its first digit
+= Ihre erste Ziffer
+gives you the zone:
+= verrät die Zone:
+0200 is near Lake Victoria,
+= 0200 liegt am Victoriasee,
+0100 is the coast.
+= 0100 ist die Küste.
+Its first three digits
+= Ihre ersten drei Ziffern
+give you the main town:
+= verraten den Hauptort:
+00 is Kisii,
+= 00 ist Kisii,
+00 is Mombasa.
+= 00 ist Mombasa.
+The first number
+= Die erste Zahl
+is only the box. It does not help.
+= ist nur das Postfach. Sie hilft nicht.
+Phone numbers
+= Telefonnummern
+do not help either: nearly all are mobile and begin with 07 or 01.
+= helfen auch nicht: Fast alle sind Mobilfunk und beginnen mit 07 oder 01.
+Often the town stands right after the code. If it is a small one you do not know, the code still tells you where it is.
+= Oft steht der Ort gleich hinter der Postleitzahl. Kennst du ihn nicht, verrät sie dir trotzdem, wo er liegt.
+Plonk It guide: Kenya
+= Plonk-It-Guide: Kenia
+Codes and post offices:
+= Postleitzahlen und Postämter:
+), from
+= ), aus
+countries-states-cities-database
+= countries-states-cities-database
+, compared with the lists of
+= , verglichen mit den Listen von
+kenya-refdata
+= kenya-refdata
+. The areas are not official: every place has the digits of the nearest post office in its county. Counties: OCHA, from
+= . Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Postamts in seinem County. Counties: OCHA, aus
+kenya-regions
+= kenya-regions
+(MIT). Borders and road map:
+= (MIT). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Around Nairobi: 0, 1, 9
+= Rund um Nairobi: 0, 1, 9
+00100 is Nairobi, 01000 is Thika. 10100 is Nyeri, west of Mount Kenya. 90100 is Machakos, in the dry land southeast of Nairobi.
+= 00100 ist Nairobi, 01000 ist Thika. 10100 ist Nyeri, westlich vom Mount Kenya. 90100 ist Machakos, im trockenen Land südöstlich von Nairobi.
+The west: 2, 3, 4, 5
+= Der Westen: 2, 3, 4, 5
+20100 is Nakuru, 30100 is Eldoret, 40100 is Kisumu, 50100 is Kakamega. 2 and 3 are long and go far north, 4 and 5 are small and lie near Lake Victoria.
+= 20100 ist Nakuru, 30100 ist Eldoret, 40100 ist Kisumu, 50100 ist Kakamega. 2 und 3 sind lang und reichen weit nach Norden, 4 und 5 sind klein und liegen nah am Victoriasee.
+The east: 6, 7, 8
+= Der Osten: 6, 7, 8
+60200 is Meru, 70100 is Garissa, 80100 is Mombasa. 6 begins at Mount Kenya, 7 lies along Somalia, 8 is the coast.
+= 60200 ist Meru, 70100 ist Garissa, 80100 ist Mombasa. 6 beginnt am Mount Kenya, 7 liegt an der Grenze zu Somalia, 8 ist die Küste.
+All zones
+= Alle Zonen
+all zones
+= alle Zonen
+Easy to get wrong: 1 and 6 share Mount Kenya. Nyeri in the west has 10100, Embu in the southeast has 60100. And Voi has 80300 like the coast, although it is far inland.
+= Leicht zu verwechseln: 1 und 6 teilen sich den Mount Kenya. Nyeri im Westen hat 10100, Embu im Südosten hat 60100. Und Voi hat 80300 wie die Küste, obwohl es weit im Land liegt.
+you know the zone of every address
+= du kennst die Zone jeder Adresse
+the next two digits give you the town
+= die nächsten zwei Ziffern verraten den Ort
+towns
+= Orte
+Right outside Nairobi the codes still begin with 00: 00900 is Kiambu, and so is the border with Tanzania: 00207 is Namanga.
+= Gleich außerhalb von Nairobi beginnen die Postleitzahlen noch mit 00: 00900 ist Kiambu. Sogar an der Grenze zu Tansania: 00207 ist Namanga.
+405 is Nyamira and 407 is Kilgoris: small areas next to Kisii, 402.
+= 405 ist Nyamira und 407 ist Kilgoris: kleine Gebiete neben Kisii, 402.
+901 is long: Kibwezi, halfway from Nairobi to Mombasa, has 90137.
+= 901 ist lang: Kibwezi, auf halbem Weg von Nairobi nach Mombasa, hat 90137.
+All areas
+= Alle Gebiete
+The main town of an area has 00 at the end: 40200 is Kisii itself, 40222 is Oyugis close to it.
+= Der Hauptort eines Gebiets hat 00 am Ende: 40200 ist Kisii selbst, 40222 ist Oyugis in der Nähe.
+
+## states-nigeria
+States of Nigeria
+= Bundesstaaten von Nigeria
+Ogun State on a school sign? It lies just north of Lagos. Learn the {n} names from the boards at the road.
+= Ogun State am Schild einer Schule? Das liegt gleich nördlich von Lagos. Lerne die {n} Namen der Schilder.
+Capitals of Nigeria's states
+= Hauptstädte der Staaten Nigerias
+Akure is in Ondo, Minna is in Niger. Learn the {n} capitals: they stand on signs and boards everywhere.
+= Akure liegt in Ondo, Minna in Niger. Lerne die {n} Hauptstädte: Sie stehen überall auf Schildern.
+Nigeria
+= Nigeria
+e.g. Ogun or Abeokuta
+= z. B. Ogun oder Abeokuta
+Abuja
+= Abuja
+From Lagos inland. Town names of the Yoruba, often with O, A or I in front: Osogbo, Akure, Ibadan.
+= Von Lagos ins Land. Ortsnamen der Yoruba, oft mit O, A oder I am Anfang: Osogbo, Akure, Ibadan.
+Along the Niger Delta and the coast, from Edo to Cross River.
+= Am Nigerdelta und an der Küste, von Edo bis Cross River.
+Five small states packed together, the land of the Igbo.
+= Fünf kleine Staaten dicht beieinander, das Land der Igbo.
+Around Abuja, from Kwara in the west to Plateau and Benue in the east.
+= Rund um Abuja, von Kwara im Westen bis Plateau und Benue im Osten.
+Dry land and many mosques, from Sokoto to Jigawa.
+= Trockenes Land und viele Moscheen, von Sokoto bis Jigawa.
+From Bauchi to Lake Chad. Borno fills the corner.
+= Von Bauchi bis zum Tschadsee. Borno füllt die Ecke.
+The smallest state, but one of the largest cities of Africa.
+= Der kleinste Staat, aber eine der größten Städte Afrikas.
+Wraps around Lagos on the north side.
+= Legt sich im Norden um Lagos herum.
+Ibadan is the big city here.
+= Die große Stadt hier ist Ibadan.
+Between Oyo and Ekiti.
+= Zwischen Oyo und Ekiti.
+From Ekiti down to the coast.
+= Von Ekiti hinunter bis zur Küste.
+Small, between Osun and Kogi.
+= Klein, zwischen Osun und Kogi.
+Benin City is here, not in the country of Benin.
+= Benin City liegt hier, nicht im Land Benin.
+South of Edo, with the city of Warri.
+= Südlich von Edo, mit der Stadt Warri.
+The very south, mostly swamp and water.
+= Ganz im Süden, vor allem Sumpf und Wasser.
+Around Port Harcourt.
+= Rund um Port Harcourt.
+Small, on the coast between Rivers and Cross River.
+= Klein, an der Küste zwischen Rivers und Cross River.
+The southeast corner, on the border with Cameroon.
+= Die Ecke im Südosten, an der Grenze zu Kamerun.
+The northern one of the five.
+= Der nördliche der fünf.
+On the east bank of the Niger, with Onitsha.
+= Am Ostufer des Nigers, mit Onitsha.
+In the middle of the south, around Owerri.
+= In der Mitte des Südens, rund um Owerri.
+Narrow, with Aba in the south.
+= Schmal, mit Aba im Süden.
+The eastern one of the five.
+= Der östliche der fünf.
+West of the Niger, up to Benin.
+= Westlich des Nigers, bis nach Benin.
+The largest state. A country farther north has the same name.
+= Der größte Staat. Ein Land weiter nördlich heißt genauso.
+Federal Capital Territory, the land around Abuja.
+= „Federal Capital Territory“, das Land um Abuja.
+Where the rivers Niger and Benue meet.
+= Wo die Flüsse Niger und Benue zusammenfließen.
+East of Abuja.
+= Östlich von Abuja.
+Between Kogi and Taraba.
+= Zwischen Kogi und Taraba.
+High land around Jos.
+= Hochland rund um Jos.
+The northwest corner.
+= Die Ecke im Nordwesten.
+Below Sokoto, on the border with Benin.
+= Unter Sokoto, an der Grenze zu Benin.
+Between Sokoto and Katsina.
+= Zwischen Sokoto und Katsina.
+In the north, on the border with Niger.
+= Im Norden, an der Grenze zu Niger.
+The biggest city of the north is here.
+= Hier liegt die größte Stadt des Nordens.
+East of Kano.
+= Östlich von Kano.
+Between Abuja and Kano.
+= Zwischen Abuja und Kano.
+The biggest one in the middle of the northeast.
+= Der größte in der Mitte des Nordostens.
+Small, between Bauchi and Borno.
+= Klein, zwischen Bauchi und Borno.
+In the north, west of Borno.
+= Im Norden, westlich von Borno.
+The far northeast, at Lake Chad.
+= Ganz im Nordosten, am Tschadsee.
+Along the border with Cameroon, around Yola.
+= Entlang der Grenze zu Kamerun, rund um Yola.
+South of Adamawa, also on the border with Cameroon.
+= Südlich von Adamawa, auch an der Grenze zu Kamerun.
+Boards in Nigeria are in English and say where you are: “Ogun State”, “Kano State Government”, or an address with the town and the state at the end. Look at schools, churches, clinics and offices.
+= Schilder in Nigeria sind auf Englisch und verraten, wo du bist: „Ogun State“, „Kano State Government“ oder eine Adresse mit Ort und Staat am Ende. Achte auf Schulen, Kirchen, Kliniken und Ämter.
+A town without a state:
+= Ein Ort ohne Staat:
+often it is the capital of one. That is the second part of this map.
+= Oft ist er die Hauptstadt eines Staats. Das ist der zweite Teil dieser Karte.
+Taxis
+= Taxis
+and three-wheelers have the colors of their state. In Lagos they are yellow with two black stripes, in Abuja green with white stripes.
+= und Dreiräder haben die Farben ihres Staats. In Lagos sind sie gelb mit zwei schwarzen Streifen, in Abuja grün mit weißen Streifen.
+Phone numbers
+= Telefonnummern
+do not help: nearly all are mobile and begin with 07, 08 or 09.
+= helfen nicht: Fast alle sind Mobilfunk und beginnen mit 07, 08 oder 09.
+Plonk It guide: Nigeria
+= Plonk-It-Guide: Nigeria
+), simplified. Names and capitals:
+= ), vereinfacht. Namen und Hauptstädte:
+. Taxi colors:
+= . Farben der Taxis:
+The Guardian Nigeria
+= The Guardian Nigeria
+Pulse
+= Pulse
+, news about the rules of the states, and photos on Wikimedia Commons. Only colors with two sources are here. Road map:
+= , Nachrichten über die Regeln der Staaten und Fotos auf Wikimedia Commons. Hier stehen nur Farben mit zwei Quellen. Straßenkarte:
+, simplified.
+= , vereinfacht.
+Six parts of the country
+= Sechs Teile des Landes
+36 states and the capital are a lot at once. Start with six parts, then learn one after the other.
+= 36 Staaten und die Hauptstadt sind viel auf einmal. Beginne mit sechs Teilen, dann lernst du einen nach dem anderen.
+center and north
+= Mitte und Norden
+you know every state of Nigeria
+= du kennst jeden Staat von Nigeria
+taxis and capitals are next
+= als Nächstes kommen Taxis und Hauptstädte
+Taxi colors
+= Farben der Taxis
+taxis
+= Taxis
+Click a state with these taxis.
+= Klick auf einen Staat mit diesen Taxis.
+Every state chooses its own colors for taxis, and often for the three-wheelers too. These are the ones to know. Yellow alone does not help, it is common. Look at the stripes of a green taxi: white is Abuja, yellow is Ogun.
+= Jeder Staat wählt eigene Farben für Taxis, oft auch für die Dreiräder. Diese solltest du kennen. Nur Gelb hilft nicht, das ist häufig. Achte bei grünen Taxis auf die Streifen: Weiß ist Abuja, Gelb ist Ogun.
+Yellow, black stripes
+= Gelb, schwarze Streifen
+Two stripes along the side: Lagos, and also Enugu
+= Zwei Streifen an der Seite: Lagos und auch Enugu
+Green, white stripes
+= Grün, weiße Streifen
+Blue and white
+= Blau und weiß
+Port Harcourt in Rivers
+= Port Harcourt in Rivers
+Brown, yellow roof
+= Braun, gelbes Dach
+Green, yellow stripes
+= Grün, gelbe Streifen
+Abeokuta in Ogun
+= Abeokuta in Ogun
+Ibadan in Oyo
+= Ibadan in Oyo
+Yellow and red
+= Gelb und rot
+Benin City in Edo
+= Benin City in Edo
+Yellow and green
+= Gelb und grün
+Ilorin in Kwara
+= Ilorin in Kwara
+Light blue and yellow
+= Hellblau und gelb
+Akure in Ondo
+= Akure in Ondo
+Capitals: Southwest
+= Hauptstädte: Südwesten
+The capital of Lagos State is Ikeja, a part of the big city. Lagos itself was the capital of the country until 1991.
+= Die Hauptstadt von Lagos ist Ikeja, ein Teil der großen Stadt. Lagos selbst war bis 1991 die Hauptstadt des Landes.
+Capitals: South
+= Hauptstädte: Süden
+The capital of Delta is Asaba on the Niger, not the bigger Warri.
+= Die Hauptstadt von Delta ist Asaba am Niger, nicht das größere Warri.
+Capitals: Southeast
+= Hauptstädte: Südosten
+Two bigger cities are no capitals: Onitsha in Anambra and Aba in Abia.
+= Zwei größere Städte sind keine Hauptstadt: Onitsha in Anambra und Aba in Abia.
+Capitals: Center
+= Hauptstädte: Mitte
+Capitals: Northwest
+= Hauptstädte: Nordwesten
+Sokoto, Katsina, Kano and Kaduna have the same name as their state.
+= Sokoto, Katsina, Kano und Kaduna heißen wie ihr Staat.
+Capitals: Northeast
+= Hauptstädte: Nordosten
+Bauchi and Gombe have the same name as their state, too.
+= Auch Bauchi und Gombe heißen wie ihr Staat.
+
 ## phone-codes-greece
 Greece phone codes: 2 digits
 = Vorwahlen Griechenland: 2 Ziffern
