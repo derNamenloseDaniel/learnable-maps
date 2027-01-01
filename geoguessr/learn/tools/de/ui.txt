@@ -255,6 +255,8 @@ slower
 written
 = geschrieben
 ## *
+Peru, Spain, the Philippines, Indonesia, France, the USA, Turkey and Australia: the lessons now end with the whole map at once, clicked and written
+= Peru, Spanien, Philippinen, Indonesien, Frankreich, USA, Türkei und Australien: Die Lektionen enden jetzt mit der ganzen Karte auf einmal, angeklickt und geschrieben
 Georgia: phone codes. 3 is the east and 4 the west: 0341 is Rustavi, 0431 is Kutaisi, 0422 is Batumi
 = Georgien: Vorwahlen. 3 ist der Osten und 4 der Westen: 0341 ist Rustawi, 0431 ist Kutaissi, 0422 ist Batumi
 Israel: road numbers. They climb from south to north: 12 is at Eilat, 44 at Tel Aviv, 75 at Haifa

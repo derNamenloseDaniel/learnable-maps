@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.67", at:"2027-01-01T22:16+01:00", list:[["better", "Peru, Spain, the Philippines, Indonesia, France, the USA, Turkey and Australia: the lessons now end with the whole map at once, clicked and written"]]},
     {v:"2.66", at:"2027-01-01T21:53+01:00", list:[["new", "Georgia: phone codes. 3 is the east and 4 the west: 0341 is Rustavi, 0431 is Kutaisi, 0422 is Batumi"], ["new", "Israel: road numbers. They climb from south to north: 12 is at Eilat, 44 at Tel Aviv, 75 at Haifa"], ["new", "Jordan: phone codes. 02 is the north with Irbid, 03 the south with Petra and Aqaba"]]},
     {v:"2.65", at:"2027-01-01T21:26+01:00", list:[["new", "Botswana: road numbers and phone codes. The A33 is in the north, and 686 1234 is a number in Maun"], ["new", "Namibia: C roads and phone codes. C12 is in the south, C46 in the far north, and 064 is the coast"], ["new", "Eswatini: phone codes. 2404 is Mbabane, 2505 is Manzini"]]},
     {v:"2.64", at:"2027-01-01T21:19+01:00", list:[["fixed", "Nigeria: the lesson now ends with all states and all capitals at once, clicked and written"]]},
