@@ -269,6 +269,48 @@ Eswatini: phone codes. 2404 is Mbabane, 2505 is Manzini
 = Eswatini: Telefonnummern. 2404 ist Mbabane, 2505 ist Manzini
 Nigeria: the lesson now ends with all states and all capitals at once, clicked and written
 = Nigeria: Die Lektion endet jetzt mit allen Staaten und allen Hauptstädten auf einmal, angeklickt und geschrieben
+Eight digits: the first ones are one of 19 departments.
+= Acht Ziffern: Die ersten sind eine von 19 Regionen.
+First digits
+= Erste Ziffern
+3 zones, and the next digits give the department.
+= 3 Zonen, und die nächsten Ziffern verraten die Region.
+PY roads
+= PY-Straßen
+17 main roads, four of them out of Asunción.
+= 17 Hauptstraßen, vier davon aus Asunción heraus.
+The first two digits give the part of the country away: Where is 4722 3456?
+= Die ersten zwei Ziffern verraten den Teil des Landes: Wo ist 4722 3456?
+One digit more gives the department away: Where is 4532 3456?
+= Eine Ziffer mehr verrät die Region: Wo ist 4532 3456?
+The first digit of a landline gives the zone away: Where is 4-4251234?
+= Die erste Ziffer im Festnetz verrät die Zone: Wo ist 4-4251234?
+The next digits give the department away: Where is 25254321?
+= Die nächsten Ziffern verraten die Region: Wo ist 25254321?
+The number on a PY sign is a road you can find on the map: Where is the PY08?
+= Die Nummer auf einem PY-Schild ist eine Straße auf der Karte: Wo ist die PY08?
+Uruguay
+= Uruguay
+PY
+= PY
+Road PY
+= Straße PY
+Montevideo
+= Montevideo
+La Paz
+= La Paz
+Asunción
+= Asunción
+Seven zones, and shops in the towns show the number
+= Sieben Zonen, und Läden in den Städten zeigen die Nummer
+One digit more leads to one of 19 departments
+= Eine Ziffer mehr führt zu einer von 19 Regionen
+Three zones with one digit, and most pictures are in towns
+= Drei Zonen mit einer Ziffer, und die meisten Bilder sind aus Städten
+One of nine departments, but it takes two or three digits
+= Eine von neun Regionen, aber dafür braucht es zwei oder drei Ziffern
+Most pictures are on main roads, and the signs show the number
+= Die meisten Bilder sind von Hauptstraßen, und die Schilder zeigen die Nummer
 Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again
 = Lektionen: Die ganze Karte auf einmal, in einer Runde. Bei Alle 34 Provinzen in Vietnam klickst du alle 34, dann schreibst du sie. Eine Pause behält, was du gefunden hast, und nur was falsch war, kommt noch mal
 When you know the whole map, the lesson sends you to GeoGuessr first. Halfway through it only offers it

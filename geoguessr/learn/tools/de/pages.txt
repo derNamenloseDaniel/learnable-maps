@@ -19005,3 +19005,408 @@ All digits
 = Alle Ziffern
 Know C27: it runs along the desert south of Sesriem, so it is a 2 in the south.
 = Merk dir die C27: Sie führt südlich von Sesriem an der Wüste entlang, ist also eine 2 im Süden.
+## phone-codes-uruguay
+Uruguay phone codes: 1st digits
+= Vorwahlen Uruguay: erste Ziffern
+2 on a shop is Montevideo, 47 is the northwest with Salto. The first digits split Uruguay into {n} zones.
+= 2 an einem Laden ist Montevideo, 47 der Nordwesten mit Salto. Die ersten Ziffern teilen Uruguay in {n} Zonen.
+Uruguay phone codes: departments
+= Vorwahlen Uruguay: Regionen
+A phone number on a shop is enough: 4722 is in Paysandú. {n} beginnings, one for each department of Uruguay.
+= Eine Nummer an einem Laden reicht: 4722 ist in Paysandú. {n} Anfänge, einer für jede Region.
+e.g. 4722 3456 or Salto
+= z. B. 4722 3456 oder Salto
+Uruguay
+= Uruguay
+Montevideo
+= Montevideo
+First digits
+= Erste Ziffern
+Biggest city
+= Größte Stadt
+Maldonado
+= Maldonado
+North of Montevideo
+= Nördlich von Montevideo
+Capital
+= Hauptstadt
+The capital and the towns next to it: Las Piedras, Pando and Ciudad de la Costa.
+= Die Hauptstadt und die Städte daneben: Las Piedras, Pando und Ciudad de la Costa.
+Punta del Este and the towns around it.
+= Punta del Este und die Orte darum herum.
+The center, from Canelones up to Durazno.
+= Die Mitte, von Canelones hinauf bis Durazno.
+Minas, Treinta y Tres, and Rocha at the sea.
+= Minas, Treinta y Tres und Rocha am Meer.
+Colonia, Mercedes and Fray Bentos, across the river from Argentina.
+= Colonia, Mercedes und Fray Bentos, am Fluss gegenüber von Argentinien.
+Rivera, Tacuarembó and Melo, up to Brazil.
+= Rivera, Tacuarembó und Melo, bis nach Brasilien.
+Paysandú, Salto and Artigas, along the Uruguay River.
+= Paysandú, Salto und Artigas, am Río Uruguay entlang.
+433, 434 and 435 are around Montevideo. 436 is the middle of the country.
+= 433, 434 und 435 liegen rund um Montevideo. 436 ist die Mitte des Landes.
+444, 445, 447: from Minas to the border, then down to the sea.
+= 444, 445, 447: von Minas zur Grenze, dann hinunter ans Meer.
+452, 453, 456: from Colonia up the river.
+= 452, 453, 456: von Colonia den Fluss hinauf.
+462 and 464 are at the border with Brazil, 463 is between them and the middle.
+= 462 und 464 liegen an der Grenze zu Brasilien, 463 zwischen ihnen und der Mitte.
+472, 473, 477: from south to north.
+= 472, 473, 477: von Süden nach Norden.
+The only start without a 4. The suburbs in Canelones and San José have it, too.
+= Der einzige Anfang ohne 4. Die Vororte in Canelones und San José haben ihn auch.
+Two digits are enough here. Piriápolis has 4432.
+= Hier reichen zwei Ziffern. Piriápolis hat 4432.
+The north of Canelones. The beaches east of Montevideo have 437.
+= Der Norden von Canelones. Die Strände östlich von Montevideo haben 437.
+West of Montevideo, with San José de Mayo.
+= Westlich von Montevideo, mit San José de Mayo.
+North of Canelones.
+= Nördlich von Canelones.
+The middle of the country.
+= Die Mitte des Landes.
+The smallest one in the middle, its capital is called Trinidad.
+= Die kleinste in der Mitte, ihre Hauptstadt heißt Trinidad.
+The hills around Minas.
+= Die Hügel rund um Minas.
+At the border with Brazil, with a big lake.
+= An der Grenze zu Brasilien, mit einem großen See.
+The coast up to Brazil. Chuy at the border has 4474.
+= Die Küste bis nach Brasilien. Chuy an der Grenze hat 4474.
+The corner across from Buenos Aires. 455 and 457 are in the same department.
+= Die Ecke gegenüber von Buenos Aires. 455 und 457 liegen in derselben Region.
+Around Mercedes.
+= Rund um Mercedes.
+Around Fray Bentos, with a bridge to Argentina.
+= Rund um Fray Bentos, mit einer Brücke nach Argentinien.
+The city of Rivera is right at the border: across the street is Brazil.
+= Die Stadt Rivera liegt direkt an der Grenze: Gegenüber auf der anderen Straßenseite ist Brasilien.
+The biggest department, from the middle of the country nearly up to Brazil.
+= Die größte Region, von der Mitte des Landes bis fast nach Brasilien.
+Around Melo, next to Brazil.
+= Rund um Melo, neben Brasilien.
+At the Uruguay River, with a bridge to Argentina. Villages have 474 and 475.
+= Am Río Uruguay, mit einer Brücke nach Argentinien. Dörfer haben 474 und 475.
+The second biggest city and its hot springs.
+= Die zweitgrößte Stadt und ihre heißen Quellen.
+The northern tip. Bella Unión in the corner has 4779.
+= Die Nordspitze. Bella Unión in der Ecke hat 4779.
+Every landline in Uruguay has
+= Jede Festnetznummer in Uruguay hat
+eight digits
+= acht Ziffern
+, often written in two halves:
+= , oft in zwei Hälften geschrieben:
+22 3456. There are no area codes since 2010, but the old ones are still inside the number.
+= 22 3456. Seit 2010 gibt es keine Vorwahlen mehr, aber die alten stecken noch in der Nummer.
+is Montevideo and its suburbs.
+= ist Montevideo mit seinen Vororten.
+is the rest of the country, and the next digits tell you where:
+= ist der Rest des Landes, und die nächsten Ziffern sagen dir, wo:
+is Punta del Este,
+= ist Punta del Este,
+the northwest.
+= der Nordwesten.
+and seven more digits are a cell phone: no place.
+= und sieben weitere Ziffern sind ein Handy: kein Ort.
+and four digits are for the whole country.
+= und vier Ziffern gelten im ganzen Land.
+Wikipedia: telephone numbers in Uruguay
+= Wikipedia: Telefonnummern in Uruguay
+The digits of every department.
+= Die Ziffern aller Regionen.
+Plonk It guide: Uruguay
+= Plonk It: Uruguay
+The digits of the departments:
+= Die Ziffern der Regionen:
+, the same as in the list of Google's
+= , dieselben wie in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Checked with 285 real numbers of schools, police stations and libraries in
+= . Geprüft mit 285 echten Nummern von Schulen, Polizeiwachen und Bibliotheken in
+(CC0): 268 are in the zone of their first two digits. The third digit is the one of the capital. 178 of the 285 numbers have it, the others have a digit of their own or are next to a border. The suburbs with a 2 are drawn after the same numbers, so that border is not exact. Towns:
+= (CC0): 268 liegen in der Zone ihrer ersten zwei Ziffern. Die dritte Ziffer ist die der Hauptstadt. 178 der 285 Nummern haben sie, die anderen haben eine eigene Ziffer oder liegen an einer Grenze. Die Vororte mit einer 2 sind nach denselben Nummern gezeichnet, diese Grenze ist also nicht genau. Städte:
+(CC BY 4.0). Borders, rivers and roads:
+= (CC BY 4.0). Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+The first digits
+= Die ersten Ziffern
+1st digits
+= erste Ziffern
+2 is Montevideo. 42, 43 and 45 are in the south, 44 is the east, and 46 and 47 are the north: 46 next to Brazil, 47 next to Argentina.
+= 2 ist Montevideo. 42, 43 und 45 liegen im Süden, 44 ist der Osten, und 46 und 47 sind der Norden: 46 neben Brasilien, 47 neben Argentinien.
+you already know the part of the country from two digits
+= du erkennst schon an zwei Ziffern den Teil des Landes
+the next digit gets you to the department
+= die nächste Ziffer führt dich zur Region
+Around Montevideo
+= Rund um Montevideo
+433 is north of Montevideo, 434 west of that, 435 behind them. 436 is both Durazno and Flores: there you need one digit more, 4362 or 4364.
+= 433 liegt nördlich von Montevideo, 434 westlich davon, 435 dahinter. 436 ist Durazno und auch Flores: Dort brauchst du eine Ziffer mehr, 4362 oder 4364.
+44 is the southern half: Minas, Treinta y Tres, Rocha. 46 is the northern half: Rivera, Tacuarembó, Melo.
+= 44 ist die südliche Hälfte: Minas, Treinta y Tres, Rocha. 46 ist die nördliche Hälfte: Rivera, Tacuarembó, Melo.
+Up the river the numbers grow from south to north: 452, 453, 456, 472, 473. At the top is 477.
+= Den Fluss hinauf wachsen die Zahlen von Süden nach Norden: 452, 453, 456, 472, 473. Ganz oben ist 477.
+All departments
+= Alle Regionen
+The digits belong to the capital of a department. Small towns may have a digit of their own: 455 is still Colonia, 437 still Canelones. The first two digits stay the same.
+= Die Ziffern gehören zur Hauptstadt der Region. Kleine Orte haben manchmal eine eigene Ziffer: 455 ist immer noch Colonia, 437 immer noch Canelones. Die ersten zwei Ziffern bleiben gleich.
+
+## phone-codes-bolivia
+Bolivia phone codes: 1st digit
+= Vorwahlen Bolivien: erste Ziffer
+2 is the high west with La Paz, 3 the hot lowlands. The first digit splits Bolivia into {n} zones.
+= 2 ist der hohe Westen mit La Paz, 3 das heiße Tiefland. Die erste Ziffer teilt Bolivien in {n} Zonen.
+Bolivia phone codes: departments
+= Vorwahlen Bolivien: Regionen
+2 52 is Oruro, 4 66 is Tarija: with the next digits a landline leads to one of {n} departments of Bolivia.
+= 2 52 ist Oruro, 4 66 ist Tarija: Mit den nächsten Ziffern führt ein Festnetz zu einer von {n} Regionen.
+e.g. 2-2441234 or Oruro
+= z. B. 2-2441234 oder Oruro
+La Paz
+= La Paz
+First digit
+= Erste Ziffer
+Biggest city
+= Größte Stadt
+Capital
+= Hauptstadt
+The high west
+= Der hohe Westen
+The lowlands
+= Das Tiefland
+The valleys in the south
+= Die Täler im Süden
+La Paz, Oruro and Potosí: high, dry and cold.
+= La Paz, Oruro und Potosí: hoch, trocken und kalt.
+Santa Cruz, Trinidad and Cobija: flat, green and hot.
+= Santa Cruz, Trinidad und Cobija: flach, grün und heiß.
+Cochabamba, Sucre and Tarija: between the two.
+= Cochabamba, Sucre und Tarija: dazwischen.
+22 is La Paz, 25 Oruro, 26 Potosí: from north to south.
+= 22 ist La Paz, 25 Oruro, 26 Potosí: von Norden nach Süden.
+33 is Santa Cruz. 346 and 384 are far north of it.
+= 33 ist Santa Cruz. 346 und 384 liegen weit nördlich davon.
+44 is Cochabamba. 464 and 466 are south of it.
+= 44 ist Cochabamba. 464 und 466 liegen südlich davon.
+The big city has more than one: 22, 24 and 27 are all La Paz and El Alto.
+= Die große Stadt hat mehrere: 22, 24 und 27 sind alle La Paz und El Alto.
+The high plain south of La Paz.
+= Die Hochebene südlich von La Paz.
+The southwest, with Uyuni and its salt flat. Villazón at the border has 2596, and that looks like Oruro.
+= Der Südwesten, mit Uyuni und seiner Salzwüste. Villazón an der Grenze hat 2596, und das sieht aus wie Oruro.
+The biggest city. 34 is the city, too, and 39 is the rest of this huge department.
+= Die größte Stadt. 34 ist auch die Stadt, und 39 ist der Rest dieser riesigen Region.
+Trinidad. Riberalta and Guayaramerín in the far north have 385.
+= Trinidad. Riberalta und Guayaramerín ganz im Norden haben 385.
+Cobija in the northern corner, next to Brazil.
+= Cobija in der nördlichen Ecke, neben Brasilien.
+The middle of the country. 42 and 45 are here as well.
+= Die Mitte des Landes. 42 und 45 sind auch hier.
+Sucre and the land east of it.
+= Sucre und das Land östlich davon.
+The south, next to Argentina: 466 is the city of Tarija, 467 Villamontes, 468 Yacuiba, 469 Bermejo.
+= Der Süden, neben Argentinien: 466 ist die Stadt Tarija, 467 Villamontes, 468 Yacuiba, 469 Bermejo.
+A landline in Bolivia has
+= Eine Festnetznummer in Bolivien hat
+eight digits
+= acht Ziffern
+. The first one is the zone, often with a hyphen or brackets:
+= . Die erste ist die Zone, oft mit Bindestrich oder in Klammern:
+-2441234 or
+= -2441234 oder
+is the high west,
+= ist der hohe Westen,
+the lowlands,
+= das Tiefland,
+the valleys between them. The next digits tell you the department:
+= die Täler dazwischen. Die nächsten Ziffern sagen dir die Region:
+is Oruro,
+= ist Oruro,
+is Sucre.
+= ist Sucre.
+are cell phones: no place.
+= sind Handys: kein Ort.
+Many shops leave the zone out, then there are only
+= Viele Läden lassen die Zone weg, dann sind es nur
+seven digits
+= sieben Ziffern
+. In La Paz, Santa Cruz and Cochabamba they start with the same digit again: 2, 3 or 4. A seven-digit number with a
+= . In La Paz, Santa Cruz und Cochabamba fangen sie wieder mit derselben Ziffer an: 2, 3 oder 4. Eine siebenstellige Nummer mit einer
+is Oruro, with a
+= ist Oruro, mit einer
+it is Potosí, Sucre or Tarija.
+= ist es Potosí, Sucre oder Tarija.
+Wikipedia: telephone numbers in Bolivia
+= Wikipedia: Telefonnummern in Bolivien
+The zone of every department.
+= Die Zone jeder Region.
+Plonk It guide: Bolivia
+= Plonk It: Bolivien
+The zones: the
+= Die Zonen: der
+letter of Bolivia to the ITU
+= Brief Boliviens an die ITU
+of 2001 and
+= von 2001 und
+. No list has the next digits, they are our own find: we counted 112 real landlines, 65 of them from
+= . Die nächsten Ziffern stehen in keiner Liste, sie sind unser eigener Fund: Wir haben 112 echte Festnetznummern gezählt, 65 davon aus
+(CC0), the others from public offices such as the
+= (CC0), die anderen von Behörden wie dem
+tax office
+= Finanzamt
+and the courts. 109 of them fit. Two towns in Potosí do not: Villazón has 2596 and Llallagua 2582. From Pando we have only 4 numbers, from Oruro 5. Towns:
+= und den Gerichten. 109 davon passen. Zwei Städte in Potosí nicht: Villazón hat 2596 und Llallagua 2582. Aus Pando haben wir nur 4 Nummern, aus Oruro 5. Städte:
+(CC BY 4.0). Borders, rivers and roads:
+= (CC BY 4.0). Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+2 is La Paz, 3 is Santa Cruz, 4 is Cochabamba. Each digit also has the land around its city: 2 the mountains, 3 the plains, 4 the valleys.
+= 2 ist La Paz, 3 ist Santa Cruz, 4 ist Cochabamba. Zu jeder Ziffer gehört auch das Land um ihre Stadt: 2 die Berge, 3 die Ebenen, 4 die Täler.
+you already know the part of the country from one digit
+= du erkennst schon an einer Ziffer den Teil des Landes
+the next digits get you to the department
+= die nächsten Ziffern führen dich zur Region
+2: the high west
+= 2: der hohe Westen
+From north to south: 22 La Paz, 25 Oruro, 26 Potosí. Uyuni with the big salt flat has 2693, so it is 26 as well.
+= Von Norden nach Süden: 22 La Paz, 25 Oruro, 26 Potosí. Uyuni mit der großen Salzwüste hat 2693, also auch 26.
+3: the lowlands
+= 3: das Tiefland
+33 and 39 are Santa Cruz. Trinidad has 346: that is not the city of Santa Cruz, which has other numbers with 34. Cobija in the corner has 384.
+= 33 und 39 sind Santa Cruz. Trinidad hat 346: Das ist nicht die Stadt Santa Cruz, die andere Nummern mit 34 hat. Cobija in der Ecke hat 384.
+4: the valleys
+= 4: die Täler
+44 is Cochabamba. With 46 look at the third digit: 464 is Sucre, 466 to 469 are in Tarija.
+= 44 ist Cochabamba. Bei 46 schau auf die dritte Ziffer: 464 ist Sucre, 466 bis 469 sind in Tarija.
+All departments
+= Alle Regionen
+The digits belong to towns, not to borders. In the south of Potosí, Villazón has 2596, and that looks like Oruro.
+= Die Ziffern gehören zu Städten, nicht zu Grenzen. Im Süden von Potosí hat Villazón 2596, und das sieht aus wie Oruro.
+
+## road-numbers-paraguay
+Main roads of Paraguay
+= Hauptstraßen in Paraguay
+PY01 goes to Encarnación, PY02 to Ciudad del Este, PY09 through the Chaco. {n} roads and the towns on them.
+= PY01 führt nach Encarnación, PY02 nach Ciudad del Este, PY09 durch den Chaco. {n} Straßen und die Städte daran.
+e.g. PY02 or Concepción
+= z. B. PY02 oder Concepción
+Asunción
+= Asunción
+Main roads
+= Hauptstraßen
+Out of Asunción
+= Aus Asunción heraus
+PY01 goes south, PY02 east, PY03 northeast, PY09 northwest.
+= PY01 führt nach Süden, PY02 nach Osten, PY03 nach Nordosten, PY09 nach Nordwesten.
+The south and the east
+= Der Süden und der Osten
+PY06 and PY07 go north to Ciudad del Este, PY07 closer to the river. PY04 and PY19 are around Pilar.
+= PY06 und PY07 führen nach Norden nach Ciudad del Este, PY07 näher am Fluss. PY04 und PY19 liegen bei Pilar.
+Across the middle
+= Durch die Mitte
+PY08 is the long one from south to north. PY10 and PY18 go from west to east, south of PY02. PY13 crosses it and goes north.
+= PY08 ist die lange von Süden nach Norden. PY10 und PY18 führen von Westen nach Osten, südlich der PY02. PY13 kreuzt sie und führt nach Norden.
+PY05 and PY11 go from west to east. PY17 follows the border with Brazil, PY22 the Paraguay River, PY15 crosses the Chaco.
+= PY05 und PY11 führen von Westen nach Osten. PY17 folgt der Grenze zu Brasilien, PY22 dem Río Paraguay, PY15 quert den Chaco.
+South through Paraguarí and San Ignacio, then along the border with Argentina.
+= Nach Süden durch Paraguarí und San Ignacio, dann an der Grenze zu Argentinien entlang.
+The busiest road: from the capital straight to the bridge to Brazil.
+= Die wichtigste Straße: von der Hauptstadt geradewegs zur Brücke nach Brasilien.
+Northeast to the corner where Brazil begins, at the big lake of Itaipú.
+= Nach Nordosten in die Ecke, wo Brasilien anfängt, am großen Stausee von Itaipú.
+The Transchaco: nearly 800 km, straight and flat, up to Bolivia.
+= Die Transchaco: fast 800 km, gerade und flach, bis nach Bolivien.
+West from San Ignacio to Pilar, through wet grassland.
+= Von San Ignacio nach Westen bis Pilar, durch nasses Grasland.
+From Encarnación to the PY02 near Ciudad del Este, through soy fields on red earth.
+= Von Encarnación zur PY02 bei Ciudad del Este, durch Sojafelder auf roter Erde.
+The eastern edge: near the Paraná River from south to north.
+= Der östliche Rand: nah am Río Paraná von Süden nach Norden.
+Along the Paraguay River from Villeta to Pilar.
+= Am Río Paraguay entlang von Villeta nach Pilar.
+The spine of the country: Villarrica, Coronel Oviedo, San Estanislao, and on to Brazil.
+= Das Rückgrat des Landes: Villarrica, Coronel Oviedo, San Estanislao und weiter nach Brasilien.
+From Paraguarí through Villarrica to the PY06.
+= Von Paraguarí durch Villarrica zur PY06.
+From Paso Yobái through Caaguazú and Curuguaty to Brazil.
+= Von Paso Yobái durch Caaguazú und Curuguaty nach Brasilien.
+South of PY10, from Villeta to the Paraná River.
+= Südlich der PY10, von Villeta zum Río Paraná.
+From the Chaco over the river to Concepción and Pedro Juan Caballero.
+= Vom Chaco über den Fluss nach Concepción und Pedro Juan Caballero.
+South of PY05, from the river through San Pedro to Capitán Bado.
+= Südlich der PY05, vom Fluss durch San Pedro nach Capitán Bado.
+The new road across the Chaco, from the bridge to Brazil up to Argentina.
+= Die neue Straße durch den Chaco, von der Brücke nach Brasilien bis nach Argentinien.
+Along the border with Brazil.
+= An der Grenze zu Brasilien entlang.
+Near the Paraguay River, from San Estanislao through Concepción to Vallemí.
+= Nah am Río Paraguay, von San Estanislao durch Concepción nach Vallemí.
+How to read a PY sign
+= So liest du ein PY-Schild
+The main roads of Paraguay have
+= Die Hauptstraßen in Paraguay haben
+PY
+= PY
+and two digits. You see them on white shields with the flag, and on small plates with the kilometers at the side of the road:
+= und zwei Ziffern. Du siehst sie auf weißen Schildern mit der Flagge und auf kleinen Tafeln mit den Kilometern am Straßenrand:
+, km 65.
+= , km 65.
+Most pictures in Paraguay are on main roads, so the number is worth a lot. Three roads start in Asunción:
+= Die meisten Bilder in Paraguay sind von Hauptstraßen, die Nummer ist also viel wert. Drei Straßen beginnen in Asunción:
+south,
+= nach Süden,
+east,
+= nach Osten,
+northeast.
+= nach Nordosten.
+begins across the river and goes through the Chaco.
+= beginnt auf der anderen Seite des Flusses und führt durch den Chaco.
+The kilometers of these four count from Asunción. Km 300 on the PY02 is nearly Ciudad del Este.
+= Die Kilometer dieser vier zählen ab Asunción. Km 300 an der PY02 ist fast schon Ciudad del Este.
+Before July 2019 there were only 12 roads. An old sign with
+= Vor Juli 2019 gab es nur 12 Straßen. Ein altes Schild mit
+is on the PY02 of today, east of Coronel Oviedo, an old
+= steht an der heutigen PY02, östlich von Coronel Oviedo, eine alte
+mostly on the PY03.
+= meist an der PY03.
+PY01
+= PY01
+PY02
+= PY02
+PY03
+= PY03
+PY09
+= PY09
+Wikipedia: roads of Paraguay
+= Wikipedia: Straßen in Paraguay
+All 22 main roads and the smaller ones, in Spanish.
+= Alle 22 Hauptstraßen und die kleineren, auf Spanisch.
+Plonk It guide: Paraguay
+= Plonk It: Paraguay
+Start, end and length of the roads: the list of the ministry of 2019 in the
+= Anfang, Ende und Länge der Straßen: die Liste des Ministeriums von 2019 in der
+Spanish Wikipedia
+= spanischen Wikipedia
+. The towns on them: the pages of the roads in the
+= . Die Orte daran: die Seiten der Straßen in der
+English Wikipedia
+= englischen Wikipedia
+. There are 22 roads. PY12, PY14, PY16, PY20 and PY21 are not in the quiz: long parts of them are dirt roads or not built yet. The roads are drawn through their towns (
+= . Es gibt 22 Straßen. PY12, PY14, PY16, PY20 und PY21 sind nicht im Quiz: Lange Teile davon sind Erdstraßen oder noch nicht gebaut. Die Straßen sind durch ihre Orte gezeichnet (
+, CC0), and in between after
+= , CC0), dazwischen nach
+, where it has the road. So they are not exact. PY05 is drawn up to Pozo Colorado, the rest is planned. Borders:
+= , wo es die Straße hat. Sie sind also nicht genau. PY05 ist bis Pozo Colorado gezeichnet, der Rest ist geplant. Grenzen:
+, simplified.
+= , vereinfacht.
+south and east
+= Süden und Osten
+All main roads
+= Alle Hauptstraßen
+Towns with two roads are the best places to know: Coronel Oviedo has PY02 and PY08, San Estanislao PY03 and PY08, Concepción PY05 and PY22.
+= Städte mit zwei Straßen helfen am meisten: Coronel Oviedo hat PY02 und PY08, San Estanislao PY03 und PY08, Concepción PY05 und PY22.
