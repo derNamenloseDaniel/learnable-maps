@@ -1459,7 +1459,7 @@
   { "id": "phone", "kind": "phone", "title": "Five area codes", "narrows": "region",
     "tells": "22 Nicosia, 23 the east with Paralimni and Ayia Napa, 24 Larnaca, 25 Limassol, 26 Paphos. There is no 0 in front. Numbers that start with 9 are mobile.",
     "scores": {"often":[3,"On shops and boards. Many numbers are mobile."],"narrow":[4,"One of five districts on a small island."],"learn":[5,"Five codes in a row."]},
-    "have":[],"quiz":{"ask":"Which district of Cyprus has this area code?","items":5,"effort":"small"},"data":[{"name":"List of the area codes","url":"https://en.wikipedia.org/wiki/Telephone_numbers_in_Cyprus","license":"text CC BY-SA 4.0"}],"src":[{"u":"https://en.wikipedia.org/wiki/Telephone_numbers_in_Cyprus","read":"page"}],"sure":"one" },
+    "have":["cyprus-phone/1"],"quiz":{"ask":"Which district of Cyprus has this area code?","items":5,"effort":"small"},"data":[{"name":"List of the area codes","url":"https://en.wikipedia.org/wiki/Telephone_numbers_in_Cyprus","license":"text CC BY-SA 4.0"}],"src":[{"u":"https://en.wikipedia.org/wiki/Telephone_numbers_in_Cyprus","read":"page"},{"u":"https://help.unhcr.org/cyprus/country-information/general-information/","read":"page"}],"sure":"two" },
   { "id": "roads", "kind": "roads", "title": "E and F roads: the first digit is the main road", "narrows": "region",
     "tells": "E and F roads have three digits. The first digit is the motorway or B road they leave: 1 Nicosia to Limassol, 2 and 3 toward Larnaca and the east, 6 Limassol to Paphos. Higher numbers are further from its start.",
     "scores": {"often":[3,"On direction signs of most country roads."],"narrow":[4,"A strip along one main road."],"learn":[4,"Less than ten digits."]},

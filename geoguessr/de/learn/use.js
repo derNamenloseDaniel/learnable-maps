@@ -39,6 +39,7 @@ window.LEARN_USE = {
   "lebanon-phone":{"1":[2, "Teilt ein winziges Land in sieben Teile, Handys sagen nichts"]},
   "oman-phone":{"1":[2, "Vier große Gebiete, aber auf den meisten Schildern stehen Handys"]},
   "emirates-phone":{"1":[3, "Schilder in zwei Sprachen, das Festnetz führt zum Emirat"]},
+  "cyprus-phone":{"1":[3, "Festnetz auf den meisten Schildern, zwei Ziffern führen zum Bezirk"]},
   "south-korea-phone":{"1":[2, "Fünf Zonen, schnell gelernt"], "2":[3, "17 Vorwahlen, jede ist eine Provinz oder eine Großstadt"]},
   "russia-phone":{"2":[2, "Nichts teilt das größte Land der Welt so schnell auf"], "3":[1, "87 Vorwahlen, viel Arbeit"]},
   "south-africa-phone":{"1":[2, "Fünf Ziffern teilen das Land auf"], "2":[1, "36 Gebiete, außerhalb von Orten sind Nummern selten"]},

@@ -16243,6 +16243,91 @@ From the west along the coast: 02, 04, 06, 07. Then 09 on the other side of the 
 = Von Westen an der Küste entlang: 02, 04, 06, 07. Dann 09 auf der anderen Seite der Berge. 03 ist Al Ain im Landesinneren.
 Ready for the quiz
 = Bereit fürs Quiz
+## phone-codes-cyprus
+Phone codes of Cyprus
+= Vorwahlen auf Zypern
+22 is Nicosia, then the codes run along the coast from east to west: 23 to 26. Only {n}, learned in a minute.
+= 22 ist Nikosia, dann geht es an der Küste von Ost nach West: 23 bis 26. Nur {n}, in einer Minute gelernt.
+Cyprus
+= Zypern
+e.g. 25 321456 or Limassol
+= z. B. 25 321456 oder Limassol
+Area codes
+= Vorwahlen
+Nicosia
+= Nikosia
+Paralimni and Ayia Napa
+= Paralimni und Agia Napa
+Larnaca
+= Larnaka
+Limassol
+= Limassol
+Paphos
+= Paphos
+The capital and the plain and mountains west of it.
+= Die Hauptstadt und die Ebene und Berge westlich davon.
+The beaches in the far east.
+= Die Strände ganz im Osten.
+The coast south of the capital, with the airport.
+= Die Küste südlich der Hauptstadt, mit dem Flughafen.
+The port in the middle of the south coast.
+= Der Hafen in der Mitte der Südküste.
+The far west.
+= Der äußerste Westen.
+How to read a number
+= So liest du eine Nummer
+A landline has eight digits and starts with 2. The second digit is the district: 2
+= Ein Festnetz hat acht Ziffern und beginnt mit 2. Die zweite Ziffer ist der Bezirk: 2
+is Nicosia, the capital in the middle.
+= ist Nikosia, die Hauptstadt in der Mitte.
+The others run along the coast from east to west: 2
+= Die anderen liegen an der Küste von Ost nach West: 2
+is Ayia Napa, 2
+= ist Agia Napa, 2
+Larnaca, 2
+= Larnaka, 2
+Limassol, 2
+= Limassol, 2
+Paphos.
+= Paphos.
+There is no 0 in front. From abroad it is
+= Vorn steht keine 0. Aus dem Ausland steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+in front is a cell phone,
+= vorn ist ein Handy,
+and
+= und
+are service numbers: no place.
+= sind Servicenummern: kein Ort.
+The north is gray: it has the Turkish code
+= Der Norden ist grau: Er hat die türkische Vorwahl
+and no Street View.
+= und kein Street View.
+Wikipedia: phone numbers in Cyprus
+= Wikipedia: Telefonnummern auf Zypern
+The codes and how they changed.
+= Die Vorwahlen und wie sie sich geändert haben.
+Codes:
+= Vorwahlen:
+and the
+= und das
+UNHCR in Cyprus
+= UNHCR auf Zypern
+. The code of the north:
+= . Die Vorwahl des Nordens:
+. The colors say nothing about borders. Towns:
+= . Die Farben sagen nichts über Grenzen. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+22 is the capital. Then along the coast from east to west, one higher each time: 23, 24, 25, 26.
+= 22 ist die Hauptstadt. Dann an der Küste von Ost nach West, jedes Mal eins höher: 23, 24, 25, 26.
+Ready for the quiz
+= Bereit fürs Quiz
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer

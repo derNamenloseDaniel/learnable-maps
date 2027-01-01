@@ -52,6 +52,7 @@ const PLACES = { // towns and regions with a name of their own in German
   lebanon:{"Tyre":"Tyros", "Zahle":"Zahlé", "Jounieh":"Dschunija", "Nabatieh":"Nabatija", "Syria":"Syrien"},
   oman:{"Muscat":"Maskat", "Salalah":"Salala", "Sohar":"Suhar", "Khasab":"Chasab", "Al Buraimi":"Al-Buraimi", "Saudi Arabia":"Saudi-Arabien", "UAE":"Emirate", "Iran":"Iran", "Yemen":"Jemen"},
   "united-arab-emirates":{"Sharjah":"Schardscha", "Ajman":"Adschman", "Umm Al Quwain":"Umm al-Qaiwain", "Ras Al Khaimah":"Ras al-Chaima", "Fujairah":"Fudschaira", "Khor Fakkan":"Chor Fakkan", "Saudi Arabia":"Saudi-Arabien", "Oman":"Oman", "Qatar":"Katar", "Iran":"Iran"},
+  cyprus:{"Nicosia":"Nikosia", "Larnaca":"Larnaka", "Ayia Napa":"Agia Napa"},
   portugal:{"Lisbon":"Lissabon", "Azores":"Azoren", "Spain":"Spanien", "Tagus":"Tejo"},
   germany:{"Saxony":"Sachsen", "Saxony-Anhalt":"Sachsen-Anhalt", "Thuringia":"Thüringen", "Hesse":"Hessen", "North Rhine-Westphalia":"Nordrhein-Westfalen", "Rhineland-Palatinate":"Rheinland-Pfalz", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "Lower Saxony":"Niedersachsen", "Bavaria":"Bayern"}
 };

@@ -5410,6 +5410,15 @@ Sharjah
 = Schardscha
 Oman
 = Oman
+## phone-codes-cyprus
+Nicosia
+= Nikosia
+Paralimni and Ayia Napa
+= Paralimni und Agia Napa
+Larnaca
+= Larnaka
+0392
+= 0392
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund

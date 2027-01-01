@@ -86,6 +86,8 @@ P = {"ukraine-roads": (q.Proj(22.0, 52.5, 46), {
   "emirates-phone": (q.Proj(51.5, 26.1, 145), {
     "Abu Dhabi": (54.40, 24.45), "Dubai": (55.28, 25.19), "Sharjah": (55.41, 25.33), "Al Ain": (55.76, 24.19), "Ajman": (55.49, 25.40), "Ras Al Khaimah": (55.94, 25.79), "Fujairah": (56.34, 25.12), "Umm Al Quwain": (55.56, 25.56), "Khor Fakkan": (56.34, 25.33), "Liwa": (53.78, 23.14),
     "Saudi Arabia": (52.9, 22.6, 50), "Oman": (56.35, 23.9, 40), "Qatar": (51.25, 24.9, 30), "Iran": (54.6, 26.75, 50)}),
+  "cyprus-phone": (q.Proj(32.2, 35.75, 300), {
+    "Nicosia": (33.36, 35.16), "Limassol": (33.04, 34.68), "Larnaca": (33.63, 34.92), "Paphos": (32.42, 34.78), "Paralimni": (33.98, 35.04), "Ayia Napa": (34.00, 34.98), "Polis": (32.43, 35.03)}),
   "portugal-phone": (q.Proj(-9.55, 42.2, 100), {
     "Lisbon": (-9.15, 38.73), "Porto": (-8.61, 41.15), "Braga": (-8.42, 41.55), "Coimbra": (-8.42, 40.21), "Leiria": (-8.81, 39.74), "Évora": (-7.9, 38.57), "Viana do Castelo": (-8.83, 41.69), "Vila Real": (-7.74, 41.3), "Bragança": (-6.76, 41.81), "Guarda": (-7.27, 40.54), "Castelo Branco": (-7.49, 39.82),
     "Aveiro": (-8.65, 40.65), "Viseu": (-7.91, 40.66), "Santarém": (-8.69, 39.23), "Portalegre": (-7.43, 39.29), "Torres Vedras": (-9.26, 39.09), "Setúbal": (-8.89, 38.52), "Beja": (-7.86, 38.01), "Faro": (-7.93, 37.02), "Algarve": (-8.2, 37.18, 60),

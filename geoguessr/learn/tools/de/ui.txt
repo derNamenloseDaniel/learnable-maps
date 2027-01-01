@@ -84,6 +84,8 @@ Oman
 = Oman
 United Arab Emirates
 = Vereinigte Arabische Emirate
+Cyprus
+= Zypern
 Kazakhstan
 = Kasachstan
 Kyrgyzstan
@@ -108,6 +110,10 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+22 is the capital, then along the coast from east to west: 23, 24, 25, 26.
+= 22 ist die Hauptstadt, dann an der Küste von Ost nach West: 23, 24, 25, 26.
+The codes run along the coast from east to west: Where is 25?
+= Die Vorwahlen laufen an der Küste von Ost nach West: Wo ist 25?
 Nearly every emirate has its own code. Al Ain has one, too, and so has the east coast.
 = Fast jedes Emirat hat seine Vorwahl. Auch Al Ain hat eine und die Ostküste.
 The digit after the 0 gives the emirate: Where is 09?
@@ -6345,6 +6351,8 @@ Four big regions, but most signs show cell phones
 = Vier große Gebiete, aber auf den meisten Schildern stehen Handys
 Signs in two languages, landlines lead to the emirate
 = Schilder in zwei Sprachen, das Festnetz führt zum Emirat
+Landlines on most signs, two digits lead to the district
+= Festnetz auf den meisten Schildern, zwei Ziffern führen zum Bezirk
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map
