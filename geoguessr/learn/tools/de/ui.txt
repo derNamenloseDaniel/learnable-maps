@@ -237,6 +237,12 @@ slower
 written
 = geschrieben
 ## *
+Botswana: road numbers and phone codes. The A33 is in the north, and 686 1234 is a number in Maun
+= Botsuana: Straßennummern und Telefonnummern. Die A33 liegt im Norden, und 686 1234 ist eine Nummer in Maun
+Namibia: C roads and phone codes. C12 is in the south, C46 in the far north, and 064 is the coast
+= Namibia: C-Straßen und Vorwahlen. Die C12 liegt im Süden, die C46 ganz im Norden, und 064 ist die Küste
+Eswatini: phone codes. 2404 is Mbabane, 2505 is Manzini
+= Eswatini: Telefonnummern. 2404 ist Mbabane, 2505 ist Manzini
 Nigeria: the lesson now ends with all states and all capitals at once, clicked and written
 = Nigeria: Die Lektion endet jetzt mit allen Staaten und allen Hauptstädten auf einmal, angeklickt und geschrieben
 Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again
