@@ -51,7 +51,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-128x all
+129x all
 asia
 7x continents
 2x country
@@ -1432,6 +1432,7 @@ Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵn
 Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
 Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|S...#5ac4fc
 Kuala Lumpur|George Town|Alor Setar|Kangar|Ipoh|Shah Alam|Seremban|Malacca City|...#bb007f
+Lisbon|Porto|Braga|Coimbra|Leiria|Setúbal|Funchal|Viseu|Aveiro|Faro|Évora|Guarda...#751635
 Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo...#814406
 Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
@@ -1619,7 +1620,6 @@ Tamil
 
 ## data phone-codes-argentina
 Choya
-Real del Padre
 4x Tierra del Fuego
 
 ## data phone-codes-brazil
@@ -1650,7 +1650,6 @@ None
 
 ## data phone-codes-mexico
 2x Mazatán
-Real de Catorce
 Santiago Mexquititlán Barrio 4to.
 Tequila
 2x Xalapa
@@ -1813,7 +1812,6 @@ Asia
 City of Isabela
 Fourth District of Quezon
 Jordan
-Real
 Zaragoza
 
 ## data provinces-spain
@@ -1899,7 +1897,6 @@ Plate
 
 ## data states-mexico
 2x Mazatán
-Real de Catorce
 Santiago Mexquititlán Barrio 4to.
 Tequila
 2x Xalapa

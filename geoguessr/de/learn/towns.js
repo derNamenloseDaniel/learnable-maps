@@ -17,6 +17,7 @@
     switzerland:"Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Basel|Liestal|Schaffhausen|Herisau|Appenzell|St. Gallen|Chur|Aarau|Frauenfeld|Bellinzona|Lausanne|Sion|Neuchâtel|Genève|Delémont",
     sweden:"Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Malmö|Halmstad|Göteborg|Karlstad|Örebro|Västerås|Falun|Gävle|Härnösand|Östersund|Umeå|Luleå",
     greece:"Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Tripoli|Corfu|Ermoupoli|Mytilene",
+    portugal:"Lisbon|Porto|Braga|Coimbra|Leiria|Setúbal|Funchal|Viseu|Aveiro|Faro|Évora|Guarda|Viana do Castelo|Bragança|Beja|Castelo Branco|Santarém|Portalegre|Ponta Delgada|Vila Real",
     netherlands:"Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem|Zwolle|Lelystad|Leeuwarden|Assen|Groningen",
     belgium:"Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre",
     india:"Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|Shillong|Itanagar|Aizawl|Panaji|Gandhinagar|Amaravati|Hyderabad|Gangtok|Thiruvananthapuram|Shimla|Dehradun|Chennai|Patna|Port Blair",

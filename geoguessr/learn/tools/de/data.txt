@@ -3590,6 +3590,31 @@ The Peloponnese
 = Die Peloponnes
 Crete
 = Kreta
+## phone-codes-portugal
+Lisbon
+= Lissabon
+The center
+= Die Mitte
+with Coimbra
+= mit Coimbra
+Leiria and the Tagus valley
+= Leiria und das Tal des Tejo
+The north
+= Der Norden
+with Braga
+= mit Braga
+Around Lisbon and Évora
+= Rund um Lissabon und Évora
+Along the Spanish border
+= Entlang der spanischen Grenze
+The south
+= Der Süden
+with the Algarve
+= mit der Algarve
+Madeira and the Azores
+= Madeira und die Azoren
+Madeira
+= Madeira
 ## road-numbers-iceland
 The south
 = Der Süden

@@ -14,6 +14,12 @@ Greece
 = 8 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
 The first two digits give the region away: Where is 2410?
 = Die ersten zwei Ziffern verraten die Region: Wo ist 2410?
+Portugal
+= Portugal
+9 zones: the first two digits give you the part of the country.
+= 9 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+The first two digits give the region away: Where is 253?
+= Die ersten zwei Ziffern verraten die Region: Wo ist 253?
 The first digit after the 0 gives the region away: Where is 0480?
 = Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
 Road numbers
@@ -5877,6 +5883,8 @@ South Korea. The first digits of a phone number give the province away: 5 zones,
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
 ## use.js
+Nine zones, and numbers stand on most shops
+= Neun Zonen, und an den meisten Läden steht eine Nummer
 Eight zones, and every landline number shows one
 = Acht Zonen, und jede Festnetznummer zeigt eine
 Eight zones in a country that looks the same everywhere
