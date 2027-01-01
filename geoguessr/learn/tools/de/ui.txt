@@ -55,6 +55,8 @@ slower
 written
 = geschrieben
 ## *
+ · New
+=  · Neu
 New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself.
 = Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst.
 Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east.
