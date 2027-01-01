@@ -15257,3 +15257,110 @@ A hook inside the mountains: 65, 66, 67 go down, 68 and 69 back to the west.
 = Ein Haken innerhalb der Berge: 65, 66, 67 nach unten, 68 und 69 zurück nach Westen.
 Ask yourself first: where on the circle? Then count.
 = Frag dich zuerst: Wo auf der Runde? Dann zähl ab.
+## road-numbers-bulgaria
+Road numbers of Bulgaria
+= Straßennummern in Bulgarien
+86 and 866 both grow out of main road 8. The first digit tells you which of {n} main roads is near.
+= 86 und 866 wachsen beide aus der Hauptstraße 8. Die erste Ziffer verrät, welche der {n} Hauptstraßen nah ist.
+Bulgaria
+= Bulgarien
+e.g. 866 or Plovdiv
+= z. B. 866 oder Plovdiv
+Digit map
+= Ziffernkarte
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Road 1: Vidin to Kulata
+= Straße 1: Vidin bis Kulata
+Road 2: Ruse to Varna
+= Straße 2: Ruse bis Warna
+Road 3: Byala to Botevgrad
+= Straße 3: Byala bis Botevgrad
+Road 4: Lovech to Shumen
+= Straße 4: Lovech bis Shumen
+Road 5: Ruse to Kardzhali
+= Straße 5: Ruse bis Kardzhali
+Road 6: Kyustendil to Burgas
+= Straße 6: Kyustendil bis Burgas
+Road 7: Silistra to Yambol
+= Straße 7: Silistra bis Yambol
+Road 8: Sofia to Svilengrad
+= Straße 8: Sofia bis Svilengrad
+Road 9: the coast
+= Straße 9: die Küste
+The main road in the far west. Road 11 follows the Danube from there.
+= Die Hauptstraße ganz im Westen. Von dort folgt die 11 der Donau.
+The highest one from west to east.
+= Die nördlichste von West nach Ost.
+From the north to the mountains near Sofia. Road 37 goes on almost to Greece.
+= Aus dem Norden bis zu den Bergen bei Sofia. Die 37 führt weiter, fast bis Griechenland.
+North of the mountains, in two pieces: the 5 is between them.
+= Nördlich der Berge, in zwei Stücken: Dazwischen liegt die 5.
+The one in the middle from north to south.
+= Die mittlere von Nord nach Süd.
+Across the country, south of the mountains.
+= Quer durch das Land, südlich der Berge.
+Between the middle and the coast.
+= Zwischen der Mitte und der Küste.
+The road from Serbia to Turkey. Road 81 goes from Sofia up to the Danube.
+= Die Straße von Serbien zur Türkei. Die 81 führt von Sofia hinauf zur Donau.
+Along the Black Sea.
+= Am Schwarzen Meer entlang.
+How to read a road number
+= So liest du eine Straßennummer
+Bulgaria has
+= Bulgarien hat
+nine main roads
+= neun Hauptstraßen
+, 1 to 9. All other numbers grow out of them: road
+= , 1 bis 9. Alle anderen Nummern wachsen aus ihnen: Die
+leaves road
+= geht ab von der
+, and road
+= , und die
+. So the
+= . Also ist die
+first digit
+= erste Ziffer
+is the main road nearby.
+= die Hauptstraße in der Nähe.
+Even
+= Gerade
+ones run from west to east: 2, 4, 6, 8, from the north down.
+= Nummern führen von West nach Ost: 2, 4, 6, 8, von Norden nach unten.
+ones run from north to south: 1, 3, 5, 7, 9, from the west to the sea.
+= Nummern führen von Nord nach Süd: 1, 3, 5, 7, 9, vom Westen bis zum Meer.
+The second digit is the side. South of road 8 it is even (82, 84, 86), north of it odd (81). West of road 5 it is even (52, 56), east of it odd (51, 55).
+= Die zweite Ziffer ist die Seite. Südlich der 8 ist sie gerade (82, 84, 86), nördlich ungerade (81). Westlich der 5 ist sie gerade (52, 56), östlich ungerade (51, 55).
+About 1 road in 6 leads into the area next to it.
+= Etwa 1 von 6 Straßen führt ins Nachbargebiet.
+Wikipedia: roads in Bulgaria
+= Wikipedia: Straßen in Bulgarien
+The rule and all roads, in Bulgarian.
+= Die Regel und alle Straßen, auf Bulgarisch.
+The rule:
+= Die Regel:
+(in Bulgarian) and the
+= (auf Bulgarisch) und der
+Geo Guide
+= Geo Guide
+, checked with 411 real roads: 409 have the first digit of the road they leave. The areas are no official borders: every place has the digit that most roads around it have. The roads are drawn through their towns (Wikipedia, and
+= , geprüft an 411 echten Straßen: 409 haben die erste Ziffer der Straße, von der sie abgehen. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen um ihn herum haben. Die Straßen sind durch ihre Orte gezeichnet (Wikipedia, und
+Bulgaria-geocoding
+= Bulgaria-geocoding
+for the places), so they are not exact. Borders, towns and road map:
+= für die Lage der Orte), also nicht genau. Grenzen, Städte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Even: west to east
+= Gerade: West nach Ost
+From the north down: 2, 4, 6, 8. The Balkan Mountains are between 4 and 6.
+= Von Norden nach unten: 2, 4, 6, 8. Zwischen 4 und 6 liegt das Balkangebirge.
+Odd: north to south
+= Ungerade: Nord nach Süd
+From the west to the sea: 1, 3, 5, 7, 9. Areas can be long and thin: road 37 leaves road 3 and runs south almost to Greece.
+= Vom Westen bis zum Meer: 1, 3, 5, 7, 9. Ein Gebiet kann lang und schmal sein: Die 37 geht von der 3 ab und führt nach Süden, fast bis Griechenland.
+All digits
+= Alle Ziffern
+Roads 1, 6 and 8 meet in Sofia. Montana has an 8 although it is far north: road 81 comes from Sofia.
+= In Sofia treffen sich 1, 6 und 8. Montana hat eine 8, obwohl es weit im Norden liegt: Die 81 kommt aus Sofia.

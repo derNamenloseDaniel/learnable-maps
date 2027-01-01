@@ -5271,3 +5271,34 @@ Ostrov
 = Ostrov
 Hangu
 = Hangu
+## road-numbers-bulgaria
+Vidin to Kulata
+= Vidin bis Kulata
+Ruse to Varna
+= Ruse bis Warna
+Byala to Botevgrad
+= Byala bis Botevgrad
+Lovech to Shumen
+= Lovech bis Shumen
+Ruse to Kardzhali
+= Ruse bis Kardzhali
+Kyustendil to Burgas
+= Kyustendil bis Burgas
+Silistra to Yambol
+= Silistra bis Yambol
+Sofia to Svilengrad
+= Sofia bis Svilengrad
+The coast of the Black Sea
+= Die Küste am Schwarzen Meer
+Plovdiv
+= Plovdiv
+Varna
+= Warna
+Black Sea
+= Schwarzes Meer
+Dimitrovgrad
+= Dimitrovgrad
+Belovo
+= Belovo
+Ivanovo
+= Ivanovo

@@ -69,6 +69,7 @@
   "netherlands-roads/block": { "use": 3, "why": "Four blocks, and the number is on most signs" },
   "netherlands-roads/province": { "use": 2, "why": "The exact province, but on fewer signs" },
   "belgium-roads/1": { "use": 3, "why": "Nine digits lead to the province" },
+  "bulgaria-roads/1": { "use": 2, "why": "Nine main roads, and the numbers grow out of them" },
   "thailand-roads/1": { "use": 3, "why": "Only four digits, and road signs are everywhere" },
   "malaysia-roads/state": { "use": 3, "why": "Twelve letters, and each one is exactly one state" },
   "chile-roads/letter": { "use": 3, "why": "On nearly every small road, and the alphabet follows the map" },

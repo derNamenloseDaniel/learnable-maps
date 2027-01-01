@@ -19,6 +19,7 @@
     netherlands:"Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem|Zwolle|Lelystad|Leeuwarden|Assen|Groningen",
     belgium:"Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre",
     romania:"Bucharest|Suceava|Botoșani|Iași|Piatra Neamț|Bacău|Vaslui|Galați|Focșani|Buzău|Brăila|Tulcea|Constanța|Călărași|Slobozia|Ploiești|Târgoviște|Giurgiu|Alexandria|Pitești|Slatina|Râmnicu Vâlcea|Craiova|Drobeta-Turnu Severin|Târgu Jiu|Deva|Reșița|Timișoara|Arad|Alba Iulia|Oradea|Zalău|Satu Mare|Baia Mare|Bistrița|Cluj-Napoca|Târgu Mureș|Miercurea Ciuc|Sfântu Gheorghe|Brașov|Sibiu",
+    bulgaria:"Sofia",
     chile:"Santiago|Arica|Iquique|Antofagasta|Copiapó|La Serena|Valparaíso|Rancagua|Talca|Chillán|Concepción|Temuco|Valdivia|Puerto Montt|Coyhaique|Punta Arenas",
     india:"Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|Shillong|Itanagar|Aizawl|Panaji|Gandhinagar|Amaravati|Hyderabad|Gangtok|Thiruvananthapuram|Shimla|Dehradun|Chennai|Patna|Port Blair",
     indonesia:"Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang|Manado|Palu|Medan|Padang|Pontianak|Pangkal Pinang|Surabaya|Palangka Raya|Banjarmasin|Samarinda|Banda Aceh|Palembang|Bandar Lampung|Bengkulu|Jambi|Makassar|Mamuju|Kendari|Yogyakarta|Banjarbaru|Tanjung Selor|Gorontalo|Ambon|Sofifi|Manokwari|Sorong|Jayapura|Nabire|Wamena|Merauke",

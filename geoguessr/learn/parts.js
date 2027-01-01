@@ -35,6 +35,7 @@ window.LEARN_PARTS = {"argentina-phone":{"parts":{"3":[["11","11x Buenos Aires"]
 "finland-roads":{"parts":{"1":[["1","The south coast"],["2","The southwest"],["3","The south, inland"],["4","The southeast"],["5","The east"],["6","The middle, and a piece in the west"],["7","The west coast"],["8","Around Oulu"],["9","Lapland"]]}},
 "netherlands-roads":{"parts":{"block":[["1","The west"],["2","The south"],["3","The east and Flevoland"],["4","The north"]],"province":[["1","The west"],["2","The south"],["3","The east and Flevoland"],["4","The north"]]}},
 "belgium-roads":{"parts":{"1":[["north","The north: signs in Dutch"],["middle","The middle: around Brussels"],["south","The south: signs mostly in French"]]}},
+"bulgaria-roads":{"parts":{"1":[["1","Road 1: Vidin to Kulata"],["2","Road 2: Ruse to Varna"],["3","Road 3: Byala to Botevgrad"],["4","Road 4: Lovech to Shumen"],["5","Road 5: Ruse to Kardzhali"],["6","Road 6: Kyustendil to Burgas"],["7","Road 7: Silistra to Yambol"],["8","Road 8: Sofia to Svilengrad"],["9","Road 9: the coast"]]}},
 "thailand-roads":{"parts":{"1":[["1","The north"],["2","The northeast"],["3","The middle, to both coasts"],["4","The south"]]}},
 "malaysia-roads":{"parts":{"state":[["abcd","A, B, C, D"],["first","First letter of the name"],["odd","Q and R"]]}},
 "chile-roads":{"parts":{"letter":[["north","The desert north: A to D"],["center","Around Santiago: E to I"],["maule","South of Santiago: J to N"],["biobio","Concepción to Valdivia: O to T"],["south","The far south: U to Y"]]}},
