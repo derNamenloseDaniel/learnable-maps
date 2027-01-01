@@ -5139,6 +5139,24 @@ Nine digits in a country with few other clues
 = Neun Ziffern in einem Land mit wenig anderen Hinweisen
 Only four digits, and road signs are everywhere
 = Nur vier Ziffern, und Straßenschilder stehen überall
+Twelve letters, and each one is exactly one state
+= Zwölf Buchstaben, und jeder ist genau ein Bundesstaat
+Malaysia
+= Malaysia
+The letter before the number of a small road is the state.
+= Der Buchstabe vor der Nummer einer kleinen Straße ist der Bundesstaat.
+The letter on a road sign gives the state away: Where is D 24?
+= Der Buchstabe auf dem Schild verrät den Bundesstaat: Wo liegt D 24?
+South Korea
+= Südkorea
+5 zones, then all 17 area codes.
+= 5 Zonen, dann alle 17 Vorwahlen.
+A phone number on a sign gives the area away: Where is 064?
+= Eine Telefonnummer auf dem Schild verrät die Gegend: Wo liegt die 064?
+Five zones, quick to learn
+= Fünf Zonen, schnell gelernt
+17 codes, each one is a province or a big city
+= 17 Vorwahlen, jede ist eine Provinz oder eine Großstadt
 82 roads, slow to learn
 = 82 Straßen, dauert lange
 The first digit helps, 233 roads are too many
@@ -5691,3 +5709,9 @@ USA lesson: exercises for flags that look alike and for the two letters.
 = USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel.
 New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones.
 = Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil.
+Phone: when you write an answer in a lesson, map, question and field stay in view above the keyboard.
+= Handy: Wenn du in einer Lektion eine Antwort schreibst, bleiben Karte, Frage und Feld über der Tastatur sichtbar.
+Malaysia. The letter on a small road gives the state away: learn all 12.
+= Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12.
+South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
+= Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
