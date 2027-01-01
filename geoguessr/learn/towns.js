@@ -19,10 +19,15 @@
     portugal:"Lisbon|Porto|Braga|Coimbra|Leiria|Setúbal|Funchal|Viseu|Aveiro|Faro|Évora|Guarda|Viana do Castelo|Bragança|Beja|Castelo Branco|Santarém|Portalegre|Ponta Delgada|Vila Real",
     netherlands:"Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem|Zwolle|Lelystad|Leeuwarden|Assen|Groningen",
     belgium:"Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre",
+    romania:"Bucharest|Suceava|Botoșani|Iași|Piatra Neamț|Bacău|Vaslui|Galați|Focșani|Buzău|Brăila|Tulcea|Constanța|Călărași|Slobozia|Ploiești|Târgoviște|Giurgiu|Alexandria|Pitești|Slatina|Râmnicu Vâlcea|Craiova|Drobeta-Turnu Severin|Târgu Jiu|Deva|Reșița|Timișoara|Arad|Alba Iulia|Oradea|Zalău|Satu Mare|Baia Mare|Bistrița|Cluj-Napoca|Târgu Mureș|Miercurea Ciuc|Sfântu Gheorghe|Brașov|Sibiu",
+    hungary:"Budapest",
+    bulgaria:"Sofia",
+    chile:"Santiago|Arica|Iquique|Antofagasta|Copiapó|La Serena|Valparaíso|Rancagua|Talca|Chillán|Concepción|Temuco|Valdivia|Puerto Montt|Coyhaique|Punta Arenas",
     india:"Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|Shillong|Itanagar|Aizawl|Panaji|Gandhinagar|Amaravati|Hyderabad|Gangtok|Thiruvananthapuram|Shimla|Dehradun|Chennai|Patna|Port Blair",
     indonesia:"Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang|Manado|Palu|Medan|Padang|Pontianak|Pangkal Pinang|Surabaya|Palangka Raya|Banjarmasin|Samarinda|Banda Aceh|Palembang|Bandar Lampung|Bengkulu|Jambi|Makassar|Mamuju|Kendari|Yogyakarta|Banjarbaru|Tanjung Selor|Gorontalo|Ambon|Sofifi|Manokwari|Sorong|Jayapura|Nabire|Wamena|Merauke",
     philippines:"Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombong|Boac|Bongao|Bontoc|Borongan|Buluan|Cabadbaran|Cabarroguis|Cagayan de Oro|Calapan|Catarman|Catbalogan|Cebu City|Daet|Datu Odin Sinsuat|Digos|Dipolog|Dumaguete|Iba|Ilagan|Iloilo City|Imus|Ipil|Isulan|Jolo|Jordan|Kabugao|Kalibo|Kidapawan|Koronadal|La Trinidad|Lagawe|Lamitan|Laoag|Legazpi|Lingayen|Lucena|Maasin|Malaybalay|Malita|Malolos|Mambajao|Mamburao|Marawi|Masbate City|Mati|Nabunturan|Naval|Oroquieta|Pagadian|Palayan|Pili|Prosperidad|Puerto Princesa|Romblon|Roxas City|San Fernando|San Jose|Santa Cruz|Siquijor|Sorsogon City|Surigao City|Tabuk|Tacloban|Tagbilaran|Tagum|Tandag|Tarlac City|Tubod|Tuguegarao|Vigan|Virac",
     malaysia:"Kuala Lumpur|George Town|Alor Setar|Kangar|Ipoh|Shah Alam|Seremban|Malacca City|Johor Bahru|Kuantan|Kuala Terengganu|Kota Bharu|Kuching|Kota Kinabalu",
+    taiwan:"Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chiayi|Tainan|Kaohsiung|Pingtung|Hengchun|Taitung|Hualien|Magong",
     "south-korea":"Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheon|Daejeon|Sejong|Daegu|Ulsan|Busan|Gwangju",
     japan:"Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha"
   };
