@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.45", at:"2027-01-01T12:09+01:00", list:[["fixed", "Phone: when you write an answer in a lesson, map, question and field stay in view above the keyboard."]]},
     {v:"2.44", at:"2026-12-31T23:41+01:00", list:[["new", "USA lesson: after clicking, you also write the names of the states and capitals."], ["new", "USA lesson: exercises for flags that look alike and for the two letters."], ["new", "New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones."]]},
     {v:"2.43", at:"2026-12-31T22:25+01:00", list:[["fixed", "Search engines: the German pages and the single quizzes can be found now."], ["better", "Every quiz has a clear title in search results."]]},
     {v:"2.42", at:"2026-12-31T14:25+01:00", list:[["fixed", "Learn, on small phones: after a wrong click the answer is always in view."]]},
