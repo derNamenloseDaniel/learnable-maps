@@ -8402,7 +8402,7 @@ red shield
 = . Bei
 two digits
 = zwei Ziffern
-, the first one gives you the part of the country:
+the first one gives you the part of the country:
 = verrät die erste den Landesteil: Die
 is in Otago.
 = liegt in Otago.
@@ -8434,6 +8434,10 @@ on the North Island,
 = auf der Nordinsel,
 6 to 8
 = 6 bis 8
+Wellington
+= Wellington
+Auckland
+= Auckland
 Plonk It guide: New Zealand
 = Plonk-It-Guide: Neuseeland
 All other clues for the country.

@@ -432,6 +432,7 @@ function layout(P) { // everything that stays while the mouse moves. Order = imp
     if (!roads) for (const k of ORD) { const v = I[k], c = v.city; if (c && v.l[0][2] * s > 34 && !(L.show === "name" && c[0] === v.n)) add(c[0], c[1], c[2]); }
     if (!roads && !lesson) small(96);
   }
+  if (C.always && P === main && !q && !bare && !map2) for (const [t, x, y] of CITIES) if (C.always.includes(t)) add(t, x, y, 20); // the capital, also while the whole country is in view
   if (GEO?.isles && P === main && !q && !lesson && !bare) for (const [name, x, y, w, h, group] of GEO.isles) { // names of islands, smaller and in a color of their own. The name of a group makes room for those of its islands
     const t = PlaceNames.en(name, x), m = Math.max(w, h) * s, f = m > 150 && !group ? 12.5 : 11, u = wide(t, f) / 2 + 3, a = x * s + X, b = y * s + Y; if (z < 1.6 || m < (group ? 36 : 9) || group && m > 420 || !here(a, b)) continue;
     for (const [i, j] of w * s > u * 1.7 || group ? [[a, b], [a, b + h * s * .28 + 6]] : [[a, b + h * s / 2 + 9], [a, b - h * s / 2 - 9], [a + w * s / 2 + u + 2, b], [a - w * s / 2 - u - 2, b]]) { const o = [i - u, j - 7, i + u, j + 7]; if (o[0] < 2 || o[2] > P.w - 2 || !free(P, o)) continue; put(P, "i" + name, textHTML([t], f, "isle"), i, j, o); break; }
