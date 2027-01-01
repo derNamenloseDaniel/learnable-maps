@@ -311,6 +311,16 @@ slower
 written
 = geschrieben
 ## *
+The menu opens again after a quiz in the app, also when a new version came out while you played
+= Das Menü öffnet sich in der App nach einem Quiz wieder, auch wenn beim Spielen eine neue Version erschienen ist
+The capital is always on the map, at every size: Mbabane is there on a phone, too
+= Die Hauptstadt steht immer auf der Karte, in jeder Größe: Mbabane auch auf dem Handy
+Answers read like a sentence: 23 is the east
+= Antworten lesen sich wie ein Satz: 23 ist der Osten
+Poles painted pink or green are in Guatemala. We had them in Costa Rica, and that was wrong. Costa Rica has a yellow field with numbers
+= Masten in Rosa oder Grün stehen in Guatemala. Bei uns standen sie in Costa Rica, das war falsch. Costa Rica hat ein gelbes Feld mit Zahlen
+Costa Rica or Panama? Red taxis are Costa Rica, yellow ones Panama
+= Costa Rica oder Panama? Rote Taxis sind Costa Rica, gelbe Panama
 Cambodia: road numbers. The first digit is the big road: 4 goes to Sihanoukville, 6 to Siem Reap
 = Kambodscha: Straßennummern. Die erste Ziffer ist die große Straße: 4 führt nach Sihanoukville, 6 nach Siem Reap
 Laos: phone codes. 071 is Luang Prabang, 021 is Vientiane
@@ -2573,8 +2583,8 @@ Start with the easy poles of the world, then the regions of one country.
 = Fang mit den leichten Masten der Welt an, dann kommen die Regionen eines Landes.
 Utility poles
 = Strommasten
-50 poles, each with its top and its foot: easy, medium and hard.
-= 50 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
+51 poles, each with its top and its foot: easy, medium and hard.
+= 51 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
 50 utility poles of the world, with Teach me
 = 50 Strommasten der Welt, mit Lernmodus
 road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector lookalike similar pair pairs difference arrow arrows chevron chevrons curve curves turn
