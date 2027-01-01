@@ -2,6 +2,10 @@
 # "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages
 
 ## *
+Thailand
+= Thailand
+Gulf of Thailand
+= Golf von Thailand
 Oki Islands
 = Oki-Inseln
 Andaman Islands
@@ -5890,3 +5894,25 @@ The far north
 = Ganz im Norden
 Angola
 = Angola
+
+## phone-codes-laos
+Golden Triangle
+= Goldenen Dreieck
+Vientiane Province
+= Provinz Vientiane
+
+## road-numbers-cambodia
+Phnom Penh to Bavet
+= Phnom Penh bis Bavet
+Phnom Penh to Takeo
+= Phnom Penh bis Takeo
+Phnom Penh to Kampot
+= Phnom Penh bis Kampot
+Phnom Penh to Sihanoukville
+= Phnom Penh bis Sihanoukville
+Phnom Penh to Poipet
+= Phnom Penh bis Poipet
+Phnom Penh to Siem Reap
+= Phnom Penh bis Siem Reap
+Skuon to Stung Treng
+= Skuon bis Stung Treng

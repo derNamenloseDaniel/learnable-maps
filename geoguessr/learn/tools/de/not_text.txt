@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-165x all
+167x all
 asia
 7x continents
 2x country
@@ -1496,6 +1496,7 @@ Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mér
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Nyeri|Kakamega|Garissa|Embu
+Phnom Penh|Siem Reap|Battambang|Sihanoukville|Kampong Cham|Poipet|Sisophon|Pursa...#15a105
 Podgorica|Nikšić|Cetinje|Bar|Herceg Novi|Kotor|Budva|Bijelo Polje|Berane|Pljevlja
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Reykjavík
@@ -1509,6 +1510,7 @@ Sofia
 Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
 Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chia...#5ba29a
 Tallinn|Rakvere|Paide|Rapla|Haapsalu|Narva|Jõgeva|Tartu|Viljandi|Pärnu|Põlva|Võr...#1ce304
+Vientiane|Vang Vieng|Luang Prabang|Savannakhet|Pakse|Thakhek|Paksan|Phonsavan|Xa...#ce081c
 Vilnius|Kaunas|Alytus|Marijampolė|Utena|Šiauliai|Mažeikiai|Tauragė|Panevėžys|Klaipėda|Telšiai
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wellington

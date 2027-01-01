@@ -2,6 +2,14 @@
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
 ## catalog.js
+One code for each province, and the first digit is the part of the country.
+= Eine Vorwahl für jede Provinz, und die erste Ziffer ist der Landesteil.
+The first digit is the main road, 1 to 7 clockwise around Phnom Penh.
+= Die erste Ziffer ist die Hauptstraße, 1 bis 7 im Uhrzeigersinn um Phnom Penh.
+Two digits give the part of the country away: Where is 071?
+= Zwei Ziffern verraten den Landesteil: Wo ist 071?
+The first digit gives the main road away: Where is road 57?
+= Die erste Ziffer verrät die Hauptstraße: Wo ist Straße 57?
 Ghana
 = Ghana
 10 area codes, and the letters of addresses.
@@ -6247,6 +6255,10 @@ The plate on a pole gives the place away: Where does it start with H?
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
 ## use.js
+Most numbers on signs are mobile, but one area code is one province
+= Die meisten Nummern auf Schildern sind Handynummern, aber eine Vorwahl ist eine Provinz
+Kilometer stones and signs show the number, and coverage follows the main roads
+= Kilometersteine und Schilder zeigen die Nummer, und die Bilder folgen den Hauptstraßen
 Only five digits, but many signs show mobile numbers
 = Nur fünf Ziffern, aber viele Schilder zeigen Handynummern
 Two digits lead to the town, but many numbers are mobile

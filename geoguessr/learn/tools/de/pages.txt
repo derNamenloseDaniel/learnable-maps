@@ -18686,3 +18686,231 @@ All digits
 = Alle Ziffern
 Know C27: it runs along the desert south of Sesriem, so it is a 2 in the south.
 = Merk dir die C27: Sie führt südlich von Sesriem an der Wüste entlang, ist also eine 2 im Süden.
+
+## phone-codes-laos
+Phone codes of Laos
+= Vorwahlen in Laos
+021 is Vientiane, 071 is Luang Prabang: {n} codes, one for each province, and the first digit is the part of the country.
+= 021 ist Vientiane, 071 ist Luang Prabang: {n} Vorwahlen, eine für jede Provinz, und die erste Ziffer ist der Landesteil.
+Laos
+= Laos
+e.g. 071 212 345 or Pakse
+= z. B. 071 212 345 oder Pakse
+02 is Vientiane, 05 is east of it along the Mekong.
+= 02 ist Vientiane, 05 liegt östlich davon am Mekong.
+03 and 04, from Savannakhet down to Cambodia.
+= 03 und 04, von Savannakhet bis hinunter nach Kambodscha.
+06 is the east, 07 is around Luang Prabang, 08 is the top.
+= 06 ist der Osten, 07 liegt um Luang Prabang, 08 ganz oben.
+The capital and a small area around it.
+= Die Hauptstadt und ein kleines Gebiet darum.
+North of the capital, with Vang Vieng.
+= Nördlich der Hauptstadt, mit Vang Vieng.
+From the Mekong to Vietnam, with Thakhek.
+= Vom Mekong bis Vietnam, mit Thakhek.
+East of the capital, along the Mekong.
+= Östlich der Hauptstadt, am Mekong entlang.
+The southwest corner, with Pakse.
+= Die Ecke im Südwesten, mit Pakse.
+North of Pakse, from Thailand to Vietnam.
+= Nördlich von Pakse, von Thailand bis Vietnam.
+The southeast corner.
+= Die Ecke im Südosten.
+Between Salavan and Attapeu, at Vietnam.
+= Zwischen Salavan und Attapeu, an Vietnam.
+The wide part in the south.
+= Das breite Stück im Süden.
+The high plain in the east, with Phonsavan.
+= Die Hochebene im Osten, mit Phonsavan.
+The northeast corner.
+= Die Ecke im Nordosten.
+The old royal town, in the middle of the north.
+= Die alte Königsstadt, in der Mitte des Nordens.
+West of the Mekong, a long strip at Thailand.
+= Westlich des Mekong, ein langer Streifen an Thailand.
+North of Luang Prabang.
+= Nördlich von Luang Prabang.
+At the Golden Triangle, between Thailand and Myanmar.
+= Am Goldenen Dreieck, zwischen Thailand und Myanmar.
+The northwest, at China and Myanmar.
+= Der Nordwesten, an China und Myanmar.
+The top, between China and Vietnam.
+= Ganz oben, zwischen China und Vietnam.
+The first
+= Die ersten
+are the area code, one for each province. Two of them already show the part of the country:
+= sind die Vorwahl, eine für jede Provinz. Zwei davon zeigen schon den Landesteil:
+is Vientiane,
+= ist Vientiane,
+is east of it: 051 is Thakhek.
+= liegt östlich davon: 051 ist Thakhek.
+are the south: 031 is Pakse, 041 is Savannakhet.
+= sind der Süden: 031 ist Pakse, 041 ist Savannakhet.
+are the north: 071 is Luang Prabang.
+= sind der Norden: 071 ist Luang Prabang.
+Most numbers on signs start with
+= Die meisten Nummern auf Schildern beginnen mit
+: a mobile phone, no place.
+= : ein Handy, kein Ort.
+is no place either. From abroad the 0 is missing: +856 21.
+= ist auch kein Ort. Aus dem Ausland fehlt die 0: +856 21.
+Wikipedia: phone numbers in Laos
+= Wikipedia: Telefonnummern in Laos
+All codes with their provinces.
+= Alle Vorwahlen mit ihren Provinzen.
+Codes and their provinces:
+= Vorwahlen und ihre Provinzen:
+. Compared with real numbers from every province: the
+= . Verglichen mit echten Nummern aus jeder Provinz: den
+airports
+= Flughäfen
+, the
+= , den
+offices of the provinces
+= Ämtern der Provinzen
+and a hotel in Vang Vieng. Xaisomboun is a new province: it has the code of Vientiane Province, 023, and is not on this map. Places with Street View:
+= und einem Hotel in Vang Vieng. Xaisomboun ist eine neue Provinz: Sie hat die Vorwahl der Provinz Vientiane, 023, und ist nicht auf dieser Karte. Orte mit Street View:
+. Borders, towns and road map:
+= . Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Five towns with Street View
+= Fünf Städte mit Street View
+Until now, most of the Street View pictures are from five towns: 21 Vientiane, 23 Vang Vieng, 31 Pakse, 41 Savannakhet, 71 Luang Prabang.
+= Bisher kommen die meisten Bilder von Street View aus fünf Städten: 21 Vientiane, 23 Vang Vieng, 31 Pakse, 41 Savannakhet, 71 Luang Prabang.
+you already know the five towns
+= du kennst schon die fünf Städte
+the next ones are around them
+= die nächsten liegen um sie herum
+The middle and the south
+= Die Mitte und der Süden
+031 to 054
+= 031 bis 054
+Down the Mekong: 54 Paksan, 51 Thakhek, 41 Savannakhet, 31 Pakse. Behind Pakse, from north to south: 34, 38, 36.
+= Den Mekong hinunter: 54 Paksan, 51 Thakhek, 41 Savannakhet, 31 Pakse. Hinter Pakse, von Nord nach Süd: 34, 38, 36.
+you already know half of the country
+= du kennst schon das halbe Land
+the next ones are in the mountains of the north
+= die nächsten liegen in den Bergen im Norden
+061 to 088
+= 061 bis 088
+6 is the east: 61 Phonsavan, 64 Xam Neua. 7 is the middle: 71 Luang Prabang, 74 west of it. 8 is the top: 81, 84, 86, 88.
+= 6 ist der Osten: 61 Phonsavan, 64 Xam Neua. 7 ist die Mitte: 71 Luang Prabang, 74 westlich davon. 8 ist ganz oben: 81, 84, 86, 88.
+Codes that end in 1 are the towns to know first: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.
+= Vorwahlen mit einer 1 am Ende sind die Städte, die man zuerst kennen sollte: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.
+
+## road-numbers-cambodia
+Road numbers of Cambodia
+= Straßennummern in Kambodscha
+57 starts on main road 5, 33 on main road 3. The first digit tells you which of {n} main roads is near.
+= Die 57 beginnt an Hauptstraße 5, die 33 an der 3. Die erste Ziffer sagt, welche von {n} Hauptstraßen nahe ist.
+Cambodia
+= Kambodscha
+e.g. 57 or Battambang
+= z. B. 57 oder Battambang
+Digit map
+= Ziffernkarte
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Road 1: Phnom Penh to Bavet
+= Straße 1: Phnom Penh bis Bavet
+Road 2: Phnom Penh to Takeo
+= Straße 2: Phnom Penh bis Takeo
+Road 3: Phnom Penh to Kampot
+= Straße 3: Phnom Penh bis Kampot
+Road 4: Phnom Penh to Sihanoukville
+= Straße 4: Phnom Penh bis Sihanoukville
+Road 5: Phnom Penh to Poipet
+= Straße 5: Phnom Penh bis Poipet
+Road 6: Phnom Penh to Siem Reap
+= Straße 6: Phnom Penh bis Siem Reap
+Road 7: Skuon to Stung Treng
+= Straße 7: Skuon bis Stung Treng
+Southeast to Vietnam. Road 11 goes north through Prey Veng.
+= Nach Südosten bis Vietnam. Straße 11 führt nach Norden durch Prey Veng.
+Straight south to Vietnam. Road 21 follows the river Bassac.
+= Gerade nach Süden bis Vietnam. Straße 21 folgt dem Fluss Bassac.
+To the coast. Road 33 goes on past Kep.
+= An die Küste. Straße 33 führt weiter an Kep vorbei.
+To the big port. Road 48 goes west to Koh Kong.
+= Zum großen Hafen. Straße 48 führt nach Westen bis Koh Kong.
+South of the big lake, to Thailand. Road 57 goes to Pailin.
+= Südlich des großen Sees, bis Thailand. Straße 57 führt nach Pailin.
+North of the big lake. Road 62 goes to Preah Vihear.
+= Nördlich des großen Sees. Straße 62 führt nach Preah Vihear.
+The whole east, up to Laos. Roads 76 and 78 go into the hills.
+= Der ganze Osten, bis hinauf nach Laos. Die Straßen 76 und 78 führen in die Hügel.
+How to read a road number
+= So liest du eine Straßennummer
+Main roads
+= Hauptstraßen
+have one digit. They leave Phnom Penh clockwise:
+= haben eine Ziffer. Sie verlassen Phnom Penh im Uhrzeigersinn:
+southeast,
+= nach Südosten,
+south,
+= nach Süden,
+and
+= und
+to the coast,
+= an die Küste,
+northwest,
+= nach Nordwesten,
+north,
+= nach Norden,
+northeast.
+= nach Nordosten.
+A road with
+= Eine Straße mit
+two digits
+= zwei Ziffern
+belongs to the main road with its
+= gehört zur Hauptstraße mit ihrer
+first digit
+= ersten Ziffer
+leaves road
+= verlässt Straße
+in Battambang,
+= in Battambang,
+in Kampot,
+= in Kampot,
+in Snuol.
+= in Snuol.
+The number is on white stones with a red top, one every kilometer.
+= Die Nummer steht auf weißen Steinen mit roter Spitze, einer pro Kilometer.
+Three digits
+= Drei Ziffern
+follow another order: no area. They are not asked.
+= folgen einer anderen Ordnung: kein Gebiet. Sie werden nicht gefragt.
+Wikipedia: roads in Cambodia
+= Wikipedia: Straßen in Kambodscha
+The main roads with their start and end.
+= Die Hauptstraßen mit Anfang und Ende.
+The main roads:
+= Die Hauptstraßen:
+and its pages about the single roads. The roads with two digits: pages about districts and provinces in the English and the
+= und die Seiten dort über die einzelnen Straßen. Die Straßen mit zwei Ziffern: Seiten über Bezirke und Provinzen in der englischen und der
+Khmer Wikipedia
+= Khmer-Wikipedia
+, and reports about road works by the Asian Development Bank, JICA, Xinhua and China Daily. Checked with 20 roads: all of them belong to the main road with their first digit. One road breaks the rule: the new road 10 from Koh Kong to Battambang. The short road 8 in the southeast is left out. The areas are no official borders: every place has the digit that most roads around it have. The roads are drawn through their towns (
+= , und Berichte über Straßenbau von der Asiatischen Entwicklungsbank, JICA, Xinhua und China Daily. Geprüft mit 20 Straßen: Alle gehören zur Hauptstraße mit ihrer ersten Ziffer. Eine Straße bricht die Regel: die neue Straße 10 von Koh Kong nach Battambang. Die kurze Straße 8 im Südosten fehlt. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer der meisten Straßen um ihn herum. Die Straßen sind durch ihre Orte gezeichnet (
+, CC BY 4.0), so they are not exact. Borders, towns and road map:
+= , CC BY 4.0), also nicht genau. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The south: 1 to 4
+= Der Süden: 1 bis 4
+From Vietnam to the coast: 1, 2, 3, 4. The coast has two digits: Kampot and Kep 3, Sihanoukville and Koh Kong 4.
+= Von Vietnam bis zur Küste: 1, 2, 3, 4. Die Küste hat zwei Ziffern: Kampot und Kep 3, Sihanoukville und Koh Kong 4.
+you already know the south
+= du kennst schon den Süden
+the next ones go around the big lake
+= die nächsten führen um den großen See
+The north: 5 to 7
+= Der Norden: 5 bis 7
+The big lake is between 5 and 6. Both end in the west, close to Thailand. Road 7 is the only one that does not start in Phnom Penh: it leaves road 6 in Skuon.
+= Der große See liegt zwischen 5 und 6. Beide enden im Westen, nahe an Thailand. Nur Straße 7 beginnt nicht in Phnom Penh: Sie verlässt Straße 6 in Skuon.
+All digits
+= Alle Ziffern
+All main roads meet in Phnom Penh, so there the number says little. Samraong in the north is reached by two: 56 from Sisophon and 68 from road 6.
+= Alle Hauptstraßen treffen sich in Phnom Penh, dort sagt die Nummer wenig. Nach Samraong im Norden führen zwei: 56 von Sisophon und 68 von Straße 6.

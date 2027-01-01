@@ -63,13 +63,13 @@ Research of December 2026. All clues with scores, reasons and sources are in `co
 | **Asia** | | | | | |
 | Bangladesh | N1 to N8: the first digit is the direction from Dhaka | Where is the road N704? | 8 | small | one |
 | Bhutan | First digit 2 to 8 | Where is 03? | 7 | small | one |
-| Cambodia | The one-digit main roads around Phnom Penh | Where does main road 6 run? | 8 | medium | two |
+| Cambodia | The first digit of the road number | Where is road 57? | 7 | medium | two |
 | Georgia | Area codes: 3 is east, 4 is west | Is 0422 in the east or in the west, and which town is it? | 10 | small | one |
 | Israel | Road numbers rise from south to north | Is road 25 in the south, the middle or the north? | 3 | small | two |
 | Jordan | Area codes 02, 03, 05, 06 | Where is 03? | 4 | small | one |
 | Kazakhstan | Area codes 710 to 729 | Where is 8 (712)? | 18 | small | one |
 | Kyrgyzstan | Area codes 31 to 39 | Where is 0352? | 7 | small | one |
-| Laos | Area codes of the five covered towns | Which town has 071? | 5 | small | one |
+| Laos | Area codes | Where is 071? | 17 | small | two |
 | Lebanon | Area codes 01 to 09 | Where is 06? | 7 | small | one |
 | Malaysia | Letter of the state road | Which state has road D 23? | 13 | small | two |
 | Mongolia | Gear on the pickup gives the region | Where does the car look like this? | 5 | large | two |
