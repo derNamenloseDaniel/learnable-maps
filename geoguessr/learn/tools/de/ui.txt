@@ -4651,11 +4651,11 @@ Next one in
 = {0}{1} von 30 Punkten
 Quiz of the day
 = Quiz des Tages
-Yesterday’s quiz is still open.
-= Das Quiz von gestern ist noch offen.
-Question {0} of 10 is waiting.
-= Frage {0} von 10 wartet.
-10 questions, the same for everybody.
+Open since yesterday.
+= Noch offen von gestern.
+Question {0} of 10.
+= Frage {0} von 10.
+10 questions, same for all.
 = 10 Fragen, für alle gleich.
 {0}Share
 = {0}Teilen
