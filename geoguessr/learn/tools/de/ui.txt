@@ -4,6 +4,12 @@
 ## catalog.js
 Letters
 = Buchstaben
+Sweden
+= Schweden
+8 zones: one digit gives you the part of the country.
+= 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
+The first digit after the 0 gives the region away: Where is 0480?
+= Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
 ## quiz.js
 from
 = von
@@ -5715,3 +5721,6 @@ Malaysia. The letter on a small road gives the state away: learn all 12.
 = Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12.
 South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
 = Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
+## use.js
+Eight zones in a country that looks the same everywhere
+= Acht Zonen in einem Land, das überall gleich aussieht

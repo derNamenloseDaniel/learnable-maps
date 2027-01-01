@@ -5091,3 +5091,24 @@ In Korean
 = Auf Koreanisch
 Jeju
 = Jeju
+## phone-codes-sweden
+Sundsvall and Östersund
+= Sundsvall und Östersund
+The east
+= Der Osten
+The far north
+= Der hohe Norden
+The south and Gotland
+= Der Süden und Gotland
+The west coast and Jönköping
+= Die Westküste und Jönköping
+Västerås and Gävle
+= Västerås und Gävle
+around Stockholm
+= rund um Stockholm
+Around Lake Vänern
+= Rund um den Vänern
+Norway
+= Norwegen
+Lake Vänern
+= Vänern
