@@ -111,7 +111,7 @@ North Macedonia
 Latvia
 = Lettland
 10 regions: the numbers go once around the country.
-= 10 Gebiete: Die Nummern laufen einmal rund ums Land.
+= 10 Regionen: Die Nummern laufen einmal rund ums Land.
 P roads
 = P-Straßen
 Two digits after the 8 or 0 give the area away: Where is 8 46?
@@ -123,7 +123,7 @@ One digit tells the coast from the mountains: Where is 032?
 One digit gives the half of the country away: Where is 046?
 = Eine Ziffer verrät die Hälfte des Landes: Wo ist 046?
 The number after the P gives the region away: Where is P55?
-= Die Nummer nach dem P verrät das Gebiet: Wo ist P55?
+= Die Zahl nach dem P verrät die Region: Wo ist P55?
 ## quiz.js
 from
 = von

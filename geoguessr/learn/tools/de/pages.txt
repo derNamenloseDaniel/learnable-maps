@@ -16739,7 +16739,7 @@ From Latvia down to the border with Russia.
 Up to the border with Latvia.
 = Bis hinauf zur Grenze mit Lettland.
 With Palanga and the Curonian Spit.
-= Mit Palanga und der Kurischen Nehrung.
+= Palanga und die Kurische Nehrung.
 In front there is an
 = Vorn steht eine
 , or a
@@ -16988,7 +16988,7 @@ From north to south: 44 Tetovo, 42 Gostivar, 45 Kičevo, and 46 Ohrid at the lak
 Road numbers of Latvia
 = Straßennummern in Lettland
 P12 is in the north, P124 in the northwest: the numbers go around the country, in {n} regions.
-= P12 liegt im Norden, P124 im Nordwesten: Die Nummern laufen rund ums Land, in {n} Gebieten.
+= P12 liegt im Norden, P124 im Nordwesten: Die Nummern laufen rund ums Land, in {n} Regionen.
 Latvia
 = Lettland
 e.g. P12 or Ventspils
@@ -17046,7 +17046,7 @@ in the northwest at Ventspils.
 to
 = bis
 are the main roads: other numbers, no region.
-= sind die Hauptstraßen: andere Nummern, kein Gebiet.
+= sind die Hauptstraßen: andere Nummern, keine Region.
 and up came later: anywhere.
 = und höher kamen später dazu: überall.
 Wikipedia: roads of Latvia
@@ -17066,7 +17066,7 @@ English one
 Marcel Monterie's list
 = die Liste von Marcel Monterie
 . The ten regions are our own work, checked with 126 roads from P1 to P131: only P53 and P77 are somewhere else, and the short P51 at Ventspils. They are not asked. Neither are roads that go far into the next region: P3, P4, P9, P14, P20, P27, P32, P35, P36, P37, P42, P59, P90, P91, P104, P109, P111 and P120. The regions are made of the districts from before 2009. The roads are drawn through their places (Wikipedia, and
-= . Die zehn Gebiete sind unsere eigene Arbeit, geprüft mit 126 Straßen von P1 bis P131: Nur P53 und P77 liegen woanders, dazu die kurze P51 in Ventspils. Sie werden nicht gefragt, und auch keine Straßen, die weit ins nächste Gebiet gehen: P3, P4, P9, P14, P20, P27, P32, P35, P36, P37, P42, P59, P90, P91, P104, P109, P111 und P120. Die Gebiete bestehen aus den Bezirken von vor 2009. Die Straßen sind durch ihre Orte (Wikipedia und
+= . Die zehn Regionen sind unsere eigene Arbeit, geprüft mit 126 Straßen von P1 bis P131: Nur P53 und P77 liegen woanders, dazu die kurze P51 in Ventspils. Sie werden nicht gefragt, und auch keine Straßen, die weit in die nächste Region gehen: P3, P4, P9, P14, P20, P27, P32, P35, P36, P37, P42, P59, P90, P91, P104, P109, P111 und P120. Die Regionen bestehen aus den Bezirken von vor 2009. Die Straßen sind durch ihre Orte (Wikipedia und
 , CC BY 4.0), so they are not exact. Borders and road map:
 = , CC BY 4.0) gezeichnet, also nicht genau. Grenzen und Straßenkarte:
 , simplified.
@@ -17094,6 +17094,6 @@ The west: 87 to 131
 87 to 104 are south of Riga, 105 to 119 in the southwest. The highest numbers are in the northwest: 124 is Ventspils.
 = 87 bis 104 liegen südlich von Riga, 105 bis 119 im Südwesten. Die höchsten Nummern liegen im Nordwesten: 124 ist Ventspils.
 All regions
-= Alle Gebiete
+= Alle Regionen
 Two numbers break the rule: P53 is in the north at Limbaži, P77 in the northwest at Ventspils. And long roads leave their region: P62 goes from Krāslava to Madona.
-= Zwei Nummern brechen die Regel: P53 liegt im Norden bei Limbaži, P77 im Nordwesten bei Ventspils. Und lange Straßen verlassen ihr Gebiet: P62 geht von Krāslava bis Madona.
+= Zwei Nummern brechen die Regel: P53 liegt im Norden bei Limbaži, P77 im Nordwesten bei Ventspils. Und lange Straßen verlassen ihre Region: P62 geht von Krāslava bis Madona.

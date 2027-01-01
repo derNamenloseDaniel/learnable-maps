@@ -5502,11 +5502,21 @@ Most pri Bratislave
 Bobrov
 = Bobrov
 ## phone-codes-bosnia
+Federation
+= Föderation
+Croatia
+= Kroatien
+Serbia
+= Serbien
 Montenegro
 = Montenegro
 Pale
 = Pale
 ## phone-codes-lithuania
+Latvia
+= Lettland
+Curonian Spit
+= Kurische Nehrung
 Vilnius and Trakai
 = Vilnius und Trakai
 The south
@@ -5532,11 +5542,25 @@ with Panevėžys
 Klaipėda and the coast
 = Klaipėda und die Küste
 ## phone-codes-montenegro
+Albania
+= Albanien
+Croatia
+= Kroatien
+Serbia
+= Serbien
 Kosovo
 = Kosovo
 Bar
 = Bar
 ## road-numbers-latvia
+Around Riga
+= Rund um Riga
+Around Cēsis
+= Rund um Cēsis
+Estonia
+= Estland
+Lithuania
+= Litauen
 The north
 = Der Norden
 with Valmiera
@@ -5570,5 +5594,13 @@ The northwest
 with Ventspils
 = mit Ventspils
 ## phone-codes-north-macedonia
+Albania
+= Albanien
+Serbia
+= Serbien
+Bulgaria
+= Bulgarien
+Greece
+= Griechenland
 Kosovo
 = Kosovo
