@@ -6,7 +6,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q
 from portugal_phone import put  # where the Azores and Madeira are drawn
 OUT, KEY = sys.argv[1:3]; HERE = os.path.dirname(os.path.abspath(__file__))
-P = {"czechia-phone": (q.Proj(11.9, 51.2, 90), {
+P = {"ukraine-roads": (q.Proj(22.0, 52.5, 46), {
+    "Kyiv": (30.52, 50.45), "Kharkiv": (36.23, 49.99), "Odesa": (30.73, 46.48), "Dnipro": (35.04, 48.47), "Lviv": (24.03, 49.84), "Chernihiv": (31.29, 51.49), "Kherson": (32.625, 46.64), "Vinnytsia": (28.47, 49.24), "Kropyvnytskyi": (32.27, 48.51), "Sevastopol": (33.52, 44.6),
+    "Volyn": "1/03", "Crimea": "1/01", "Dnipropetrovsk": "1/04", "Kirovohrad": "1/12", "Carpathians": (23.9, 48.5, 50), "Dnieper": [(30.6, 51.3), (30.55, 50.45), (31.5, 49.75), (32.1, 49.45), (33.4, 49.05), (34.6, 48.55), (35.05, 48.45), (35.1, 47.85), (34.3, 47.5), (33.4, 46.8), (32.6, 46.62), (32.2, 46.55)],
+    "Danube": [(28.2, 45.47), (28.8, 45.33), (29.3, 45.43), (29.7, 45.25)], "Black Sea": (31.6, 45.2, 80), "Sea of Azov": (36.3, 46.1, 50), "Poland": (22.0, 51.3, 40), "Belarus": (27.8, 52.35, 60), "Russia": (38.0, 51.3, 60), "Moldova": (28.6, 47.25, 40), "Romania": (25.2, 47.1, 60), "Slovakia": (21.3, 48.9, 30), "Hungary": (21.2, 47.5, 40)}),
+  "colombia-phone": (q.Proj(-79.2, 12.6, 50), {
+    "Bogotá": (-74.08, 4.65), "Medellín": (-75.57, 6.25), "Cali": (-76.53, 3.43), "Barranquilla": (-74.8, 10.97), "Cartagena": (-75.5, 10.4), "Cúcuta": (-72.5, 7.89), "Bucaramanga": (-73.12, 7.12), "Ibagué": (-75.23, 4.44), "Villavicencio": (-73.63, 4.14), "Santa Marta": (-74.2, 11.24), "Valledupar": (-73.25, 10.46), "Montería": (-75.88, 8.75), "Pereira": (-75.7, 4.81), "Manizales": (-75.52, 5.07), "Pasto": (-77.28, 1.21), "Neiva": (-75.28, 2.94), "Armenia": (-75.68, 4.53), "Popayán": (-76.61, 2.44), "Tunja": (-73.36, 5.53), "Quibdó": (-76.66, 5.69),
+    "Cundinamarca": (-74.1, 4.9, 38), "Amazon": (-71.5, -1.5, 110), "Pacific": (-78.6, 4.8, 60), "Ecuador": (-78.2, -.6, 50), "Venezuela": (-69.5, 8.6, 70)}),
+  "ecuador-roads": (q.Proj(-81.2, 1.6, 130), {
+    "Quito": (-78.51, -.22), "Guayaquil": (-79.89, -2.19), "Cuenca": (-79.0, -2.9), "Santo Domingo": (-79.17, -.25), "Machala": (-79.96, -3.26), "Manta": (-80.72, -.95), "Loja": (-79.2, -3.99), "Ambato": (-78.63, -1.24), "Riobamba": (-78.65, -1.67), "Esmeraldas": (-79.65, .96), "Tulcán": (-77.72, .81), "Salinas": (-80.97, -2.21), "Puyo": (-78.0, -1.49), "Guaranda": (-79.0, -1.61),
+    "Andes": [(-77.9, .6), (-78.4, -.3), (-78.65, -1.3), (-78.8, -2.2), (-79.1, -3.2), (-79.3, -4.3)], "Pacific": (-80.9, .4, 90), "Colombia": (-76.6, .75, 50), "Peru": (-77.2, -4.2, 90)}),
+  "czechia-phone": (q.Proj(11.9, 51.2, 90), {
     "Prague": (14.43, 50.08), "Brno": (16.61, 49.2), "Plzeň": (13.38, 49.74), "Ostrava": (18.29, 49.83), "Karlovy Vary": (12.87, 50.23), "České Budějovice": (14.47, 48.97), "Ústí nad Labem": (14.03, 50.66), "Pardubice": (15.77, 50.04), "Jihlava": (15.59, 49.4), "Zlín": (17.67, 49.23),
     "South Moravia": "2/51", "Moravia-Silesia": "2/59", "Germany": (12.25, 50.85, 40), "Poland": (17.3, 50.75, 50), "Slovakia": (18.35, 48.75, 40)}),
   "slovakia-phone": (q.Proj(16.6, 49.75, 110), {

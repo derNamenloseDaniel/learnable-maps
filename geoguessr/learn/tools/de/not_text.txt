@@ -1673,6 +1673,10 @@ Central
 Central de Minas
 Morro Cabeça no Tempo
 
+## data phone-codes-colombia
+Chita
+Tenerife
+Zaragoza
 ## data phone-codes-france
 Angles
 Dunes

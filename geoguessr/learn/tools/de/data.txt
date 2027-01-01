@@ -5533,3 +5533,117 @@ Most pri Bratislave
 = Most pri Bratislave
 Bobrov
 = Bobrov
+
+## phone-codes-colombia
+Bogotá and around it
+= Bogotá und Umgebung
+The southwest
+= Der Südwesten
+The northwest
+= Der Nordwesten
+The Caribbean coast
+= Die Karibikküste
+The coffee region
+= Die Kaffeeregion
+The northeast
+= Der Nordosten
+The east and the south
+= Der Osten und der Süden
+Panama
+= Panama
+Caribbean Sea
+= Karibisches Meer
+Pacific Ocean
+= Pazifischer Ozean
+Andes
+= Andes
+Albania
+= Albania
+
+## road-numbers-ecuador
+North of E10
+= Nördlich der E10
+Between E10 and E20
+= Zwischen E10 und E20
+Between E20 and E30
+= Zwischen E20 und E30
+Between E30 and E40
+= Zwischen E30 und E40
+Between E40 and E50
+= Zwischen E40 und E50
+South of E50
+= Südlich der E50
+Pacific Ocean
+= Pazifischer Ozean
+
+## road-numbers-ukraine
+Kyiv
+= Kyjiw
+Lviv
+= Lwiw
+Mykolaiv
+= Mykolajiw
+Poltava
+= Poltawa
+Rivne
+= Riwne
+Kharkiv
+= Charkiw
+Kherson
+= Cherson
+Khmelnytskyi
+= Chmelnyzkyj
+Cherkasy
+= Tscherkassy
+Chernihiv
+= Tschernihiw
+Chernivtsi
+= Czernowitz
+Vinnytsia
+= Winnyzja
+Donetsk
+= Donezk
+Zhytomyr
+= Schytomyr
+Zaporizhzhia
+= Saporischschja
+Sevastopol
+= Sewastopol
+Horlivka
+= Horliwka
+Pokrovsk
+= Pokrowsk
+Bar
+= Bar
+Khorol
+= Chorol
+Zelenodolsk
+= Selenodolsk
+Shatsk
+= Schazk
+Volyn
+= Wolhynien
+Crimea
+= Krim
+Zakarpattia
+= Transkarpatien
+Dnipropetrovsk
+= Dnipropetrowsk
+Kirovohrad
+= Kirowohrad
+Luhansk
+= Luhansk
+Kropyvnytskyi
+= Kropywnyzkyj
+Uzhhorod
+= Uschhorod
+Lutsk
+= Luzk
+Ivano-Frankivsk
+= Iwano-Frankiwsk
+Kryvyi Rih
+= Krywyj Rih
+Black Sea
+= Schwarzes Meer
+Sea of Azov
+= Asowsches Meer

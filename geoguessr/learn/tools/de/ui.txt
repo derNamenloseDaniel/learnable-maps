@@ -147,6 +147,46 @@ Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give
 = Vorwahlen in Kroatien: 01 ist Zagreb, 02 ist Dalmatien, und alle 20 Vorwahlen verraten dir den Bezirk
 Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland
 = Straßennummern in Dänemark: Bei drei Ziffern auf weißem Schild ist 2 Seeland, 3 Fünen, 4 und 5 sind Jütland
+7 zones, one digit in brackets.
+= 7 Zonen, eine Ziffer in Klammern.
+Zones
+= Zonen
+First digits of road numbers
+= Erste Ziffern der Straßennummern
+Ukraine
+= Ukraine
+T and four digits: the first two are one of 25 regions.
+= T und vier Ziffern: Die ersten zwei sind eine von 25 Regionen.
+T roads
+= T-Straßen
+A grid of 10 main roads, and the side roads between them.
+= Ein Gitter aus 10 Hauptstraßen und die Nebenstraßen dazwischen.
+Main roads
+= Hauptstraßen
+Side roads
+= Nebenstraßen
+One digit in brackets gives the part of the country away: Where is (4)?
+= Eine Ziffer in Klammern verrät den Teil des Landes: Wo ist die (4)?
+The first two digits of a T road give the region away: Where is T 2502?
+= Die ersten zwei Ziffern einer T-Straße verraten die Region: Wo ist die T 2502?
+Odd is north to south, even is west to east: Where does the E35 run?
+= Ungerade ist Nord nach Süd, gerade ist West nach Ost: Wo verläuft die E35?
+The first digit of a green sign gives the strip away: Where is the E491?
+= Die erste Ziffer auf einem grünen Schild verrät den Streifen: Wo ist die E491?
+Kyiv
+= Kyjiw
+Quito
+= Quito
+Bogotá
+= Bogotá
+Seven zones, and many shops show the digit
+= Sieben Zonen, und viele Läden zeigen die Ziffer
+Two digits lead to one of 25 regions, but it takes time to learn
+= Zwei Ziffern führen zu einer von 25 Regionen, aber das Lernen dauert
+Ten roads make a grid of the whole country
+= Zehn Straßen sind ein Gitter über das ganze Land
+One digit puts a side road between two main roads
+= Eine Ziffer bringt eine Nebenstraße zwischen zwei Hauptstraßen
 Phone codes of Czechia: the first digit gives you one of 4 zones, two digits one of 14 regions. 2 is Prague, 37 is Plzeň
 = Vorwahlen in Tschechien: Die erste Ziffer verrät dir eine von 4 Zonen, zwei Ziffern eine von 14 Regionen. 2 ist Prag, 37 ist Plzeň
 Phone codes of Slovakia: 02 is Bratislava, 03 the west, 04 the middle, 05 the east. Then all 25 area codes, 052 is the Tatras around Poprad
