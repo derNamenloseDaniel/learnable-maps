@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.71", at:"2027-01-01T23:53+01:00", list:[["fixed", "Poles painted pink or green are in Guatemala. We had them in Costa Rica, and that was wrong. Costa Rica has a yellow field with numbers"], ["better", "Costa Rica or Panama? Red taxis are Costa Rica, yellow ones Panama"]]},
     {v:"2.70", at:"2027-01-01T22:57+01:00", list:[["new", "Cambodia: road numbers. The first digit is the big road: 4 goes to Sihanoukville, 6 to Siem Reap"], ["new", "Laos: phone codes. 071 is Luang Prabang, 021 is Vientiane"], ["new", "Nepal: phone codes. The digit after the 0 climbs from 2 in the east to 9 in the far west, and 061 is Pokhara"], ["new", "Sri Lanka, Bangladesh and Bhutan: phone codes. 021 in Sri Lanka is Jaffna, in the far north"]]},
     {v:"2.69", at:"2027-01-01T22:32+01:00", list:[["fixed", "Privacy: the text now says party, as everywhere else, no longer live duel"]]},
     {v:"2.68", at:"2027-01-01T22:24+01:00", list:[["new", "Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú"], ["new", "Bolivia: phone codes. 2 is the high west, and 25 is Oruro"], ["new", "Paraguay: the main roads. PY02 runs from Asunción to Ciudad del Este"]]},
