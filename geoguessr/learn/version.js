@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.56", at:"2027-01-01T15:31+01:00", list:[["fixed", "iPhone with iOS 26: the menu opens in full again, before only a thin strip was to be seen"]]},
     {v:"2.55", at:"2027-01-01T15:21+01:00", list:[["new", "Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app"]]},
     {v:"2.54", at:"2027-01-01T15:14+01:00", list:[["new", "Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete"], ["new", "Phone codes of Portugal. The first two digits give you one of 9 zones: 21 is Lisbon, 22 is Porto"]]},
     {v:"2.53", at:"2027-01-01T14:55+01:00", list:[["new", "New quizzes say New until you open them for the first time. The country, the topic and the menu that lead there say so, too"], ["better", "The recommended quiz on the start page is short now, with a picture for new, repeat or continue"]]},
