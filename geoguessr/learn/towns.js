@@ -17,6 +17,7 @@
     switzerland:"Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Basel|Liestal|Schaffhausen|Herisau|Appenzell|St. Gallen|Chur|Aarau|Frauenfeld|Bellinzona|Lausanne|Sion|Neuchâtel|Genève|Delémont",
     sweden:"Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Malmö|Halmstad|Göteborg|Karlstad|Örebro|Västerås|Falun|Gävle|Härnösand|Östersund|Umeå|Luleå",
     kenya:"Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Nyeri|Kakamega|Garissa|Embu",
+    botswana:"Gaborone", namibia:"Windhoek", eswatini:"Mbabane",
     ghana:"Accra|Kumasi|Tamale|Takoradi|Cape Coast|Koforidua|Sunyani|Ho|Bolgatanga|Wa",
     nigeria:"Abuja|Ikeja|Abeokuta|Ibadan|Osogbo|Akure|Ado Ekiti|Benin City|Asaba|Yenagoa|Port Harcourt|Uyo|Calabar|Enugu|Awka|Owerri|Umuahia|Abakaliki|Ilorin|Minna|Lokoja|Lafia|Makurdi|Jos|Sokoto|Birnin Kebbi|Gusau|Katsina|Kano|Dutse|Kaduna|Bauchi|Gombe|Damaturu|Maiduguri|Yola|Jalingo",
     greece:"Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Tripoli|Corfu|Ermoupoli|Mytilene",
