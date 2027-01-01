@@ -46,6 +46,12 @@ is
 /party
 = /party
 ## *
+Phone codes of Sweden. One digit after the 0 gives you the part of the country: 08 is Stockholm, 09 is the far north.
+= Vorwahlen in Schweden. Eine Ziffer nach der 0 verrät dir den Teil des Landes: 08 ist Stockholm, 09 der hohe Norden.
+Road numbers of the Netherlands. N337 is in the east: four blocks of numbers, and from N401 on one block for each province.
+= Straßennummern der Niederlande. Die N337 ist im Osten: vier Nummernblöcke, und ab N401 ein Block pro Provinz.
+Road numbers of Belgium. The first digit of an N road is the province: N33 and N303 are both in West Flanders.
+= Straßennummern in Belgien. Die erste Ziffer einer N-Straße ist die Provinz: N33 und N303 sind beide in Westflandern.
 user#{0} has been asked.
 = Die Anfrage an user#{0} ist verschickt.
 {0}, all right

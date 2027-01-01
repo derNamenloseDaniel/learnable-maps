@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.47", at:"2027-01-01T13:26+01:00", list:[["new", "Vorwahlen in Schweden. Eine Ziffer nach der 0 verrät dir den Teil des Landes: 08 ist Stockholm, 09 der hohe Norden."], ["new", "Straßennummern der Niederlande. Die N337 ist im Osten: vier Nummernblöcke, und ab N401 ein Block pro Provinz."], ["new", "Straßennummern in Belgien. Die erste Ziffer einer N-Straße ist die Provinz: N33 und N303 sind beide in Westflandern."]]},
     {v:"2.46", at:"2027-01-01T12:25+01:00", list:[["new", "Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12."], ["new", "Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen."]]},
     {v:"2.45", at:"2027-01-01T12:09+01:00", list:[["fixed", "Handy: Wenn du in einer Lektion eine Antwort schreibst, bleiben Karte, Frage und Feld über der Tastatur sichtbar."]]},
     {v:"2.44", at:"2026-12-31T23:41+01:00", list:[["new", "USA-Lektion: Nach dem Anklicken schreibst du die Namen der Staaten und Hauptstädte auch."], ["new", "USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel."], ["new", "Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil."]]},
