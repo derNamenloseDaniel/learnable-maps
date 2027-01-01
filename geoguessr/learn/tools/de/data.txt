@@ -5398,6 +5398,10 @@ Montenegro
 = Montenegro
 Varna
 = Varna
+Bulgaria
+= Bulgarien
+Romania
+= Rumänien
 ## phone-codes-slovenia
 Ljubljana and the south
 = Ljubljana und der Süden
@@ -5417,10 +5421,13 @@ with Novo mesto
 = mit Novo mesto
 Around Celje
 = Rund um Celje
+Croatia
+= Kroatien
 ## road-numbers-estonia
 Lake Peipus
 = Peipussee
-
+Latvia
+= Lettland
 ## phone-codes-czechia
 Prague
 = Prag

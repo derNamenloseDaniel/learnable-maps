@@ -28,7 +28,7 @@
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
 <script src="learn/words.js?v=bbc3cb"></script><script src="learn/catalog.js?v=814fb3"></script><script src="learn/use.js?v=f780a4"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=faec8c"></script><script src="learn/chips.js?v=19f31d"></script><script src="learn/send.js?v=ff11b3"></script><script src="learn/related.js?v=c9247e"></script>
-<script src="../learn/data/estonia-roads.js?v=1"></script><script src="learn/names/estonia-roads.js?v=36587d"></script><script>
+<script src="../learn/data/estonia-roads.js?v=1"></script><script src="learn/names/estonia-roads.js?v=a369c3"></script><script>
 window.LEARN = {
   views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
     1:{title:"Straßennummern in Estland", text:"Straße 43 ist in Tartu, Straße 78 auf Saaremaa: Zwei Ziffern nennen einen von {n} Landkreisen."}
@@ -48,7 +48,7 @@ window.LEARN = {
     <ul><li><b>1</b> bis <b>11</b> sind die Hauptstraßen, <b>85</b> bis <b>95</b> kamen später: kein Landkreis.</li><li><b>Drei Ziffern</b> sind eine kleine Straße. Jeder Landkreis hat seine eigene 101: kein Ort.</li></ul>`,
   formats:key => LEARN_DATA.roads[key].split(" ").map(r => `{${r}}`), // real roads
   parse(text) { // 43 is in the block that starts with 39
-    const n = +text.replace(/\D/g, ""), k = Object.keys(LEARN_DATA.roads).filter(k => +k <= n).pop(); return !k || n > 84 || n === 19 || n === 30 || n === 48 || n === 74 ? "" : k;
+    const n = +/\d+/.exec(text)?.[0], k = Object.keys(LEARN_DATA.roads).filter(k => +k <= n).pop(); return !k || !(n <= 84) || n === 19 || n === 30 || n === 48 || n === 74 ? "" : k;
   },
   links:[["https://en.wikipedia.org/wiki/Highways_in_Estonia", "Wikipedia: Fernstraßen in Estland", "Alle Straßen mit zwei Ziffern (auf Englisch)."]],
   about:`Die Straßen und ihre Orte der Reihe nach: die Liste und die Seiten der einzelnen Straßen in der <a href="https://et.wikipedia.org/wiki/Tugimaantee" target="_blank" rel="noopener">estnischen Wikipedia</a>, dieselben Nummern in der <a href="https://en.wikipedia.org/wiki/Highways_in_Estonia" target="_blank" rel="noopener">englischen</a>. Die Blöcke der Landkreise haben wir selbst herausgefunden: geprüft an allen 67 Straßen von 12 bis 84, und nur 49 und 71 beginnen ein paar km außerhalb ihres Landkreises. 71 wird nicht gefragt, 63 auch nicht (sie liegt seit 2017 in Võru), und keine Straße, die überwiegend in anderen Landkreisen liegt: 14, 15, 39, 45, 46, 65. Die Landkreise sind wie vor der Reform von 2017 gezeichnet, so wie die Nummern. Die Straßen sind durch ihre Orte gezeichnet (<a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>, und <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0), also nicht genau. Grenzen und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
