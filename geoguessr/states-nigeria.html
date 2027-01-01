@@ -20,7 +20,7 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/states-nigeria.html">
-<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=145"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=146"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
 <link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
@@ -68,7 +68,8 @@ window.LEARN = {
   lesson:[
     {intro:1},
     {t:"Six parts of the country", word:"part", parts:true, html:`36 states and the capital are a lot at once. Start with six parts, then learn one after the other.`},
-    {g:"sw", write:true, ch:"south"}, {g:"ss", write:true}, {g:"se", write:true}, {g:"nc", write:true, ch:"center and north"}, {g:"nw", write:true}, {g:"ne", write:true, play:["you know every state of Nigeria", "taxis and capitals are next"]},
+    {g:"sw", write:true, ch:"south"}, {g:"ss", write:true}, {g:"se", write:true}, {g:"nc", write:true, ch:"center and north"}, {g:"nw", write:true}, {g:"ne", write:true},
+    {t:"All states", ch:"all states", write:true, html:`Now all at once. What you miss comes again.`, play:["you know every state of Nigeria", "taxis and capitals are next"]},
     {t:"Taxi colors", ch:"taxis", ask:"name", word:"state", task:"Click a state with these taxis.", html:`Every state chooses its own colors for taxis, and often for the three-wheelers too. These are the ones to know. Yellow alone does not help, it is common. Look at the stripes of a green taxi: white is Abuja, yellow is Ogun.`, parts:{
       t1:{n:"Yellow, black stripes", t:"Two stripes along the side: Lagos, and also Enugu", k:"LA EN", h:46}, t2:{n:"Green, white stripes", t:"Abuja", k:"FC", h:140}, t3:{n:"Blue and white", t:"Port Harcourt in Rivers", k:"RI", h:214}, t8:{n:"Green, yellow stripes", t:"Abeokuta in Ogun", k:"OG", h:122}, t4:{n:"Brown, yellow roof", t:"Ibadan in Oyo", k:"OY", h:24}, t7:{n:"Yellow and red", t:"Benin City in Edo", k:"ED", h:2}, t5:{n:"Yellow and green", t:"Ilorin in Kwara", k:"KW", h:92}, t6:{n:"Light blue and yellow", t:"Akure in Ondo", k:"ON", h:190}}},
     {layer:"capital", t:"Capitals: Southwest", ch:"capitals", pick:["sw"], write:true, html:`The capital of Lagos State is Ikeja, a part of the big city. Lagos itself was the capital of the country until 1991.`},
@@ -77,6 +78,7 @@ window.LEARN = {
     {layer:"capital", t:"Capitals: Center", pick:["nc"], write:true},
     {layer:"capital", t:"Capitals: Northwest", pick:["nw"], write:true, html:`Sokoto, Katsina, Kano and Kaduna have the same name as their state.`},
     {layer:"capital", t:"Capitals: Northeast", pick:["ne"], write:true, html:`Bauchi and Gombe have the same name as their state, too.`},
+    {layer:"capital", t:"All capitals", ch:"all capitals", write:true, html:`Now all at once. What you miss comes again.`},
     {t:"Ready for the quiz", end:1}
   ]
 };
@@ -85,7 +87,7 @@ window.LEARN = {
   for (const [k, v] of Object.entries(D.capital.items)) { for (const p of "dlbc") v[p] = D.state.items[k][p]; }
 }
 </script>
-<script src="learn/geo/nigeria-states.js?v=1"></script><script src="learn/towns.js?v=15"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=46"></script>
+<script src="learn/geo/nigeria-states.js?v=1"></script><script src="learn/towns.js?v=15"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
 <script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
-<script src="learn/quiz.js?v=118"></script><script src="learn/places/nigeria-states.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/nigeria-states.js?v=2"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
 </body></html>
