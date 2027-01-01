@@ -106,7 +106,7 @@ window.LEARN = {
     {t:"The north and the middle", ch:"regions", keys:["hdf", "nor", "idf", "ges", "bre", "pdl", "cvl"]},
     {t:"The south", keys:["bfc", "naq", "ara", "occ", "pac", "cor"], play:["you know every region of France", "the departments are next"]},
     {layer:"department", g:"idf", ch:"departments"}, ...["nor", "hdf", "bre", "pdl", "cvl", "ges", "bfc", "naq", "ara", "occ"].map(g => ({layer:"department", g})), {layer:"department", g:["pac", "cor"], t:"Provence and Corsica"},
-    {layer:"department", t:"All departments", ch:"all departments", html:"All 96, 12 at a time. What you find is ticked off.", plain:1, play:["you know every department by name", "the numbers are next"]},
+    {layer:"department", t:"All departments", ch:"all departments", html:"Now all at once. What you miss comes again.", plain:1, play:["you know every department by name", "the numbers are next"]},
     {layer:"number", t:"The ten largest cities", ch:"numbers", keys:["75", "13", "69", "31", "06", "44", "34", "67", "33", "59"], html:"Start with these: Paris, Marseille, Lyon, Toulouse, Nice, Nantes, Montpellier, Strasbourg, Bordeaux and Lille."},
     {layer:"number", t:"Next number, next door: the north", word:"pair", task:"Click either of the two.", html:"The numbers follow the alphabet. Where two names share a word, they often lie side by side.", parts:{
       eure:{n:"27 28", t:"Eure and Eure-et-Loir", k:"27 28", h:140}, marne:{n:"51 52", t:"Marne and Haute-Marne", k:"51 52", h:206}, rhin:{n:"67 68", t:"Bas-Rhin and Haut-Rhin", k:"67 68", h:28}, indre:{n:"36 37", t:"Indre and Indre-et-Loire", k:"36 37", h:52}, vienne:{n:"86 87", t:"Vienne and Haute-Vienne", k:"86 87", h:350}, char:{n:"16 17", t:"Charente and Charente-Maritime", k:"16 17", h:268}}},
@@ -117,7 +117,7 @@ window.LEARN = {
     {layer:"number", t:"Numbers of the west", pick:["bre", "pdl", "cvl"]},
     {layer:"number", t:"Numbers of the middle and the east", pick:["bfc", "ara"]},
     {layer:"number", t:"Numbers of the south", pick:["naq", "occ", "pac", "cor"]},
-    {layer:"number", t:"All numbers", ch:"all numbers", html:"All 96, 12 at a time. What you find is ticked off.", plain:1},
+    {layer:"number", t:"All numbers", ch:"all numbers", html:"Now all at once. What you miss comes again.", plain:1},
     {t:"Ready for the quiz", end:1, steps:["Start with the regions, then the names of one region at a time.", "Then the numbers, by region or by their first digit in the map filter.", "Come back tomorrow. The quiz then offers what is due for review."]}
   ]
 };
