@@ -1,7 +1,7 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
 ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, new-zealand-roads and iceland-roads (roads and towns: new_zealand_roads.py, iceland_roads.py),
-denmark-roads (towns: denmark_roads.py), netherlands-roads, belgium-roads, sweden-phone, chile-roads, taiwan-poles, romania-phone, serbia-phone, slovenia-phone, estonia-roads, bulgaria-roads, hungary-roads, greece-phone, portugal-phone and croatia-phone (towns: greece_phone.py, portugal_phone.py, croatia_phone.py), czechia-phone and slovakia-phone (towns: wikidata_towns.py),
+denmark-roads (towns: denmark_roads.py), netherlands-roads, belgium-roads, sweden-phone, chile-roads, taiwan-poles, romania-phone, serbia-phone, slovenia-phone, estonia-roads, bulgaria-roads, hungary-roads, greece-phone, portugal-phone and croatia-phone (towns: greece_phone.py, portugal_phone.py, croatia_phone.py), czechia-phone and slovakia-phone (towns: wikidata_towns.py), ukraine-roads and colombia-phone (the same),
 turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
 australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
@@ -44,6 +44,7 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "sweden-phone": (q.Proj(10.8, 69.1, 30), "SWE", "SE", 5, .35, 45, (-8, 48, 45, 75)), "denmark-roads": (q.Proj(8.0, 57.8, 80), "DNK", "DK", 5, .35, 45, (2, 51, 21, 61)), "netherlands-roads": (q.Proj(3.2, 53.65, 128), "NLD", "NL", 5, .35, 45, (-1, 48.5, 12, 56)), "belgium-roads": (q.Proj(2.4, 51.6, 150), "BEL", "BE", 5, .35, 45, (-1, 47, 11, 54)),
        "hungary-roads": (q.Proj(16.0, 48.65, 98), "HUN", "HU", 5, .35, 45, (10, 42, 29, 52)),
        "bulgaria-roads": (q.Proj(22.3, 44.3, 105), "BGR", "BG", 5, .35, 45, (16, 37, 35, 48)),
+       "ukraine-roads": (q.Proj(22.0, 52.5, 46), "UKR", "UA", 5, .35, 45, (10, 38, 52, 59)), "colombia-phone": (q.Proj(-79.2, 12.6, 50), "COL", "CO", 5, .35, 45, (-90, -14, -58, 20)),
        "romania-phone": (q.Proj(20.1, 48.4, 88), "ROU", "RO", 5, .35, 45, (14, 40, 35, 52)),
        "serbia-phone": (q.Proj(18.7, 46.3, 108), "SRB", "RS", 5, .35, 45, (13, 39, 27, 49)),
        "slovenia-phone": (q.Proj(13.35, 46.9, 200), "SVN", "SI", 5, .35, 45, (10, 43, 20, 49.5)),
@@ -174,6 +175,8 @@ else:
     BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "GRC": [(19, 34, 30, 42), "Road"], "HRV": [(13, 42, 20, 47), "Road"], "DNK": [(8, 54.5, 15.3, 57.9), "Road"], "PRT": [(-10, 36, -6, 43), "Road"], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)], "CZE": [(11.9, 48.4, 19, 51.2), "Road"], "SVK": [(16.7, 47.6, 22.7, 49.7), "Road"]}; mine = own.buffer(1)
     BARE["HUN"] = [(16, 45.5, 23, 48.7), "Road", "Unknown"]
     BARE["BGR"] = [(22, 41, 29, 44.5), "Road", "Unknown"]
+    BARE["UKR"] = [(22, 44.2, 40.4, 52.5), "Road", "Unknown"]
+    BARE["COL"] = [(-79.2, -4.4, -66.7, 12.6), "Road", "Unknown"]
     BARE["ROU"] = [(20, 43.5, 30, 48.5), "Road", "Unknown"]
     BARE["SRB"] = [(18.5, 42, 23.1, 46.3), "Road", "Unknown"]
     BARE["SVN"] = [(13.3, 45.3, 16.7, 47), "Road", "Unknown"]

@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-142x all
+145x all
 asia
 7x continents
 2x country
@@ -1671,6 +1671,10 @@ Central
 Central de Minas
 Morro Cabeça no Tempo
 
+## data phone-codes-colombia
+Chita
+Tenerife
+Zaragoza
 ## data phone-codes-france
 Angles
 Dunes

@@ -16556,3 +16556,363 @@ Bratislava, Košice, Prešov, Žilina, Nitra, Banská Bystrica, Trnava, Trenčí
 = Bratislava, Košice, Prešov, Žilina, Nitra, Banská Bystrica, Trnava, Trenčín und Poprad. Diese siehst du am häufigsten.
 25 codes, from 02 to 058. The High Tatras are easy to get wrong: most of them have 052, like the east, but Liptovský Mikuláš has 044.
 = 25 Vorwahlen, von 02 bis 058. Die Hohe Tatra ist tückisch: Das meiste hat 052 wie der Osten, aber Liptovský Mikuláš hat 044.
+
+## phone-codes-colombia
+Phone codes of Colombia
+= Vorwahlen in Kolumbien
+(4) on a shop is Medellín, (5) the Caribbean coast. One digit splits Colombia into {n} zones.
+= (4) an einem Laden ist Medellín, (5) die Karibikküste. Eine Ziffer teilt Kolumbien in {n} Zonen.
+e.g. (4) 234 5678 or Cali
+= z. B. (4) 234 5678 oder Cali
+Bogotá
+= Bogotá
+Zones
+= Zonen
+Biggest city
+= Größte Stadt
+Bogotá and around it
+= Bogotá und Umgebung
+The Caribbean coast
+= Die Karibikküste
+The coffee region
+= Die Kaffeeregion
+The east and the south
+= Der Osten und der Süden
+Only the capital and the department of Cundinamarca.
+= Nur die Hauptstadt und das Departamento Cundinamarca.
+Cali, Popayán and Pasto, down to Ecuador.
+= Cali, Popayán und Pasto, bis hinunter nach Ecuador.
+Medellín and Montería, and the rainy Pacific coast with Quibdó.
+= Medellín und Montería und die regenreiche Pazifikküste mit Quibdó.
+Barranquilla, Cartagena, Santa Marta and Valledupar.
+= Barranquilla, Cartagena, Santa Marta und Valledupar.
+The smallest one: Manizales, Pereira and Armenia.
+= Die kleinste: Manizales, Pereira und Armenia.
+Bucaramanga and Cúcuta, next to Venezuela.
+= Bucaramanga und Cúcuta, neben Venezuela.
+All the rest: Ibagué, Neiva, Tunja, Villavicencio and the Amazon.
+= Der ganze Rest: Ibagué, Neiva, Tunja, Villavicencio und der Amazonas.
+Until 2021, shops and vans showed the zone as
+= Bis 2021 zeigten Läden und Lieferwagen die Zone als
+one digit
+= eine Ziffer
+, often in brackets, and then seven digits:
+= , oft in Klammern, und danach sieben Ziffern:
+234 5678 is Medellín. Many pictures in Street View are from that time.
+= 234 5678 ist Medellín. Viele Bilder in Street View sind aus dieser Zeit.
+Since September 2021 there is a
+= Seit September 2021 steht eine
+in front of it:
+= davor:
+234 5678. The last one of these three digits is the old zone.
+= 234 5678. Die letzte dieser drei Ziffern ist die alte Zone.
+There is no zone
+= Es gibt keine Zone
+: ten digits that start with a 3 are a cell phone, and that is no place.
+= : Zehn Ziffern mit einer 3 am Anfang sind ein Handy, und das ist kein Ort.
+Seven digits without a code are a landline, too, but they do not say where.
+= Sieben Ziffern ohne Vorwahl sind auch Festnetz, verraten aber nicht, wo.
+Plonk It guide: Colombia
+= Plonk-It-Guide: Kolumbien
+Zones: the
+= Zonen: die
+regulator of Colombia
+= Regulierungsbehörde Kolumbiens
+(in Spanish) and
+= (auf Spanisch) und
+, the same as in the list of Google's
+= , ebenso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Checked with 37 real numbers of places in
+= . Geprüft mit 37 echten Nummern von Orten in
+(CC0): 36 are in the zone of their digit. Towns:
+= (CC0): 36 liegen in der Zone ihrer Ziffer. Orte:
+. Borders, rivers and roads:
+= . Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+The four biggest cities
+= Die vier größten Städte
+big cities
+= große Städte
+Bogotá, Cali, Medellín and Barranquilla. You will see these most often.
+= Bogotá, Cali, Medellín und Barranquilla. Diese siehst du am häufigsten.
+The other three
+= Die anderen drei
+6 is small, between Medellín and Cali. 7 is at the border with Venezuela. 8 is half of the country, but few people live there.
+= 6 ist klein, zwischen Medellín und Cali. 7 liegt an der Grenze zu Venezuela. 8 ist das halbe Land, aber dort leben wenige Menschen.
+All zones
+= Alle Zonen
+The 8 is easy to get wrong: Ibagué and Tunja are close to Bogotá, but they have the 8, like the Amazon. The islands of San Andrés have it as well.
+= Bei der 8 irrt man sich leicht: Ibagué und Tunja liegen nah bei Bogotá, haben aber die 8, wie der Amazonas. Die Inseln San Andrés haben sie auch.
+
+## road-numbers-ecuador
+Main roads of Ecuador
+= Hauptstraßen in Ecuador
+E15 is the coast, E35 the Andes, E45 the jungle. Odd roads run north to south, even ones west to east. {n} roads to find.
+= E15 ist die Küste, E35 die Anden, E45 der Dschungel. Ungerade führen nach Süden, gerade nach Osten. {n} Straßen.
+Side roads of Ecuador
+= Nebenstraßen in Ecuador
+E491 is between E30 and E40. The first digit of a green sign puts you into one of {n} strips of Ecuador.
+= Die E491 liegt zwischen E30 und E40. Die erste Ziffer auf grünen Schildern führt in einen von {n} Streifen.
+e.g. E35 or Quito
+= z. B. E35 oder Quito
+Quito
+= Quito
+Main roads
+= Hauptstraßen
+Odd: north to south
+= Ungerade: Nord nach Süd
+From west to east: E15 at the coast, E25 in the lowlands, E35 in the Andes, E45 in the jungle.
+= Von West nach Ost: E15 an der Küste, E25 im Tiefland, E35 in den Anden, E45 im Dschungel.
+Even: west to east
+= Gerade: West nach Ost
+From north to south: E10, E20, E30, E40 and E50.
+= Von Nord nach Süd: E10, E20, E30, E40 und E50.
+All along the Pacific. Its symbol is the dolphin.
+= Immer am Pazifik entlang. Ihr Symbol ist der Delfin.
+The lowlands between the coast and the Andes. Its symbol is the butterfly.
+= Das Tiefland zwischen Küste und Anden. Ihr Symbol ist der Schmetterling.
+The Panamericana through the Andes. Its symbol is the condor.
+= Die Panamericana durch die Anden. Ihr Symbol ist der Kondor.
+The edge of the jungle, east of the Andes. Its symbol is the toucan.
+= Der Rand des Dschungels, östlich der Anden. Ihr Symbol ist der Tukan.
+A short second way in the oil region of the northeast.
+= Ein kurzer zweiter Weg in der Ölregion im Nordosten.
+Near the border with Colombia. Its symbol is the jaguar.
+= Nahe der Grenze zu Kolumbien. Ihr Symbol ist der Jaguar.
+From Esmeraldas past Quito into the jungle. Its symbol is the monkey.
+= Von Esmeraldas an Quito vorbei in den Dschungel. Ihr Symbol ist der Affe.
+From Manta to Puyo. Its symbol is the parrot.
+= Von Manta nach Puyo. Ihr Symbol ist der Papagei.
+From the beaches of Salinas through Guayaquil to Peru. Its symbol is the hummingbird.
+= Von den Stränden in Salinas durch Guayaquil bis nach Peru. Ihr Symbol ist der Kolibri.
+The far south. Its symbol is the anteater.
+= Ganz im Süden. Ihr Symbol ist der Ameisenbär.
+Side roads
+= Nebenstraßen
+strip
+= Streifen
+strips
+= Streifen
+A town there
+= Ein Ort dort
+North of E10
+= Nördlich der E10
+Between E10 and E20
+= Zwischen E10 und E20
+Between E20 and E30
+= Zwischen E20 und E30
+Between E30 and E40
+= Zwischen E30 und E40
+Between E40 and E50
+= Zwischen E40 und E50
+South of E50
+= Südlich der E50
+The northern tip. There is only one side road, E182 near Tulcán.
+= Die Nordspitze. Dort gibt es nur eine Nebenstraße, die E182 bei Tulcán.
+Quito and the land northwest of it.
+= Quito und das Land nordwestlich davon.
+From the coast north of Manta to Santo Domingo and into the jungle.
+= Von der Küste nördlich von Manta bis Santo Domingo und in den Dschungel.
+The biggest one, with half of all side roads: Guayaquil, Guaranda and Riobamba.
+= Der größte, mit der Hälfte aller Nebenstraßen: Guayaquil, Guaranda und Riobamba.
+Cuenca, Machala and the south of the jungle.
+= Cuenca, Machala und der Süden des Dschungels.
+Around Loja, next to Peru.
+= Rund um Loja, neben Peru.
+How to read an E road
+= So liest du eine E-Straße
+blue
+= blaues
+shield is a main road.
+= Schild ist eine Hauptstraße.
+numbers run from north to south and count from the coast to the jungle: E15, E25, E35, E45.
+= Nummern führen von Nord nach Süd und zählen von der Küste zum Dschungel: E15, E25, E35, E45.
+Even
+= Gerade
+numbers run from west to east and count from north to south: E10, E20, E30, E40, E50.
+= Nummern führen von West nach Ost und zählen von Nord nach Süd: E10, E20, E30, E40, E50.
+green
+= grünes
+shield is a side road. Its
+= Schild ist eine Nebenstraße. Ihre
+first digit
+= erste Ziffer
+tells you the strip: it is always the next even main road to the south.
+= verrät den Streifen: Sie gehört immer zur nächsten geraden Hauptstraße im Süden.
+is north of E20, and
+= liegt nördlich der E20 und
+is north of E40.
+= nördlich der E40.
+There is no E60: a green sign with a
+= Es gibt keine E60: Ein grünes Schild mit einer
+is anywhere south of E50, close to Peru.
+= steht irgendwo südlich der E50, nah an Peru.
+Each main road has an animal as its symbol: the condor for E35 in the Andes, the dolphin for E15 at the coast.
+= Jede Hauptstraße hat ein Tier als Symbol: den Kondor für die E35 in den Anden, den Delfin für die E15 an der Küste.
+is on the Galápagos Islands.
+= liegt auf den Galápagos-Inseln.
+Wikipedia: highways in Ecuador
+= Wikipedia: Straßen in Ecuador
+All roads with their signs.
+= Alle Straßen mit ihren Schildern.
+Plonk It guide: Ecuador
+= Plonk-It-Guide: Ecuador
+The rule and the towns on each road: Wikipedia in
+= Die Regel und die Orte an jeder Straße: Wikipedia auf
+Spanish
+= Spanisch
+. The first digit of the side roads is our own find: it is right for 29 of 30, only E489 to Posorja is on the other side of E40. The roads are drawn through their towns (
+= . Die erste Ziffer der Nebenstraßen haben wir selbst gefunden: Sie stimmt bei 29 von 30, nur die E489 nach Posorja liegt auf der anderen Seite der E40. Die Straßen sind durch ihre Orte gezeichnet (
+, CC0), so they are not exact. Borders and most of the roads:
+= , CC0), also nicht genau. Grenzen und die meisten Straßen:
+, simplified.
+= , vereinfacht.
+odd
+= ungerade
+even
+= gerade
+All main roads
+= Alle Hauptstraßen
+main roads
+= Hauptstraßen
+Two numbers make a grid: where E30 meets E35, you are near Ambato. E20 and E35 meet south of Quito.
+= Zwei Nummern sind ein Gitter: Wo die E30 auf die E35 trifft, bist du bei Ambato. E20 und E35 treffen sich südlich von Quito.
+you know all the main roads
+= du kennst alle Hauptstraßen
+the green signs fit between them
+= die grünen Schilder passen dazwischen
+green signs
+= grüne Schilder
+The strips lie between the even main roads. The digit belongs to the road at the southern side: everything from E30 down to E40 is the 4.
+= Die Streifen liegen zwischen den geraden Hauptstraßen. Die Ziffer gehört zur Straße am Südrand: Alles von der E30 bis hinunter zur E40 ist die 4.
+
+## road-numbers-ukraine
+Road numbers of Ukraine
+= Straßennummern in der Ukraine
+T 2502 is in the Chernihiv region. The first two digits on a T road sign lead you to one of {n} regions of Ukraine.
+= Die T 2502 ist in der Region Tschernihiw. Die ersten zwei Ziffern einer T-Straße führen zu einer von {n} Regionen.
+Ukraine
+= Ukraine
+e.g. T 2502 or Lviv
+= z. B. T 2502 oder Lwiw
+Kyiv
+= Kyjiw
+T roads
+= T-Straßen
+Capital
+= Hauptort
+03 is next to Poland in the north, 07 behind the Carpathians, 26 at the border with Romania.
+= 03 liegt im Norden neben Polen, 07 hinter den Karpaten, 26 an der Grenze zu Rumänien.
+The center and the north
+= Die Mitte und der Norden
+06, 10, 25 and 19 are in the north, from west to east. 02, 12, 24 and 17 are below them.
+= 06, 10, 25 und 19 liegen im Norden, von West nach Ost. 02, 12, 24 und 17 liegen darunter.
+01 is Crimea. Then from west to east: 16, 15, 22 and 08.
+= 01 ist die Krim. Dann von West nach Ost: 16, 15, 22 und 08.
+04, 05, 13 and 21. 13 is the eastern tip.
+= 04, 05, 13 und 21. 13 ist die Ostspitze.
+The peninsula in the Black Sea. Sevastopol has its own number, 27.
+= Die Halbinsel im Schwarzen Meer. Sewastopol hat eine eigene Nummer, die 27.
+Between Kyiv and Moldova.
+= Zwischen Kyjiw und Moldau.
+The northwest corner, next to Poland and Belarus.
+= Die Ecke im Nordwesten, neben Polen und Belarus.
+The big cities at the bend of the Dnieper.
+= Die großen Städte am Knie des Dnjepr.
+At the Sea of Azov, next to Russia.
+= Am Asowschen Meer, neben Russland.
+West of Kyiv, up to Belarus.
+= Westlich von Kyjiw, bis nach Belarus.
+Behind the Carpathians, next to Slovakia and Hungary.
+= Hinter den Karpaten, neben der Slowakei und Ungarn.
+From the Dnieper down to the Sea of Azov.
+= Vom Dnjepr hinunter zum Asowschen Meer.
+The north side of the Carpathians.
+= Die Nordseite der Karpaten.
+Around the capital, up to Belarus.
+= Rund um die Hauptstadt, bis nach Belarus.
+The middle of the country.
+= Die Mitte des Landes.
+The eastern tip.
+= Die Ostspitze.
+At the border with Poland.
+= An der Grenze zu Polen.
+Between Odesa and Kherson.
+= Zwischen Odesa und Cherson.
+The southwest: along Moldova and down to the Danube.
+= Der Südwesten: an Moldau entlang und bis zur Donau.
+Between Kyiv and Kharkiv.
+= Zwischen Kyjiw und Charkiw.
+East of 03, up to Belarus.
+= Östlich der 03, bis nach Belarus.
+The northeast, next to Russia.
+= Der Nordosten, neben Russland.
+A narrow strip from north to south, between 14 and 23.
+= Ein schmaler Streifen von Nord nach Süd, zwischen 14 und 23.
+The northeast, with the second biggest city.
+= Der Nordosten, mit der zweitgrößten Stadt.
+The lower Dnieper, next to Crimea.
+= Der untere Dnjepr, neben der Krim.
+East of 20, just as long and narrow.
+= Östlich der 20, genauso lang und schmal.
+South of Kyiv, on both sides of the Dnieper.
+= Südlich von Kyjiw, auf beiden Seiten des Dnjepr.
+The far north, next to Belarus and Russia.
+= Ganz im Norden, neben Belarus und Russland.
+The smallest one, next to Romania and Moldova.
+= Die kleinste, neben Rumänien und Moldau.
+How to read a T road
+= So liest du eine T-Straße
+Small main roads in Ukraine have a
+= Kleine Hauptstraßen in der Ukraine haben ein
+and four digits on their signs. The
+= und vier Ziffern auf ihren Schildern. Die
+first two
+= ersten zwei
+are the region, the last two the road: T
+= sind die Region, die letzten zwei die Straße: T
+27 and T
+= 27 und T
+30 are all in the Chernihiv region.
+= 30 sind alle in der Region Tschernihiw.
+The numbers follow the
+= Die Nummern folgen dem
+Ukrainian alphabet
+= ukrainischen Alphabet
+: В is early, so Vinnytsia is 02 and Volyn 03. Х is late, so Kharkiv is 21 and Kherson 22. That is why neighbors have very different numbers.
+= : В kommt früh, also ist Winnyzja 02 und Wolhynien 03. Х kommt spät, also ist Charkiw 21 und Cherson 22. Darum haben Nachbarn ganz verschiedene Nummern.
+Even smaller roads start with
+= Noch kleinere Straßen beginnen mit
+and have more digits. The first two are the same region.
+= und haben mehr Ziffern. Die ersten zwei sind dieselbe Region.
+have only two digits. They are big roads through several regions, so the digits say nothing about the region.
+= haben nur zwei Ziffern. Das sind große Straßen durch mehrere Regionen, darum verraten die Ziffern keine Region.
+There is no
+= Es gibt keine
+Wikipedia: roads in Ukraine
+= Wikipedia: Straßen in der Ukraine
+All kinds of roads and their numbers.
+= Alle Arten von Straßen und ihre Nummern.
+Plonk It guide: Ukraine
+= Plonk-It-Guide: Ukraine
+The rule and the roads: the
+= Die Regel und die Straßen: die
+list of all T roads
+= Liste aller T-Straßen
+in the Ukrainian Wikipedia and
+= in der ukrainischen Wikipedia und
+Roads in Ukraine
+= Roads in Ukraine
+in the English one. Checked with 483 real roads: 480 touch the region of their first two digits. The quiz asks for 174 of them. They are drawn through their towns (
+= in der englischen. Geprüft mit 483 echten Straßen: 480 berühren die Region ihrer ersten zwei Ziffern. Das Quiz fragt nach 174 davon. Sie sind durch ihre Orte gezeichnet (
+, CC0), so they are not exact. Borders, rivers and road map:
+= , CC0), also nicht genau. Grenzen, Flüsse und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All regions
+= Alle Regionen
+Two regions still have the old name of their capital: 04 is Dnipropetrovsk, the land around Dnipro. 12 is Kirovohrad, the land around Kropyvnytskyi.
+= Zwei Regionen tragen noch den alten Namen ihres Hauptorts: 04 ist Dnipropetrowsk, das Land um Dnipro. 12 ist Kirowohrad, das Land um Kropywnyzkyj.
