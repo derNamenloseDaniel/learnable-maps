@@ -5647,3 +5647,107 @@ Black Sea
 = Schwarzes Meer
 Sea of Azov
 = Asowsches Meer
+
+## phone-codes-bosnia
+Federation
+= Föderation
+Croatia
+= Kroatien
+Serbia
+= Serbien
+Montenegro
+= Montenegro
+Pale
+= Pale
+## phone-codes-lithuania
+Latvia
+= Lettland
+Curonian Spit
+= Kurische Nehrung
+Vilnius and Trakai
+= Vilnius und Trakai
+The south
+= Der Süden
+with Alytus
+= mit Alytus
+Both sides of Kaunas
+= Beide Seiten von Kaunas
+The east
+= Der Osten
+with Utena
+= mit Utena
+All around Šiauliai
+= Rund um Šiauliai
+The west
+= Der Westen
+with Telšiai and Tauragė
+= mit Telšiai und Tauragė
+The northeast
+= Der Nordosten
+with Panevėžys
+= mit Panevėžys
+Klaipėda and the coast
+= Klaipėda und die Küste
+## phone-codes-montenegro
+Albania
+= Albanien
+Croatia
+= Kroatien
+Serbia
+= Serbien
+Kosovo
+= Kosovo
+Bar
+= Bar
+## road-numbers-latvia
+Around Riga
+= Rund um Riga
+Around Cēsis
+= Rund um Cēsis
+Estonia
+= Estland
+Lithuania
+= Litauen
+The north
+= Der Norden
+with Valmiera
+= mit Valmiera
+The northeast
+= Der Nordosten
+with Alūksne
+= mit Alūksne
+The east
+= Der Osten
+with Rēzekne
+= mit Rēzekne
+The southeast
+= Der Südosten
+with Daugavpils
+= mit Daugavpils
+Along the Daugava
+= An der Daugava
+with Jēkabpils
+= mit Jēkabpils
+The south
+= Der Süden
+with Jelgava
+= mit Jelgava
+The southwest
+= Der Südwesten
+with Liepāja
+= mit Liepāja
+The northwest
+= Der Nordwesten
+with Ventspils
+= mit Ventspils
+## phone-codes-north-macedonia
+Albania
+= Albanien
+Serbia
+= Serbien
+Bulgaria
+= Bulgarien
+Greece
+= Griechenland
+Kosovo
+= Kosovo
