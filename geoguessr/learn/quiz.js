@@ -995,6 +995,7 @@ function meantBy(t) { // the keys a text stands for: several if places share the
 }
 /* a written answer that is wrong: what was typed, word for word, then what it was taken for. "That is ..." would be about a place somebody clicked. (red) only where its mark can be seen. text: what was typed, k: the place, name: as it is called here */
 const typedNo = (text, k, name) => { const red = !!I[k].l && inView(k), n = esc(name), same = plain(text) === plain(name) || L.ask === "number"; return `<span class="wrote">You typed: ${esc(text)}</span>${same ? red ? `${n} (red) is wrong.` : `${n} is wrong.` : red ? `You mean ${n} (red), that is wrong.` : `You mean ${n}, that is wrong.`} `; };
+const snug = e => { const t = e.querySelector(".no"); t?.classList.remove("tight"); if (e.offsetHeight > parseFloat(getComputedStyle(e).minHeight) + 1) t?.classList.add("tight"); }; // two long names: smaller letters, so that the field below stays in its place
 const toWrite = () => { const e = $("#wr"); if (live() && e && !(narrow() && Q.reveal)) e.focus({preventScroll:true}); };
 function wrote(t) {
   if (!t.trim()) return toWrite(); const ks = meantBy(t), hit = Q.right.find(q => ks.includes(q)) || opt.one && L.areas && ks.some(q => I[q].of === I[Q.key].of) && Q.key, say = h => { $("#msg").className = ""; $("#msg").innerHTML = h; $("#wr").select(); };
