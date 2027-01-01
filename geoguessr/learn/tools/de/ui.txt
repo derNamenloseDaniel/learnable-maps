@@ -93,6 +93,18 @@ slower
 written
 = geschrieben
 ## *
+Road letters of Chile: the letter on a small road names the area, from A in the north to Y in the south
+= Straßenbuchstaben in Chile: Der Buchstabe auf einer kleinen Straße nennt das Gebiet, von A im Norden bis Y im Süden
+Pole letters of Taiwan: the first letter on the plate of a pole is a block on the map, B is Taipei
+= Mastbuchstaben in Taiwan: Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte, B ist Taipeh
+Phone codes of Romania: two digits name the county, and the codes run once around the country
+= Vorwahlen in Rumänien: Zwei Ziffern nennen den Kreis, und die Vorwahlen laufen einmal rund um das Land
+Road numbers of Bulgaria: all numbers grow out of nine main roads, so the first digit names the area
+= Straßennummern in Bulgarien: Alle Nummern wachsen aus neun Hauptstraßen, also nennt die erste Ziffer das Gebiet
+Road numbers of Hungary: main roads leave Budapest like a star, and the first digit is the sector, clockwise
+= Straßennummern in Ungarn: Hauptstraßen gehen wie ein Stern von Budapest ab, und die erste Ziffer ist der Sektor, im Uhrzeigersinn
+iPhone with iOS 26: the menu opens in full again, before only a thin strip was to be seen
+= iPhone mit iOS 26: Das Menü geht wieder ganz auf, vorher war nur ein schmaler Streifen zu sehen
 Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app
 = Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“
 Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete
