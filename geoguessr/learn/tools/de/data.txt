@@ -5991,3 +5991,24 @@ The far north
 = Ganz im Norden
 Angola
 = Angola
+## phone-codes-uruguay
+Río de la Plata
+= Río de la Plata
+North of Montevideo
+= Nördlich von Montevideo
+The east
+= Der Osten
+The southwest
+= Der Südwesten
+The northeast
+= Der Nordosten
+The northwest
+= Der Nordwesten
+
+## phone-codes-bolivia
+The high west
+= Der hohe Westen
+The lowlands
+= Das Tiefland
+The valleys in the south
+= Die Täler im Süden

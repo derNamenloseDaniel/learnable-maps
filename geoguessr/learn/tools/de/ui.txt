@@ -279,6 +279,16 @@ slower
 written
 = geschrieben
 ## *
+Privacy: the text now says party, as everywhere else, no longer live duel
+= Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell
+Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú
+= Uruguay: Vorwahlen. 47 ist der Nordwesten, und 4722 ist Paysandú
+Bolivia: phone codes. 2 is the high west, and 25 is Oruro
+= Bolivien: Vorwahlen. 2 ist der hohe Westen, und 25 ist Oruro
+Paraguay: the main roads. PY02 runs from Asunción to Ciudad del Este
+= Paraguay: die Hauptstraßen. Die PY02 führt von Asunción nach Ciudad del Este
+Peru, Spain, the Philippines, Indonesia, France, the USA, Turkey and Australia: the lessons now end with the whole map at once, clicked and written
+= Peru, Spanien, Philippinen, Indonesien, Frankreich, USA, Türkei und Australien: Die Lektionen enden jetzt mit der ganzen Karte auf einmal, angeklickt und geschrieben
 Georgia: phone codes. 3 is the east and 4 the west: 0341 is Rustavi, 0431 is Kutaisi, 0422 is Batumi
 = Georgien: Vorwahlen. 3 ist der Osten und 4 der Westen: 0341 ist Rustawi, 0431 ist Kutaissi, 0422 ist Batumi
 Israel: road numbers. They climb from south to north: 12 is at Eilat, 44 at Tel Aviv, 75 at Haifa
@@ -293,6 +303,48 @@ Eswatini: phone codes. 2404 is Mbabane, 2505 is Manzini
 = Eswatini: Telefonnummern. 2404 ist Mbabane, 2505 ist Manzini
 Nigeria: the lesson now ends with all states and all capitals at once, clicked and written
 = Nigeria: Die Lektion endet jetzt mit allen Staaten und allen Hauptstädten auf einmal, angeklickt und geschrieben
+Eight digits: the first ones are one of 19 departments.
+= Acht Ziffern: Die ersten sind eine von 19 Regionen.
+First digits
+= Erste Ziffern
+3 zones, and the next digits give the department.
+= 3 Zonen, und die nächsten Ziffern verraten die Region.
+PY roads
+= PY-Straßen
+17 main roads, four of them out of Asunción.
+= 17 Hauptstraßen, vier davon aus Asunción heraus.
+The first two digits give the part of the country away: Where is 4722 3456?
+= Die ersten zwei Ziffern verraten den Teil des Landes: Wo ist 4722 3456?
+One digit more gives the department away: Where is 4532 3456?
+= Eine Ziffer mehr verrät die Region: Wo ist 4532 3456?
+The first digit of a landline gives the zone away: Where is 4-4251234?
+= Die erste Ziffer im Festnetz verrät die Zone: Wo ist 4-4251234?
+The next digits give the department away: Where is 25254321?
+= Die nächsten Ziffern verraten die Region: Wo ist 25254321?
+The number on a PY sign is a road you can find on the map: Where is the PY08?
+= Die Nummer auf einem PY-Schild ist eine Straße auf der Karte: Wo ist die PY08?
+Uruguay
+= Uruguay
+PY
+= PY
+Road PY
+= Straße PY
+Montevideo
+= Montevideo
+La Paz
+= La Paz
+Asunción
+= Asunción
+Seven zones, and shops in the towns show the number
+= Sieben Zonen, und Läden in den Städten zeigen die Nummer
+One digit more leads to one of 19 departments
+= Eine Ziffer mehr führt zu einer von 19 Regionen
+Three zones with one digit, and most pictures are in towns
+= Drei Zonen mit einer Ziffer, und die meisten Bilder sind aus Städten
+One of nine departments, but it takes two or three digits
+= Eine von neun Regionen, aber dafür braucht es zwei oder drei Ziffern
+Most pictures are on main roads, and the signs show the number
+= Die meisten Bilder sind von Hauptstraßen, und die Schilder zeigen die Nummer
 Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again
 = Lektionen: Die ganze Karte auf einmal, in einer Runde. Bei Alle 34 Provinzen in Vietnam klickst du alle 34, dann schreibst du sie. Eine Pause behält, was du gefunden hast, und nur was falsch war, kommt noch mal
 When you know the whole map, the lesson sends you to GeoGuessr first. Halfway through it only offers it
@@ -2673,8 +2725,6 @@ Waiting for {0}
 = Warte auf {0}
 Waiting for your rival
 = Warte auf deinen Gegner
-Live duel
-= Live-Duell
 Both play at the same time, on two devices.
 = Beide spielen gleichzeitig, auf zwei Geräten.
 This party is over. Open a new one.
@@ -2687,8 +2737,6 @@ Against {0}
 = Gegen {0}
 Get ready
 = Mach dich bereit
-Live duel
-= Live-Duell
 Ready
 = Bereit
 Ready
@@ -2713,8 +2761,6 @@ You are ready.
 = Du bist bereit.
 Party: {0}.
 = Party: {0}.
-Live duel
-= Live-Duell
 The two devices have different versions of this map. Please reload the page on both.
 = Die beiden Geräte haben verschiedene Versionen dieser Karte. Bitte lade die Seite auf beiden neu.
 Type the code of a party.
@@ -2727,8 +2773,6 @@ Duel
 = Duell
 Party: everybody plays at the same time, each on their own device
 = Party: Alle spielen gleichzeitig, jeder auf seinem Gerät
-Live duel
-= Live-Duell
 Live duel on two devices: both press Ready, 3 seconds, go
 = Live-Duell auf zwei Geräten: beide drücken Bereit, 3 Sekunden, los
 Done together
@@ -3407,8 +3451,8 @@ No title
 = Kein Titel
 Name color
 = Namensfarbe
-Emotes for live duels
-= Emotes für Live-Duelle
+Emotes for the party
+= Emotes für die Party
 Normal
 = Normal
 Collection
@@ -6194,6 +6238,10 @@ First you click, then the place is marked and you write its name or number. Only
 = Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
+Lessons: at the end the whole map at once
+= Lektionen: am Ende die ganze Karte auf einmal
+After the last part the whole map comes once, everything in one round. Only then do you really know it.
+= Nach dem letzten Teil kommt die ganze Karte dran, alles in einer Runde. Erst dann kannst du sie wirklich.
 Lessons: the big rounds are written, too
 = Lektionen: Auch die großen Runden werden geschrieben
 Where a lesson asks the whole map at once, you now write the answers as well. Only what you can write down is really learned.
