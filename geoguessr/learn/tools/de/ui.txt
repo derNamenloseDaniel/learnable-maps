@@ -107,6 +107,28 @@ Road numbers of Hungary: main roads leave Budapest like a star, and the first di
 = Straßennummern in Ungarn: Hauptstraßen gehen wie ein Stern von Budapest ab, und die erste Ziffer ist der Sektor, im Uhrzeigersinn
 iPhone with iOS 26: the menu opens in full again, before only a thin strip was to be seen
 = iPhone mit iOS 26: Das Menü geht wieder ganz auf, vorher war nur ein schmaler Streifen zu sehen
+Prague|Plzeň|Karlovy Vary|České Budějovice|Ústí nad Labem|Liberec|Hradec Králové|Pardubice|Jihlava|Brno|Olomouc|Zlín|Ostrava
+= Prag|Plzeň|Karlovy Vary|České Budějovice|Ústí nad Labem|Liberec|Hradec Králové|Pardubice|Jihlava|Brno|Olomouc|Zlín|Ostrava
+4 zones by the first digit, then all 14 regions.
+= 4 Zonen nach der ersten Ziffer, dann alle 14 Regionen.
+4 zones, then all 25 area codes.
+= 4 Zonen, dann alle 25 Vorwahlen.
+The first digit gives the part of the country away: Where is 4?
+= Die erste Ziffer verrät den Landesteil: Wo ist 4?
+A phone number on a shop gives the region away: Where is 58?
+= Eine Telefonnummer am Laden verrät die Region: Wo ist 58?
+The digit after the 0 gives the part of the country away: Where is 04?
+= Die Ziffer nach der 0 verrät den Landesteil: Wo ist 04?
+A phone number on a shop gives the area away: Where is 045?
+= Eine Telefonnummer am Laden verrät das Gebiet: Wo ist 045?
+Four zones, learned in two minutes
+= Vier Zonen, in zwei Minuten gelernt
+Two digits lead to one of 14 regions
+= Zwei Ziffern führen zu einer von 14 Regionen
+West, middle or east from one digit
+= Westen, Mitte oder Osten an einer Ziffer
+25 small areas, each one a few districts
+= 25 kleine Gebiete, jedes ein paar Bezirke groß
 Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app
 = Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“
 You typed: {0}
