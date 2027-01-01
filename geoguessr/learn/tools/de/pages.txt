@@ -15816,8 +15816,8 @@ The east: 016 to 019
 = Der Osten: 016 bis 019
 016 to 019
 = 016 bis 019
-17 is the southern tip, then north: 16, 18, 19. 10 and 27 are on both sides of Niš (18). Bor in the east is 30.
-= 17 ist die Spitze im Süden, dann nach Norden: 16, 18, 19. 10 und 27 liegen links und rechts von Niš (18). Bor im Osten ist 30.
+17 is the southern tip, then north: 16, 18, 19. 27 is west and 10 east of Niš (18). Bor in the east is 30.
+= 17 ist die Spitze im Süden, dann nach Norden: 16, 18, 19. 27 liegt westlich und 10 östlich von Niš (18). Bor im Osten ist 30.
 North, Belgrade, middle or east? The three codes with a 0 at the end are at the edge: 10, 20, 30.
 = Norden, Belgrad, Mitte oder Osten? Die drei Vorwahlen mit einer 0 am Ende liegen am Rand: 10, 20, 30.
 ## phone-codes-slovenia
@@ -15913,3 +15913,142 @@ All six areas
 = Alle sechs Gebiete
 Kočevje is far in the south, and still a 1 like Ljubljana. Postojna is close to Ljubljana, but already a 5.
 = Kočevje liegt weit im Süden und hat trotzdem die 1 wie Ljubljana. Postojna liegt nah an Ljubljana, hat aber schon die 5.
+## road-numbers-estonia
+Road numbers of Estonia
+= Straßennummern in Estland
+Road 43 is in Tartu, road 78 is on Saaremaa: two digits name one of {n} counties.
+= Straße 43 ist in Tartu, Straße 78 auf Saaremaa: Zwei Ziffern nennen einen von {n} Landkreisen.
+e.g. 43 or Tartu
+= z. B. 43 oder Tartu
+Two digits
+= Zwei Ziffern
+The two digits decide.
+= Die zwei Ziffern entscheiden.
+12 to 35, from Tallinn to Narva.
+= 12 bis 35, von Tallinn bis Narva.
+The middle and the south
+= Die Mitte und der Süden
+36 to 60, from Jõgeva to the sea.
+= 36 bis 60, von Jõgeva bis zum Meer.
+61 to 73, at the borders with Russia and Latvia.
+= 61 bis 73, an den Grenzen zu Russland und Lettland.
+The islands
+= Die Inseln
+75 to 84. No higher number of a county.
+= 75 bis 84. Höhere Nummern hat kein Landkreis.
+Around Tallinn.
+= Rund um Tallinn.
+Between Tallinn and Narva, with Rakvere.
+= Zwischen Tallinn und Narva, mit Rakvere.
+The middle of the country, with Paide.
+= Die Mitte des Landes, mit Paide.
+South of Tallinn.
+= Südlich von Tallinn.
+The west coast, with Haapsalu. Only this one road.
+= Die Westküste, mit Haapsalu. Nur diese eine Straße.
+The northeast corner, with Narva.
+= Die Ecke im Nordosten, mit Narva.
+North of Tartu, up to Lake Peipus.
+= Nördlich von Tartu, bis zum Peipussee.
+Around the second biggest city.
+= Rund um die zweitgrößte Stadt.
+West of Tartu.
+= Westlich von Tartu.
+The southwest, at the sea.
+= Der Südwesten, am Meer.
+South of Tartu, up to Russia.
+= Südlich von Tartu, bis nach Russland.
+The southeast corner.
+= Die Ecke im Südosten.
+At the border with Latvia, with Otepää.
+= An der Grenze zu Lettland, mit Otepää.
+The biggest island, with Kuressaare.
+= Die größte Insel, mit Kuressaare.
+The northern one of the two big islands, with Kärdla.
+= Die nördliche der beiden großen Inseln, mit Kärdla.
+Roads with
+= Straßen mit
+two digits
+= zwei Ziffern
+from 12 up are numbered county by county. Each county has its own block:
+= ab 12 sind Landkreis für Landkreis nummeriert. Jeder Landkreis hat seinen eigenen Block:
+start in Harju,
+= beginnen in Harju,
+in Lääne-Viru.
+= in Lääne-Viru.
+So
+= So beginnt die
+starts in Tartu and
+= in Tartu und die
+on Saaremaa. In the next county a road keeps its number.
+= auf Saaremaa. Im nächsten Landkreis behält eine Straße ihre Nummer.
+are the main roads,
+= sind die Hauptstraßen,
+came later: no county.
+= kamen später: kein Landkreis.
+Three digits
+= Drei Ziffern
+are a small road. Every county has its own 101: no place.
+= sind eine kleine Straße. Jeder Landkreis hat seine eigene 101: kein Ort.
+Wikipedia: highways in Estonia
+= Wikipedia: Fernstraßen in Estland
+All roads with two digits.
+= Alle Straßen mit zwei Ziffern (auf Englisch).
+The roads and their places in order: the list and the pages of the single roads in the
+= Die Straßen und ihre Orte der Reihe nach: die Liste und die Seiten der einzelnen Straßen in der
+Estonian Wikipedia
+= estnischen Wikipedia
+, the same numbers in the
+= , dieselben Nummern in der
+English one
+= englischen
+. The blocks of the counties are our own work: checked with all 67 roads from 12 to 84, and only 49 and 71 start a few km outside their county. 71 is not asked, 63 neither (it has been in Võru since 2017), and no road that is mostly in other counties: 14, 15, 39, 45, 46, 65. The counties are drawn as before the reform of 2017, like the numbers. The roads are drawn through their places (
+= . Die Blöcke der Landkreise haben wir selbst herausgefunden: geprüft an allen 67 Straßen von 12 bis 84, und nur 49 und 71 beginnen ein paar km außerhalb ihres Landkreises. 71 wird nicht gefragt, 63 auch nicht (sie liegt seit 2017 in Võru), und keine Straße, die überwiegend in anderen Landkreisen liegt: 14, 15, 39, 45, 46, 65. Die Landkreise sind wie vor der Reform von 2017 gezeichnet, so wie die Nummern. Die Straßen sind durch ihre Orte gezeichnet (
+, and
+= , und
+, CC BY 4.0), so they are not exact. Borders and road map:
+= , CC BY 4.0), also nicht genau. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 12 to 35
+= Der Norden: 12 bis 35
+12 to 35
+= 12 bis 35
+12 is around Tallinn, 20 east of it. 25 and 27 are the two counties south of them. 31 is the west coast, 32 the far east.
+= 12 ist rund um Tallinn, 20 östlich davon. 25 und 27 sind die beiden Landkreise südlich davon. 31 ist die Westküste, 32 ganz im Osten.
+you already know the north
+= du kennst schon den Norden
+the next ones are around Tartu
+= die nächsten liegen rund um Tartu
+The middle and the south: 36 to 60
+= Mitte und Süden: 36 bis 60
+36 to 60
+= 36 bis 60
+36 is north of Tartu, 39 is Tartu. Then it goes west: 49 is Viljandi, 58 is Pärnu at the sea.
+= 36 ist nördlich von Tartu, 39 ist Tartu. Dann geht es nach Westen: 49 ist Viljandi, 58 ist Pärnu am Meer.
+The southeast: 61 to 73
+= Der Südosten: 61 bis 73
+61 to 73
+= 61 bis 73
+From Tartu south to the corner: 61 is Põlva, 64 is Võru. 71 is west of them, at the border with Latvia.
+= Von Tartu nach Süden bis in die Ecke: 61 ist Põlva, 64 ist Võru. 71 liegt westlich davon, an der Grenze zu Lettland.
+The islands: 75 to 84
+= Die Inseln: 75 bis 84
+75 to 84
+= 75 bis 84
+The highest numbers are on the islands: 75 is Saaremaa, 80 is Hiiumaa.
+= Die höchsten Nummern sind auf den Inseln: 75 ist Saaremaa, 80 ist Hiiumaa.
+Low numbers are in the north, high ones in the south and on the islands. Long roads leave their county: 45 starts in Tartu and ends in Värska, near Russia.
+= Niedrige Nummern sind im Norden, hohe im Süden und auf den Inseln. Lange Straßen verlassen ihren Landkreis: 45 beginnt in Tartu und endet in Värska, nahe Russland.
+Estonia
+= Estland
+county
+= Landkreis
+counties
+= Landkreise
+How to read a road number
+= So liest du eine Straßennummer
+to
+= bis
+All counties
+= Alle Landkreise

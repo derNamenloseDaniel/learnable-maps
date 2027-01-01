@@ -69,6 +69,7 @@
   "britain-roads/1": { "use": 2, "why": "Nine digits fit on every A and B road" },
   "poland-roads/1": { "use": 2, "why": "Nine digits on yellow signs, close to the province" },
   "finland-roads/1": { "use": 2, "why": "Nine digits in a country with few other clues" },
+  "estonia-roads/1": { "use": 2, "why": "Two digits name one of 15 counties, but most signs are on country roads" },
   "new-zealand-roads/1": { "use": 2, "why": "Nine blocks in order, and the number tells the island" },
   "netherlands-roads/block": { "use": 3, "why": "Four blocks, and the number is on most signs" },
   "netherlands-roads/province": { "use": 2, "why": "The exact province, but on fewer signs" },

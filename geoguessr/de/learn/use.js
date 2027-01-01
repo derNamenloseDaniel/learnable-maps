@@ -40,6 +40,7 @@ window.LEARN_USE = {
   "britain-roads":{"1":[2, "Neun Ziffern passen zu jeder A- und B-Straße"]},
   "poland-roads":{"1":[2, "Neun Ziffern auf gelben Schildern, nah an der Provinz"]},
   "finland-roads":{"1":[2, "Neun Ziffern in einem Land mit wenig anderen Hinweisen"]},
+  "estonia-roads":{"1":[2, "Zwei Ziffern nennen einen von 15 Landkreisen, aber die meisten Schilder stehen an Landstraßen"]},
   "netherlands-roads":{"block":[3, "Vier Blöcke, und die Nummer steht auf den meisten Schildern"], "province":[2, "Die genaue Provinz, aber auf weniger Schildern"]},
   "belgium-roads":{"1":[3, "Neun Ziffern führen zur Provinz"]},
   "hungary-roads":{"1":[3, "Acht Sektoren im Kreis, und die Nummer steht an den meisten Landstraßen"]},

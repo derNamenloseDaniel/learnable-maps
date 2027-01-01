@@ -5413,3 +5413,6 @@ with Novo mesto
 = mit Novo mesto
 Around Celje
 = Rund um Celje
+## road-numbers-estonia
+Lake Peipus
+= Peipussee

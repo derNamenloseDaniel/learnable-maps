@@ -74,6 +74,12 @@ A phone number on a shop gives the area away: Where is 021?
 = Eine Telefonnummer am Laden verrät das Gebiet: Wo ist 021?
 One digit after the 0 gives the part of the country away: Where is 05?
 = Eine Ziffer nach der 0 verrät den Teil des Landes: Wo ist 05?
+15 counties: each one has its own block of numbers.
+= 15 Landkreise: Jeder hat seinen eigenen Block von Nummern.
+Two digits on a road sign name the county: Where is road 43?
+= Zwei Ziffern auf dem Straßenschild nennen den Landkreis: Wo ist die Straße 43?
+Estonia
+= Estland
 ## quiz.js
 from
 = von
@@ -5999,6 +6005,8 @@ Eight sectors in a circle, and the number is on most country roads
 = 27 Vorwahlen, und ähnliche Nummern sind meist Nachbarn
 Six areas, learned in one round
 = Sechs Gebiete, in einer Runde gelernt
+Two digits name one of 15 counties, but most signs are on country roads
+= Zwei Ziffern nennen einen von 15 Landkreisen, aber die meisten Schilder stehen an Landstraßen
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre
