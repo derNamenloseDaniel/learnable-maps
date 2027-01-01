@@ -16020,6 +16020,384 @@ libphonenumber
 = libphonenumber
 Amman
 = Amman
+## phone-codes-lebanon
+Phone codes of Lebanon
+= Vorwahlen im Libanon
+06 is the north, 07 the south, 08 the Bekaa behind the mountains. {n} area codes split a tiny country.
+= 06 ist der Norden, 07 der Süden, 08 die Bekaa hinter den Bergen. {n} Vorwahlen teilen ein winziges Land.
+Lebanon
+= Libanon
+e.g. 06 432 123 or Tripoli
+= z. B. 06 432 123 oder Tripoli
+Area codes
+= Vorwahlen
+Beirut
+= Beirut
+Metn
+= Metn
+Baabda, Aley, Chouf
+= Baabda, Aley, Chouf
+The north
+= Der Norden
+The south
+= Der Süden
+The Bekaa
+= Die Bekaa
+Keserwan and Byblos
+= Keserwan und Byblos
+Only the capital and its suburbs.
+= Nur die Hauptstadt und ihre Vororte.
+The mountains right behind Beirut, with Broummana.
+= Die Berge direkt hinter Beirut, mit Broummana.
+The mountains southeast of Beirut, with Aley.
+= Die Berge südöstlich von Beirut, mit Aley.
+Tripoli and everything up to the border.
+= Tripoli und alles bis zur Grenze.
+Sidon, Tyre and Nabatieh.
+= Sidon, Tyros und Nabatija.
+The valley behind the mountains, with Zahle and Baalbek.
+= Das Tal hinter den Bergen, mit Zahlé und Baalbek.
+The coast north of Beirut, with Jounieh and Byblos.
+= Die Küste nördlich von Beirut, mit Dschunija und Byblos.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the part of the country: 0
+= Die Ziffer nach der 0 ist der Teil des Landes: 0
+is the north with Tripoli, 0
+= ist der Norden mit Tripoli, 0
+the south with Sidon and Tyre, 0
+= der Süden mit Sidon und Tyros, 0
+the Bekaa with Zahle.
+= die Bekaa mit Zahlé.
+is Beirut, the capital. 0
+= ist Beirut, die Hauptstadt. 0
+and 0
+= und 0
+lie around it.
+= liegen darum herum.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 01,
+= ist 01,
+is 06,
+= ist 06,
+is 07,
+= ist 07,
+is 08.
+= ist 08.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+A 2 in between is a new line:
+= Eine 2 dazwischen ist ein neuer Anschluss:
+is the same place as 06.
+= ist derselbe Ort wie 06.
+is a cell phone, also
+= ist ein Handy, ebenso
+to
+= bis
+with six more digits: no place.
+= mit sechs weiteren Ziffern: kein Ort.
+Wikipedia: phone numbers in Lebanon
+= Wikipedia: Telefonnummern im Libanon
+All codes, cell phones too.
+= Alle Vorwahlen, auch die der Handys.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+, which also has the new form with a 2. Around Beirut every place has the code of the nearest town, so the borders between 04, 05 and 09 are not exact. Towns:
+= , in der auch die neue Form mit einer 2 steht. Rund um Beirut hat jeder Ort die Vorwahl der nächsten Stadt, deshalb sind die Grenzen zwischen 04, 05 und 09 nicht genau. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+North, south, Bekaa: 06, 07, 08
+= Nord, Süd, Bekaa: 06, 07, 08
+06 is the north with Tripoli, 07 the south with Sidon and Tyre. 08 is the long valley behind the mountains: Zahle and Baalbek.
+= 06 ist der Norden mit Tripoli, 07 der Süden mit Sidon und Tyros. 08 ist das lange Tal hinter den Bergen: Zahlé und Baalbek.
+Around Beirut: 01, 04, 05, 09
+= Rund um Beirut: 01, 04, 05, 09
+01 is only Beirut. Around it from north to south: 09 is Jounieh and Byblos, 04 is Metn, 05 is Aley and the Chouf.
+= 01 ist nur Beirut. Darum herum von Nord nach Süd: 09 ist Dschunija und Byblos, 04 ist Metn, 05 ist Aley und der Chouf.
+All area codes
+= Alle Vorwahlen
+Along the coast from north to south: 06, 09, 04, 01, 05, 07. Only 08 has no coast.
+= An der Küste von Nord nach Süd: 06, 09, 04, 01, 05, 07. Nur 08 hat keine Küste.
+Ready for the quiz
+= Bereit fürs Quiz
+## phone-codes-oman
+Phone codes of Oman
+= Vorwahlen im Oman
+A landline starts with 2, the next digit is the region: 23 is Salalah in the far south. Only {n} areas.
+= Ein Festnetz beginnt mit 2, die nächste Ziffer ist die Region: 23 ist Salala tief im Süden. Nur {n} Gebiete.
+Oman
+= Oman
+e.g. 2329 1234 or Salalah
+= z. B. 2329 1234 oder Salala
+Area codes
+= Vorwahlen
+The south
+= Der Süden
+Muscat
+= Maskat
+The interior and the east
+= Das Landesinnere und der Osten
+The north coast and Musandam
+= Die Nordküste und Musandam
+Salalah and the empty desert north of it.
+= Salala und die leere Wüste nördlich davon.
+Only the capital and its surroundings.
+= Nur die Hauptstadt und ihre Umgebung.
+Behind the mountains: Nizwa, Ibri, Al Buraimi. And Sur in the east.
+= Hinter den Bergen: Nizwa, Ibri, Al-Buraimi. Und Sur im Osten.
+The coast northwest of Muscat with Sohar, and Khasab at the very top.
+= Die Küste nordwestlich von Maskat mit Suhar, und Chasab ganz oben.
+How to read a number
+= So liest du eine Nummer
+A landline has eight digits and starts with 2. The second digit is the region: 2
+= Ein Festnetz hat acht Ziffern und beginnt mit 2. Die zweite Ziffer ist die Region: 2
+is the south with Salalah, 2
+= ist der Süden mit Salala, 2
+the north coast with Sohar.
+= die Nordküste mit Suhar.
+Between them are 2
+= Dazwischen liegen 2
+, the capital Muscat, and 2
+= , die Hauptstadt Maskat, und 2
+, the interior with Nizwa and the east with Sur.
+= , das Landesinnere mit Nizwa und der Osten mit Sur.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 23,
+= ist 23,
+is 24,
+= ist 24,
+is 25,
+= ist 25,
+is 26.
+= ist 26.
+There is no 0 in front. From abroad it is
+= Vorn steht keine 0. Aus dem Ausland steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+or
+= oder
+in front is a cell phone: no place.
+= vorn ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Oman
+= Wikipedia: Telefonnummern im Oman
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+. Al Buraimi is in neither of them: its hospital and a
+= . Al-Buraimi steht in keiner von beiden: Sein Krankenhaus und eine
+list of towns
+= Liste der Städte
+have 25. Numbers with 22 are newer and say nothing about the place. Towns:
+= haben 25. Nummern mit 22 sind neuer und sagen nichts über den Ort. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+23 is the south, more than half of the country. 24 is only Muscat, 26 the coast northwest of it and the tip in the north. 25 is everything between.
+= 23 ist der Süden, mehr als das halbe Land. 24 ist nur Maskat, 26 die Küste nordwestlich davon und die Spitze im Norden. 25 ist alles dazwischen.
+Ready for the quiz
+= Bereit fürs Quiz
+## phone-codes-united-arab-emirates
+Phone codes of the Emirates
+= Vorwahlen in den Emiraten
+Nearly every emirate has its own code: 04 is Dubai, 06 Sharjah and Ajman, 09 the east coast. {n} area codes in all.
+= Fast jedes Emirat hat seine Vorwahl: 04 ist Dubai, 06 Schardscha, 09 die Ostküste. Insgesamt {n} Vorwahlen.
+United Arab Emirates
+= Vereinigte Arabische Emirate
+e.g. 04 321 4567 or Dubai
+= z. B. 04 321 4567 oder Dubai
+Area codes
+= Vorwahlen
+Abu Dhabi
+= Abu Dhabi
+Al Ain
+= Al Ain
+Dubai
+= Dubai
+Sharjah, Ajman, Umm Al Quwain
+= Schardscha, Adschman, Umm al-Qaiwain
+Ras Al Khaimah
+= Ras al-Chaima
+Fujairah and the east coast
+= Fudschaira und die Ostküste
+The capital and the desert west of it, down to Liwa.
+= Die Hauptstadt und die Wüste westlich davon, bis hinunter nach Liwa.
+The oasis on the border with Oman.
+= Die Oase an der Grenze zum Oman.
+Only Dubai, with Hatta in the mountains.
+= Nur Dubai, mit Hatta in den Bergen.
+The three emirates right after Dubai.
+= Die drei Emirate gleich nach Dubai.
+The northern tip.
+= Die Nordspitze.
+The coast on the other side of the mountains.
+= Die Küste auf der anderen Seite der Berge.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the emirate: 0
+= Die Ziffer nach der 0 ist das Emirat: 0
+is Abu Dhabi, the capital, 0
+= ist Abu Dhabi, die Hauptstadt, 0
+is Dubai, 0
+= ist Dubai, 0
+is Ras Al Khaimah.
+= ist Ras al-Chaima.
+Two do not fit: Al Ain belongs to Abu Dhabi but has its own code, 0
+= Zwei passen nicht: Al Ain gehört zu Abu Dhabi, hat aber eine eigene Vorwahl, 0
+. And Khor Fakkan belongs to Sharjah (0
+= . Und Chor Fakkan gehört zu Schardscha (0
+) but has 0
+= ), hat aber 0
+, like the whole east coast.
+= , wie die ganze Ostküste.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 02,
+= ist 02,
+is 03,
+= ist 03,
+is 04,
+= ist 04,
+is 06,
+= ist 06,
+is 07,
+= ist 07,
+is 09.
+= ist 09.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone,
+= ist ein Handy,
+and
+= und
+are service numbers: no place.
+= sind Servicenummern: kein Ort.
+Wikipedia: phone numbers in the Emirates
+= Wikipedia: Telefonnummern in den Emiraten
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+. Only Wikipedia has 08 for the far west, but hotels in Liwa and hospitals in Ruwais and Ghayathi have 02, so it is 02 here. 09 for Khor Fakkan: the numbers of hotels and schools there. Every place in Abu Dhabi has the code of the nearest town, so the border between 02 and 03 is not exact. Towns:
+= . Nur Wikipedia nennt 08 für den äußersten Westen, aber Hotels in Liwa und Krankenhäuser in Ruwais und Ghayathi haben 02, deshalb ist es hier 02. 09 für Chor Fakkan: die Nummern von Hotels und Schulen dort. Jeder Ort in Abu Dhabi hat die Vorwahl der nächsten Stadt, deshalb ist die Grenze zwischen 02 und 03 nicht genau. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+From the west along the coast: 02, 04, 06, 07. Then 09 on the other side of the mountains. 03 is Al Ain, inland.
+= Von Westen an der Küste entlang: 02, 04, 06, 07. Dann 09 auf der anderen Seite der Berge. 03 ist Al Ain im Landesinneren.
+Ready for the quiz
+= Bereit fürs Quiz
+## phone-codes-cyprus
+Phone codes of Cyprus
+= Vorwahlen auf Zypern
+22 is Nicosia, then the codes run along the coast from east to west: 23 to 26. Only {n}, learned in a minute.
+= 22 ist Nikosia, dann geht es an der Küste von Ost nach West: 23 bis 26. Nur {n}, in einer Minute gelernt.
+Cyprus
+= Zypern
+e.g. 25 321456 or Limassol
+= z. B. 25 321456 oder Limassol
+Area codes
+= Vorwahlen
+Nicosia
+= Nikosia
+Paralimni and Ayia Napa
+= Paralimni und Agia Napa
+Larnaca
+= Larnaka
+Limassol
+= Limassol
+Paphos
+= Paphos
+The capital and the plain and mountains west of it.
+= Die Hauptstadt und die Ebene und Berge westlich davon.
+The beaches in the far east.
+= Die Strände ganz im Osten.
+The coast south of the capital, with the airport.
+= Die Küste südlich der Hauptstadt, mit dem Flughafen.
+The port in the middle of the south coast.
+= Der Hafen in der Mitte der Südküste.
+The far west.
+= Der äußerste Westen.
+How to read a number
+= So liest du eine Nummer
+A landline has eight digits and starts with 2. The second digit is the district: 2
+= Ein Festnetz hat acht Ziffern und beginnt mit 2. Die zweite Ziffer ist der Bezirk: 2
+is Nicosia, the capital in the middle.
+= ist Nikosia, die Hauptstadt in der Mitte.
+The others run along the coast from east to west: 2
+= Die anderen liegen an der Küste von Ost nach West: 2
+is Ayia Napa, 2
+= ist Agia Napa, 2
+Larnaca, 2
+= Larnaka, 2
+Limassol, 2
+= Limassol, 2
+Paphos.
+= Paphos.
+There is no 0 in front. From abroad it is
+= Vorn steht keine 0. Aus dem Ausland steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+in front is a cell phone,
+= vorn ist ein Handy,
+and
+= und
+are service numbers: no place.
+= sind Servicenummern: kein Ort.
+The north is gray: it has the Turkish code
+= Der Norden ist grau: Er hat die türkische Vorwahl
+and no Street View.
+= und kein Street View.
+Wikipedia: phone numbers in Cyprus
+= Wikipedia: Telefonnummern auf Zypern
+The codes and how they changed.
+= Die Vorwahlen und wie sie sich geändert haben.
+Codes:
+= Vorwahlen:
+and the
+= und das
+UNHCR in Cyprus
+= UNHCR auf Zypern
+. The code of the north:
+= . Die Vorwahl des Nordens:
+. The colors say nothing about borders. Towns:
+= . Die Farben sagen nichts über Grenzen. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+22 is the capital. Then along the coast from east to west, one higher each time: 23, 24, 25, 26.
+= 22 ist die Hauptstadt. Dann an der Küste von Ost nach West, jedes Mal eins höher: 23, 24, 25, 26.
+Ready for the quiz
+= Bereit fürs Quiz
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
