@@ -3615,6 +3615,25 @@ Madeira and the Azores
 = Madeira und die Azoren
 Madeira
 = Madeira
+## phone-codes-croatia
+Zagreb, city and county
+= Zagreb, Stadt und Bezirk
+Around Zagreb
+= Rund um Zagreb
+Rijeka, Istria and Lika
+= Rijeka, Istrien und Lika
+Dalmatia
+= Dalmatien
+Slavonia
+= Slawonien
+Split-Dalmatia
+= Split-Dalmatien
+Požega-Slavonia
+= Požega-Slawonien
+Vukovar-Srijem
+= Vukovar-Syrmien
+Istria
+= Istrien
 ## road-numbers-iceland
 The south
 = Der Süden
@@ -3748,6 +3767,8 @@ Russia
 Estonia
 = Estland
 ## road-numbers-thailand
+Long
+= Long
 The south
 = Der Süden
 The northeast
@@ -3780,6 +3801,8 @@ Istanbul, European side
 Istanbul, Asian side
 = Istanbul, asiatische Seite
 ## phone-codes-thailand
+Long
+= Long
 The northeast
 = Der Nordosten
 The north
@@ -5175,6 +5198,23 @@ In Korean
 = Auf Koreanisch
 Jeju
 = Jeju
+## road-numbers-denmark
+Zealand, Lolland, Falster, Møn
+= Seeland, Lolland, Falster, Møn
+Funen and Langeland
+= Fünen und Langeland
+The south of Jutland
+= Der Süden von Jütland
+The north of Jutland
+= Der Norden von Jütland
+Copenhagen
+= Kopenhagen
+Zealand
+= Seeland
+Funen
+= Fünen
+Jutland
+= Jütland
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
@@ -5385,3 +5425,41 @@ The west
 = Der Westen
 Lake Balaton
 = Plattensee
+
+## phone-codes-czechia
+Prague
+= Prag
+The west and the south
+= Der Westen und der Süden
+The north
+= Der Norden
+The east
+= Der Osten
+Until 2002
+= Bis 2002
+Central Bohemia
+= Mittelböhmen
+South Bohemia
+= Südböhmen
+South Moravia
+= Südmähren
+Moravia-Silesia
+= Mähren-Schlesien
+Brno
+= Brno
+Most
+= Most
+Ostrov
+= Ostrov
+
+## phone-codes-slovakia
+The west
+= Der Westen
+The middle
+= Die Mitte
+The east
+= Der Osten
+Most pri Bratislave
+= Most pri Bratislave
+Bobrov
+= Bobrov
