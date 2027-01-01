@@ -18,5 +18,15 @@ def rows(src, codes, names={}, more={}):
     return out
 
 
+def towns_of(text):
+    """"Name lon lat thousand-people; ..." as a list"""
+    return [(n, float(x), float(y), float(w)) for n, x, y, w in (t.strip().rsplit(" ", 3) for t in text.split(";") if t.strip())]
+
+
+def map_towns(path, code, towns):
+    """a list of towns by hand, written like the others"""
+    with open(path, "w", encoding="utf-8", newline="\n") as f: f.writelines("\t".join([str(i), n, n, "", str(y), str(x), "P", "PPL", code, "", "", "", "", "", str(round(w * 1000)), "", "", "", ""]) + "\n" for i, (n, x, y, w) in enumerate(towns))
+
+
 if __name__ == "__main__":
     src, dst, *codes = sys.argv[1:]; o = rows(src, codes); open(dst, "w", encoding="utf-8", newline="\n").writelines(o); print(len(o), "towns")
