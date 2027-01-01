@@ -55,8 +55,12 @@ slower
 written
 = geschrieben
 ## *
- · New
-=  · Neu
+New quizzes say New until you open them for the first time. The country, the topic and the menu that lead there say so, too
+= Neue Quizze tragen „Neu“, bis du sie zum ersten Mal öffnest. Auch Land, Thema und Menü auf dem Weg dorthin zeigen es
+The recommended quiz on the start page is short now, with a picture for new, repeat or continue
+= Das empfohlene Quiz auf der Startseite steht jetzt kurz da, mit einem Bild für neu, Wiederholung oder weiter
+Recommended
+= Empfohlen
 New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself.
 = Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst.
 Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east.
@@ -85,8 +89,6 @@ user#{0} has been asked.
 = {0}, alles richtig
 Look up a place
 = Ort suchen
-{0}, {1} of {2} learned
-= {0}, {1} von {2} gelernt
 . A try without mistakes turns this step green.
 = . Ein Versuch ohne Fehler macht diesen Schritt grün.
 . The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.

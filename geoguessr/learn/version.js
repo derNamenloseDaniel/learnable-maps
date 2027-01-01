@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.51", at:"2027-01-01T14:19+01:00", list:[["new", "New quizzes say New until you open them for the first time. The country, the topic and the menu that lead there say so, too"], ["better", "The recommended quiz on the start page is short now, with a picture for new, repeat or continue"]]},
     {v:"2.50", at:"2027-01-01T14:12+01:00", list:[["new", "New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself."], ["new", "Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east."]]},
     {v:"2.49", at:"2027-01-01T14:03+01:00", list:[["new", "Quiz of the day: a calendar with your medal for every day and your streak."], ["fixed", "Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця."], ["better", "Arrow signs and road lines: after a miss you see what the country you clicked has, as a picture and in words."]]},
     {v:"2.48", at:"2027-01-01T13:57+01:00", list:[["new", "Lessons ask both ways now: first you click, then you write the name or the number. In 33 lessons, from phone codes to provinces."], ["new", "New content affects your score! These lessons count half until the new part is done. Your profile has the list."], ["fixed", "Focus mode no longer turns on by itself after a lesson."]]},

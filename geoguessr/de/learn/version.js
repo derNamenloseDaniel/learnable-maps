@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.51", at:"2027-01-01T14:19+01:00", list:[["new", "Neue Quizze tragen „Neu“, bis du sie zum ersten Mal öffnest. Auch Land, Thema und Menü auf dem Weg dorthin zeigen es"], ["better", "Das empfohlene Quiz auf der Startseite steht jetzt kurz da, mit einem Bild für neu, Wiederholung oder weiter"]]},
     {v:"2.50", at:"2027-01-01T14:12+01:00", list:[["new", "Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst."], ["new", "Island: Die erste Ziffer einer Straße läuft im Uhrzeigersinn um die Insel, von der 2 im Süden bis zur 9 im Osten."]]},
     {v:"2.49", at:"2027-01-01T14:03+01:00", list:[["new", "Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie."], ["fixed", "Ähnliche Länder: Nach einem Fehler steht neben dem Wort für Straße das Wort des anderen Landes, etwa улица und вулиця."], ["better", "Pfeiltafeln und Straßenlinien: Nach einem Fehler siehst du, was das angeklickte Land hat, als Bild und in Worten."]]},
     {v:"2.48", at:"2027-01-01T13:57+01:00", list:[["new", "Lektionen fragen jetzt in beide Richtungen: Erst klickst du, dann schreibst du den Namen oder die Nummer. In 33 Lektionen, von Vorwahlen bis Provinzen."], ["new", "Neue Inhalte wirken sich auf deine Wertung aus! Diese Lektionen zählen halb, bis der neue Teil gemacht ist. Die Liste steht in deinem Profil."], ["fixed", "Der Fokusmodus geht nach einer Lektion nicht mehr von selbst an."]]},

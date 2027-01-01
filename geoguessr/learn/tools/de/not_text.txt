@@ -27,7 +27,7 @@ pointerup
 some
 touch
 tried
-world
+2x world
 
 ## avatars.js
 #6b8fc9
@@ -890,6 +890,7 @@ us
 #ffd9a8
 #fff
 5x bar
+beforeend
 bollard
 chevron
 city
@@ -924,7 +925,7 @@ lines
 list
 3x maps
 3x me
-4x menu
+5x menu
 more
 2x news
 6x next
@@ -949,7 +950,8 @@ world
 &type=find
 ?teach
 2x all
-due
+beforeend
+2x due
 hsl({0} {1}% {2}%)
 3x is
 known
@@ -959,6 +961,8 @@ m-list
 m-rise
 map
 mixed
+news
+2x next
 us
 {0}?mode={1}&set={2}{3}&view=code{4}&quiz
 {0}?mode={1}&view=code
@@ -1092,7 +1096,7 @@ b-road
 2x back
 3x bad
 bare
-2x beforeend
+3x beforeend
 blind
 4x cities
 class="own"
@@ -1453,7 +1457,9 @@ m-list
 m-side
 
 ## unseen.js
-learn.log
+pageshow
+storage
+synced
 
 ## version.js
 better

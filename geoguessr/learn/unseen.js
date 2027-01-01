@@ -16,5 +16,5 @@ window.Unseen = (() => {
   const mine = maps.find(m => m.page === window.LEARN_PAGE);
   function here(id) { if (!mine) return; load(); const l = [mine.key, id !== undefined && `${mine.key}/${id}`].filter(v => v && BORN[v] && !S.o[v]); if (!l.length) return; for (const v of l) S.o[v] = 1; save(); window.Sync?.touch?.(true); tell(); }
   here(); for (const n of ["synced", "storage", "pageshow"]) addEventListener(n, () => { const was = JSON.stringify(S.o); load(); if (JSON.stringify(S.o) !== was) tell(); });
-  return {of, view, any, page, here, flag:on => on ? '<i class="unew">New</i>' : "", dot:on => on ? '<i class="udot" aria-hidden="true"></i>' : "", text:on => on ? " · New" : ""};
+  return {of, view, any, page, here, flag:on => on ? '<i class="unew">New</i>' : "", dot:on => on ? '<i class="udot" aria-hidden="true"></i>' : "", text:on => on ? " · " + "New" : ""};
 })();
