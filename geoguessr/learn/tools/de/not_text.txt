@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-145x all
+158x all
 asia
 7x continents
 2x country
@@ -99,6 +99,7 @@ how
 island
 2x letters
 2x lines
+mail
 num
 pairs
 part
@@ -1448,6 +1449,8 @@ title
 
 ## towns.js
 /learn/
+Abuja|Ikeja|Abeokuta|Ibadan|Osogbo|Akure|Ado Ekiti|Benin City|Asaba|Yenagoa|Port...#bac767
+Accra|Kumasi|Tamale|Takoradi|Cape Coast|Koforidua|Sunyani|Ho|Bolgatanga|Wa
 Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
 Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Se...#269df4
 Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip...#5cb01e
@@ -1472,15 +1475,21 @@ Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo
 Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
+Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Nyeri|Kakamega|Garissa|Embu
+Podgorica|Nikšić|Cetinje|Bar|Herceg Novi|Kotor|Budva|Bijelo Polje|Berane|Pljevlja
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Reykjavík
+Riga|Valmiera|Cēsis|Alūksne|Rēzekne|Daugavpils|Jēkabpils|Jelgava|Liepāja|Ventspi...#aa00d5
 Santiago|Arica|Iquique|Antofagasta|Copiapó|La Serena|Valparaíso|Rancagua|Talca|C...#543546
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
+Sarajevo|Banja Luka|Tuzla|Zenica|Mostar|Bihać|Brčko|Bijeljina|Travnik|Orašje|Gor...#b16722
 Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheo...#9a7245
+Skopje|Kumanovo|Štip|Kočani|Strumica|Gostivar|Tetovo|Kičevo|Ohrid|Veles|Bitola|Prilep
 Sofia
 Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
 Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chia...#5ba29a
 Tallinn|Rakvere|Paide|Rapla|Haapsalu|Narva|Jõgeva|Tartu|Viljandi|Pärnu|Põlva|Võr...#1ce304
+Vilnius|Kaunas|Alytus|Marijampolė|Utena|Šiauliai|Mažeikiai|Tauragė|Panevėžys|Klaipėda|Telšiai
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wellington
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
@@ -1584,7 +1593,6 @@ Plate
 ## data highway-signs-canada
 Eyre and Clyde
 Prince Edward Island
-Rivers
 The Pas
 United Townships of Dysart
 Viking
@@ -1669,10 +1677,12 @@ Choya
 4x Tierra del Fuego
 
 ## data phone-codes-brazil
-Central
-Central de Minas
 Morro Cabeça no Tempo
 
+## data phone-codes-colombia
+Chita
+Tenerife
+Zaragoza
 ## data phone-codes-france
 Angles
 Dunes
@@ -1842,7 +1852,6 @@ Date
 ## data provinces-canada
 Eyre and Clyde
 Prince Edward Island
-Rivers
 The Pas
 United Townships of Dysart
 Viking
@@ -1908,9 +1917,6 @@ Stone
 Street
 Vale of Leven
 
-## data road-numbers-finland
-Box
-
 ## data road-numbers-ireland
 Newmarket on Fergus
 Swords
@@ -1929,12 +1935,9 @@ Warsaw
 ## data states-austria
 Hall in Tirol
 Hard
-See
 Vienna
 
 ## data states-brazil
-Central
-Central de Minas
 Morro Cabeça no Tempo
 
 ## data states-germany
@@ -2541,3 +2544,18 @@ Limbourg
 Liège
 Luxembourg
 Namur
+
+## states-nigeria
+ED
+FC
+KW
+LA EN
+OG
+ON
+OY
+RI
+dlbc
+
+## data states-nigeria
+Ife
+4x Osogbo
