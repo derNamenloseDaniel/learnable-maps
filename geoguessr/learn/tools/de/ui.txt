@@ -110,6 +110,38 @@ Two digits on a road sign name the county: Where is road 43?
 = Zwei Ziffern auf dem Straßenschild nennen den Landkreis: Wo ist die Straße 43?
 Estonia
 = Estland
+Lithuania
+= Litauen
+10 areas: 3 is the south and the east, 4 is the north and the west.
+= 10 Gebiete: 3 ist der Süden und der Osten, 4 der Norden und der Westen.
+Bosnia and Herzegovina
+= Bosnien und Herzegowina
+21 codes: 03 is the Federation, 05 is Republika Srpska.
+= 21 Vorwahlen: 03 ist die Föderation, 05 die Republika Srpska.
+Montenegro
+= Montenegro
+10 codes: 03 is the coast, 05 is the north.
+= 10 Vorwahlen: 03 ist die Küste, 05 der Norden.
+North Macedonia
+= Nordmazedonien
+12 codes: 03 is the east, 04 is the west and the middle.
+= 12 Vorwahlen: 03 ist der Osten, 04 der Westen und die Mitte.
+Latvia
+= Lettland
+10 regions: the numbers go once around the country.
+= 10 Regionen: Die Nummern laufen einmal rund ums Land.
+P roads
+= P-Straßen
+Two digits after the 8 or 0 give the area away: Where is 8 46?
+= Zwei Ziffern nach der 8 oder 0 verraten das Gebiet: Wo ist 8 46?
+One digit gives the part of the country away: Where is 051?
+= Eine Ziffer verrät den Landesteil: Wo ist 051?
+One digit tells the coast from the mountains: Where is 032?
+= Eine Ziffer trennt die Küste von den Bergen: Wo ist 032?
+One digit gives the half of the country away: Where is 046?
+= Eine Ziffer verrät die Hälfte des Landes: Wo ist 046?
+The number after the P gives the region away: Where is P55?
+= Die Zahl nach dem P verrät die Region: Wo ist P55?
 ## quiz.js
 from
 = von
@@ -6133,6 +6165,16 @@ Six areas, learned in one round
 = Sechs Gebiete, in einer Runde gelernt
 Two digits name one of 15 counties, but most signs are on country roads
 = Zwei Ziffern nennen einen von 15 Landkreisen, aber die meisten Schilder stehen an Landstraßen
+10 areas, and the digits work with the old 8 and the new 0
+= 10 Gebiete, und die Ziffern gelten mit der alten 8 und der neuen 0
+One digit gives the part of the country, and every sign with a landline helps
+= Eine Ziffer verrät den Landesteil, und jedes Schild mit Festnetznummer hilft
+10 codes, the coast and the north have their own digit
+= 10 Vorwahlen, die Küste und der Norden haben eine eigene Ziffer
+12 codes, one digit for the half of the country
+= 12 Vorwahlen, eine Ziffer für die Hälfte des Landes
+P numbers are on most direction signs outside towns, in ten ranges around the country
+= P-Nummern stehen außerorts auf den meisten Wegweisern, in zehn Blöcken rund ums Land
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre
