@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-129x all
+134x all
 asia
 7x continents
 2x country
@@ -1056,6 +1056,12 @@ style="--i:{0}" class="{1}{2}"
 2x wheel
 2x wide
 
+## pole-letters-taiwan
+Liberty Times
+OSGeo
+Yoxem
+jidanni.org
+
 ## profile.js
 #me
 #new-
@@ -1265,6 +1271,7 @@ quiz
 seen
 2x sound
 view
+
 ## sound.js
 /learn/
 2x class
@@ -1446,6 +1453,8 @@ Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
 Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia
 Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
+Bucharest|Suceava|Botoșani|Iași|Piatra Neamț|Bacău|Vaslui|Galați|Focșani|Buzău|B...#276c8b
+Budapest
 Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Cór...#cab55c
 Edmonton|Victoria|Winnipeg|Fredericton|St. John's|Yellowknife|Halifax|Iqaluit|To...#14ac59
 Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵng|Biên Hòa|Thanh Hóa...#d8fe0b
@@ -1459,9 +1468,12 @@ Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Reykjavík
+Santiago|Arica|Iquique|Antofagasta|Copiapó|La Serena|Valparaíso|Rancagua|Talca|C...#543546
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
 Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheo...#9a7245
+Sofia
 Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
+Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chia...#5ba29a
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wellington
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
@@ -1470,6 +1482,7 @@ india
 ja
 labels/
 thailand-phone
+
 ## tray.js
 m-gain
 m-list
@@ -2497,6 +2510,11 @@ world/side
 Sale
 2x Tasmania
 Young
+
+## road-letters-chile
+Antofagasta
+Biblioteca del Congreso Nacional de Chile
+LBM1948
 
 ## road-letters-malaysia
 CC0 1.0
