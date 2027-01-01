@@ -14371,10 +14371,14 @@ All blocks of numbers, in Dutch.
 = Alle Nummernblöcke, auf Niederländisch.
 Blocks:
 = Blöcke:
-, the same in the
-= , ebenso im
-forum of OpenStreetMap
-= Forum von OpenStreetMap
+, up to N399 also in the
+= , bis N399 auch im
+wiki of OpenStreetMap
+= Wiki von OpenStreetMap
+, from N401 on in its
+= , ab N401 in dessen
+forum
+= Forum
 . The questions are numbers of real roads. A road can go on into the province next to it with the same number. The signs are our own drawings. Borders, towns and road map:
 = . Gefragt werden Nummern echter Straßen. Eine Straße kann mit gleicher Nummer in die Nachbarprovinz weiterlaufen. Die Schilder sind selbst gezeichnet. Grenzen, Orte und Straßenkarte:
 , simplified.

@@ -3,7 +3,7 @@
 Shapes: Natural Earth 1:10m, public domain. Letters on the signs: Nunito (learn/fonts, OFL). After it: natural_earth_towns.py and state_roads.py for the road map.
 
 Sources, checked on January 1, 2027:
-  blocks   https://nl.wikipedia.org/wiki/Provinciale_weg, the same twelve blocks from 401 on in the forum of OpenStreetMap (https://community.openstreetmap.org/t/wegclassificatie-van-binnelandse-wegen/59106); 401 to 550 and the year 1993 also on https://wegnummers.nl/nl/uitleg3.html
+  blocks   https://nl.wikipedia.org/wiki/Provinciale_weg, up to 399 also https://wiki.openstreetmap.org/wiki/The_Netherlands_road_network, the same twelve blocks from 401 on in the forum of OpenStreetMap (https://community.openstreetmap.org/t/wegclassificatie-van-binnelandse-wegen/59106); 401 to 550 and the year 1993 also on https://wegnummers.nl/nl/uitleg3.html
   roads    only numbers that exist: the lists of provincial roads per part of the country in Wikipedia (nl). Of the numbers 175 to 399 in these lists 9 of 10 are in their block, from 401 on nearly all of them
   sign     yellow field, black number: https://en.wikipedia.org/wiki/List_of_provincial_roads_in_the_Netherlands
 Out of the rule: N389 and N394 to N397 are in North Brabant and Limburg, a few numbers below 350 as well. Left out: numbers up to N174 (long roads through several provinces).
