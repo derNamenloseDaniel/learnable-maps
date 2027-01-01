@@ -36,5 +36,5 @@ if __name__ == "__main__":
     zone = [dict(key=z, n=n, a="0" + z, g=z, geom=unary_union([G[k].buffer(.002) for k in C if k[0] == z]).buffer(-.002), city=C[MAIN[z]][2], more=[["Codes", ", ".join("0" + k for k in C if k[0] == z)]] if z != "2" else None) for z, n in ZONE.items()]
     a, b = P(125.75, 38.66), P(129.75, 33.05)
     D = q.write(KEY, LEARN, P, {"1": zone, "2": code}, fit=[*a, *b], base=dict(land=unary_union(nb).simplify(.008), names=[("North Korea", 126.35, 38.5), ("Japan", 130.5, 33.5)], cities=TOWNS), minarea=1.2)
-    I = D["layers"]; I["1"]["items"]["6"]["l"].append(I["2"]["items"]["64"]["l"][0]); q.write_js(f"{LEARN}/data/{KEY}.js", "window.LEARN_DATA", D)  # Jeju lies alone, so it gets its own number
+    I = D["layers"]; I["1"]["items"]["6"]["l"].append(I["2"]["items"]["64"]["l"][0]); u = I["2"]["items"]["52"]["l"][0]; u[0] -= 9.5; u[1] -= 1; q.write_js(f"{LEARN}/data/{KEY}.js", "window.LEARN_DATA", D)  # Jeju lies alone, so it gets its own number. The number of Ulsan stands beside the dot of the city
     print(D["fit"], {k: v["b"] for k, v in D["layers"]["2"]["items"].items()}, os.path.getsize(f"{LEARN}/data/{KEY}.js") // 1000, "KB")
