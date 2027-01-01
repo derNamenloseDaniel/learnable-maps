@@ -37,6 +37,7 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "poland-roads": (q.Proj(14.0, 54.95, 75), "POL", "PL", 5, .35, 45, (1, 43, 37, 60)),
        "finland-roads": (q.Proj(19.0, 70.15, 32), "FIN", "FI", 5, .35, 45, (-8, 54, 60, 74)),
        "sweden-phone": (q.Proj(10.8, 69.1, 30), "SWE", "SE", 5, .35, 45, (-8, 48, 45, 75)), "netherlands-roads": (q.Proj(3.2, 53.65, 128), "NLD", "NL", 5, .35, 45, (-1, 48.5, 12, 56)), "belgium-roads": (q.Proj(2.4, 51.6, 150), "BEL", "BE", 5, .35, 45, (-1, 47, 11, 54)),
+       "taiwan-poles": (q.Proj(119.2, 25.5, 165), "TWN", "TW", 5, .35, 45, (114, 18, 126, 29)),
        "chile-roads": (q.Proj(-73.75, -31.95, 59), "CHL", "CL", 6, .3, 40, (-78, -57, -64, -16)),
        "thailand-roads": (q.Proj(97.2, 20.6, 50), "THA", "TH", 5, .35, 45, (80, -3, 123, 28)),
        "turkey-phone": (q.Proj(25.5, 42.3, 42), "TUR", "TR", 5, .35, 45, (8, 26, 62, 50)),
@@ -112,7 +113,7 @@ if WORLD is None: # the page of the phone codes has the same projection and ever
     old = json.loads(re.search(r"\{.*?\};\n", js(f"geo/{KEY.split('-')[0]}-phone.js")[0], re.S)[0].rstrip().rstrip(";")); t = js(f"geo/{KEY.split('-')[0]}-phone.js")[0]
     write(KEY, dict(roads=old["roads"], rivers=old["rivers"], lakes=old["lakes"], lines=borders(), towns=json.JSONDecoder().raw_decode(t, t.index("[", t.index("LEARN_GEO.towns")))[0])); sys.exit()
 
-m = 60; F = D["fit"]; view = box(F[0] - F[2] * .35, F[1] - F[3] * .35, F[2] * 1.35, F[3] * 1.35); world = box(*WORLD); own = unary_union([poly(v["d"]) for k, v in ITEMS.items() if k not in INSET])
+m = 60; F = D["fit"]; view = box(F[0] - F[2] * .35, F[1] - F[3] * .35, F[2] * 1.35, F[3] * 1.35); world = box(*WORLD); own = unary_union([poly(v["d"]) for k, v in ITEMS.items() if k not in INSET]) if not D["base"].get("own") else poly(D["base"]["own"])  # blocks of a grid are no land
 if KEY == "chile-roads": view = box(-60, -5, 269, 652)  # only the middle piece
 def flat(g): # to the map, with the insets
     o = [q.project(g, P)]
@@ -160,6 +161,7 @@ if FILES:
         R[n] = out
 else:
     BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)]}; mine = own.buffer(1)
+    BARE["TWN"] = [(119, 21.5, 122.5, 25.5), "Road", "Unknown"]
     BARE["CHL"] = [(-76.5, -56, -66, -17), "Road", "Unknown"]
     if A3 in ("MYS", "CHL"): mine = unary_union([own.buffer(1), *AREA.values()])
     for f in rd(os.path.join(G, "ne_roads.geojson"))["features"]:

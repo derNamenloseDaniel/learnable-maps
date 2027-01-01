@@ -14663,3 +14663,142 @@ area
 = Gebiet
 areas
 = Gebiete
+## pole-letters-taiwan
+Pole letters of Taiwan
+= Mastbuchstaben in Taiwan
+The first letter on the plate of a pole is a block on the map. Learn all {n}, in rows from north to south.
+= Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte. Lerne alle {n}, Reihe für Reihe von Nord nach Süd.
+e.g. Hualien or H
+= z. B. Hualien oder H
+The north: A to F
+= Der Norden: A bis F
+Two full rows. B is Taipei.
+= Zwei volle Reihen. B ist Taipeh.
+The middle: G to L
+= Die Mitte: G bis L
+G and H, then J, K, L. There is no I.
+= G und H, dann J, K, L. Ein I gibt es nicht.
+The south: M to W
+= Der Süden: M bis W
+The rows get shorter, T stands alone.
+= Die Reihen werden kürzer, T steht allein.
+Penghu: X and Y
+= Penghu: X und Y
+The islands in the west have the end of the alphabet.
+= Die Inseln im Westen haben das Ende des Alphabets.
+Only a corner of land at Xinfeng, the rest is sea.
+= Nur eine Ecke Land bei Xinfeng, der Rest ist Meer.
+Taipei, Taoyuan, Keelung.
+= Taipeh, Taoyuan, Keelung.
+The northeast cape: Gongliao.
+= Das Kap im Nordosten: Gongliao.
+Hsinchu and Miaoli.
+= Hsinchu und Miaoli.
+Yilan, and the mountains west of it.
+= Yilan und die Berge westlich davon.
+The coast at Su'ao.
+= Die Küste bei Su'ao.
+Taichung and Changhua. Puli is in the last corner.
+= Taichung und Changhua. Puli liegt in der letzten Ecke.
+Hualien and the Taroko gorge.
+= Hualien und die Taroko-Schlucht.
+A strip of coast at Kouhu.
+= Ein Streifen Küste bei Kouhu.
+Douliu, Huwei and Nantou.
+= Douliu, Huwei und Nantou.
+South of Hualien: Fenglin and Guangfu.
+= Südlich von Hualien: Fenglin und Guangfu.
+A strip of coast at Budai.
+= Ein Streifen Küste bei Budai.
+Chiayi and Alishan.
+= Chiayi und Alishan.
+Yuli, and Chenggong at the coast.
+= Yuli, und Chenggong an der Küste.
+Tainan is right at the edge.
+= Tainan liegt genau am Rand.
+Kaohsiung and Pingtung.
+= Kaohsiung und Pingtung.
+The coast south of Kaohsiung: Donggang.
+= Die Küste südlich von Kaohsiung: Donggang.
+The southern tip: Hengchun and Kenting.
+= Die Südspitze: Hengchun und Kenting.
+The northern islands: Jibei.
+= Die nördlichen Inseln: Jibei.
+Magong, the main town.
+= Magong, der Hauptort.
+The first letter is a block
+= Der erste Buchstabe ist ein Feld
+Nearly every pole has a plate with its place. The first letter is a
+= Fast jeder Mast hat eine Tafel mit seinem Ort. Der erste Buchstabe ist ein
+, 80 km wide and 50 km high. Read them like a book: row by row from the top,
+= , 80 km breit und 50 km hoch. Lies sie wie ein Buch, Reihe für Reihe von oben:
+, then
+= , dann
+Green power boxes at a street, a white field with the red code G6227A AE6014
+= Grüne Stromkästen an einer Straße, ein weißes Feld mit dem roten Code G6227A AE6014
+near Taichung
+= bei Taichung
+Then four digits, both from 00 to 99: the first two count from
+= Dann vier Ziffern, je zwei von 00 bis 99: Die ersten beiden zählen von
+west to east
+= West nach Ost
+, the next two from
+= , die nächsten beiden von
+south to north
+= Süd nach Nord
+27 is right of the middle and in the lower part of G.
+= 27 liegt rechts der Mitte und im unteren Teil von G.
+There is
+= Es gibt
+no I
+= kein I
+. U is only water.
+= . U ist nur Wasser.
+OSGeo: Taiwan Power Company grid
+= OSGeo: Raster der Taiwan Power Company
+How the plates are read.
+= Wie man die Tafeln liest (auf Englisch).
+Blocks and rule:
+= Felder und Regel:
+. We calculated the blocks from the coordinates of the grid, the corner of each block is the same in several open programs that read the plates. The numbers in the questions are not copied from poles: they are calculated for a real town in that block. The plates are our own drawings, colors and size differ on the street. Kinmen (Z) and Matsu (S) have their own blocks, they are not in the quiz because we found no second source for their borders. Coast, towns and road map:
+= . Die Felder haben wir aus den Koordinaten des Rasters berechnet, die Ecke jedes Feldes ist in mehreren offenen Programmen gleich, die solche Tafeln lesen. Die gefragten Nummern sind nicht von Masten abgeschrieben, sondern für einen echten Ort in diesem Feld berechnet. Die Tafeln sind selbst gezeichnet, auf der Straße sind Farben und Größe verschieden. Kinmen (Z) und Matsu (S) haben eigene Felder. Sie sind nicht im Quiz, weil wir für ihre Grenzen keine zweite Quelle fanden. Küste, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+A to F
+= A bis F
+Each row has up to three blocks: west, middle, east. B64 is Taipei, E94 is Yilan: 94, so far in the east of E.
+= Jede Reihe hat bis zu drei Felder: West, Mitte, Ost. B64 ist Taipeh, E94 ist Yilan: 94, also weit im Osten von E.
+G to L
+= G bis L
+G is the west coast, H the east coast. J is only a strip of land, so its numbers start with 9: J94.
+= G ist die Westküste, H die Ostküste. J ist nur ein Streifen Land, deshalb beginnen die Nummern mit 9: J94.
+M to W
+= M bis W
+M and P are the coast, N and Q the plain, O and R the east. P97 is Tainan, Q09 is Kaohsiung.
+= M und P sind die Küste, N und Q die Ebene, O und R der Osten. P97 ist Tainan, Q09 ist Kaohsiung.
+X and Y
+= X und Y
+All letters
+= Alle Buchstaben
+Letters
+= Buchstaben
+block
+= Feld
+blocks
+= Felder
+Flat islands. The main town Magong is Y39.
+= Flache Inseln. Der Hauptort Magong ist Y39.
+Two more islands at the coast of China:
+= Zwei weitere Inseln an der Küste Chinas:
+is Kinmen,
+= ist Kinmen,
+is Matsu.
+= ist Matsu.
+The east coast from north to south: C, F, E, H, L, O, R. The west coast: A, D, G, K, N, Q, T, V.
+= Die Ostküste von Nord nach Süd: C, F, E, H, L, O, R. Die Westküste: A, D, G, K, N, Q, T, V.
+Taiwan
+= Taiwan
+Taitung.
+= Taitung.
+Orchid Island.
+= Orchideeninsel.

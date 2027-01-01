@@ -24,6 +24,7 @@ window.LEARN_USE = {
   "world-poles":{"easy":[3, "Masten stehen in den meisten Runden, und diese sind leicht zu unterscheiden"], "middle":[2, "Hilft in Ländern mit wenig Text"], "hard":[1, "Kleine Details, nur für alle, die die leichten kennen"]},
   "world-pairs":{"asia":[2, "Klärt die Paare, die am meisten Punkte kosten"], "europe":[2, "In Europa sehen sich die meisten Länder ähnlich"], "america":[2, "Unterscheidet Nachbarn, die beide Spanisch sprechen"]},
   "japan-poles":{"plate":[2, "Plaketten hängen an den meisten Masten und nennen die Region"], "guy":[2, "Gelbe Hüllen sind häufig und schnell verglichen"]},
+  "taiwan-poles":{"letter":[3, "Tafeln sind an den meisten Masten, und der Buchstabe ist ein Feld von 80 mal 50 km"]},
   "indonesia-poles":{"top":[1, "26 Mastspitzen, dauert lange"], "paint":[1, "Sechs Fälle, nur wenn du die Farbe siehst"]},
   "india-poles":{"top":[1, "Viele Bundesstaaten haben denselben Mast"], "body":[1, "Seltene Bemalung, hilft nur bei einigen Bundesstaaten"]},
   "india-languages":{"all":[3, "Schilder mit Schrift stehen in Indien in fast jeder Runde"], "bn":[2, "Unterscheidet Indien und Bangladesch auf einen Blick"]},

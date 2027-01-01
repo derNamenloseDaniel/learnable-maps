@@ -5177,3 +5177,32 @@ Bolivia
 = Bolivien
 Peru
 = Peru
+## pole-letters-taiwan
+Hsinchu and Miaoli
+= Hsinchu und Miaoli
+Taichung and Changhua
+= Taichung und Changhua
+Hualien and Taroko
+= Hualien und Taroko
+Yunlin and Nantou
+= Yunlin und Nantou
+Chiayi and Alishan
+= Chiayi und Alishan
+Yuli and Chenggong
+= Yuli und Chenggong
+Kaohsiung and Pingtung
+= Kaohsiung und Pingtung
+Orchid Island
+= Orchideeninsel
+Taipei
+= Taipeh
+Taoyuan and Keelung
+= Taoyuan und Keelung
+Fenglin and Guangfu
+= Fenglin und Guangfu
+Donggang and Fangliao
+= Donggang und Fangliao
+Northern Penghu
+= Nördliches Penghu
+Southern Penghu
+= Südliches Penghu

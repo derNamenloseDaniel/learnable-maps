@@ -23,6 +23,7 @@ window.LEARN_USE = {
   "world-poles":{"easy":[3, "Poles are in most rounds, and these are easy to tell apart"], "middle":[2, "Helps in countries without much text"], "hard":[1, "Small details, only for those who know the easy ones"]},
   "world-pairs":{"asia":[2, "Settles the pairs that cost most points"], "europe":[2, "Europe has the most countries that look alike"], "america":[2, "Settles Spanish-speaking neighbors"]},
   "japan-poles":{"plate":[2, "Plates are on most poles and name the region"], "guy":[2, "Yellow covers are frequent and quick to compare"]},
+  "taiwan-poles":{"letter":[3, "Plates are on most poles, and the letter is a block of 80 by 50 km"]},
   "indonesia-poles":{"top":[1, "26 pole tops, slow to learn"], "paint":[1, "Six cases, only if you see the paint"]},
   "india-poles":{"top":[1, "Many states share the same pole"], "body":[1, "Rare paint, good only for some states"]},
   "india-languages":{"all":[3, "Signs with script are in nearly every round in India"], "bn":[2, "Tells India from Bangladesh at one glance"]},

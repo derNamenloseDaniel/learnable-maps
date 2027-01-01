@@ -30,6 +30,8 @@ The first digit of an N road gives the province away: Where is the N92?
 = 25 Buchstaben von A im Norden bis Y im Süden.
 The letter on a small road sign gives the area away: Where is the S-40?
 = Der Buchstabe auf einem kleinen Straßenschild verrät das Gebiet: Wo ist die S-40?
+Taiwan
+= Taiwan
 ## quiz.js
 from
 = von
@@ -5747,6 +5749,12 @@ Malaysia. The letter on a small road gives the state away: learn all 12.
 = Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12.
 South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
 = Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
+Pole letters
+= Mastbuchstaben
+The first letter on the plate of a pole is a block on the map.
+= Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte.
+The plate on a pole gives the place away: Where does it start with H?
+= Die Tafel am Mast verrät den Ort: Wo beginnt sie mit H?
 ## use.js
 Eight zones in a country that looks the same everywhere
 = Acht Zonen in einem Land, das überall gleich aussieht
@@ -5758,6 +5766,8 @@ Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map
 = Auf fast jeder kleinen Straße, und das Alphabet folgt der Karte
+Plates are on most poles, and the letter is a block of 80 by 50 km
+= Tafeln sind an den meisten Masten, und der Buchstabe ist ein Feld von 80 mal 50 km
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

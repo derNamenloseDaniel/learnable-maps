@@ -51,7 +51,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-126x all
+127x all
 asia
 7x continents
 2x country
@@ -991,6 +991,12 @@ style="--i:{0}" class="{1}{2}"
 2x wheel
 2x wide
 
+## pole-letters-taiwan
+Liberty Times
+OSGeo
+Yoxem
+jidanni.org
+
 ## profile.js
 #me
 #new-
@@ -1197,6 +1203,7 @@ quiz
 seen
 2x sound
 view
+
 ## sound.js
 /learn/
 2x class
@@ -1392,6 +1399,7 @@ Santiago|Arica|Iquique|Antofagasta|Copiapó|La Serena|Valparaíso|Rancagua|Talca
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
 Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheo...#9a7245
 Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
+Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chia...#5ba29a
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
 Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
@@ -1399,6 +1407,7 @@ india
 ja
 labels/
 thailand-phone
+
 ## tray.js
 m-gain
 m-list
