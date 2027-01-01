@@ -2,7 +2,7 @@
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
 ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, new-zealand-roads and iceland-roads (roads and towns: new_zealand_roads.py, iceland_roads.py),
 denmark-roads (towns: denmark_roads.py), kenya-postal (towns: kenya_postal.py), ghana-phone and nigeria-states (towns: west_africa.py), botswana-roads, botswana-phone, namibia-roads, namibia-phone and eswatini-phone (towns: africa_south.py),
-netherlands-roads, belgium-roads, sweden-phone, chile-roads, taiwan-poles, romania-phone, serbia-phone, slovenia-phone, estonia-roads, latvia-roads, lithuania-phone, bosnia-phone, montenegro-phone, macedonia-phone, bulgaria-roads, hungary-roads, greece-phone, portugal-phone and croatia-phone (towns: greece_phone.py, portugal_phone.py, croatia_phone.py), czechia-phone and slovakia-phone (towns: wikidata_towns.py), ukraine-roads and colombia-phone (the same),
+netherlands-roads, belgium-roads, sweden-phone, chile-roads, taiwan-poles, cambodia-roads, laos-phone, srilanka-phone, bangladesh-phone, nepal-phone, bhutan-phone, romania-phone, serbia-phone, slovenia-phone, estonia-roads, latvia-roads, lithuania-phone, bosnia-phone, montenegro-phone, macedonia-phone, bulgaria-roads, hungary-roads, greece-phone, portugal-phone and croatia-phone (towns: greece_phone.py, portugal_phone.py, croatia_phone.py), czechia-phone and slovakia-phone (towns: wikidata_towns.py), ukraine-roads and colombia-phone (the same),
 turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
 kazakhstan-phone (towns: kazakhstan_phone.py), kyrgyzstan-phone (towns: kyrgyzstan_phone.py), georgia-phone (towns: georgia_phone.py), israel-roads (towns: israel_roads.py), jordan-phone (towns: jordan_phone.py), australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
@@ -61,6 +61,12 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "bosnia-phone": (q.Proj(15.7, 45.3, 155), "BIH", "BA", 5, .35, 45, (11, 39, 24, 49)),
        "montenegro-phone": (q.Proj(18.4, 43.6, 250), "MNE", "ME", 5, .35, 45, (14, 39, 24, 47)),
        "macedonia-phone": (q.Proj(20.4, 42.4, 220), "MKD", "MK", 5, .35, 45, (17, 38, 26, 45)),
+       "cambodia-roads": (q.Proj(102.1, 14.95, 125), "KHM", "KH", 5, .35, 45, (95, 5, 115, 20)),
+       "srilanka-phone": (q.Proj(79.4, 9.95, 190), "LKA", "LK", 5, .35, 45, (74, 2, 88, 14)),
+       "bangladesh-phone": (q.Proj(88.0, 26.65, 130), "BGD", "BD", 5, .35, 45, (82, 16, 99, 31)),
+       "nepal-phone": (q.Proj(79.9, 30.6, 130), "NPL", "NP", 5, .35, 45, (74, 21, 94, 36)),
+       "bhutan-phone": (q.Proj(88.6, 28.45, 300), "BTN", "BT", 5, .35, 45, (85, 23, 96, 32)),
+       "laos-phone": (q.Proj(99.9, 22.65, 82), "LAO", "LA", 5, .35, 45, (90, 8, 117, 28)),
        "taiwan-poles": (q.Proj(119.2, 25.5, 165), "TWN", "TW", 5, .35, 45, (114, 18, 126, 29)),
        "chile-roads": (q.Proj(-73.75, -31.95, 59), "CHL", "CL", 6, .3, 40, (-78, -57, -64, -16)),
        "thailand-roads": (q.Proj(97.2, 20.6, 50), "THA", "TH", 5, .35, 45, (80, -3, 123, 28)),
@@ -200,6 +206,12 @@ else:
     BARE["BIH"] = [(15.7, 42.5, 19.7, 45.3), "Road", "Unknown"]
     BARE["MNE"] = [(18.4, 41.8, 20.4, 43.6), "Road", "Unknown"]
     BARE["MKD"] = [(20.4, 40.8, 23.1, 42.4), "Road", "Unknown"]
+    BARE["KHM"] = [(102.1, 10.2, 107.8, 14.9), "Road", "Unknown"]
+    BARE["LKA"] = [(79.5, 5.8, 82, 9.9), "Road", "Unknown"]
+    BARE["BGD"] = [(88, 20.5, 92.7, 26.7), "Road", "Unknown"]
+    BARE["NPL"] = [(80, 26.3, 88.3, 30.5), "Road", "Unknown"]
+    BARE["BTN"] = [(88.7, 26.6, 92.2, 28.4), "Road", "Unknown"]
+    BARE["LAO"] = [(99.9, 13.7, 107.9, 22.7), "Road", "Unknown"]
     BARE["TWN"] = [(119, 21.5, 122.5, 25.5), "Road", "Unknown"]
     BARE["CHL"] = [(-76.5, -56, -66, -17), "Road", "Unknown"]
     if A3 in ("MYS", "CHL"): mine = unary_union([own.buffer(1), *AREA.values()])

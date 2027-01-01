@@ -2,6 +2,38 @@
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
 ## catalog.js
+One code for each province, and the first digit is the part of the country.
+= Eine Vorwahl für jede Provinz, und die erste Ziffer ist der Landesteil.
+The first digit is the main road, 1 to 7 clockwise around Phnom Penh.
+= Die erste Ziffer ist die Hauptstraße, 1 bis 7 im Uhrzeigersinn um Phnom Penh.
+Two digits give the part of the country away: Where is 071?
+= Zwei Ziffern verraten den Landesteil: Wo ist 071?
+The first digit gives the main road away: Where is road 57?
+= Die erste Ziffer verrät die Hauptstraße: Wo ist Straße 57?
+29 area codes, and the first digit is the part of the island.
+= 29 Vorwahlen, und die erste Ziffer ist der Teil der Insel.
+The first digit is the part of the country.
+= Die erste Ziffer ist der Landesteil.
+One digit gives the part of the country away: Where is 0821?
+= Eine Ziffer verrät den Landesteil: Wo ist 0821?
+Two digits give the part of the island away: Where is 081?
+= Zwei Ziffern verraten den Teil der Insel: Wo ist 081?
+Sri Lanka
+= Sri Lanka
+Bangladesh
+= Bangladesch
+Nepal
+= Nepal
+Bhutan
+= Bhutan
+The first digit rises from east to west, only Kathmandu has the 1.
+= Die erste Ziffer steigt von Ost nach West, nur Kathmandu hat die 1.
+2 3 4 in the north and 5 6 7 in the south run from west to east, 8 is Paro.
+= 2 3 4 im Norden und 5 6 7 im Süden laufen von West nach Ost, 8 ist Paro.
+One digit gives the valley away: Where is 08?
+= Eine Ziffer verrät das Tal: Wo ist 08?
+The first digit rises from east to west: Where is 061?
+= Die erste Ziffer steigt von Ost nach West: Wo ist 061?
 Ghana
 = Ghana
 10 area codes, and the letters of addresses.
@@ -255,6 +287,14 @@ slower
 written
 = geschrieben
 ## *
+Cambodia: road numbers. The first digit is the big road: 4 goes to Sihanoukville, 6 to Siem Reap
+= Kambodscha: Straßennummern. Die erste Ziffer ist die große Straße: 4 führt nach Sihanoukville, 6 nach Siem Reap
+Laos: phone codes. 071 is Luang Prabang, 021 is Vientiane
+= Laos: Vorwahlen. 071 ist Luang Prabang, 021 ist Vientiane
+Nepal: phone codes. The digit after the 0 climbs from 2 in the east to 9 in the far west, and 061 is Pokhara
+= Nepal: Vorwahlen. Die Ziffer nach der 0 steigt von 2 im Osten bis 9 im fernen Westen, und 061 ist Pokhara
+Sri Lanka, Bangladesh and Bhutan: phone codes. 021 in Sri Lanka is Jaffna, in the far north
+= Sri Lanka, Bangladesch und Bhutan: Vorwahlen. 021 ist in Sri Lanka Jaffna, ganz im Norden
 Privacy: the text now says party, as everywhere else, no longer live duel
 = Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell
 Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú
@@ -6319,6 +6359,18 @@ The plate on a pole gives the place away: Where does it start with H?
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
 ## use.js
+Most numbers on signs are mobile, but one area code is one province
+= Die meisten Nummern auf Schildern sind Handynummern, aber eine Vorwahl ist eine Provinz
+Kilometer stones and signs show the number, and coverage follows the main roads
+= Kilometersteine und Schilder zeigen die Nummer, und die Bilder folgen den Hauptstraßen
+Shop boards often end with a landline number, and one code is a district or less
+= Ladenschilder enden oft mit einer Festnetznummer, und eine Vorwahl ist höchstens ein Distrikt
+Most numbers on signs are mobile, old boards still show the area code
+= Die meisten Nummern auf Schildern sind Handynummern, alte Tafeln zeigen noch die Vorwahl
+Many numbers on signs are mobile, but one landline digit gives the part of the country
+= Viele Nummern auf Schildern sind Handynummern, aber eine Ziffer im Festnetz verrät den Landesteil
+Few shops and mostly mobile numbers, but one digit gives one or two valleys
+= Wenige Läden und meist Handynummern, aber eine Ziffer verrät ein oder zwei Täler
 Only five digits, but many signs show mobile numbers
 = Nur fünf Ziffern, aber viele Schilder zeigen Handynummern
 Two digits lead to the town, but many numbers are mobile
