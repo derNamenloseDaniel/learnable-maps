@@ -5934,6 +5934,22 @@ First you click, then the place is marked and you write its name or number. Only
 = Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
+Lessons: the big rounds are written, too
+= Lektionen: Auch die großen Runden werden geschrieben
+Where a lesson asks the whole map at once, you now write the answers as well. Only what you can write down is really learned.
+= Wo eine Lektion die ganze Karte auf einmal fragt, schreibst du die Antworten jetzt auch. Nur was du aufschreiben kannst, hast du wirklich gelernt.
+You know all {0} {1} now!
+= Du kennst jetzt alle {0} {1}!
+You know all {0} areas now!
+= Du kennst jetzt alle {0} Gebiete!
+You know them all now!
+= Du kennst sie jetzt alle!
+Try it in a real round before you go on.
+= Probier es in einer echten Runde, bevor es weitergeht.
+You can try it already, more comes later.
+= Du kannst es schon ausprobieren, später kommt noch mehr.
+Repeat {0}
+= {0} wiederholen
 New content
 = Neue Inhalte
 New in the lesson. It counts half until you have done it

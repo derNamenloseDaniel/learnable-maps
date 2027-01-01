@@ -164,6 +164,8 @@ All 26 cantons
 = Alle 26 Kantone
 12 at a time. What you find is ticked off.
 = Je 12 auf einmal. Was du findest, wird abgehakt.
+Now all at once. What you miss comes again.
+= Jetzt alle auf einmal. Was falsch war, kommt noch mal.
 Ready for the quiz
 = Bereit für das Quiz
 
@@ -2146,8 +2148,8 @@ The third digit: closer
 = Die dritte Ziffer: näher dran
 All 82 together
 = Alle 82 zusammen
-Now 3 digits across the whole country, in short rounds. Zoom in where the areas are small. A missed one comes back.
-= Jetzt 3 Ziffern im ganzen Land, in kurzen Runden. Vergrößere, wo die Gebiete klein sind. Was falsch war, kommt noch mal.
+Now 3 digits across the whole country, all at once. Zoom in where the areas are small. A missed one comes back.
+= Jetzt 3 Ziffern im ganzen Land, alle auf einmal. Vergrößere, wo die Gebiete klein sind. Was falsch war, kommt noch mal.
 The fourth digit: the town
 = Die vierte Ziffer: der Ort
 Follow the number from the pink sign, 3725 588009. Each digit zooms in further.
@@ -5091,8 +5093,6 @@ all provinces
 Now all of them.
 = Jetzt alle.
 
-Now all of them, 12 at a time.
-= Jetzt alle, je 12 auf einmal.
 The big islands
 = Die großen Inseln
 you know the provinces and the islands
@@ -11754,8 +11754,6 @@ All prefectures
 = Alle Präfekturen
 all prefectures
 = alle Präfekturen
-All 47, 12 at a time. What you find is ticked off.
-= Alle 47, immer 12 auf einmal. Was du findest, wird abgehakt.
 Kanji: mountain, river, island
 = Kanji: Berg, Fluss, Insel
 kanji
@@ -12327,8 +12325,6 @@ All departments
 = Alle Départements
 all departments
 = alle Départements
-All 96, 12 at a time. What you find is ticked off.
-= Alle 96, je 12 auf einmal. Was du findest, wird abgehakt.
 you know every department by name
 = du kennst jedes Département beim Namen
 the numbers are next
