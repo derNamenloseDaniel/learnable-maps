@@ -35,4 +35,5 @@ if __name__ == "__main__":
     items = [dict(key=k, n=n, a="0" + k, g=k, geom=G[k].buffer(.003).buffer(-.003).simplify(.003), city=xy[c]) for k, (n, c) in C.items()]
     F = q.rd(f"{SRC}/ne_10m_admin_0_countries.geojson")["features"]; nb = unary_union([make_valid(q.shape(f["geometry"])).intersection(view) for f in F if f["properties"]["ADM0_A3"] != "ARE"]).simplify(.006)
     D = q.write(KEY, LEARN, P, {"1": items}, base=dict(land=nb, names=[("Saudi Arabia", 52.9, 22.6), ("Oman", 56.35, 23.9), ("Qatar", 51.25, 24.9), ("Iran", 54.6, 26.75)], cities=CITIES), minarea=1)
+    f = f"{LEARN}/data/{KEY}.js"; t = open(f, encoding="utf-8").read(); old = '"l":[[658.2,60.2,14.3],'; assert t.count(old) == 1; open(f, "w", encoding="utf-8", newline="").write(t.replace(old, '"l":[[664.5,38,11],'))  # 07 north of the town Ras Al Khaimah: on a phone it lay on its dot after an answer
     print(D["fit"], {k: (v["b"], v["l"]) for k, v in D["layers"]["1"]["items"].items()}, os.path.getsize(f"{LEARN}/data/{KEY}.js") // 1000, "KB")
