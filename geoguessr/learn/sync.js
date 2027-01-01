@@ -48,7 +48,7 @@ window.Sync = (() => {
     if (path[0] === "learn.runs" && path.length === 1 && (a === undefined || b === undefined)) return a ?? b; // a device with an older version of the site does not know it and leaves it out
     if (eq(a, b)) return a; if (path.length) { if (eq(a, o)) return b; if (eq(b, o)) return a; }
     if ((isMap(a) || a === undefined) && (isMap(b) || b === undefined) && (isMap(a) || isMap(b))) {
-      const r = {}, p = isMap(o) ? o : {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) { const v = merge(p[k], a?.[k], b?.[k], [...path, k]); if (v !== undefined) r[k] = v; } return r;
+      const r = {}, p = isMap(o) ? o : {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) { const v = merge(p[k], a?.[k], b?.[k], [...path, k]); if (v !== undefined) r[k] = v; } if (path[0] === "learn.runs" && r.c) delete r.b; /* the closest one is only there until one is without a mistake */ return r;
     }
     return both(path, o, a, b);
   }

@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.52", at:"2027-01-01T14:32+01:00", list:[["new", "Your rounds: every quiz keeps your last 5 rounds and two best times, one without mistakes and one with. Click the clock beside your progress."], ["new", "Your rounds show what still gets stuck, and you can practice just that."]]},
     {v:"2.51", at:"2027-01-01T14:23+01:00", list:[["new", "Our plan in the patch notes shows the one big goal we work on and how far we are"]]},
     {v:"2.50", at:"2027-01-01T14:12+01:00", list:[["new", "New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself."], ["new", "Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east."]]},
     {v:"2.49", at:"2027-01-01T14:03+01:00", list:[["new", "Quiz of the day: a calendar with your medal for every day and your streak."], ["fixed", "Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця."], ["better", "Arrow signs and road lines: after a miss you see what the country you clicked has, as a picture and in words."]]},
@@ -158,7 +159,7 @@
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
   const COUNTRIES = [34, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
-  const PLAN = {goal:"A quiz for every country", done:COUNTRIES, side:["Look at your last rounds", "Learnable Maps as an app on your phone"], next:`Recognize all ${ALL} countries and territories, even Christmas Island`};
+  const PLAN = {goal:"A quiz for every country", done:COUNTRIES, side:["Learnable Maps as an app on your phone"], next:`Recognize all ${ALL} countries and territories, even Christmas Island`};
   const KINDS = [["new", "M8 2v12M2 8h12", "New"], ["better", "M8 14V3M3 8l5-5 5 5", "Better"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Fixed"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
   const bars = list => `<span class="nbars">${KINDS.map(([k, , t]) => [k, t, list.filter(q => q[0] === k).length]).filter(q => q[2]).map(([k, t, n]) => `<span class="${k}" style="flex-grow:${n}">${icon(k)}<b>${n}</b> ${t}</span>`).join("")}</span>`;

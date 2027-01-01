@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.52", at:"2027-01-01T14:32+01:00", list:[["new", "Deine Runden: Jedes Quiz merkt sich deine letzten 5 Runden und zwei Bestzeiten, eine ohne Fehler und eine mit. Klick auf die Uhr neben deinem Fortschritt."], ["new", "Deine Runden zeigen, wo es noch hakt, und du kannst genau das üben."]]},
     {v:"2.51", at:"2027-01-01T14:23+01:00", list:[["new", "„Unser Plan“ in den Neuigkeiten zeigt das große Ziel, an dem wir arbeiten, und wie weit wir sind"]]},
     {v:"2.50", at:"2027-01-01T14:12+01:00", list:[["new", "Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst."], ["new", "Island: Die erste Ziffer einer Straße läuft im Uhrzeigersinn um die Insel, von der 2 im Süden bis zur 9 im Osten."]]},
     {v:"2.49", at:"2027-01-01T14:03+01:00", list:[["new", "Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie."], ["fixed", "Ähnliche Länder: Nach einem Fehler steht neben dem Wort für Straße das Wort des anderen Landes, etwa улица und вулиця."], ["better", "Pfeiltafeln und Straßenlinien: Nach einem Fehler siehst du, was das angeklickte Land hat, als Bild und in Worten."]]},
@@ -159,7 +160,7 @@
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
   const COUNTRIES = [34, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
-  const PLAN = {goal:"Ein Quiz für jedes Land", done:COUNTRIES, side:["Deine letzten Runden ansehen", "Learnable Maps als App auf dem Handy"], next:`Alle ${ALL} Länder und Gebiete erkennen, sogar die Weihnachtsinsel`};
+  const PLAN = {goal:"Ein Quiz für jedes Land", done:COUNTRIES, side:["Learnable Maps als App auf dem Handy"], next:`Alle ${ALL} Länder und Gebiete erkennen, sogar die Weihnachtsinsel`};
   const KINDS = [["new", "M8 2v12M2 8h12", "Neu"], ["better", "M8 14V3M3 8l5-5 5 5", "Besser"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Behoben"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
   const bars = list => `<span class="nbars">${KINDS.map(([k, , t]) => [k, t, list.filter(q => q[0] === k).length]).filter(q => q[2]).map(([k, t, n]) => `<span class="${k}" style="flex-grow:${n}">${icon(k)}<b>${n}</b> ${t}</span>`).join("")}</span>`;
