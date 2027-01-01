@@ -40,5 +40,5 @@ if __name__ == "__main__":
     Z, hit = zones(T, land, step=1.5, near=2, smooth=3, crumb=.03); print({k: float(h) for k, h in hit.items()}); xy = {n: (n, x, y) for n, x, y, _ in CITIES}
     items = [dict(key=k, n=n, g=g, geom=Z[k], city=xy[c]) for k, (n, g, c) in C.items()]
     F = q.rd(f"{SRC}/ne_10m_admin_0_countries.geojson")["features"]; nb = unary_union([make_valid(q.shape(f["geometry"])).intersection(view) for f in F if f["properties"]["ADM0_A3"] != "GEO"] + [abkh]).difference(land.buffer(.001)).simplify(.006)
-    D = q.write(KEY, LEARN, P, {"1": items}, base=dict(land=nb, names=[("Russia", 44.3, 43.1), ("Turkey", 42.6, 41.2), ("Armenia", 44.5, 40.95), ("Azerbaijan", 46.2, 41.1), ("Abkhazia", 41.3, 42.95)], cities=CITIES), minarea=1)
+    D = q.write(KEY, LEARN, P, {"1": items}, base=dict(land=nb, names=[("Russia", 44.3, 43.1), ("Turkey", 42.6, 41.2), ("Armenia", 44.5, 40.95), ("Azerbaijan", 46.12, 40.82), ("Abkhazia", 41.3, 42.95)], cities=CITIES), minarea=1)
     print(D["fit"], {k: (v["b"], v["l"]) for k, v in D["layers"]["1"]["items"].items()}, os.path.getsize(f"{LEARN}/data/{KEY}.js") // 1000, "KB")
