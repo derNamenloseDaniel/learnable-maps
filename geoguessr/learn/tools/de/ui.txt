@@ -6110,6 +6110,10 @@ First you click, then the place is marked and you write its name or number. Only
 = Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
+Lessons: at the end the whole map at once
+= Lektionen: am Ende die ganze Karte auf einmal
+After the last part the whole map comes once, everything in one round. Only then do you really know it.
+= Nach dem letzten Teil kommt die ganze Karte dran, alles in einer Runde. Erst dann kannst du sie wirklich.
 Lessons: the big rounds are written, too
 = Lektionen: Auch die großen Runden werden geschrieben
 Where a lesson asks the whole map at once, you now write the answers as well. Only what you can write down is really learned.
