@@ -225,6 +225,12 @@ slower
 written
 = geschrieben
 ## *
+Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again
+= Lektionen: Die ganze Karte auf einmal, in einer Runde. Bei Alle 34 Provinzen in Vietnam klickst du alle 34, dann schreibst du sie. Eine Pause behält, was du gefunden hast, und nur was falsch war, kommt noch mal
+When you know the whole map, the lesson sends you to GeoGuessr first. Halfway through it only offers it
+= Kannst du die ganze Karte, schickt dich die Lektion zuerst auf GeoGuessr. Mittendrin bietet sie es nur an
+Estonia: every number of a block counts when you write it, 25 as well as 26
+= Estland: Beim Schreiben zählt jede Nummer eines Blocks, die 25 genauso wie die 26
 Ukraine: T 2502 is in the Chernihiv region, the first two digits of a T road give you one of 25 regions
 = Ukraine: Die T 2502 ist in der Region Tschernihiw, die ersten zwei Ziffern einer T-Straße verraten eine von 25 Regionen
 Ecuador: E35 runs through the Andes, E15 along the coast. Green signs work too: E491 is between E30 and E40
@@ -4997,11 +5003,11 @@ Next one in
 = {0}{1} von 30 Punkten
 Quiz of the day
 = Quiz des Tages
-Yesterday’s quiz is still open.
-= Das Quiz von gestern ist noch offen.
-Question {0} of 10 is waiting.
-= Frage {0} von 10 wartet.
-10 questions, the same for everybody.
+Open since yesterday.
+= Noch offen von gestern.
+Question {0} of 10.
+= Frage {0} von 10.
+10 questions, same for all.
 = 10 Fragen, für alle gleich.
 {0}Share
 = {0}Teilen
@@ -6091,7 +6097,7 @@ Spain: you now learn the rule behind the numbers of national roads. The first di
 Spain: after your answer the map shows the course of the road.
 = Spanien: Nach deiner Antwort zeigt die Karte den Verlauf der Straße.
 Spain: the sign N-550 stood for all roads from N-500 to N-599. The N-550 itself is only in Galicia.
-= Spanien: Das Schild N-550 stand für alle Straßen von N-500 bis N-599. Die N-550 selbst gibt es nur in Galicien.
+= Spanien: Das Schild N-550 stand für alle Straßen von N-500 bis N-599. Die N-550 selbst gibt es nur in Galicia.
 Quiz: city names on the map stay where they are when you answer. The label of the answer gets its own free spot.
 = Quiz: Städtenamen auf der Karte bleiben beim Antworten, wo sie sind. Die Beschriftung der Lösung bekommt ihren eigenen freien Platz.
 Lessons: a click on a green, already solved area no longer counts as a mistake.
@@ -6120,6 +6126,22 @@ First you click, then the place is marked and you write its name or number. Only
 = Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
+Lessons: the big rounds are written, too
+= Lektionen: Auch die großen Runden werden geschrieben
+Where a lesson asks the whole map at once, you now write the answers as well. Only what you can write down is really learned.
+= Wo eine Lektion die ganze Karte auf einmal fragt, schreibst du die Antworten jetzt auch. Nur was du aufschreiben kannst, hast du wirklich gelernt.
+You know all {0} {1} now!
+= Du kennst jetzt alle {0} {1}!
+You know all {0} areas now!
+= Du kennst jetzt alle {0} Gebiete!
+You know them all now!
+= Du kennst sie jetzt alle!
+Try it in a real round before you go on.
+= Probier es in einer echten Runde, bevor es weitergeht.
+You can try it already, more comes later.
+= Du kannst es schon ausprobieren, später kommt noch mehr.
+Repeat {0}
+= {0} wiederholen
 New content
 = Neue Inhalte
 New in the lesson. It counts half until you have done it
