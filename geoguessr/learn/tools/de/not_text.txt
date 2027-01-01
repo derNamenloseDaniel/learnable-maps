@@ -608,10 +608,9 @@ synced
 
 ## lesson.js
 2x #ask
-2x #ask #write
+#ask #write
 #ask .bar i
 #ask .flame
-2x #ask .wtop
 3x #learn
 #read .anat
 #stage
@@ -626,6 +625,7 @@ synced
 #write
 2x #zh
 4x .tmsg
+2x .wtop
 aside
 6x asked
 auto
@@ -996,7 +996,6 @@ two
 
 ## picker.js
 #score
---half
 ;color:#fff
 afterend
 all
@@ -1349,10 +1348,9 @@ win
 
 ## teach.js
 2x #ask
-2x #ask #write
+#ask #write
 #ask .bar i
 #ask .flame
-2x #ask .wtop
 2x #find
 #go
 #hud
@@ -1372,6 +1370,8 @@ win
 5x .tbody
 .tfoot
 8x .tmsg
+2x .wtip
+2x .wtop
 /From
 /To
 all

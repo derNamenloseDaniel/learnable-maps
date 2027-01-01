@@ -152,14 +152,14 @@ if (C.lesson) (() => {
     if (t.write) return askWrite(ok); const by = ASKS[now.s.by]?.(t.key);
     $("#ask").innerHTML = `${flame(t.streak || 0)}${t.stage ? partTag(t.stage, now.s.write ? 3 : 2) : ""}<div id="num" class="${by ? now.s.by : t.kind === "name" ? "name" : L.ask + photoBox()}">${by ? by[0] : t.kind === "name" ? `<span>${esc(t.part.n)}</span>` : question(t.key)}</div><p class="tmsg">${ok ? `${t.kind === "item" && needOf(t.key) > 1 ? `${TASKS.image()}<br>` : ""}<span class="yes">✓ ${ok}</span>` : t.stage ? `${t.stage === 1 ? "The numbers come in order." : "Any order now, without the lines."} Click the area this number is from.` : by ? by[1] : now.s.task || (t.kind === "name" ? `Click this ${word()} on the map.` : t.kind === "part" ? `Which ${word()} is it in? Click the ${word()}.` : TASKS[L.ask]())}</p><div class="bar"><i style="width:${t.done / t.n * 100}%"></i></div>`; $(".tbody").scrollTop = 0; if (ok) plusOne(box.querySelector("#ask .bar"), "end"); look();
   }
-  /* the place is marked, its name is written. The field stays the same one the whole time, or the keyboard of a phone would close after every answer */
+  /* the place is marked, its name is written. The field stays the same one the whole time, or the keyboard of a phone would close after every answer. Nothing moves it either: what is said has its room above it, the hint comes below */
   function askWrite(ok) {
     const t = lesson.test, num = L.ask === "number", task = num ? "The area is marked on the map. Write its number." : `The ${AREA()[0]} is marked on the map. Write the name${L.areas ? ` of its ${L.unit[0]}` : ""}.`;
     if (!$("#ask #write")) {
-      $("#ask").innerHTML = writeBox(num ? "Number" : `Name of the ${esc(L.unit[0])}`, num, now.pool.every(k => /^[\d/–]+$/.test(codeOf(k)))); place();
+      const digits = num && now.pool.every(k => /^[\d/–]+$/.test(codeOf(k))); $("#ask").innerHTML = `<p class="tmsg two"></p><form id="write"><input id="wr" type="text"${num ? ` maxlength="8"${digits ? ' inputmode="numeric"' : ""}` : ""} autocomplete="off" autocapitalize="${num ? "off" : "words"}" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer" placeholder="${num ? "Number" : `Name of the ${esc(L.unit[0])}`}"><button class="btn main">OK</button></form><div class="row"><button class="btn" id="tshow" type="button">Show me</button><span class="wtop"></span></div><div class="bar"><i></i></div><p class="wtip small soft"></p>`;
       $("#write").onsubmit = e => { e.preventDefault(); check($("#wr").value); }; $("#tshow").onclick = () => { if (!lesson.test.reveal) wrongWord(null); toField(); };
     }
-    $("#ask .wtop").innerHTML = flame(t.streak || 0); $("#tshow").disabled = false; $(".tmsg").innerHTML = `${ok ? `<span class="yes">✓ ${ok}</span><br>` : ""}${task}`; $("#wr").value = ""; $("#ask .bar i").style.width = t.done / t.n * 100 + "%"; $(".tbody").scrollTop = 0;
+    $(".wtop").innerHTML = flame(t.streak || 0); $(".wtip").textContent = ""; $("#tshow").disabled = false; $(".tmsg").innerHTML = ok ? `<span class="yes">✓ ${ok}</span>` : task; $("#wr").value = ""; $("#ask .bar i").style.width = t.done / t.n * 100 + "%"; $(".tbody").scrollTop = 0;
     if (ok) plusOne(box.querySelector("#ask .bar"), "end"); toField(); look(); if (!t.right.some(inView)) fit(lesson.box());
   }
   /* a written number: zeros at the start do not matter. With `twins:true` on the layer an area has several numbers and each of them counts: those in `codes` of the data, and rows that start with a number of the same length */
@@ -172,8 +172,8 @@ if (C.lesson) (() => {
     wrongWord(ks[0]); toField();
   }
   function wrongWord(k) { // k: what was written instead, null: "Show me"
-    const t = lesson.test, tip = restOf(t.key); clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $("#ask .wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = "";
-    $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${esc(label(k))}. ` : ""}<b>${esc(label(t.key))}</b> is marked in yellow. Write it to go on.</span>${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`; tell(); look();
+    const t = lesson.test, tip = restOf(t.key); clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = "";
+    $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${esc(label(k))}. ` : ""}<b>${esc(label(t.key))}</b> is marked in yellow. Write it to go on.</span>`; $(".wtip").textContent = tip || ""; tell(); look();
   }
   function tap(k) {
     const t = lesson.test; if (t.got.has(k) && !t.right.includes(k)) return; /* it is green already: a slip, no answer, as in the quiz */ clearTimeout(timer); t.good = t.flash = t.road = null;
@@ -204,7 +204,7 @@ if (C.lesson) (() => {
 
   /* ---- place: in the middle, or beside the map (on phones below it) ---- */
   function place() {
-    const c = mid(S[i]), W = innerWidth, H = keysRoom(!!$("#ask #write"), narrow()) || innerHeight; document.body.classList.toggle("docked", !c); back.classList.toggle("off", !c); box.classList.toggle("mid", c); stage.inert = c; if (!c && narrow()) scrollTo(0, 0);
+    const c = mid(S[i]), W = innerWidth, H = innerHeight; document.body.classList.toggle("docked", !c); back.classList.toggle("off", !c); box.classList.toggle("mid", c); stage.inert = c; if (!c && narrow()) scrollTo(0, 0);
     let r; if (c) { const w = Math.min(S[i].end ? 620 : box.querySelector(".tcols") ? 860 : 680, W - 24), old = [box.style.width, box.style.height]; Object.assign(box.style, {transition:"none", width:w + "px", height:"auto"}); // as high as its text
       const h = Math.min(box.offsetHeight, H - 24); [box.style.width, box.style.height] = old; box.offsetHeight; box.style.transition = ""; r = [(W - w) / 2, (H - h) / 2, w, h]; }
     else if (narrow()) { const y = Math.round(stage.getBoundingClientRect().bottom); r = [0, y, W, H - y]; } else { const a = side.getBoundingClientRect(); r = [a.left, a.top, W - a.left, H - a.top]; }
@@ -224,7 +224,7 @@ if (C.lesson) (() => {
     signTip(null); clearTimeout(timer); hideLines(false); lesson = null; HIST.follow(); shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
     const stay = before.mode !== mode && before.i !== i; type = before.type; /* the layer of the last slide stays open, unless the lesson was only looked at */ if (before.mode !== mode && !stay) setLayer(before.mode); else { if (stay) { showTypes(); fillSets(); before.chosen = null; before.text = ""; } use(mode); } if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
   }
-  const seat = () => { if (lesson) { place(); room = {}; } }; addEventListener("resize", seat); window.visualViewport?.addEventListener("resize", seat); // the keyboard of a phone changes only the second one
+  addEventListener("resize", () => { if (lesson) { place(); room = {}; } });
   /* for the result of a round (picker.ways): is there something left to learn for this view, and the way there */
   { const of = m => S.map((s, n) => n).filter(n => !info(S[n]) && String(layerOf(S[n]).id) === String(m)); window.Lesson = {left:m => of(m).some(n => !doneOf(S[n])), start(m) { store.set(STEP, of(m).find(n => !doneOf(S[n])) ?? of(m)[0] ?? 0); button(); open(); }}; }
   $("#learn").onclick = open; button(); setTimeout(() => HIST.learned(C.id, "lesson", starsOf(S))); /* completed before lessons had points */ if (url.has("teach")) open();

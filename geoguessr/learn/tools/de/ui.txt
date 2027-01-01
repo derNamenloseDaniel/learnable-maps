@@ -5740,7 +5740,5 @@ Number
 = Nummer
 The area is marked on the map. Write its number.
 = Das Gebiet ist auf der Karte markiert. Schreib seine Nummer.
-{0}The area is marked on the map. Write its number.
-= {0}Das Gebiet ist auf der Karte markiert. Schreib seine Nummer.
 The area is marked, you write its number. This chapter needs both.
 = Das Gebiet ist markiert, du schreibst seine Nummer. Das Kapitel braucht beides.
