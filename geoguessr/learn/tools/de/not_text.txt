@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-168x all
+171x all
 asia
 7x continents
 2x country
@@ -2584,3 +2584,16 @@ dlbc
 ## data states-nigeria
 Ife
 4x Osogbo
+
+## data phone-codes-thailand
+Hot
+
+## data road-numbers-thailand
+Hot
+
+## data road-numbers-belgium
+Soy
+
+## data phone-codes-uruguay
+Pan de Azúcar
+Young

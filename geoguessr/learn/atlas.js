@@ -30,7 +30,7 @@ window.Atlas = (() => {
   function place() {
     const W = map.clientWidth, H = map.clientHeight, own = map.getBoundingClientRect(), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     const taken = ["#wquiz", "#akey", "#azoom"].map(s => $(s).getBoundingClientRect()).filter(r => r.width).map(r => [r.left - own.left - 4, r.top - own.top - 4, r.right - own.left + 4, r.bottom - own.top + 4]);
-    const at = k => { const b = B[k]; return [b[0] * V.s + V.x, b[1] * V.s + V.y, b[2] * V.s + V.x, b[3] * V.s + V.y]; }, size = k => (B[k][2] - B[k][0]) * (B[k][3] - B[k][1]), all = Object.keys(tags), first = k => (k === open ? 0 : k === now ? 1 : found.includes(k) ? 2 : 3);
+    const at = k => { const b = B[k]; return [b[0] * V.s + V.x, b[1] * V.s + V.y, b[2] * V.s + V.x, b[3] * V.s + V.y]; }, size = k => (B[k][2] - B[k][0]) * (B[k][3] - B[k][1]), all = Object.keys(tags), first = k => (k === open ? 0 : k === now ? 1 : found.includes(k) ? 2 : /some|done/.test(tags[k].className) ? 2.5 /* started: the name with its percent comes before the new ones */ : 3);
     for (const k of all.sort((a, b) => first(a) - first(b) || size(a) - size(b))) {
       const t = tags[k], w = t.offsetWidth, h = t.offsetHeight, b = at(k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, big = b[2] - b[0] > w * .7 && b[3] - b[1] > h * .9;
       const q = (x, y) => [x, y, x + w, y + h], tries = [...big ? [q(cx - w / 2, cy - h / 2), q(cx - w / 2, cy + 4), q(cx - w / 2, cy - h - 4)] : [], q(b[2] + 5, cy - h / 2), q(b[0] - w - 5, cy - h / 2), q(cx - w / 2, b[1] - h - 4), q(cx - w / 2, b[3] + 4), q(b[2] + 3, b[1] - h), q(b[0] - w - 3, b[1] - h), q(b[2] + 3, b[3]), q(b[0] - w - 3, b[3])];
