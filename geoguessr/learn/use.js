@@ -13,6 +13,8 @@ window.LEARN_USE = {
   "spain-phone":{"zone":[2, "Eight zones, quick to learn"], "code":[2, "A code on a shop leads to one province"]},
   "sweden-phone":{"1":[2, "Eight zones in a country that looks the same everywhere"]},
   "romania-phone":{"1":[2, "Five zones, quick to learn"], "2":[3, "41 codes, each one is exactly one county, in the order of the map"]},
+  "serbia-phone":{"1":[3, "27 codes, and close numbers are mostly neighbors"]},
+  "slovenia-phone":{"1":[2, "Six areas, learned in one round"]},
   "greece-phone":{"2":[2, "Eight zones, and every landline number shows one"]},
   "portugal-phone":{"2":[2, "Nine zones, and numbers stand on most shops"]},
   "japan-phone":{"1":[3, "Nine digits split Japan, and numbers are everywhere"], "2":[2, "60 areas, the usual next step for Japan"], "3":[1, "347 codes, for specialists only"]},

@@ -64,6 +64,16 @@ Hungary
 = 8 Sektoren rund um Budapest, im Uhrzeigersinn.
 The first digit of a road number is a sector around Budapest: Where is the 442?
 = Die erste Ziffer einer Straßennummer ist ein Sektor um Budapest: Wo ist die 442?
+Serbia
+= Serbien
+27 codes, and most neighbors have close numbers.
+= 27 Vorwahlen, und Nachbarn haben meist ähnliche Nummern.
+6 areas: one digit gives you the part of the country.
+= 6 Gebiete: Eine Ziffer verrät den Teil des Landes.
+A phone number on a shop gives the area away: Where is 021?
+= Eine Telefonnummer am Laden verrät das Gebiet: Wo ist 021?
+One digit after the 0 gives the part of the country away: Where is 05?
+= Eine Ziffer nach der 0 verrät den Teil des Landes: Wo ist 05?
 ## quiz.js
 from
 = von
@@ -5985,6 +5995,10 @@ Nine main roads, and the numbers grow out of them
 = Neun Hauptstraßen, aus denen die Nummern wachsen
 Eight sectors in a circle, and the number is on most country roads
 = Acht Sektoren im Kreis, und die Nummer steht an den meisten Landstraßen
+27 codes, and close numbers are mostly neighbors
+= 27 Vorwahlen, und ähnliche Nummern sind meist Nachbarn
+Six areas, learned in one round
+= Sechs Gebiete, in einer Runde gelernt
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

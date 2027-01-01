@@ -14,6 +14,8 @@ window.LEARN_USE = {
   "spain-phone":{"zone":[2, "Acht Zonen, schnell gelernt"], "code":[2, "Eine Vorwahl am Laden führt zu einer einzigen Provinz"]},
   "sweden-phone":{"1":[2, "Acht Zonen in einem Land, das überall gleich aussieht"]},
   "romania-phone":{"1":[2, "Fünf Zonen, schnell gelernt"], "2":[3, "41 Vorwahlen, jede ist genau ein Kreis, in der Reihenfolge der Karte"]},
+  "serbia-phone":{"1":[3, "27 Vorwahlen, und ähnliche Nummern sind meist Nachbarn"]},
+  "slovenia-phone":{"1":[2, "Sechs Gebiete, in einer Runde gelernt"]},
   "greece-phone":{"2":[2, "Acht Zonen, und jede Festnetznummer zeigt eine"]},
   "portugal-phone":{"2":[2, "Neun Zonen, und an den meisten Läden steht eine Nummer"]},
   "japan-phone":{"1":[3, "Neun Ziffern teilen Japan auf, und Nummern stehen überall"], "2":[2, "60 Gebiete, der übliche nächste Schritt für Japan"], "3":[1, "347 Vorwahlen, nur für Spezialisten"]},
