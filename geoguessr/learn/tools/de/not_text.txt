@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-139x all
+142x all
 asia
 7x continents
 2x country
@@ -1458,6 +1458,7 @@ Bratislava|Trnava|Trenčín|Nitra|Žilina|Banská Bystrica|Prešov|Košice
 Bucharest|Suceava|Botoșani|Iași|Piatra Neamț|Bacău|Vaslui|Galați|Focșani|Buzău|B...#276c8b
 Budapest
 Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Cór...#cab55c
+Copenhagen|Aarhus|Odense|Aalborg|Esbjerg|Herning|Kolding|Vejle|Randers|Viborg|Næ...#b6c6b3
 Edmonton|Victoria|Winnipeg|Fredericton|St. John's|Yellowknife|Halifax|Iqaluit|To...#14ac59
 Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵng|Biên Hòa|Thanh Hóa...#d8fe0b
 Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
@@ -1481,6 +1482,7 @@ Tallinn|Rakvere|Paide|Rapla|Haapsalu|Narva|Jõgeva|Tartu|Viljandi|Pärnu|Põlva|
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wellington
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
+Zagreb|Split|Rijeka|Osijek|Zadar|Pula|Slavonski Brod|Karlovac|Varaždin|Šibenik|S...#a82dcb
 Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
 india
 ja
@@ -1700,6 +1702,9 @@ Tequila
 ## data phone-codes-spain
 Used
 5x Zaragoza
+
+## data phone-codes-romania
+Istria
 
 ## data phone-codes-turkey
 Akyar

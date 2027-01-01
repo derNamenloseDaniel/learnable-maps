@@ -3615,6 +3615,25 @@ Madeira and the Azores
 = Madeira und die Azoren
 Madeira
 = Madeira
+## phone-codes-croatia
+Zagreb, city and county
+= Zagreb, Stadt und Bezirk
+Around Zagreb
+= Rund um Zagreb
+Rijeka, Istria and Lika
+= Rijeka, Istrien und Lika
+Dalmatia
+= Dalmatien
+Slavonia
+= Slawonien
+Split-Dalmatia
+= Split-Dalmatien
+Požega-Slavonia
+= Požega-Slawonien
+Vukovar-Srijem
+= Vukovar-Syrmien
+Istria
+= Istrien
 ## road-numbers-iceland
 The south
 = Der Süden
@@ -5179,6 +5198,23 @@ In Korean
 = Auf Koreanisch
 Jeju
 = Jeju
+## road-numbers-denmark
+Zealand, Lolland, Falster, Møn
+= Seeland, Lolland, Falster, Møn
+Funen and Langeland
+= Fünen und Langeland
+The south of Jutland
+= Der Süden von Jütland
+The north of Jutland
+= Der Norden von Jütland
+Copenhagen
+= Kopenhagen
+Zealand
+= Seeland
+Funen
+= Fünen
+Jutland
+= Jütland
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund

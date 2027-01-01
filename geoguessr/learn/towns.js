@@ -18,6 +18,8 @@
     sweden:"Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Malmö|Halmstad|Göteborg|Karlstad|Örebro|Västerås|Falun|Gävle|Härnösand|Östersund|Umeå|Luleå",
     greece:"Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Tripoli|Corfu|Ermoupoli|Mytilene",
     portugal:"Lisbon|Porto|Braga|Coimbra|Leiria|Setúbal|Funchal|Viseu|Aveiro|Faro|Évora|Guarda|Viana do Castelo|Bragança|Beja|Castelo Branco|Santarém|Portalegre|Ponta Delgada|Vila Real",
+    croatia:"Zagreb|Split|Rijeka|Osijek|Zadar|Pula|Slavonski Brod|Karlovac|Varaždin|Šibenik|Sisak|Dubrovnik|Bjelovar|Koprivnica|Vukovar|Požega|Čakovec|Virovitica|Gospić|Krapina",
+    denmark:"Copenhagen|Aarhus|Odense|Aalborg|Esbjerg|Herning|Kolding|Vejle|Randers|Viborg|Næstved|Roskilde|Rønne|Nakskov|Svendborg|Nykøbing Falster|Skagen",
     netherlands:"Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem|Zwolle|Lelystad|Leeuwarden|Assen|Groningen",
     belgium:"Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre",
     romania:"Bucharest|Suceava|Botoșani|Iași|Piatra Neamț|Bacău|Vaslui|Galați|Focșani|Buzău|Brăila|Tulcea|Constanța|Călărași|Slobozia|Ploiești|Târgoviște|Giurgiu|Alexandria|Pitești|Slatina|Râmnicu Vâlcea|Craiova|Drobeta-Turnu Severin|Târgu Jiu|Deva|Reșița|Timișoara|Arad|Alba Iulia|Oradea|Zalău|Satu Mare|Baia Mare|Bistrița|Cluj-Napoca|Târgu Mureș|Miercurea Ciuc|Sfântu Gheorghe|Brașov|Sibiu",
