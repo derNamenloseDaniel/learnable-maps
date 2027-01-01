@@ -8618,6 +8618,10 @@ Six parts of the country
 = 36 Staaten und die Hauptstadt sind viel auf einmal. Beginne mit sechs Teilen, dann lernst du einen nach dem anderen.
 center and north
 = Mitte und Norden
+All states
+= Alle Staaten
+all states
+= alle Staaten
 you know every state of Nigeria
 = du kennst jeden Staat von Nigeria
 taxis and capitals are next
@@ -8682,6 +8686,10 @@ Capitals: Northeast
 = Hauptstädte: Nordosten
 Bauchi and Gombe have the same name as their state, too.
 = Auch Bauchi und Gombe heißen wie ihr Staat.
+All capitals
+= Alle Hauptstädte
+all capitals
+= alle Hauptstädte
 
 ## phone-codes-greece
 Greece phone codes: 2 digits
