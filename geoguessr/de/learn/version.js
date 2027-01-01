@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.53", at:"2027-01-01T14:55+01:00", list:[["new", "Neue Quizze tragen „Neu“, bis du sie zum ersten Mal öffnest. Auch Land, Thema und Menü auf dem Weg dorthin zeigen es"], ["better", "Das empfohlene Quiz auf der Startseite steht jetzt kurz da, mit einem Bild für neu, Wiederholung oder weiter"]]},
     {v:"2.52", at:"2027-01-01T14:32+01:00", list:[["new", "Deine Runden: Jedes Quiz merkt sich deine letzten 5 Runden und zwei Bestzeiten, eine ohne Fehler und eine mit. Klick auf die Uhr neben deinem Fortschritt."], ["new", "Deine Runden zeigen, wo es noch hakt, und du kannst genau das üben."]]},
     {v:"2.51", at:"2027-01-01T14:23+01:00", list:[["new", "„Unser Plan“ in den Neuigkeiten zeigt das große Ziel, an dem wir arbeiten, und wie weit wir sind"]]},
     {v:"2.50", at:"2027-01-01T14:12+01:00", list:[["new", "Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst."], ["new", "Island: Die erste Ziffer einer Straße läuft im Uhrzeigersinn um die Insel, von der 2 im Süden bis zur 9 im Osten."]]},
