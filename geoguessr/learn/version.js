@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.47", at:"2027-01-01T13:26+01:00", list:[["new", "Phone codes of Sweden. One digit after the 0 gives you the part of the country: 08 is Stockholm, 09 is the far north."], ["new", "Road numbers of the Netherlands. N337 is in the east: four blocks of numbers, and from N401 on one block for each province."], ["new", "Road numbers of Belgium. The first digit of an N road is the province: N33 and N303 are both in West Flanders."]]},
     {v:"2.46", at:"2027-01-01T12:25+01:00", list:[["new", "Malaysia. The letter on a small road gives the state away: learn all 12."], ["new", "South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes."]]},
     {v:"2.45", at:"2027-01-01T12:09+01:00", list:[["fixed", "Phone: when you write an answer in a lesson, map, question and field stay in view above the keyboard."]]},
     {v:"2.44", at:"2026-12-31T23:41+01:00", list:[["new", "USA lesson: after clicking, you also write the names of the states and capitals."], ["new", "USA lesson: exercises for flags that look alike and for the two letters."], ["new", "New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones."]]},
