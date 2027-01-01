@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.60", at:"2027-01-01T17:41+01:00", list:[["new", "Vorwahlen in Kroatien: 01 ist Zagreb, 02 ist Dalmatien, und alle 20 Vorwahlen verraten dir den Bezirk"], ["new", "Straßennummern in Dänemark: Bei drei Ziffern auf weißem Schild ist 2 Seeland, 3 Fünen, 4 und 5 sind Jütland"]]},
     {v:"2.59", at:"2027-01-01T16:28+01:00", list:[["new", "Vorwahlen in Tschechien: Die erste Ziffer verrät dir eine von 4 Zonen, zwei Ziffern eine von 14 Regionen. 2 ist Prag, 37 ist Plzeň"], ["new", "Vorwahlen in der Slowakei: 02 ist Bratislava, 03 der Westen, 04 die Mitte, 05 der Osten. Dann alle 25 Vorwahlen, 052 ist die Tatra um Poprad"]]},
     {v:"2.58", at:"2027-01-01T16:11+01:00", list:[["better", "Falsch eingetippt: Jetzt steht da, was du eingegeben hast, und darunter, welchen Ort du meinst und wo er liegt"]]},
     {v:"2.57", at:"2027-01-01T15:43+01:00", list:[["new", "Straßenbuchstaben in Chile: Der Buchstabe auf einer kleinen Straße nennt das Gebiet, von A im Norden bis Y im Süden"], ["new", "Mastbuchstaben in Taiwan: Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte, B ist Taipeh"], ["new", "Vorwahlen in Rumänien: Zwei Ziffern nennen den Kreis, und die Vorwahlen laufen einmal rund um das Land"], ["new", "Straßennummern in Bulgarien: Alle Nummern wachsen aus neun Hauptstraßen, also nennt die erste Ziffer das Gebiet"], ["new", "Straßennummern in Ungarn: Hauptstraßen gehen wie ein Stern von Budapest ab, und die erste Ziffer ist der Sektor, im Uhrzeigersinn"]]},

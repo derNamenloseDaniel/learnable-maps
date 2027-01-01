@@ -111,6 +111,10 @@ slower
 written
 = geschrieben
 ## *
+Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give you the county
+= Vorwahlen in Kroatien: 01 ist Zagreb, 02 ist Dalmatien, und alle 20 Vorwahlen verraten dir den Bezirk
+Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland
+= Straßennummern in Dänemark: Bei drei Ziffern auf weißem Schild ist 2 Seeland, 3 Fünen, 4 und 5 sind Jütland
 Phone codes of Czechia: the first digit gives you one of 4 zones, two digits one of 14 regions. 2 is Prague, 37 is Plzeň
 = Vorwahlen in Tschechien: Die erste Ziffer verrät dir eine von 4 Zonen, zwei Ziffern eine von 14 Regionen. 2 ist Prag, 37 ist Plzeň
 Phone codes of Slovakia: 02 is Bratislava, 03 the west, 04 the middle, 05 the east. Then all 25 area codes, 052 is the Tatras around Poprad
