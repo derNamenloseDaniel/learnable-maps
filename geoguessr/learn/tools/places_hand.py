@@ -59,6 +59,9 @@ P = {"ukraine-roads": (q.Proj(22.0, 52.5, 46), {
   "kyrgyzstan-phone": (q.Proj(69.0, 43.5, 80), {
     "Bishkek": (74.59, 42.87), "Osh": (72.8, 40.53), "Jalal-Abad": (72.99, 40.94), "Karakol": (78.39, 42.49), "Cholpon-Ata": (77.08, 42.65),
     "Kazakhstan": (76.5, 43.55, 50), "China": (78.5, 40.6, 50), "Uzbekistan": (70.3, 41.15, 40), "Tajikistan": (71.6, 39.1, 40)}),
+  "georgia-phone": (q.Proj(41.4, 43.3, 130), {
+    "Tbilisi": (44.79, 41.72), "Rustavi": (45.01, 41.54), "Batumi": (41.64, 41.65), "Poti": (41.67, 42.15), "Kutaisi": (42.71, 42.27),
+    "Russia": (44.3, 43.15, 50), "Turkey": (42.6, 41.15, 50), "Armenia": (44.3, 40.95, 40), "Azerbaijan": (46.3, 41.0, 40), "Abkhazia": (41.3, 42.95, 40)}),
   "portugal-phone": (q.Proj(-9.55, 42.2, 100), {
     "Lisbon": (-9.15, 38.73), "Porto": (-8.61, 41.15), "Braga": (-8.42, 41.55), "Coimbra": (-8.42, 40.21), "Leiria": (-8.81, 39.74), "Évora": (-7.9, 38.57), "Viana do Castelo": (-8.83, 41.69), "Vila Real": (-7.74, 41.3), "Bragança": (-6.76, 41.81), "Guarda": (-7.27, 40.54), "Castelo Branco": (-7.49, 39.82),
     "Aveiro": (-8.65, 40.65), "Viseu": (-7.91, 40.66), "Santarém": (-8.69, 39.23), "Portalegre": (-7.43, 39.29), "Torres Vedras": (-9.26, 39.09), "Setúbal": (-8.89, 38.52), "Beja": (-7.86, 38.01), "Faro": (-7.93, 37.02), "Algarve": (-8.2, 37.18, 60),

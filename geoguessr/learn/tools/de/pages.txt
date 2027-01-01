@@ -15627,6 +15627,105 @@ libphonenumber
 = libphonenumber
 24.kg
 = 24.kg
+## phone-codes-georgia
+Phone codes of Georgia
+= Vorwahlen in Georgien
+0341 on a shop is in the east of Georgia, 0431 in the west. Two digits give you one of {n} parts of the country.
+= 0341 an einem Laden ist im Osten Georgiens, 0431 im Westen. Zwei Ziffern verraten dir einen von {n} Teilen des Landes.
+Georgia
+= Georgien
+e.g. 0431 24 15 50 or Batumi
+= z. B. 0431 24 15 50 oder Batumi
+Area codes
+= Vorwahlen
+The east: 3
+= Der Osten: 3
+The west: 4
+= Der Westen: 4
+Only the capital. Seven digits follow, everywhere else six.
+= Nur die Hauptstadt. Danach kommen sieben Ziffern, sonst überall sechs.
+The high mountains in the north, and Rustavi next to the capital.
+= Das Hochgebirge im Norden, und Rustawi neben der Hauptstadt.
+The far east, and the towns south of the capital.
+= Der äußerste Osten, und die Orte südlich der Hauptstadt.
+The south, on the border with Turkey and Armenia.
+= Der Süden, an der Grenze zur Türkei und zu Armenien.
+West of the capital. 0372 is Gardabani in the southeast.
+= Westlich der Hauptstadt. 0372 ist Gardabani im Südosten.
+The northwest, from the plain up to Mestia in the high mountains.
+= Der Nordwesten, von der Ebene bis nach Mestia im Hochgebirge.
+The south of the Black Sea coast, next to Turkey.
+= Der Süden der Schwarzmeerküste, an der Türkei.
+The middle of the west, around Kutaisi.
+= Die Mitte des Westens, rund um Kutaissi.
+Three separate pieces: 0472 is Tsageri, 0473 Oni, 0479 Chiatura.
+= Drei getrennte Stücke: 0472 ist Zageri, 0473 Oni, 0479 Tschiatura.
+Near the coast, and some towns around Kutaisi.
+= Nahe der Küste, und einige Orte rund um Kutaissi.
+How to read a number
+= So liest du eine Nummer
+The first digit after the 0 cuts Georgia in two:
+= Die erste Ziffer nach der 0 teilt Georgien in zwei Hälften:
+is the east,
+= ist der Osten,
+is the west.
+= der Westen.
+41 is Rustavi and 0
+= 41 ist Rustawi und 0
+50 Telavi, both in the east. 0
+= 50 Telawi, beide im Osten. 0
+31 is Kutaisi and 0
+= 31 ist Kutaissi und 0
+22 Batumi, both in the west.
+= 22 Batumi, beide im Westen.
+The second digit gives you the part: 0
+= Die zweite Ziffer verrät dir den Teil: 0
+2 Batumi and 0
+= 2 Batumi und 0
+6 Kobuleti are neighbors on the coast.
+= 6 Kobuleti sind Nachbarn an der Küste.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone: no place.
+= ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Georgia
+= Wikipedia: Telefonnummern in Georgien
+The code of every town.
+= Die Vorwahl jeder Stadt.
+Codes:
+= Vorwahlen:
+, town by town the same as in the list of Google's
+= , Ort für Ort dieselben wie in der Liste von Googles
+. The borders between the codes are not official: every place has the code of the nearest town. Not in the quiz: 44, the code of Abkhazia. Places of the towns:
+= . Die Grenzen zwischen den Vorwahlen sind nicht amtlich: Jeder Punkt hat die Vorwahl der nächsten Stadt. Nicht im Quiz: 44, die Vorwahl von Abchasien. Lage der Orte:
+and
+= und
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+east
+= Osten
+west
+= Westen
+032 is Tbilisi, the capital. Around it are 34, 35 and 37: 0341 Rustavi, 0350 Telavi, 0370 Gori. 36 is the south: 0365 is Akhaltsikhe.
+= 032 ist Tiflis, die Hauptstadt. Darum herum liegen 34, 35 und 37: 0341 Rustawi, 0350 Telawi, 0370 Gori. 36 ist der Süden: 0365 ist Achalziche.
+The coast from north to south: 0415 is Zugdidi, 0493 Poti, 0422 Batumi. 0431 is Kutaisi, in the middle of the west.
+= Die Küste von Nord nach Süd: 0415 ist Sugdidi, 0493 Poti, 0422 Batumi. 0431 ist Kutaissi, in der Mitte des Westens.
+All area codes
+= Alle Vorwahlen
+all
+= alle
+If you forget the second digit, 3 or 4 still gives you half of the country.
+= Wenn du die zweite Ziffer vergisst, verrät dir die 3 oder 4 immer noch das halbe Land.
+Ready for the quiz
+= Bereit fürs Quiz
+libphonenumber
+= libphonenumber
+Tbilisi
+= Tiflis
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer

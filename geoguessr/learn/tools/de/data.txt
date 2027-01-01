@@ -5318,6 +5318,27 @@ Karakol
 = Karakol
 Issyk-Kul
 = Yssykköl
+## phone-codes-georgia
+Tbilisi
+= Tiflis
+Rustavi and the Caucasus
+= Rustawi und der Kaukasus
+Telavi and Marneuli
+= Telawi und Marneuli
+Akhaltsikhe and Borjomi
+= Achalziche und Bordschomi
+Gori and Mtskheta
+= Gori und Mzcheta
+Zugdidi and Mestia
+= Sugdidi und Mestia
+Batumi
+= Batumi
+Kutaisi
+= Kutaissi
+Chiatura and Oni
+= Tschiatura und Oni
+Poti, Ozurgeti, Zestaponi
+= Poti, Osurgeti, Sestaponi
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
