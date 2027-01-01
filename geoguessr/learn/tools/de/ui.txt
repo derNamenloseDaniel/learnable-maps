@@ -45,7 +45,22 @@ is
 ## live.js
 /party
 = /party
+## round.js
+faster
+= schneller
+slow
+= langsam
+slower
+= langsamer
+written
+= geschrieben
 ## *
+Lessons ask both ways now: first you click, then you write the name or the number. In 33 lessons, from phone codes to provinces.
+= Lektionen fragen jetzt in beide Richtungen: Erst klickst du, dann schreibst du den Namen oder die Nummer. In 33 Lektionen, von Vorwahlen bis Provinzen.
+New content affects your score! These lessons count half until the new part is done. Your profile has the list.
+= Neue Inhalte wirken sich auf deine Wertung aus! Diese Lektionen zählen halb, bis der neue Teil gemacht ist. Die Liste steht in deinem Profil.
+Focus mode no longer turns on by itself after a lesson.
+= Der Fokusmodus geht nach einer Lektion nicht mehr von selbst an.
 Phone codes of Sweden. One digit after the 0 gives you the part of the country: 08 is Stockholm, 09 is the far north.
 = Vorwahlen in Schweden. Eine Ziffer nach der 0 verrät dir den Teil des Landes: 08 ist Stockholm, 09 der hohe Norden.
 Road numbers of the Netherlands. N337 is in the east: four blocks of numbers, and from N401 on one block for each province.
@@ -600,8 +615,8 @@ Last time you missed
 = Letztes Mal falsch:
 Still to repeat:
 = Noch zu wiederholen:
-Part {0} of 2
-= Teil {0} von 2
+Part {0} of {1}
+= Teil {0} von {1}
 ✓ {0} of {1}
 = ✓ {0} von {1}
 Try again
@@ -5723,8 +5738,8 @@ Search engines: the German pages and the single quizzes can be found now.
 = Suchmaschinen: Die deutschen Seiten und die einzelnen Quizze sind jetzt auffindbar.
 Every quiz has a clear title in search results.
 = Jedes Quiz hat in den Suchergebnissen einen klaren Titel.
-First you click, then the place is marked and you write its name. Only what you can write down is really learned.
-= Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen. Nur was du aufschreiben kannst, hast du wirklich gelernt.
+First you click, then the place is marked and you write its name or number. Only what you can write down is really learned.
+= Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
 New content
@@ -5748,13 +5763,55 @@ Now write it
 The {0} is marked, you write the name. This chapter needs both.
 = {Der:0} ist markiert, du schreibst den Namen. Das Kapitel braucht beides.
 is marked in yellow. Write it to go on.
-= ist gelb markiert. Schreib den Namen, um weiterzumachen.
+= ist gelb markiert. Schreib es, um weiterzumachen.
 USA lesson: after clicking, you also write the names of the states and capitals.
 = USA-Lektion: Nach dem Anklicken schreibst du die Namen der Staaten und Hauptstädte auch.
 USA lesson: exercises for flags that look alike and for the two letters.
 = USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel.
 New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones.
 = Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil.
+Best time from before: {0}
+= Bestzeit von früher: {0}
+Best time with mistakes
+= Bestzeit mit Fehlern
+Best time without mistakes
+= Bestzeit ohne Fehler
+Best time with mistakes:
+= Bestzeit mit Fehlern:
+Best time without mistakes:
+= Bestzeit ohne Fehler:
+Closest: {0}
+= Am nächsten dran: {0}
+Missed
+= Falsch
+Not yet
+= Noch keine
+None
+= Keine
+Practice these
+= Diese üben
+Round: {0}
+= Runde: {0}
+Since your first round:
+= Seit deiner ersten Runde:
+This still gets stuck
+= Hier hakt es noch
+Your rounds
+= Deine Runden
+{0} faster per question
+= {0} schneller pro Frage
+{0} more right
+= {0} mehr richtig
+{0}× missed
+= {0}× falsch
+No area here has the number \u201c{0}\u201d. Write another one.
+= Die Nummer „{0}“ gibt es hier nicht. Schreib eine andere.
+Number
+= Nummer
+The area is marked on the map. Write its number.
+= Das Gebiet ist auf der Karte markiert. Schreib seine Nummer.
+The area is marked, you write its number. This chapter needs both.
+= Das Gebiet ist markiert, du schreibst seine Nummer. Das Kapitel braucht beides.
 Phone: when you write an answer in a lesson, map, question and field stay in view above the keyboard.
 = Handy: Wenn du in einer Lektion eine Antwort schreibst, bleiben Karte, Frage und Feld über der Tastatur sichtbar.
 Malaysia. The letter on a small road gives the state away: learn all 12.
