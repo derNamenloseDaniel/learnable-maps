@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.58", at:"2027-01-01T16:11+01:00", list:[["better", "Typing a wrong answer: it now shows what you typed, and below it which place you mean and where it is"]]},
     {v:"2.57", at:"2027-01-01T15:43+01:00", list:[["new", "Road letters of Chile: the letter on a small road names the area, from A in the north to Y in the south"], ["new", "Pole letters of Taiwan: the first letter on the plate of a pole is a block on the map, B is Taipei"], ["new", "Phone codes of Romania: two digits name the county, and the codes run once around the country"], ["new", "Road numbers of Bulgaria: all numbers grow out of nine main roads, so the first digit names the area"], ["new", "Road numbers of Hungary: main roads leave Budapest like a star, and the first digit is the sector, clockwise"]]},
     {v:"2.56", at:"2027-01-01T15:31+01:00", list:[["fixed", "iPhone with iOS 26: the menu opens in full again, before only a thin strip was to be seen"]]},
     {v:"2.55", at:"2027-01-01T15:21+01:00", list:[["new", "Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app"]]},

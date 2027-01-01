@@ -93,6 +93,8 @@ slower
 written
 = geschrieben
 ## *
+Typing a wrong answer: it now shows what you typed, and below it which place you mean and where it is
+= Falsch eingetippt: Jetzt steht da, was du eingegeben hast, und darunter, welchen Ort du meinst und wo er liegt
 Road letters of Chile: the letter on a small road names the area, from A in the north to Y in the south
 = Straßenbuchstaben in Chile: Der Buchstabe auf einer kleinen Straße nennt das Gebiet, von A im Norden bis Y im Süden
 Pole letters of Taiwan: the first letter on the plate of a pole is a block on the map, B is Taipei
@@ -107,6 +109,16 @@ iPhone with iOS 26: the menu opens in full again, before only a thin strip was t
 = iPhone mit iOS 26: Das Menü geht wieder ganz auf, vorher war nur ein schmaler Streifen zu sehen
 Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app
 = Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“
+You typed: {0}
+= Du hast eingegeben: {0}
+{0} (red) is wrong.
+= {0} (rot) ist falsch.
+{0} is wrong.
+= {0} ist falsch.
+You mean {0} (red), that is wrong.
+= Du meinst {0} (rot), das ist falsch.
+You mean {0}, that is wrong.
+= Du meinst {0}, das ist falsch.
 Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete
 = Vorwahlen in Griechenland. Die ersten zwei Ziffern verraten dir eine von 8 Zonen: 21 ist Athen, 28 ist Kreta
 Phone codes of Portugal. The first two digits give you one of 9 zones: 21 is Lisbon, 22 is Porto
