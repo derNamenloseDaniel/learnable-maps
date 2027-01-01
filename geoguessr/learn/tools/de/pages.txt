@@ -14207,7 +14207,7 @@ Big cities with their own code
 = Großstädte mit eigener Vorwahl
 big cities
 = Großstädte
-Seven cities you will see most often: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu and Gwangju.
-= Sieben Städte, die du am häufigsten siehst: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu und Gwangju.
+Seven cities: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu and Gwangju.
+= Sieben Städte: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu und Gwangju.
 17 codes, from 02 to 064.
 = 17 Vorwahlen, von 02 bis 064.
