@@ -8,6 +8,18 @@ Sweden
 = Schweden
 8 zones: one digit gives you the part of the country.
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
+Greece
+= Griechenland
+8 zones: the first two digits give you the part of the country.
+= 8 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+The first two digits give the region away: Where is 2410?
+= Die ersten zwei Ziffern verraten die Region: Wo ist 2410?
+Portugal
+= Portugal
+9 zones: the first two digits give you the part of the country.
+= 9 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+The first two digits give the region away: Where is 253?
+= Die ersten zwei Ziffern verraten die Region: Wo ist 253?
 The first digit after the 0 gives the region away: Where is 0480?
 = Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
 Road numbers
@@ -81,6 +93,12 @@ slower
 written
 = geschrieben
 ## *
+Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app
+= Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“
+Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete
+= Vorwahlen in Griechenland. Die ersten zwei Ziffern verraten dir eine von 8 Zonen: 21 ist Athen, 28 ist Kreta
+Phone codes of Portugal. The first two digits give you one of 9 zones: 21 is Lisbon, 22 is Porto
+= Vorwahlen in Portugal. Die ersten zwei Ziffern verraten dir eine von 9 Zonen: 21 ist Lissabon, 22 ist Porto
 Your rounds: every quiz keeps your last 5 rounds and two best times, one without mistakes and one with. Click the clock beside your progress.
 = Deine Runden: Jedes Quiz merkt sich deine letzten 5 Runden und zwei Bestzeiten, eine ohne Fehler und eine mit. Klick auf die Uhr neben deinem Fortschritt.
 Your rounds show what still gets stuck, and you can practice just that.
@@ -91,8 +109,6 @@ Our plan in the patch notes shows the one big goal we work on and how far we are
 = {0} von {1} Ländern
 Recognize all {0} countries and territories, even Christmas Island
 = Alle {0} Länder und Gebiete erkennen, sogar die Weihnachtsinsel
-Learnable Maps as an app on your phone
-= Learnable Maps als App auf dem Handy
 A quiz for every country
 = Ein Quiz für jedes Land
 After that
@@ -127,6 +143,32 @@ New content affects your score! These lessons count half until the new part is d
 = Neue Inhalte wirken sich auf deine Wertung aus! Diese Lektionen zählen halb, bis der neue Teil gemacht ist. Die Liste steht in deinem Profil.
 Focus mode no longer turns on by itself after a lesson.
 = Der Fokusmodus geht nach einer Lektion nicht mehr von selbst an.
+Install app
+= App installieren
+Learnable Maps as an app
+= Learnable Maps als App
+Its own icon, full screen, free.
+= Eigenes Symbol, Vollbild, kostenlos.
+Stay in the browser
+= Im Browser bleiben
+Tap “Share”
+= Tippe auf „Teilen“
+“Add to Home Screen”
+= „Zum Home-Bildschirm“
+Open the menu of the browser
+= Öffne das Menü des Browsers
+“Install app” or “Add to Home screen”
+= „App installieren“ oder „Zum Startbildschirm hinzufügen“
+Played in the browser before?
+= Schon im Browser gespielt?
+Then bring your progress along. The 6-digit code for it is in the browser: Profile, “Transfer and sync progress”.
+= Dann nimm deinen Fortschritt mit. Den 6-stelligen Code dafür zeigt der Browser: Profil, „Fortschritt übertragen und synchronisieren“.
+Your progress comes along: the app asks for the 6-digit code from your profile.
+= Dein Fortschritt kommt mit: Die App fragt nach dem 6-stelligen Code aus deinem Profil.
+Enter the code
+= Code eingeben
+Start new
+= Neu anfangen
 Phone codes of Sweden. One digit after the 0 gives you the part of the country: 08 is Stockholm, 09 is the far north.
 = Vorwahlen in Schweden. Eine Ziffer nach der 0 verrät dir den Teil des Landes: 08 ist Stockholm, 09 der hohe Norden.
 Road numbers of the Netherlands. N337 is in the east: four blocks of numbers, and from N401 on one block for each province.
@@ -5909,6 +5951,10 @@ The plate on a pole gives the place away: Where does it start with H?
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
 ## use.js
+Nine zones, and numbers stand on most shops
+= Neun Zonen, und an den meisten Läden steht eine Nummer
+Eight zones, and every landline number shows one
+= Acht Zonen, und jede Festnetznummer zeigt eine
 Eight zones in a country that looks the same everywhere
 = Acht Zonen in einem Land, das überall gleich aussieht
 Four blocks, and the number is on most signs

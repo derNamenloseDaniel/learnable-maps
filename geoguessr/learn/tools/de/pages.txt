@@ -8163,6 +8163,196 @@ on a slanted black band
 = auf schrägem schwarzem Band
 Sebastian Rittau
 = Sebastian Rittau
+## phone-codes-greece
+Greece phone codes: 2 digits
+= Vorwahlen Griechenland: 2 Ziffern
+21 is Athens, 28 is Crete. The first two digits of a phone number split Greece into {n} zones.
+= 21 ist Athen, 28 ist Kreta. Die ersten zwei Ziffern einer Telefonnummer teilen Griechenland in {n} Zonen.
+Greece
+= Griechenland
+e.g. 22410 12345 or Patras
+= z. B. 22410 12345 oder Patras
+Athens
+= Athen
+Athens and Piraeus
+= Athen und Piräus
+Central Greece and the Aegean Islands
+= Mittelgriechenland und die Ägäischen Inseln
+Thessaloniki and central Macedonia
+= Thessaloniki und Zentralmakedonien
+Thessaly and western Macedonia
+= Thessalien und Westmakedonien
+The northeast, with Kavala
+= Der Nordosten mit Kavala
+The west, with Corfu and Patras
+= Der Westen mit Korfu und Patras
+The Peloponnese
+= Die Peloponnes
+Crete
+= Kreta
+Only Athens, its suburbs and Piraeus.
+= Nur Athen, seine Vororte und Piräus.
+Lamia, Chalkida, Rhodes, Lesbos: nearly all islands in the Aegean Sea.
+= Lamia, Chalkida, Rhodos, Lesbos: fast alle Inseln in der Ägäis.
+From Florina to Serres, and down to Katerini.
+= Von Florina bis Serres und hinunter bis Katerini.
+Larissa, Volos and Kozani, and the islands of Skiathos and Skopelos.
+= Larissa, Volos und Kozani, dazu die Inseln Skiathos und Skopelos.
+Xanthi, Alexandroupoli, and the island of Thasos.
+= Xanthi, Alexandroupoli und die Insel Thasos.
+Ioannina, Patras and Pyrgos, and the islands along the coast.
+= Ioannina, Patras und Pyrgos, dazu die Inseln vor der Küste.
+Corinth, Tripoli and Kalamata, but not Patras.
+= Korinth, Tripoli und Kalamata, aber nicht Patras.
+Heraklion, Chania and Rethymno.
+= Heraklion, Chania und Rethymno.
+A number has ten digits. The first two give you the part of the country:
+= Eine Nummer hat zehn Ziffern. Die ersten zwei verraten den Teil des Landes:
+10 is Thessaloniki,
+= 10 ist Thessaloniki,
+10 is Heraklion.
+= 10 ist Heraklion.
+often follows after the area code:
+= folgt oft nach der Vorwahl:
+0 is Athens,
+= 0 ist Athen,
+410 is Rhodes.
+= 410 ist Rhodos.
+is mobile,
+= ist Mobilfunk,
+is for the whole country: no place.
+= gilt im ganzen Land: kein Ort.
+Wikipedia: Greek area codes
+= Wikipedia: Vorwahlen in Griechenland
+All codes with their towns.
+= Alle Vorwahlen mit ihren Orten.
+, compared with the list of Google's
+= , verglichen mit der Liste von Googles
+libphonenumber
+= libphonenumber
+. The areas are not official: every place has the digits of the nearest town with a code, and every small island has only one zone. Towns:
+= . Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Ortes mit Vorwahl, jede kleine Insel nur eine Zone. Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 23, 24, 25
+= Der Norden: 23, 24, 25
+2310 is Thessaloniki, 2410 is Larissa, 2510 is Kavala. 25 is the northeast, 24 lies south of 23.
+= 2310 ist Thessaloniki, 2410 ist Larissa, 2510 ist Kavala. 25 ist der Nordosten, 24 liegt südlich von 23.
+The west and the south: 26, 27, 28
+= Der Westen und der Süden: 26, 27, 28
+2610 is Patras, 2710 is Tripoli, 2810 is Heraklion. 26 is the west coast, 27 the Peloponnese, 28 Crete.
+= 2610 ist Patras, 2710 ist Tripoli, 2810 ist Heraklion. 26 ist die Westküste, 27 die Peloponnes, 28 Kreta.
+Athens and the islands: 21, 22
+= Athen und die Inseln: 21, 22
+210 is only Athens. 22 begins right outside and goes far: 22310 is Lamia, 22410 is Rhodes, 22860 is Santorini.
+= 210 ist nur Athen. 22 beginnt gleich dahinter und reicht weit: 22310 ist Lamia, 22410 ist Rhodos, 22860 ist Santorin.
+All zones
+= Alle Zonen
+Easy to get wrong: Patras lies on the Peloponnese, but has 26. Skiathos has 24 and Thasos 25, most other islands in the Aegean Sea have 22.
+= Leicht zu verwechseln: Patras liegt auf der Peloponnes, hat aber 26. Skiathos hat 24 und Thasos 25, die meisten anderen Inseln in der Ägäis haben 22.
+First 2 digits
+= Erste 2 Ziffern
+## phone-codes-portugal
+Portugal phone codes: 2 digits
+= Vorwahlen Portugal: 2 Ziffern
+21 is Lisbon, 22 is Porto. The first two digits of a phone number split Portugal into {n} zones.
+= 21 ist Lissabon, 22 ist Porto. Die ersten zwei Ziffern einer Telefonnummer teilen Portugal in {n} Zonen.
+Portugal
+= Portugal
+e.g. 253 123 456 or Faro
+= z. B. 253 123 456 oder Faro
+First 2 digits
+= Erste 2 Ziffern
+Lisbon
+= Lissabon
+Porto
+= Porto
+The center, with Coimbra
+= Die Mitte mit Coimbra
+Leiria and the Tagus valley
+= Leiria und das Tal des Tejo
+The north, with Braga
+= Der Norden mit Braga
+Around Lisbon and Évora
+= Rund um Lissabon und Évora
+Along the Spanish border
+= Entlang der spanischen Grenze
+The south, with the Algarve
+= Der Süden mit der Algarve
+Madeira and the Azores
+= Madeira und die Azoren
+Only Lisbon and its suburbs, on both sides of the Tagus.
+= Nur Lissabon und seine Vororte, auf beiden Seiten des Tejo.
+Only Porto and its suburbs.
+= Nur Porto und seine Vororte.
+Coimbra, Aveiro and Viseu.
+= Coimbra, Aveiro und Viseu.
+Leiria, Santarém, and inland to Portalegre.
+= Leiria, Santarém und ins Land bis Portalegre.
+Braga, Viana do Castelo and Vila Real.
+= Braga, Viana do Castelo und Vila Real.
+Torres Vedras is north of Lisbon, Setúbal and Évora are south of it.
+= Torres Vedras liegt nördlich von Lissabon, Setúbal und Évora südlich davon.
+Bragança, Guarda and Castelo Branco.
+= Bragança, Guarda und Castelo Branco.
+Beja, Faro and the whole south coast.
+= Beja, Faro und die ganze Südküste.
+291 is Madeira, the other codes are the Azores.
+= 291 ist Madeira, die anderen Vorwahlen sind die Azoren.
+A number has nine digits. The first two give you the part of the country:
+= Eine Nummer hat neun Ziffern. Die ersten zwei verraten den Teil des Landes:
+3 is Braga,
+= 3 ist Braga,
+9 is Faro.
+= 9 ist Faro.
+Lisbon and Porto need only two:
+= Lissabon und Porto brauchen nur zwei:
+and
+= und
+. All other area codes have three digits.
+= . Alle anderen Vorwahlen haben drei Ziffern.
+is mobile,
+= ist Mobilfunk,
+are for the whole country: no place.
+= gelten im ganzen Land: kein Ort.
+Wikipedia: Portuguese area codes
+= Wikipedia: Vorwahlen in Portugal
+All codes with their towns.
+= Alle Vorwahlen mit ihren Orten.
+in Portuguese
+= auf Portugiesisch
+), compared with the list of Google's
+= ), verglichen mit der Liste von Googles
+libphonenumber
+= libphonenumber
+. The areas are not official: every place has the digits of the nearest town with a code, and the suburbs of Lisbon and Porto are set by hand. The Azores and Madeira are drawn smaller and closer. Towns:
+= . Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Ortes mit Vorwahl, die Vororte von Lissabon und Porto sind von Hand gesetzt. Die Azoren und Madeira sind kleiner und näher gezeichnet. Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 22, 25, 27
+= Der Norden: 22, 25, 27
+22 is only Porto. 253 is Braga and 259 Vila Real. 27 follows the border: 273 is Bragança, 271 is Guarda.
+= 22 ist nur Porto. 253 ist Braga und 259 Vila Real. 27 folgt der Grenze: 273 ist Bragança, 271 ist Guarda.
+The center: 23, 24
+= Die Mitte: 23, 24
+239 is Coimbra, 234 is Aveiro. 24 lies south of it: 244 is Leiria, 243 is Santarém, 245 is Portalegre.
+= 239 ist Coimbra, 234 ist Aveiro. 24 liegt südlich davon: 244 ist Leiria, 243 ist Santarém, 245 ist Portalegre.
+Around Lisbon: 21, 26
+= Rund um Lissabon: 21, 26
+21 is only Lisbon. 26 is on both sides of it: 261 is Torres Vedras, 265 is Setúbal, 266 is Évora.
+= 21 ist nur Lissabon. 26 liegt auf beiden Seiten davon: 261 ist Torres Vedras, 265 ist Setúbal, 266 ist Évora.
+The south and the islands: 28, 29
+= Der Süden und die Inseln: 28, 29
+284 is Beja, 289 is Faro. 291 is Madeira, 296 is Ponta Delgada in the Azores.
+= 284 ist Beja, 289 ist Faro. 291 ist Madeira, 296 ist Ponta Delgada auf den Azoren.
+All zones
+= Alle Zonen
+Easy to get wrong: Évora has 266, but Beja has 284. Portalegre is close to Spain, but has 245.
+= Leicht zu verwechseln: Évora hat 266, Beja aber 284. Portalegre liegt nah an Spanien, hat aber 245.
 ## road-numbers-iceland
 Road numbers of Iceland
 = Straßennummern in Island

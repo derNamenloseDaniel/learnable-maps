@@ -1,6 +1,10 @@
 # Strings that nobody reads on the pages although their place in the code does not tell: classes, ids, keys, messages to the store. And names that stay as they are. See tools/translate.js and "Languages" in QUIZ.md
 # "## friends.js" or "## states-usa" (its page) or "## data states-usa" (its names in learn/data/ and learn/geo/) = where they stand, then one string per line, sorted by code. "3x done" = it stands there three times. Longer ones are cut, with a sum of the whole
 
+## app.js
+5x got
+2x no
+
 ## atlas.js
 #acard
 #aclose
@@ -51,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-132x all
+134x all
 asia
 7x continents
 2x country
@@ -890,12 +894,19 @@ us
 #ffc628
 #ffd9a8
 #fff
+../app-de.webmanifest
+3x app
+app.webmanifest
+appinstalled
+apple-touch-icon
 5x bar
 beforeend
+beforeinstallprompt
 bollard
 chevron
 city
 class
+click
 clues
 3x code
 daily
@@ -904,11 +915,13 @@ discord
 fill-rule="evenodd"
 6x friends
 gear
+got
 imprint.html
 join
 3x later
 learn.last
 learn.path
+learn/app/180.png
 learnable-bollards-world.html
 learnable-chevrons-world.html
 learnable-cities-world.html
@@ -924,12 +937,14 @@ learnable-world.html
 learnable-writing-world.html
 lines
 list
+manifest
 3x maps
 3x me
-5x menu
+6x menu
 more
 2x news
 6x next
+no
 opacity=".5"
 opacity=".9"
 pairs
@@ -943,6 +958,7 @@ script
 settings
 sound
 sources.html
+steps
 world
 {0}#open={1}
 
@@ -1433,6 +1449,7 @@ title
 ## towns.js
 /learn/
 Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
+Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip...#5cb01e
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
 Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia
 Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
@@ -1444,6 +1461,7 @@ Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵn
 Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
 Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|S...#5ac4fc
 Kuala Lumpur|George Town|Alor Setar|Kangar|Ipoh|Shah Alam|Seremban|Malacca City|...#bb007f
+Lisbon|Porto|Braga|Coimbra|Leiria|Setúbal|Funchal|Viseu|Aveiro|Faro|Évora|Guarda...#751635
 Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo...#814406
 Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
@@ -1640,7 +1658,6 @@ Tamil
 
 ## data phone-codes-argentina
 Choya
-Real del Padre
 4x Tierra del Fuego
 
 ## data phone-codes-brazil
@@ -1671,7 +1688,6 @@ None
 
 ## data phone-codes-mexico
 2x Mazatán
-Real de Catorce
 Santiago Mexquititlán Barrio 4to.
 Tequila
 2x Xalapa
@@ -1834,7 +1850,6 @@ Asia
 City of Isabela
 Fourth District of Quezon
 Jordan
-Real
 Zaragoza
 
 ## data provinces-spain
@@ -1920,7 +1935,6 @@ Plate
 
 ## data states-mexico
 2x Mazatán
-Real de Catorce
 Santiago Mexquititlán Barrio 4to.
 Tequila
 2x Xalapa
