@@ -509,30 +509,38 @@ ws
 .road
 ?mode={0}&set={1}{2}{3}{4}{5}{6}{7}&view={8}&quiz
 4x all
-argentina-phone
-brazil-phone
-brazil-states
-britain-roads
+2x argentina-phone
+2x brazil-phone
+2x brazil-states
+2x britain-roads
+bulgaria-roads
 4x center
 close
 3x code
 2x copy
+croatia-phone
+czechia-phone
+denmark-roads
 en
+estonia-roads
 3x evenodd
 8x find
-finland-roads
-france-departments
+2x finland-roads
+2x france-departments
 france-phone
-germany-phone
-germany-states
+2x germany-phone
+2x germany-states
+greece-phone
 hint
 hint2
 hsl({0} 68% 45%)
-indonesia-provinces
+hungary-roads
+iceland-roads
+2x indonesia-provinces
 ireland-roads
-italy-phone
-japan-phone
-japan-prefectures
+2x italy-phone
+2x japan-phone
+2x japan-prefectures
 known
 land
 late
@@ -540,42 +548,50 @@ learnable-maps.png
 lesson
 live
 2x m-yes
-mexico-phone
-mexico-states
+2x mexico-phone
+2x mexico-states
 2x mixed
 mixed.road
 mode
+new-zealand-roads
 no
 nonzero
 ok
 2x order
 peru-provinces
-philippines-provinces
+2x philippines-provinces
 place
-poland-roads
+2x poland-roads
+portugal-phone
 quiz:{0}:{1}
 right
 3x road
-russia-phone
+romania-phone
+2x russia-phone
 save
+serbia-phone
 3x set
 2x share
-south-africa-phone
-spain-phone
-spain-provinces
+slovakia-phone
+slovenia-phone
+2x south-africa-phone
+south-korea-phone
+2x spain-phone
+2x spain-provinces
 steps
-switzerland-cantons
+sweden-phone
+2x switzerland-cantons
 2x text
-thailand-phone
+2x thailand-phone
 thailand-roads
 turkey-phone
 two
 type
 usa-phone
-usa-states
-vietnam-phone
-vietnam-phone-old
-vietnam-provinces
+2x usa-states
+2x vietnam-phone
+2x vietnam-phone-old
+2x vietnam-provinces
 2x view
 world
 
@@ -632,13 +648,15 @@ synced
 2x #zh
 4x .tmsg
 2x .wtop
+all3
+all3w
 aside
 6x asked
 auto
 6x bad
 2x beforeend
 2x dim
-3x done
+4x done
 2x end
 4x good
 header
@@ -1075,6 +1093,7 @@ jidanni.org
 .search
 2x all
 all3
+all3w
 best
 bite
 good
