@@ -3569,6 +3569,27 @@ Geomastr: bollards
 = Geomastr: Leitpfosten
 Signlore: bollards
 = Signlore: Leitpfosten
+## road-numbers-iceland
+The south
+= Der Süden
+east of the Þjórsá
+= östlich der Þjórsá
+Reykjavík and Reykjanes
+= Reykjavík und Reykjanes
+The west
+= Der Westen
+with Snæfellsnes
+= mit Snæfellsnes
+The Westfjords
+= Die Westfjorde
+From Hvammstangi to Siglufjörður
+= Von Hvammstangi bis Siglufjörður
+Akureyri and the northeast
+= Akureyri und der Nordosten
+The east
+= Der Osten
+down to Höfn
+= bis Höfn
 ## road-numbers-ireland
 Dublin and the northeast
 = Dublin und der Nordosten
@@ -3609,6 +3630,17 @@ Ireland
 = Irland
 France
 = Frankreich
+## road-numbers-new-zealand
+Northland and Auckland
+= Northland und Auckland
+From Rotorua to the East Cape
+= Von Rotorua bis zum East Cape
+Taranaki and the volcanoes
+= Taranaki und die Vulkane
+From Napier to Wellington
+= Von Napier bis Wellington
+to the West Coast
+= bis zur Westküste
 ## road-numbers-poland
 The northwest
 = Der Nordwesten

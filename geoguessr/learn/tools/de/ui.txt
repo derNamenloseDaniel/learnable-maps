@@ -55,6 +55,30 @@ slower
 written
 = geschrieben
 ## *
+Our plan in the patch notes shows the one big goal we work on and how far we are
+= „Unser Plan“ in den Neuigkeiten zeigt das große Ziel, an dem wir arbeiten, und wie weit wir sind
+{0} of {1} countries
+= {0} von {1} Ländern
+Recognize all {0} countries and territories, even Christmas Island
+= Alle {0} Länder und Gebiete erkennen, sogar die Weihnachtsinsel
+Learnable Maps as an app on your phone
+= Learnable Maps als App auf dem Handy
+Look at your last rounds
+= Deine letzten Runden ansehen
+A quiz for every country
+= Ein Quiz für jedes Land
+After that
+= Danach
+On the side
+= Nebenbei
+Our goal right now
+= Unser Ziel gerade
+Our plan
+= Unser Plan
+New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself.
+= Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst.
+Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east.
+= Island: Die erste Ziffer einer Straße läuft im Uhrzeigersinn um die Insel, von der 2 im Süden bis zur 9 im Osten.
 Quiz of the day: a calendar with your medal for every day and your streak.
 = Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.
 Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця.
@@ -1381,8 +1405,6 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
-now
-= jetzt
 Difficulty: {0} {1} of {2}
 = Schwierigkeit: {0} {1} von {2}
 Difficulty
@@ -2019,6 +2041,14 @@ First digit of road numbers
 = 4 Gebiete: Eine Ziffer verrät den Landesteil.
 7 areas: one digit gives you the part of the country.
 = 7 Gebiete: Eine Ziffer verrät den Landesteil.
+Tens of the state highways
+= Zehner der State Highways
+9 areas: the tens count from north to south.
+= 9 Gebiete: Die Zehner zählen von Nord nach Süd.
+Tens
+= Zehner
+8 areas: the first digit goes clockwise around the island.
+= 8 Gebiete: Die erste Ziffer läuft im Uhrzeigersinn um die Insel.
 9 areas: one digit gives you the part of the country.
 = 9 Gebiete: Eine Ziffer verrät den Landesteil.
 United Kingdom
@@ -4073,18 +4103,6 @@ Which song plays …
 = Welcher Song läuft …
 Patch notes
 = Versionshinweise
-The first maps, lessons and quizzes
-= Die ersten Karten, Lektionen und Quizze
-Learning like a game: duels, party and badges
-= Lernen wie im Spiel: Duelle, Party und Abzeichen
-At least 1 quiz for every country in GeoGuessr
-= Mindestens 1 Quiz für jedes Land in GeoGuessr
-Every known GeoGuessr meta in a quiz
-= Jede bekannte GeoGuessr-Meta in einem Quiz
-Week {0}
-= Woche {0}
-Roadmap
-= Roadmap
 Founder
 = Gründer
 Chief designer
@@ -4848,8 +4866,14 @@ An R with two digits is a main road between towns: Where does the R62 run?
 The first digit of a long R number gives the region away: Where is the R318?
 = Bei drei Ziffern verrät die erste den Landesteil: Wo liegt die R318?
 
+Two digits on a red shield count from north to south: Where is State Highway 45?
+= Zwei Ziffern auf rotem Schild zählen von Nord nach Süd: Wo liegt der State Highway 45?
+
 The first digit gives the region away: Where is the R639?
 = Die erste Ziffer verrät den Landesteil: Wo liegt die R639?
+
+The first digit goes clockwise around the island: Where is road 54?
+= Die erste Ziffer läuft im Uhrzeigersinn um die Insel: Wo liegt die 54?
 
 The first digit of an A or B road gives the region away: Where is the A38?
 = Die erste Ziffer einer A- oder B-Straße verrät den Landesteil: Wo liegt die A38?
@@ -5210,8 +5234,12 @@ Fifteen roads carry much of the coverage
 = 57 Straßen ohne klares Muster
 229 roads, the first digit is enough
 = 229 Straßen, die erste Ziffer genügt
+Nine blocks in order, and the number tells the island
+= Neun Blöcke der Reihe nach, und die Nummer verrät die Insel
 Seven digits, road signs are frequent in Ireland
 = Sieben Ziffern, Straßenschilder sind in Irland häufig
+Eight digits in a circle, on yellow signs
+= Acht Ziffern im Kreis, auf gelben Schildern
 Nine digits fit on every A and B road
 = Neun Ziffern passen zu jeder A- und B-Straße
 Nine digits on yellow signs, close to the province
