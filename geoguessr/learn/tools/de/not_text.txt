@@ -51,7 +51,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-128x all
+130x all
 asia
 7x continents
 2x country
@@ -372,19 +372,19 @@ world-{0}
 ## daily.js
 2x 2-digit
 bronze
-2x daily
+3x daily
 en
 gold
 learn.dailyrun
 learnable-daily.html
-long
+5x long
 net
 none
-numeric
+4x numeric
 platinum
-short
+2x short
 silver
-synced
+2x synced
 {0}?day={1}&got={2}
 
 ## duel.js
@@ -504,37 +504,75 @@ ws
 .road
 ?mode={0}&set={1}{2}{3}{4}{5}{6}{7}&view={8}&quiz
 4x all
+argentina-phone
+brazil-phone
+brazil-states
+britain-roads
 4x center
 close
 3x code
 2x copy
 en
 3x evenodd
-6x find
+8x find
+finland-roads
+france-departments
+france-phone
+germany-phone
+germany-states
+hint
+hint2
 hsl({0} 68% 45%)
+indonesia-provinces
+ireland-roads
+italy-phone
+japan-phone
+japan-prefectures
 known
 land
+late
 learnable-maps.png
 lesson
+live
 2x m-yes
+mexico-phone
+mexico-states
 2x mixed
 mixed.road
 mode
+no
 nonzero
+ok
 2x order
+peru-provinces
+philippines-provinces
 place
+poland-roads
 quiz:{0}:{1}
 right
-2x road
+3x road
+russia-phone
 save
 3x set
 2x share
+south-africa-phone
+spain-phone
+spain-provinces
 steps
+switzerland-cantons
 2x text
+thailand-phone
+thailand-roads
+turkey-phone
 two
 type
+usa-phone
 usa-states
+vietnam-phone
+vietnam-phone-old
+vietnam-provinces
 2x view
+world
 
 ## journey.js
 en
@@ -570,7 +608,9 @@ storage
 synced
 
 ## lesson.js
-#ask
+2x #ask
+#ask #write
+#ask .bar i
 #ask .flame
 3x #learn
 #read .anat
@@ -578,18 +618,23 @@ synced
 #tb
 2x #tmap
 2x #tn
+3x #tshow
 #tt
 #tx
 4x #ty
+5x #wr
+#write
 2x #zh
-.tmsg
+4x .tmsg
+2x .wtop
 aside
+6x asked
 auto
-5x bad
+6x bad
 2x beforeend
 2x dim
 3x done
-end
+2x end
 4x good
 header
 height
@@ -600,7 +645,7 @@ none
 ok
 path
 steps
-4x target
+5x target
 text
 todo
 top
@@ -748,7 +793,7 @@ wheel
 .order
 .road
 afterend
-7x all
+9x all
 asked
 b-big
 3x b-big in
@@ -1032,6 +1077,7 @@ taught
 #5b8fd6
 #ffd500
 8x #fff
+$1.svg
 &find=
 &quiz
 .order
@@ -1039,7 +1085,7 @@ taught
 .sv
 .terr
 afterend
-7x all
+9x all
 an
 3x asked
 b-case
@@ -1150,11 +1196,13 @@ text
 ## round.js
 afterbegin
 2x asked
+2x button
 2x cheered
 count
 cur
 dealt
 deg
+2x div
 en
 2x from
 go
@@ -1396,12 +1444,14 @@ Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mér
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
+Reykjavík
 Santiago|Arica|Iquique|Antofagasta|Copiapó|La Serena|Valparaíso|Rancagua|Talca|C...#543546
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
 Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheo...#9a7245
 Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
 Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chia...#5ba29a
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
+Wellington
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
 Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
 india
@@ -1421,12 +1471,12 @@ fixed
 icon
 new
 notes
-3x numeric
-2x short
+2x numeric
+short
 small
 two
 vnotes
-vroad
+vplan
 
 ## chevrons-world
 AU JP NP BD
@@ -1524,7 +1574,6 @@ Gothenburg
 Havana
 2x Ithaca
 Jordan
-Junction
 Laurel
 6x Lebanon
 Limestone
@@ -1648,7 +1697,6 @@ Gothenburg
 Havana
 3x Ithaca
 Jordan
-Junction
 Laurel
 6x Lebanon
 Limestone
@@ -1711,7 +1759,6 @@ Gothenburg
 Havana
 2x Ithaca
 Jordan
-Junction
 Laurel
 6x Lebanon
 Limestone
@@ -1890,7 +1937,6 @@ Gothenburg
 Havana
 2x Ithaca
 Jordan
-Junction
 Laurel
 6x Lebanon
 Limestone

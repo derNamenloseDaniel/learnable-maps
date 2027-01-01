@@ -59,7 +59,54 @@ is
 ## live.js
 /party
 = /party
+## round.js
+faster
+= schneller
+slow
+= langsam
+slower
+= langsamer
+written
+= geschrieben
 ## *
+Your rounds: every quiz keeps your last 5 rounds and two best times, one without mistakes and one with. Click the clock beside your progress.
+= Deine Runden: Jedes Quiz merkt sich deine letzten 5 Runden und zwei Bestzeiten, eine ohne Fehler und eine mit. Klick auf die Uhr neben deinem Fortschritt.
+Your rounds show what still gets stuck, and you can practice just that.
+= Deine Runden zeigen, wo es noch hakt, und du kannst genau das üben.
+Our plan in the patch notes shows the one big goal we work on and how far we are
+= „Unser Plan“ in den Neuigkeiten zeigt das große Ziel, an dem wir arbeiten, und wie weit wir sind
+{0} of {1} countries
+= {0} von {1} Ländern
+Recognize all {0} countries and territories, even Christmas Island
+= Alle {0} Länder und Gebiete erkennen, sogar die Weihnachtsinsel
+Learnable Maps as an app on your phone
+= Learnable Maps als App auf dem Handy
+A quiz for every country
+= Ein Quiz für jedes Land
+After that
+= Danach
+On the side
+= Nebenbei
+Our goal right now
+= Unser Ziel gerade
+Our plan
+= Unser Plan
+New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself.
+= Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst.
+Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east.
+= Island: Die erste Ziffer einer Straße läuft im Uhrzeigersinn um die Insel, von der 2 im Süden bis zur 9 im Osten.
+Quiz of the day: a calendar with your medal for every day and your streak.
+= Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.
+Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця.
+= Ähnliche Länder: Nach einem Fehler steht neben dem Wort für Straße das Wort des anderen Landes, etwa улица und вулиця.
+Arrow signs and road lines: after a miss you see what the country you clicked has, as a picture and in words.
+= Pfeiltafeln und Straßenlinien: Nach einem Fehler siehst du, was das angeklickte Land hat, als Bild und in Worten.
+Lessons ask both ways now: first you click, then you write the name or the number. In 33 lessons, from phone codes to provinces.
+= Lektionen fragen jetzt in beide Richtungen: Erst klickst du, dann schreibst du den Namen oder die Nummer. In 33 Lektionen, von Vorwahlen bis Provinzen.
+New content affects your score! These lessons count half until the new part is done. Your profile has the list.
+= Neue Inhalte wirken sich auf deine Wertung aus! Diese Lektionen zählen halb, bis der neue Teil gemacht ist. Die Liste steht in deinem Profil.
+Focus mode no longer turns on by itself after a lesson.
+= Der Fokusmodus geht nach einer Lektion nicht mehr von selbst an.
 Phone codes of Sweden. One digit after the 0 gives you the part of the country: 08 is Stockholm, 09 is the far north.
 = Vorwahlen in Schweden. Eine Ziffer nach der 0 verrät dir den Teil des Landes: 08 ist Stockholm, 09 der hohe Norden.
 Road numbers of the Netherlands. N337 is in the east: four blocks of numbers, and from N401 on one block for each province.
@@ -414,6 +461,14 @@ This is
 = {0} {=_de.hat(I[k].n)} weiße Kennzeichen mit blauem Streifen.
 {0} is not right.
 = {0} stimmt nicht.
+{0} has: {1}.
+= {0} hat: {1}.
+White center line
+= Weiße Mittellinie
+Yellow center line
+= Gelbe Mittellinie
+White or yellow center line
+= Weiße oder gelbe Mittellinie
 {0}{1}. Click the right answer to go on.
 = {0}{1}. Klick auf die richtige Antwort, um weiterzumachen.
 , not {0} (red)
@@ -614,8 +669,8 @@ Last time you missed
 = Letztes Mal falsch:
 Still to repeat:
 = Noch zu wiederholen:
-Part {0} of 2
-= Teil {0} von 2
+Part {0} of {1}
+= Teil {0} von {1}
 ✓ {0} of {1}
 = ✓ {0} von {1}
 Try again
@@ -1366,8 +1421,6 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
-now
-= jetzt
 Difficulty: {0} {1} of {2}
 = Schwierigkeit: {0} {1} von {2}
 Difficulty
@@ -2004,6 +2057,14 @@ First digit of road numbers
 = 4 Gebiete: Eine Ziffer verrät den Landesteil.
 7 areas: one digit gives you the part of the country.
 = 7 Gebiete: Eine Ziffer verrät den Landesteil.
+Tens of the state highways
+= Zehner der State Highways
+9 areas: the tens count from north to south.
+= 9 Gebiete: Die Zehner zählen von Nord nach Süd.
+Tens
+= Zehner
+8 areas: the first digit goes clockwise around the island.
+= 8 Gebiete: Die erste Ziffer läuft im Uhrzeigersinn um die Insel.
 9 areas: one digit gives you the part of the country.
 = 9 Gebiete: Eine Ziffer verrät den Landesteil.
 United Kingdom
@@ -4058,18 +4119,6 @@ Which song plays …
 = Welcher Song läuft …
 Patch notes
 = Versionshinweise
-The first maps, lessons and quizzes
-= Die ersten Karten, Lektionen und Quizze
-Learning like a game: duels, party and badges
-= Lernen wie im Spiel: Duelle, Party und Abzeichen
-At least 1 quiz for every country in GeoGuessr
-= Mindestens 1 Quiz für jedes Land in GeoGuessr
-Every known GeoGuessr meta in a quiz
-= Jede bekannte GeoGuessr-Meta in einem Quiz
-Week {0}
-= Woche {0}
-Roadmap
-= Roadmap
 Founder
 = Gründer
 Chief designer
@@ -4590,6 +4639,30 @@ Bronze
 = Bronze
 No medal
 = Keine Medaille
+Calendar
+= Kalender
+{0}Calendar
+= {0}Kalender
+{0}. Calendar
+= {0}. Kalender
+{0}, {1} of 30 points
+= {0}, {1} von 30 Punkten
+In a row
+= Am Stück
+Longest streak
+= Längste Serie
+Days played
+= Tage gespielt
+Previous month
+= Voriger Monat
+Next month
+= Nächster Monat
+Not finished yet
+= Noch nicht fertig
+Still open today
+= Heute noch offen
+Protected, your streak goes on
+= Geschützt, deine Serie geht weiter
 1 day in a row
 = 1 Tag am Stück
 {0} days in a row
@@ -4809,8 +4882,14 @@ An R with two digits is a main road between towns: Where does the R62 run?
 The first digit of a long R number gives the region away: Where is the R318?
 = Bei drei Ziffern verrät die erste den Landesteil: Wo liegt die R318?
 
+Two digits on a red shield count from north to south: Where is State Highway 45?
+= Zwei Ziffern auf rotem Schild zählen von Nord nach Süd: Wo liegt der State Highway 45?
+
 The first digit gives the region away: Where is the R639?
 = Die erste Ziffer verrät den Landesteil: Wo liegt die R639?
+
+The first digit goes clockwise around the island: Where is road 54?
+= Die erste Ziffer läuft im Uhrzeigersinn um die Insel: Wo liegt die 54?
 
 The first digit of an A or B road gives the region away: Where is the A38?
 = Die erste Ziffer einer A- oder B-Straße verrät den Landesteil: Wo liegt die A38?
@@ -5171,8 +5250,12 @@ Fifteen roads carry much of the coverage
 = 57 Straßen ohne klares Muster
 229 roads, the first digit is enough
 = 229 Straßen, die erste Ziffer genügt
+Nine blocks in order, and the number tells the island
+= Neun Blöcke der Reihe nach, und die Nummer verrät die Insel
 Seven digits, road signs are frequent in Ireland
 = Sieben Ziffern, Straßenschilder sind in Irland häufig
+Eight digits in a circle, on yellow signs
+= Acht Ziffern im Kreis, auf gelben Schildern
 Nine digits fit on every A and B road
 = Neun Ziffern passen zu jeder A- und B-Straße
 Nine digits on yellow signs, close to the province
@@ -5719,8 +5802,8 @@ Search engines: the German pages and the single quizzes can be found now.
 = Suchmaschinen: Die deutschen Seiten und die einzelnen Quizze sind jetzt auffindbar.
 Every quiz has a clear title in search results.
 = Jedes Quiz hat in den Suchergebnissen einen klaren Titel.
-First you click, then the place is marked and you write its name. Only what you can write down is really learned.
-= Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen. Nur was du aufschreiben kannst, hast du wirklich gelernt.
+First you click, then the place is marked and you write its name or number. Only what you can write down is really learned.
+= Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
 New content
@@ -5744,13 +5827,55 @@ Now write it
 The {0} is marked, you write the name. This chapter needs both.
 = {Der:0} ist markiert, du schreibst den Namen. Das Kapitel braucht beides.
 is marked in yellow. Write it to go on.
-= ist gelb markiert. Schreib den Namen, um weiterzumachen.
+= ist gelb markiert. Schreib es, um weiterzumachen.
 USA lesson: after clicking, you also write the names of the states and capitals.
 = USA-Lektion: Nach dem Anklicken schreibst du die Namen der Staaten und Hauptstädte auch.
 USA lesson: exercises for flags that look alike and for the two letters.
 = USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel.
 New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones.
 = Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil.
+Best time from before: {0}
+= Bestzeit von früher: {0}
+Best time with mistakes
+= Bestzeit mit Fehlern
+Best time without mistakes
+= Bestzeit ohne Fehler
+Best time with mistakes:
+= Bestzeit mit Fehlern:
+Best time without mistakes:
+= Bestzeit ohne Fehler:
+Closest: {0}
+= Am nächsten dran: {0}
+Missed
+= Falsch
+Not yet
+= Noch keine
+None
+= Keine
+Practice these
+= Diese üben
+Round: {0}
+= Runde: {0}
+Since your first round:
+= Seit deiner ersten Runde:
+This still gets stuck
+= Hier hakt es noch
+Your rounds
+= Deine Runden
+{0} faster per question
+= {0} schneller pro Frage
+{0} more right
+= {0} mehr richtig
+{0}× missed
+= {0}× falsch
+No area here has the number \u201c{0}\u201d. Write another one.
+= Die Nummer „{0}“ gibt es hier nicht. Schreib eine andere.
+Number
+= Nummer
+The area is marked on the map. Write its number.
+= Das Gebiet ist auf der Karte markiert. Schreib seine Nummer.
+The area is marked, you write its number. This chapter needs both.
+= Das Gebiet ist markiert, du schreibst seine Nummer. Das Kapitel braucht beides.
 Phone: when you write an answer in a lesson, map, question and field stay in view above the keyboard.
 = Handy: Wenn du in einer Lektion eine Antwort schreibst, bleiben Karte, Frage und Feld über der Tastatur sichtbar.
 Malaysia. The letter on a small road gives the state away: learn all 12.
@@ -5763,6 +5888,8 @@ The first letter on the plate of a pole is a block on the map.
 = Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte.
 The plate on a pole gives the place away: Where does it start with H?
 = Die Tafel am Mast verrät den Ort: Wo beginnt sie mit H?
+{0} phone codes, {1}-digit
+= Vorwahlen {0}, {1}-stellig
 ## use.js
 Eight zones in a country that looks the same everywhere
 = Acht Zonen in einem Land, das überall gleich aussieht

@@ -102,6 +102,9 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 
 | `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
+| `always:["Wellington"]` | page | Cities that stand on the map even while the whole country is in view, outside of a quiz: the capital. Names as in the `cities` of the map. |
+| `left:["New Plymouth"]` | page | Towns whose name goes to the left first, because it would lie on a border on the right. |
+| `ways:{"45":"M…"}` | data, `ask:"number"` | Lines of the roads behind the numbers, made with `tools/road_routes.py` (the shortest way in the road net of Natural Earth; compare its length with a second source). After an answer the road of the question is drawn, with an open area all roads that start with its digit. A road that breaks the rule stays in `ways` but not in `roads`, so it is shown and not asked. |
 | `way`, `rings` | data | `way` of a clue: the line of the road, drawn when it is pointed at, open or answered. `rings` of a layer: circles for distances, shown with groups and slides that have `rings:1`. |
 | `need:4` | layer | With `clues`: so many areas have to be clicked for one question, or all if it has fewer. An area gets greener with every question it was clicked for. |
 | `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |
@@ -116,7 +119,7 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 
 Layer with `clues:["province", "provinces"]`: the items are clues, seen in one or several areas. The areas are items too, with `skip`. Data: `tools/clues.py`, one line per clue: id, group, name, areas, sometimes in, how to recognize it. A click on any area that has the clue is right. `also` = seen there too, but less often: no mistake, the question stays.
 
-After a wrong answer the picture of what was clicked stands beside the question ("Poland has this flag:"), in every quiz that asks with a picture, also in lessons: `pictureOf` and `beside` in `quiz.js`. It needs nothing in the data. A country with several clues shows the closest one: of the same group, then with the most words in common, then the one found in the fewest places. Layers with the same `thing` (easy, medium, hard) help each other, with `thing:"clue"` only the same group fits. No picture, no line. The box keeps its height. Test: `pick_test.js`.
+After a wrong answer the picture of what was clicked stands beside the question ("Poland has this flag:"), in every quiz that asks with a picture, also in lessons: `pictureOf` and `beside` in `quiz.js`. It needs nothing in the data. A country with several clues shows the closest one: of the same group, then with the most words in common, then the one found in the fewest places. Layers with the same `thing` (easy, medium, hard) help each other, with `thing:"clue"` only the same group fits. A clue about the street name stands beside one about the street name. In maps of clues the message says it in words, too (`wrongHas`: "Peru has: Tall, black arrow on yellow."), and a country with nothing special shows its picture from the layer that has one for every country. No picture, no line. The box keeps its height. Test: `pick_test.js`, for the quiz of the day `words` in `daily_test.js`.
 
 - Pairs (group `pair`): two clues that are each found in several areas and only together leave one. The script works out the common area and stops if it is not exactly one, counting "sometimes" as well.
 - `sign:[["o", "CL-626"], ...]` instead of `img`: road signs drawn by `quiz.js`, a color (o g y b r w t v d) and a text each. The first one is the picture of the item, an open clue shows up to four.
@@ -168,7 +171,7 @@ Every text also needs a line in `learn/tools/de/`, see "Languages" in the [READM
 Every place named in a text can be pointed at (on a phone: tapped), and the map shows it: towns, areas, old provinces, roads, rivers, lakes, seas, mountains, neighbors. This works by itself for the table, the hint, the group, "Good to know" and "Teach me"; nothing is marked in the texts.
 
 - `learn/mentions.js` finds the names and draws the place. `learn/places/<key>.js` (`window.LEARN_PLACES`) says where they are.
-- After a text was added or changed: `node learn/tools/mention_texts.js > texts.json`, then `python learn/tools/mentions.py texts.json <work dir> <learn dir> report <key>`. It lists names it cannot find: put them into `HAND` (with the place) or `SKIP` (no place). `data_check.js` fails while the places are older than the texts.
+- After a text was added or changed: `node learn/tools/mention_texts.js > texts.json`, then `python learn/tools/mentions.py texts.json <work dir> <learn dir> report <key>`. It lists names it cannot find: put them into `HAND` (with the place) or `SKIP` (no place). A small page does without the big sources: put its places into `learn/tools/places_hand.py` and run that. `data_check.js` fails while the places are older than the texts.
 - A name that lies outside the map stays plain text.
 - `tests/mention_test.js` points at every name of a page: `node tests/run.js names_1 names_2 names_3`.
 - The 3-digit maps (Argentina, Vietnam) do the same with `learn/refs.js`; only landscapes and neighbors come from `learn/places/`.
@@ -375,6 +378,10 @@ A list of countries at the end builds only their maps. After a change of the tex
 - A hint never holds the answer. `hintsFor` drops each one that names it, also a part of the country with its name in it or with only this one place. What is left on the map then is where to look: "south". `tests/hints_test.js` reads every hint of every quiz in both languages.
 - A combination of two clues: after the answer each clue can be pointed at and shows its areas (`cluesOf`).
 
+## The rounds before
+
+`learn.runs` (`addRun` in `history.js`, the window is `past` in `round.js`) keeps for every way to play a whole quiz the last 5 rounds, the fastest one without a mistake, the fastest one with mistakes and the numbers of the first one. Only whole quizzes count, mixed and played alone: no part, nothing in order, no "Retry missed", no review, no party, no lesson. It changes no points. A page gives its part with `Round.kit`. The first round of a list also takes over what `learn.rounds` and the old best time know: only rounds with as many questions, so no part. A rush round has its own list and says `r5` in `learn.rounds`, a live duel `live`. The clock is in the result, beside "x of n learned" and in the choice of the quiz, and only there once a round is saved. The result opens the list of its round, the choice of the quiz only that of what is chosen, the side panel the one played last if there is none of what is chosen. Two devices are put together in `both` of `sync.js`.
+
 ## Quiz of the day
 
 Ten questions a day from all quizzes, the same for everybody: five on the map of the world, five inside a country (since 2026-12-28, day 2; before that the world only). `learnable-daily.html` with `learn/daily-page.js` (before, round, result), `learn/daily.js` (days, streak, card on the start page, share text, store) and `learn/daily.css`.
@@ -390,8 +397,9 @@ Ten questions a day from all quizzes, the same for everybody: five on the map of
 - **In `quiz.js`** everything different hangs on `C.daily` (`LEARN.daily`): every question once, a miss does not come again, at most two hints (3, 2, 1 points), nothing counts for the levels of a map, the log of the day only gets the number of answers.
 - **A day** is a number, days since 1970 by the date in Berlin (`Daily.today()`), number 1 is `Daily.FIRST`. An attempt can be finished until the end of the next day and counts for its own. After that it is closed as it is.
 - **Storage:** `learn.daily` (synced, the earlier attempt wins) and `learn.dailyrun` (the open attempt, only on this device).
+- **Calendar:** `calendar()` and `sheet()` in `daily.js`, opened by every `[data-dcal]`: the button beside the week, the flame in the card of the start page. One month with the medal of each day, days in a row as one band, a shield where a protection was used. A click on a day shows its points. Everything comes from `learn.daily`. Every month has six lines, so nothing moves. In a low window everything stands closer, and on a phone lying on its side the month is on the left and the rest beside it.
 - **Friends:** the store decides what is given out, only for days I have finished (`sync/README.md`). `Friends.daily(day, mine)` puts the list in order (points, then time), `daily-page.js` draws it, the card has one line with my place. **Both keep their room before anything has arrived**, so nothing moves when friends come late. The message "is ahead of you" stands where new messages of friends stand, without a sound and never as a window. The badges `daily` and `platinum` count what the store says (`learn.friends`, `quiz`), not `learn.daily`.
-- **Test:** `node tests/run.js daily_1 daily_2 daily_3`, with a clock that is set. 3 is about friends.
+- **Test:** `node tests/run.js daily_1 daily_2 daily_3 daily_4`, with a clock that is set. 3 is about friends, 4 about the calendar and what is shown after a miss.
 
 ## One language on a page
 
