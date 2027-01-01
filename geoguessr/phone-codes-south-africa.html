@@ -56,7 +56,7 @@ window.LEARN = {
   altStyle:true, stateWord:"province",
   layers:[
     {id:"1", whole:true, label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
-    {id:"2", label:"Area codes", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"abbr", groups:ZONES, hints:{
+    {id:"2", twins:true, label:"Area codes", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"abbr", groups:ZONES, hints:{
       13:"From the edge of Gauteng to the south of the Kruger park.", 14:"Also the west of Limpopo.", 15:"The only code on the border with Zimbabwe.", 16:"Both sides of the Vaal: also Sasolburg in the Free State.", 18:"Mahikeng belongs here too.",
       21:"Also Paarl.", 22:"The west coast north of Cape Town.", 23:"The Karoo, also Sutherland in the Northern Cape.", 27:"Namaqualand, up to the border with Namibia.", 28:"The southern tip of Africa.",
       32:"The coast just north of Durban.", 33:"Inland from Durban, up to Lesotho.", 35:"Zululand, up to the border with Mozambique.", 36:"The Drakensberg.", 39:"The coast south of Durban, and on into the Eastern Cape.",

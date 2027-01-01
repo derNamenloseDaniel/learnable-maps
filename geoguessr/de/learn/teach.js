@@ -146,9 +146,10 @@ if (C.lesson) (() => {
     const go = () => { const b = $(".tbody"), e = $(".tmsg"); if (!b || !e || !lesson?.test) return; const p = b.getBoundingClientRect(), m = e.getBoundingClientRect(), d = Math.min(m.bottom + 4 - p.bottom, m.top - p.top); if (d > 0) b.scrollTop += Math.ceil(d); };
     go(); for (const x of box.querySelectorAll("#ask img")) if (!x.complete) x.addEventListener("load", go, {once:true});
   }
+  const sames = k => I[k].on || L.ask === "image" || now.s.by === "flag" ? sameOf(k) : [k]; // the same flag is only the same answer when the flag is asked
   function ask1(ok) {
-    const t = lesson.test; t.reveal = false; t.hits = new Set(); t.bad = null; t.show = []; t.names = []; if (!t.queue.length) return done(); const twin = t.key && t.kind === "item" ? sameOf(t.key) : [], n = Math.max(0, t.queue.findIndex(k => !twin.includes(k))); t.key = t.queue.splice(n, 1)[0];
-    t.part = t.kind === "name" ? now.parts.find(p => p.id === t.key) : t.kind === "part" ? partOf(t.key) : null; t.right = t.part ? t.part.keys : sameOf(t.key);
+    const t = lesson.test; t.reveal = false; t.hits = new Set(); t.bad = null; t.show = []; t.names = []; if (!t.queue.length) return done(); const twin = t.key && t.kind === "item" ? sames(t.key) : [], n = Math.max(0, t.queue.findIndex(k => !twin.includes(k))); t.key = t.queue.splice(n, 1)[0];
+    t.part = t.kind === "name" ? now.parts.find(p => p.id === t.key) : t.kind === "part" ? partOf(t.key) : null; t.right = t.part ? t.part.keys : sames(t.key);
     if (t.write) return askWrite(ok); const by = ASKS[now.s.by]?.(t.key);
     $("#ask").innerHTML = `${flame(t.streak || 0)}${t.stage ? partTag(t.stage, now.s.write ? 3 : 2) : ""}<div id="num" class="${by ? now.s.by : t.kind === "name" ? "name" : L.ask + photoBox()}">${by ? by[0] : t.kind === "name" ? `<span>${esc(t.part.n)}</span>` : question(t.key)}</div><p class="tmsg">${ok ? `${t.kind === "item" && needOf(t.key) > 1 ? `${TASKS.image()}<br>` : ""}<span class="yes">✓ ${ok}</span>` : t.stage ? `${t.stage === 1 ? "Die Nummern kommen der Reihe nach." : "Jetzt gemischt und ohne Linien."} Klick auf das Gebiet, aus dem diese Nummer kommt.` : by ? by[1] : now.s.task || (t.kind === "name" ? `Klick ${_de.diesen((word()))} auf der Karte an.` : t.kind === "part" ? `Wo liegt das? Klick auf ${_de.den((word()))}.` : TASKS[L.ask]())}</p><div class="bar"><i style="width:${t.done / t.n * 100}%"></i></div>`; $(".tbody").scrollTop = 0; if (ok) plusOne(box.querySelector("#ask .bar"), "end"); look();
   }
@@ -156,14 +157,14 @@ if (C.lesson) (() => {
   function askWrite(ok) {
     const t = lesson.test, num = L.ask === "number", task = num ? "Das Gebiet ist auf der Karte markiert. Schreib seine Nummer." : `${_de.Der((AREA()[0]))} ist auf der Karte markiert. Schreib den Namen${L.areas ? ` der ${L.unit[0]}` : ""}.`;
     if (!$("#ask #write")) {
-      $("#ask").innerHTML = `<p class="wtop" hidden></p><p class="tmsg"></p><form id="write"><input id="wr" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Deine Antwort"${num ? ` maxlength="8"${asked().every(k => /^\d+$/.test(codeOf(k))) ? ' inputmode="numeric"' : ""}` : ""} placeholder="${num ? "Nummer" : `Name`}"><button class="btn main">OK</button></form><div class="row"><button class="btn" id="tshow" type="button">Zeigen</button></div><div class="bar"><i></i></div>`;
+      $("#ask").innerHTML = writeBox(num ? "Nummer" : `Name`, num, now.pool.every(k => /^[\d/–]+$/.test(codeOf(k)))); place();
       $("#write").onsubmit = e => { e.preventDefault(); check($("#wr").value); }; $("#tshow").onclick = () => { if (!lesson.test.reveal) wrongWord(null); toField(); };
     }
-    $("#ask .wtop").innerHTML = flame(t.streak || 0); $("#ask .wtop").hidden = !$("#ask .flame"); $("#tshow").disabled = false; $(".tmsg").innerHTML = `${ok ? `<span class="yes">✓ ${ok}</span><br>` : ""}${task}`; $("#wr").value = ""; $("#ask .bar i").style.width = t.done / t.n * 100 + "%"; $(".tbody").scrollTop = 0;
+    $("#ask .wtop").innerHTML = flame(t.streak || 0); $("#tshow").disabled = false; $(".tmsg").innerHTML = `${ok ? `<span class="yes">✓ ${ok}</span><br>` : ""}${task}`; $("#wr").value = ""; $("#ask .bar i").style.width = t.done / t.n * 100 + "%"; $(".tbody").scrollTop = 0;
     if (ok) plusOne(box.querySelector("#ask .bar"), "end"); toField(); look(); if (!t.right.some(inView)) fit(lesson.box());
   }
-  /* a written number: zeros at the start do not matter. An area with several numbers takes each of them, if the layer says `twins:true`: there a row with nothing but numbers of the same length means the same area */
-  const bare = c => String(c).toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^0+(?=.)/, ""), numsOf = k => [codeOf(k), ...(L.twins && I[k].more || []).flatMap(r => /^[\d ,]+$/.test(r[1]) ? r[1].match(/\d+/g) : [])].map(bare).filter((c, n, l) => !n || c.length === l[0].length), byNumber = text => { const c = bare(text), own = lesson.test.right.filter(k => numsOf(k).includes(c)); return own.length ? own : asked().filter(k => numsOf(k)[0] === c); };
+  /* a written number: zeros at the start do not matter. With `twins:true` on the layer an area has several numbers and each of them counts: those in `codes` of the data, and rows that start with a number of the same length */
+  const digit = c => String(c).toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^0+(?=.)/, ""), numsOf = k => [codeOf(k), ...(!L.twins ? [] : [k, ...(D.codes?.[k] || "").split(" "), ...(I[k].more || []).flatMap(r => /^[\d ,]+/.exec(r[1])?.[0].match(/\d+/g) || [])])].map(digit).filter((c, n) => !n || c.length === k.length), byNumber = text => { const c = digit(text), own = lesson.test.right.filter(k => numsOf(k).includes(c)); return own.length ? own : asked().filter(k => numsOf(k).includes(c)); };
   const toField = () => $("#wr")?.focus({preventScroll:true});
   function check(text) {
     const t = lesson?.test; if (!t?.write) return; if (!text.trim()) return toField(); const num = L.ask === "number", ks = num ? byNumber(text) : meantBy(text), say = h => { $(".tmsg").innerHTML = h; $("#wr").select(); tell(); };
@@ -172,7 +173,7 @@ if (C.lesson) (() => {
     wrongWord(ks[0]); toField();
   }
   function wrongWord(k) { // k: what was written instead, null: "Show me"
-    const t = lesson.test, tip = restOf(t.key); clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $("#ask .wtop").hidden = true; $("#tshow").disabled = true; $("#wr").value = "";
+    const t = lesson.test, tip = restOf(t.key); clearTimeout(timer); t.good = t.flash = null; t.missed.add(t.key); record(full(t.key), false, false); t.reveal = true; t.streak = 0; t.bad = k; t.show = [k, t.key].filter(Boolean); $("#ask .wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = "";
     $(".tmsg").innerHTML = `<span class="no">${k ? `Das ist ${esc(label(k))}. ` : ""}<b>${esc(label(t.key))}</b> ist gelb markiert. Schreib den Namen, um weiterzumachen.</span>${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`; tell(); look();
   }
   function tap(k) {
@@ -204,7 +205,7 @@ if (C.lesson) (() => {
 
   /* ---- place: in the middle, or beside the map (on phones below it) ---- */
   function place() {
-    const c = mid(S[i]), W = innerWidth, H = innerHeight; document.body.classList.toggle("docked", !c); back.classList.toggle("off", !c); box.classList.toggle("mid", c); stage.inert = c; if (!c && narrow()) scrollTo(0, 0);
+    const c = mid(S[i]), W = innerWidth, H = keysRoom(!!$("#ask #write"), narrow()) || innerHeight; document.body.classList.toggle("docked", !c); back.classList.toggle("off", !c); box.classList.toggle("mid", c); stage.inert = c; if (!c && narrow()) scrollTo(0, 0);
     let r; if (c) { const w = Math.min(S[i].end ? 620 : box.querySelector(".tcols") ? 860 : 680, W - 24), old = [box.style.width, box.style.height]; Object.assign(box.style, {transition:"none", width:w + "px", height:"auto"}); // as high as its text
       const h = Math.min(box.offsetHeight, H - 24); [box.style.width, box.style.height] = old; box.offsetHeight; box.style.transition = ""; r = [(W - w) / 2, (H - h) / 2, w, h]; }
     else if (narrow()) { const y = Math.round(stage.getBoundingClientRect().bottom); r = [0, y, W, H - y]; } else { const a = side.getBoundingClientRect(); r = [a.left, a.top, W - a.left, H - a.top]; }
@@ -224,7 +225,7 @@ if (C.lesson) (() => {
     signTip(null); clearTimeout(timer); hideLines(false); lesson = null; HIST.follow(); shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
     const stay = before.mode !== mode && before.i !== i; type = before.type; /* the layer of the last slide stays open, unless the lesson was only looked at */ if (before.mode !== mode && !stay) setLayer(before.mode); else { if (stay) { showTypes(); fillSets(); before.chosen = null; before.text = ""; } use(mode); } if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
   }
-  addEventListener("resize", () => { if (lesson) { place(); room = {}; } });
+  const seat = () => { if (lesson) { place(); room = {}; } }; addEventListener("resize", seat); window.visualViewport?.addEventListener("resize", seat); // the keyboard of a phone changes only the second one
   /* for the result of a round (picker.ways): is there something left to learn for this view, and the way there */
   { const of = m => S.map((s, n) => n).filter(n => !info(S[n]) && String(layerOf(S[n]).id) === String(m)); window.Lesson = {left:m => of(m).some(n => !doneOf(S[n])), start(m) { store.set(STEP, of(m).find(n => !doneOf(S[n])) ?? of(m)[0] ?? 0); button(); open(); }}; }
   $("#learn").onclick = open; button(); setTimeout(() => HIST.learned(C.id, "lesson", starsOf(S))); /* completed before lessons had points */ if (url.has("teach")) open();

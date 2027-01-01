@@ -151,7 +151,7 @@
     {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: Karte der Provinzen mit Suche"]]}
   ];
   /* The roadmap: one goal for each week, counted from the first week of work. A week goes from Friday, 1 am, to the next Friday. Only what is decided stands here, true: reached. German: tools/de/ui.txt */
-  const WEEKS = [["Die ersten Karten, Lektionen und Quizze", true], ["Lernen wie im Spiel: Duelle, Party und Abzeichen"], ["Mindestens 1 Quiz für jedes Land in GeoGuessr"], ["Jede bekannte GeoGuessr-Meta in einem Quiz"]], weekAt = i => new Date(2026, 11, 18 + 7 * i, 1);
+  const WEEKS = [["Die ersten Karten, Lektionen und Quizze", true], ["Lernen wie im Spiel: Duelle, Party und Abzeichen", true], ["Mindestens 1 Quiz für jedes Land in GeoGuessr"], ["Jede bekannte GeoGuessr-Meta in einem Quiz"]], weekAt = i => new Date(2026, 11, 18 + 7 * i, 1);
   const KINDS = [["new", "M8 2v12M2 8h12", "Neu"], ["better", "M8 14V3M3 8l5-5 5 5", "Besser"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Behoben"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
   const bars = list => `<span class="nbars">${KINDS.map(([k, , t]) => [k, t, list.filter(q => q[0] === k).length]).filter(q => q[2]).map(([k, t, n]) => `<span class="${k}" style="flex-grow:${n}">${icon(k)}<b>${n}</b> ${t}</span>`).join("")}</span>`;

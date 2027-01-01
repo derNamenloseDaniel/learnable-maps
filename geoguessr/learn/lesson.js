@@ -152,10 +152,10 @@ if (C.lesson) (() => {
   const toField = () => $("#wr")?.focus({preventScroll:true}), bare = c => c.replace(/\D/g, "").replace(/^0+(?=.)/, "");
   function askWrite(ok) {
     const t = lesson.test; if (!$("#ask #write")) {
-      $("#ask").innerHTML = `<p class="wtop" hidden></p><p class="tmsg"></p><form id="write"><input id="wr" type="text" inputmode="numeric" maxlength="8" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer" placeholder="Number"><button class="btn main">OK</button></form><div class="row"><button class="btn" id="tshow" type="button">Show me</button></div><div class="bar"><i></i></div>`;
+      $("#ask").innerHTML = writeBox("Number", true, true); place();
       $("#write").onsubmit = e => { e.preventDefault(); check($("#wr").value); }; $("#tshow").onclick = () => { if (!lesson.test.reveal) wrongNumber(null); toField(); };
     }
-    $("#ask .wtop").innerHTML = flame(t.streak || 0); $("#ask .wtop").hidden = !$("#ask .flame"); $("#tshow").disabled = false; $(".tmsg").innerHTML = `${ok ? `<span class="yes">✓ ${ok}</span><br>` : ""}The area is marked on the map. Write its number.`; $("#wr").value = ""; $("#ask .bar i").style.width = t.done / t.n * 100 + "%";
+    $("#ask .wtop").innerHTML = flame(t.streak || 0); $("#tshow").disabled = false; $(".tmsg").innerHTML = `${ok ? `<span class="yes">✓ ${ok}</span><br>` : ""}The area is marked on the map. Write its number.`; $("#wr").value = ""; $("#ask .bar i").style.width = t.done / t.n * 100 + "%";
     if (ok) plusOne(box.querySelector("#ask .bar"), "end"); clearCls("asked"); cls(t.key, "asked"); paint(); if (!panes[0].sees(...REG[mode][t.key].l[0])) lesson.refit(); toField();
   }
   function check(text) {
@@ -165,7 +165,7 @@ if (C.lesson) (() => {
   }
   function wrongNumber(k) { // k: what was written instead, null: "Show me"
     const t = lesson.test; clearTimeout(timer); wipe(); clearCls("asked"); t.missed.add(t.key); record(t.key, false, false); t.queue.splice(Math.min(2, t.queue.length), 0, t.ask); t.reveal = true; t.streak = 0; lesson.told = null; if (k) mark(k, "bad"); mark(t.key, "target"); lesson.labels = [k, t.key].filter(Boolean);
-    $("#ask .wtop").hidden = true; $("#tshow").disabled = true; $("#wr").value = ""; $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${k}. ` : ""}<b>${t.key}</b> is marked in yellow. Write it to go on.</span>`; paint();
+    $("#ask .wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = ""; $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${k}. ` : ""}<b>${t.key}</b> is marked in yellow. Write it to go on.</span>`; paint();
   }
   function tap(k) {
     const t = lesson.test; if (!t || !k || !t.key || k !== t.key && t.green.has(k)) return; /* green: solved already, a slip and no answer, as in the quiz */ clearTimeout(timer); wipe();
@@ -191,7 +191,7 @@ if (C.lesson) (() => {
 
   /* ---- place: in the middle, or beside the map (on phones below it) ---- */
   function place() {
-    const c = mid(S[i]), W = innerWidth, H = innerHeight; document.body.classList.toggle("docked", !c); back.classList.toggle("off", !c); box.classList.toggle("mid", c); stage.inert = c; if (!c && narrow()) scrollTo(0, 0);
+    const c = mid(S[i]), W = innerWidth, H = keysRoom(!!$("#ask #write"), narrow()) || innerHeight; document.body.classList.toggle("docked", !c); back.classList.toggle("off", !c); box.classList.toggle("mid", c); stage.inert = c; if (!c && narrow()) scrollTo(0, 0);
     let r; if (c) { const w = Math.min(S[i].end ? 620 : 860, W - 24), old = [box.style.width, box.style.height]; Object.assign(box.style, {transition:"none", width:w + "px", height:"auto"}); // as high as its text
       const h = Math.min(box.offsetHeight, H - 24); [box.style.width, box.style.height] = old; box.offsetHeight; box.style.transition = ""; r = [(W - w) / 2, (H - h) / 2, w, h]; }
     else if (narrow()) { const y = Math.round(stage.getBoundingClientRect().bottom); r = [0, y, W, H - y]; } else { const a = side.getBoundingClientRect(); r = [a.left, a.top, W - a.left, H - a.top]; }
@@ -214,5 +214,6 @@ if (C.lesson) (() => {
   addEventListener("resize", () => { if (lesson) lesson.resize(); });
   /* for the result of a round (picker.ways): is there something left to learn for this view, and the way there */
   window.Lesson = {left:m => S.some((s, n) => !info(s) && (n >= three) === (+m === 3) && !doneOf(s)), start(m) { store.set("step", +m === 3 ? three : two); button(); open(); }};
+  window.visualViewport?.addEventListener("resize", () => { if (lesson) place(); }); // the keyboard of a phone changes only this one
   $("#learn").onclick = open; button(); setTimeout(() => HIST.learned(C.id, "steps", starsOf(S))); /* completed before lessons had points */ if (url.has("teach")) open();
 })();

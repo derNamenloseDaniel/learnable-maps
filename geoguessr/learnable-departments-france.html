@@ -28,7 +28,7 @@
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=36"></script><script src="learn/use.js?v=2"></script><script src="learn/later.js?v=2"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=3"></script><script src="learn/related.js?v=10"></script>
-<script src="learn/data/france-departments.js?v=1"></script>
+<script src="learn/data/france-departments.js?v=2"></script>
 <script>
 /* names and numbers have the same departments, groups and hints. 201 and 202 are 2A and 2B: postal codes in Corsica begin with them */
 const REGIONS = {
@@ -76,7 +76,7 @@ window.LEARN = {
     id:"region", label:"Regions", unit:["region", "regions"], ask:"name", show:"name", beside:true, groups:Object.fromEntries(Object.entries(REGIONS).map(([id, g]) => [id, {n:g.n, h:g.h, s:g.s}])),
     hints:{hdf:"The far north, around Lille.", nor:"The north coast, around Rouen.", idf:"Paris and around it.", ges:"The northeast, around Strasbourg and Reims.", bre:"The peninsula in the west, around Rennes.", pdl:"The west, around Nantes.", cvl:"South of Paris, around Orléans.", bfc:"The east, around Dijon.", naq:"The southwest, around Bordeaux.", ara:"The Alps and west of them, around Lyon.", occ:"The south, around Toulouse.", pac:"The southeast, around Marseille.", cor:"The island in the Mediterranean."}
   },{
-    id:"department", label:"Names", unit:["department", "departments"], ask:"name", show:"name", beside:true, groups:REGIONS, hints:HINTS
+    id:"department", label:"Names", unit:["department", "departments"], ask:"name", show:"name", alt:false, beside:true, groups:REGIONS, hints:HINTS
   },{
     id:"number", label:"Numbers", unit:["number", "numbers"], ask:"number", show:"abbr", beside:true, cityLabel:"Capital", groups:REGIONS, hints:HINTS,
     mapFilter:[{id:"digit", label:"First digit", options:[

@@ -980,7 +980,7 @@ function answerTo(k) {
 const plain = t => fold(t).replace(/[\u2019\u02bb'`.]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^the /, "").replace(/\bst\b/g, "saint");
 function apart(a, b) { let p = [...Array(b.length + 1).keys()], o = p; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(p[j] + 1, n[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1]), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? o[j - 2] + 1 : 99); o = p; p = n; } return p[b.length]; } // letters that differ, two swapped ones count once
 function meantBy(t) { // the keys a text stands for: several if places share the name
-  t = plain(t); if (!t) return []; const all = Object.keys(I).filter(k => !never(I[k])).map(k => [k, Math.min(...[I[k].n, ...(I[k].alt || [])].map(plain).map(n => n === t ? 0 : n.length > 4 && apart(n, t) <= (n.length > 8 ? 2 : 1) ? apart(n, t) : 9))]), best = Math.min(...all.map(a => a[1]));
+  t = plain(t); if (!t) return []; const all = Object.keys(I).filter(k => !never(I[k])).map(k => [k, Math.min(...[I[k].n, ...(L.alt !== false && I[k].alt || []) /* towns in it are only for the search */].map(plain).map(n => n === t ? 0 : n.length > 4 && apart(n, t) <= (n.length > 8 ? 2 : 1) ? apart(n, t) : 9))]), best = Math.min(...all.map(a => a[1]));
   return best < 9 ? all.filter(a => a[1] === best).map(a => a[0]) : [];
 }
 const toWrite = () => { const e = $("#wr"); if (live() && e && !(narrow() && Q.reveal)) e.focus({preventScroll:true}); };
