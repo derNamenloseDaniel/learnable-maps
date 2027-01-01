@@ -255,6 +255,12 @@ slower
 written
 = geschrieben
 ## *
+Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú
+= Uruguay: Vorwahlen. 47 ist der Nordwesten, und 4722 ist Paysandú
+Bolivia: phone codes. 2 is the high west, and 25 is Oruro
+= Bolivien: Vorwahlen. 2 ist der hohe Westen, und 25 ist Oruro
+Paraguay: the main roads. PY02 runs from Asunción to Ciudad del Este
+= Paraguay: die Hauptstraßen. Die PY02 führt von Asunción nach Ciudad del Este
 Peru, Spain, the Philippines, Indonesia, France, the USA, Turkey and Australia: the lessons now end with the whole map at once, clicked and written
 = Peru, Spanien, Philippinen, Indonesien, Frankreich, USA, Türkei und Australien: Die Lektionen enden jetzt mit der ganzen Karte auf einmal, angeklickt und geschrieben
 Georgia: phone codes. 3 is the east and 4 the west: 0341 is Rustavi, 0431 is Kutaisi, 0422 is Batumi

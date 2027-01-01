@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.68", at:"2027-01-01T22:24+01:00", list:[["new", "Uruguay: Vorwahlen. 47 ist der Nordwesten, und 4722 ist Paysandú"], ["new", "Bolivien: Vorwahlen. 2 ist der hohe Westen, und 25 ist Oruro"], ["new", "Paraguay: die Hauptstraßen. Die PY02 führt von Asunción nach Ciudad del Este"]]},
     {v:"2.67", at:"2027-01-01T22:16+01:00", list:[["better", "Peru, Spanien, Philippinen, Indonesien, Frankreich, USA, Türkei und Australien: Die Lektionen enden jetzt mit der ganzen Karte auf einmal, angeklickt und geschrieben"]]},
     {v:"2.66", at:"2027-01-01T21:53+01:00", list:[["new", "Georgien: Vorwahlen. 3 ist der Osten und 4 der Westen: 0341 ist Rustawi, 0431 ist Kutaissi, 0422 ist Batumi"], ["new", "Israel: Straßennummern. Sie steigen von Süd nach Nord: 12 ist bei Eilat, 44 bei Tel Aviv, 75 bei Haifa"], ["new", "Jordanien: Vorwahlen. 02 ist der Norden mit Irbid, 03 der Süden mit Petra und Akaba"]]},
     {v:"2.65", at:"2027-01-01T21:26+01:00", list:[["new", "Botsuana: Straßennummern und Telefonnummern. Die A33 liegt im Norden, und 686 1234 ist eine Nummer in Maun"], ["new", "Namibia: C-Straßen und Vorwahlen. Die C12 liegt im Süden, die C46 ganz im Norden, und 064 ist die Küste"], ["new", "Eswatini: Telefonnummern. 2404 ist Mbabane, 2505 ist Manzini"]]},
