@@ -32,6 +32,14 @@ The letter on a small road sign gives the area away: Where is the S-40?
 = Der Buchstabe auf einem kleinen Straßenschild verrät das Gebiet: Wo ist die S-40?
 Taiwan
 = Taiwan
+41 area codes in one circle around the country.
+= 41 Vorwahlen, einmal rund um das Land.
+Counties
+= Kreise
+One digit after 02 gives the part of the country away: Where is 025?
+= Eine Ziffer nach der 02 verrät den Landesteil: Wo ist 025?
+A phone number on a sign gives the county away: Where is 0264?
+= Eine Telefonnummer auf einem Schild verrät den Kreis: Wo ist 0264?
 ## quiz.js
 from
 = von
@@ -5768,6 +5776,8 @@ On nearly every small road, and the alphabet follows the map
 = Auf fast jeder kleinen Straße, und das Alphabet folgt der Karte
 Plates are on most poles, and the letter is a block of 80 by 50 km
 = Tafeln sind an den meisten Masten, und der Buchstabe ist ein Feld von 80 mal 50 km
+41 codes, each one is exactly one county, in the order of the map
+= 41 Vorwahlen, jede ist genau ein Kreis, in der Reihenfolge der Karte
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

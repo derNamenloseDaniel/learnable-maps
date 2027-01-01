@@ -25,6 +25,8 @@
   "sweden-phone/1": { "use": 2, "why": "Eight zones in a country that looks the same everywhere" },
   "south-korea-phone/1": { "use": 2, "why": "Five zones, quick to learn" },
   "south-korea-phone/2": { "use": 3, "why": "17 codes, each one is a province or a big city" },
+  "romania-phone/1": { "use": 2, "why": "Five zones, quick to learn" },
+  "romania-phone/2": { "use": 3, "why": "41 codes, each one is exactly one county, in the order of the map" },
   "japan-phone/1": { "use": 3, "why": "Nine digits split Japan, and numbers are everywhere" },
   "japan-phone/2": { "use": 2, "why": "60 areas, the usual next step for Japan" },
   "japan-phone/3": { "use": 1, "why": "347 codes, for specialists only" },

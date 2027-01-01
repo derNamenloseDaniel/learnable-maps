@@ -13,6 +13,7 @@ window.LEARN_USE = {
   "italy-phone":{"1":[2, "Neun Ziffern teilen Italien von Nord nach Süd auf"], "2":[1, "71 Gebiete, dauert lange"]},
   "spain-phone":{"zone":[2, "Acht Zonen, schnell gelernt"], "code":[2, "Eine Vorwahl am Laden führt zu einer einzigen Provinz"]},
   "sweden-phone":{"1":[2, "Acht Zonen in einem Land, das überall gleich aussieht"]},
+  "romania-phone":{"1":[2, "Fünf Zonen, schnell gelernt"], "2":[3, "41 Vorwahlen, jede ist genau ein Kreis, in der Reihenfolge der Karte"]},
   "japan-phone":{"1":[3, "Neun Ziffern teilen Japan auf, und Nummern stehen überall"], "2":[2, "60 Gebiete, der übliche nächste Schritt für Japan"], "3":[1, "347 Vorwahlen, nur für Spezialisten"]},
   "south-korea-phone":{"1":[2, "Fünf Zonen, schnell gelernt"], "2":[3, "17 Vorwahlen, jede ist eine Provinz oder eine Großstadt"]},
   "russia-phone":{"2":[2, "Nichts teilt das größte Land der Welt so schnell auf"], "3":[1, "87 Vorwahlen, viel Arbeit"]},

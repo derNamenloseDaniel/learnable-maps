@@ -14802,3 +14802,238 @@ Taitung.
 = Taitung.
 Orchid Island.
 = Orchideeninsel.
+## phone-codes-romania
+Romania phone codes: 1st digit
+= Vorwahlen in Rumänien: 1. Ziffer
+023 is the east, 025 the west. The digit after 02 splits Romania into {n} zones.
+= 023 ist der Osten, 025 der Westen. Die Ziffer nach der 02 teilt Rumänien in {n} Zonen.
+Romania phone codes: counties
+= Vorwahlen in Rumänien: Kreise
+A phone number on a shop names the county: {n} codes in one circle around Romania.
+= Eine Telefonnummer am Laden nennt den Kreis: {n} Vorwahlen, einmal rund um Rumänien.
+e.g. 0264 123 456 or Cluj
+= z. B. 0264 123 456 oder Cluj
+Bucharest and Ilfov
+= Bukarest und Ilfov
+The east
+= Der Osten
+The west
+= Der Westen
+The south and the sea
+= Der Süden und das Meer
+The north and the middle
+= Der Norden und die Mitte
+The capital and the small county around it.
+= Die Hauptstadt und der kleine Kreis darum.
+Everything along the border with Moldova.
+= Alles entlang der Grenze zur Republik Moldau.
+The plain along the Danube, and the coast of the Black Sea.
+= Die Ebene an der Donau und die Küste des Schwarzen Meers.
+Along Serbia and Hungary, from Craiova to Oradea.
+= Entlang Serbien und Ungarn, von Craiova bis Oradea.
+From Satu Mare down to Brașov and Sibiu.
+= Von Satu Mare hinunter bis Brașov und Sibiu.
+Counties
+= Kreise
+The only short code. Numbers here have seven digits after it.
+= Die einzige kurze Vorwahl. Danach kommen sieben Ziffern.
+The east: 30 to 39
+= Der Osten: 30 bis 39
+Suceava, Botoșani, Iași, then back west to Neamț and Bacău.
+= Suceava, Botoșani, Iași, dann zurück nach Westen zu Neamț und Bacău.
+Down the border from Vaslui to Galați, then around the bend of the mountains.
+= Die Grenze hinunter von Vaslui bis Galați, dann um den Bogen der Berge.
+The south and the sea: 40 to 49
+= Der Süden und das Meer: 40 bis 49
+Down the coast, then up the Danube.
+= Die Küste hinunter, dann die Donau hinauf.
+Around Bucharest, and on to the west.
+= Rund um Bukarest und weiter nach Westen.
+The west: 50 to 59
+= Der Westen: 50 bis 59
+A circle around Craiova.
+= Einmal um Craiova herum.
+North along the border with Serbia and Hungary.
+= Nach Norden, entlang der Grenze zu Serbien und Ungarn.
+The north and the middle: 60 to 69
+= Der Norden und die Mitte: 60 bis 69
+A circle in the northwest that ends in Cluj.
+= Ein Bogen im Nordwesten, der in Cluj endet.
+Inside the bend of the mountains, from Mureș to Sibiu.
+= Innen im Bogen der Berge, von Mureș bis Sibiu.
+The capital. The county around it is Ilfov.
+= Die Hauptstadt. Der Kreis darum heißt Ilfov.
+In the north, at the border with Ukraine.
+= Im Norden, an der Grenze zur Ukraine.
+The northeast corner.
+= Die Ecke im Nordosten.
+The biggest city of the east, at the border.
+= Die größte Stadt im Osten, an der Grenze.
+Piatra Neamț at the edge of the mountains.
+= Piatra Neamț am Rand der Berge.
+South of Neamț.
+= Südlich von Neamț.
+At the border, south of Iași.
+= An der Grenze, südlich von Iași.
+The port at the corner with Moldova.
+= Der Hafen an der Ecke zur Republik Moldau.
+Focșani, in the bend of the mountains.
+= Focșani, am Bogen der Berge.
+South of Vrancea.
+= Südlich von Vrancea.
+Next to Galați, on the other bank.
+= Neben Galați, am anderen Ufer.
+The delta of the Danube.
+= Das Delta der Donau.
+The Black Sea with its beaches.
+= Das Schwarze Meer mit seinen Stränden.
+On the Danube, east of Bucharest.
+= An der Donau, östlich von Bukarest.
+Slobozia, north of Călărași.
+= Slobozia, nördlich von Călărași.
+Ploiești, north of Bucharest.
+= Ploiești, nördlich von Bukarest.
+Târgoviște, west of Ploiești.
+= Târgoviște, westlich von Ploiești.
+On the Danube, south of Bucharest.
+= An der Donau, südlich von Bukarest.
+Alexandria, the southernmost county.
+= Alexandria, der südlichste Kreis.
+Pitești, northwest of Bucharest.
+= Pitești, nordwestlich von Bukarest.
+Slatina, along the river Olt.
+= Slatina, entlang des Flusses Olt.
+Râmnicu Vâlcea at the edge of the mountains.
+= Râmnicu Vâlcea am Rand der Berge.
+Craiova in the southwest corner.
+= Craiova in der Ecke im Südwesten.
+Drobeta-Turnu Severin on the Danube.
+= Drobeta-Turnu Severin an der Donau.
+Târgu Jiu.
+= Târgu Jiu.
+Deva.
+= Deva.
+Reșița in the mountains near Serbia.
+= Reșița in den Bergen nahe Serbien.
+Timișoara.
+= Timișoara.
+North of Timișoara, at the border with Hungary.
+= Nördlich von Timișoara, an der Grenze zu Ungarn.
+Alba Iulia. In the middle of the country, and still a 5.
+= Alba Iulia. Mitten im Land und trotzdem eine 5.
+Oradea at the border with Hungary.
+= Oradea an der Grenze zu Ungarn.
+Zalău, between Oradea and Cluj.
+= Zalău, zwischen Oradea und Cluj.
+The northwest corner.
+= Die Ecke im Nordwesten.
+Baia Mare, at the border with Ukraine.
+= Baia Mare, an der Grenze zur Ukraine.
+Bistrița, in the east of the circle.
+= Bistrița, im Osten des Bogens.
+Cluj-Napoca, the biggest city of Transylvania.
+= Cluj-Napoca, die größte Stadt Siebenbürgens.
+Târgu Mureș.
+= Târgu Mureș.
+Miercurea Ciuc. Most people speak Hungarian.
+= Miercurea Ciuc. Die meisten sprechen Ungarisch.
+Sfântu Gheorghe. Most people speak Hungarian.
+= Sfântu Gheorghe. Die meisten sprechen Ungarisch.
+In the bend of the mountains.
+= Im Bogen der Berge.
+The end of the circle, in the middle of the country.
+= Das Ende der Runde, in der Mitte des Landes.
+A landline starts with 02 or 03. The next
+= Ein Festnetzanschluss beginnt mit 02 oder 03. Die nächsten
+two digits
+= zwei Ziffern
+are the county: 02
+= sind der Kreis: 02
+and 03
+= und 03
+are both Cluj.
+= sind beide Cluj.
+The codes go around the country in
+= Die Vorwahlen laufen um das Land in
+one circle
+= einer Runde
+. It starts at the top right with Suceava (
+= . Sie beginnt oben rechts mit Suceava (
+), runs down the east, along the south, up the west, and ends inside with Sibiu (
+= ), läuft im Osten hinunter, durch den Süden, im Westen hinauf und endet innen mit Sibiu (
+Only Bucharest has a single digit:
+= Nur Bukarest hat eine einzelne Ziffer:
+is a mobile phone,
+= ist ein Handy,
+is free of charge: no place.
+= ist kostenlos: kein Ort.
+From abroad the 0 is missing: +40 264.
+= Aus dem Ausland fehlt die 0: +40 264.
+Wikipedia: phone numbers in Romania
+= Wikipedia: Telefonnummern in Rumänien
+All codes and what the other numbers are for.
+= Alle Vorwahlen und wofür die anderen Nummern sind (auf Englisch).
+, all 41 the same as in the list of Google's
+= , alle 41 wie in der Liste von Googles
+libphonenumber
+= libphonenumber
+. The borders between the zones of the first digit are the borders of the counties. Borders, towns and road map:
+= . Die Grenzen zwischen den Zonen der ersten Ziffer sind Kreisgrenzen. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+One circle around the country: 3 is the east, 4 the south, 5 the west, 6 the north and the middle. 021 is Bucharest.
+= Einmal rund um das Land: 3 ist der Osten, 4 der Süden, 5 der Westen, 6 der Norden und die Mitte. 021 ist Bukarest.
+you already know the part of the country from one digit
+= du kennst den Landesteil schon an einer Ziffer
+the second digit gets you to the county
+= die zweite Ziffer führt dich zum Kreis
+Northeast: 30 to 34
+= Nordosten: 30 bis 34
+30 to 34
+= 30 bis 34
+The circle starts here: 30, 31, 32 from west to east, then back to the mountains with 33 and 34.
+= Hier beginnt die Runde: 30, 31, 32 von West nach Ost, dann mit 33 und 34 zurück an die Berge.
+Southeast: 35 to 39
+= Südosten: 35 bis 39
+35 to 39
+= 35 bis 39
+35 and 36 are at the border. Galați is 36, Brăila right next to it 39.
+= 35 und 36 liegen an der Grenze. Galați ist 36, Brăila gleich daneben 39.
+Sea and Danube: 40 to 43
+= Meer und Donau: 40 bis 43
+40 to 43
+= 40 bis 43
+40 and 41 are the only ones at the sea. 42 and 43 lead back towards Bucharest.
+= Nur 40 und 41 liegen am Meer. 42 und 43 führen zurück Richtung Bukarest.
+Around Bucharest: 44 to 49
+= Rund um Bukarest: 44 bis 49
+44 to 49
+= 44 bis 49
+44 and 45 are north of Bucharest, 46 and 47 south of it, 48 and 49 to the west.
+= 44 und 45 liegen nördlich von Bukarest, 46 und 47 südlich, 48 und 49 im Westen.
+Southwest: 50 to 53
+= Südwesten: 50 bis 53
+50 to 53
+= 50 bis 53
+50, then a turn around Craiova: 51 in the south, 52 on the Danube, 53 in the north.
+= 50, dann ein Bogen um Craiova: 51 im Süden, 52 an der Donau, 53 im Norden.
+West: 54 to 59
+= Westen: 54 bis 59
+54 to 59
+= 54 bis 59
+55, 56, 57, 59 climb along the border. 54 and 58 are inland: Alba Iulia is a 5, although it is in the middle.
+= 55, 56, 57, 59 steigen an der Grenze nach Norden. 54 und 58 liegen innen: Alba Iulia ist eine 5, obwohl es in der Mitte liegt.
+Northwest: 60 to 64
+= Nordwesten: 60 bis 64
+60 to 64
+= 60 bis 64
+A small circle of its own: up to Satu Mare, over the top, and down to Cluj.
+= Eine kleine Runde für sich: hinauf nach Satu Mare, oben entlang und hinunter nach Cluj.
+Transylvania: 65 to 69
+= Siebenbürgen: 65 bis 69
+65 to 69
+= 65 bis 69
+A hook inside the mountains: 65, 66, 67 go down, 68 and 69 back to the west.
+= Ein Haken innerhalb der Berge: 65, 66, 67 nach unten, 68 und 69 zurück nach Westen.
+Ask yourself first: where on the circle? Then count.
+= Frag dich zuerst: Wo auf der Runde? Dann zähl ab.

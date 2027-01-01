@@ -5206,3 +5206,32 @@ Northern Penghu
 = Nördliches Penghu
 Southern Penghu
 = Südliches Penghu
+## phone-codes-romania
+Bucharest and Ilfov
+= Bukarest und Ilfov
+Bucharest
+= Bukarest
+The east
+= Der Osten
+The south and the sea
+= Der Süden und das Meer
+The west
+= Der Westen
+The north and the middle
+= Der Norden und die Mitte
+Black Sea
+= Schwarzes Meer
+Codes
+= Vorwahlen
+Constanța
+= Constanța
+Galați
+= Galați
+Craiova
+= Craiova
+Cluj-Napoca
+= Cluj-Napoca
+Ostrov
+= Ostrov
+Hangu
+= Hangu
