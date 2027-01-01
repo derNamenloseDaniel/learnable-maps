@@ -55,6 +55,12 @@ slower
 written
 = geschrieben
 ## *
+Quiz of the day: a calendar with your medal for every day and your streak.
+= Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.
+Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця.
+= Ähnliche Länder: Nach einem Fehler steht neben dem Wort für Straße das Wort des anderen Landes, etwa улица und вулиця.
+Arrow signs and road lines: after a miss you see what the country you clicked has, as a picture and in words.
+= Pfeiltafeln und Straßenlinien: Nach einem Fehler siehst du, was das angeklickte Land hat, als Bild und in Worten.
 Lessons ask both ways now: first you click, then you write the name or the number. In 33 lessons, from phone codes to provinces.
 = Lektionen fragen jetzt in beide Richtungen: Erst klickst du, dann schreibst du den Namen oder die Nummer. In 33 Lektionen, von Vorwahlen bis Provinzen.
 New content affects your score! These lessons count half until the new part is done. Your profile has the list.
@@ -415,6 +421,14 @@ This is
 = {0} {=_de.hat(I[k].n)} weiße Kennzeichen mit blauem Streifen.
 {0} is not right.
 = {0} stimmt nicht.
+{0} has: {1}.
+= {0} hat: {1}.
+White center line
+= Weiße Mittellinie
+Yellow center line
+= Gelbe Mittellinie
+White or yellow center line
+= Weiße oder gelbe Mittellinie
 {0}{1}. Click the right answer to go on.
 = {0}{1}. Klick auf die richtige Antwort, um weiterzumachen.
 , not {0} (red)
@@ -4599,6 +4613,30 @@ Bronze
 = Bronze
 No medal
 = Keine Medaille
+Calendar
+= Kalender
+{0}Calendar
+= {0}Kalender
+{0}. Calendar
+= {0}. Kalender
+{0}, {1} of 30 points
+= {0}, {1} von 30 Punkten
+In a row
+= Am Stück
+Longest streak
+= Längste Serie
+Days played
+= Tage gespielt
+Previous month
+= Voriger Monat
+Next month
+= Nächster Monat
+Not finished yet
+= Noch nicht fertig
+Still open today
+= Heute noch offen
+Protected, your streak goes on
+= Geschützt, deine Serie geht weiter
 1 day in a row
 = 1 Tag am Stück
 {0} days in a row
