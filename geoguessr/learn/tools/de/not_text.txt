@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-135x all
+139x all
 asia
 7x continents
 2x country
@@ -1401,7 +1401,7 @@ win
 #write
 5x .tbody
 .tfoot
-8x .tmsg
+9x .tmsg
 2x .wtip
 2x .wtop
 /From
@@ -1454,6 +1454,7 @@ Belgrade|Novi Sad|Niš|Kragujevac|Subotica|Pančevo|Čačak|Novi Pazar|Zrenjanin
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
 Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia
 Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
+Bratislava|Trnava|Trenčín|Nitra|Žilina|Banská Bystrica|Prešov|Košice
 Bucharest|Suceava|Botoșani|Iași|Piatra Neamț|Bacău|Vaslui|Galați|Focșani|Buzău|B...#276c8b
 Budapest
 Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Cór...#cab55c

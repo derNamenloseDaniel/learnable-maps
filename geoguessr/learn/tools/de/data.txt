@@ -3748,6 +3748,8 @@ Russia
 Estonia
 = Estland
 ## road-numbers-thailand
+Long
+= Long
 The south
 = Der Süden
 The northeast
@@ -3780,6 +3782,8 @@ Istanbul, European side
 Istanbul, Asian side
 = Istanbul, asiatische Seite
 ## phone-codes-thailand
+Long
+= Long
 The northeast
 = Der Nordosten
 The north
@@ -5416,3 +5420,41 @@ Around Celje
 ## road-numbers-estonia
 Lake Peipus
 = Peipussee
+
+## phone-codes-czechia
+Prague
+= Prag
+The west and the south
+= Der Westen und der Süden
+The north
+= Der Norden
+The east
+= Der Osten
+Until 2002
+= Bis 2002
+Central Bohemia
+= Mittelböhmen
+South Bohemia
+= Südböhmen
+South Moravia
+= Südmähren
+Moravia-Silesia
+= Mähren-Schlesien
+Brno
+= Brno
+Most
+= Most
+Ostrov
+= Ostrov
+
+## phone-codes-slovakia
+The west
+= Der Westen
+The middle
+= Die Mitte
+The east
+= Der Osten
+Most pri Bratislave
+= Most pri Bratislave
+Bobrov
+= Bobrov

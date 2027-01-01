@@ -4,6 +4,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.59", at:"2027-01-01T16:28+01:00", list:[["new", "Vorwahlen in Tschechien: Die erste Ziffer verrät dir eine von 4 Zonen, zwei Ziffern eine von 14 Regionen. 2 ist Prag, 37 ist Plzeň"], ["new", "Vorwahlen in der Slowakei: 02 ist Bratislava, 03 der Westen, 04 die Mitte, 05 der Osten. Dann alle 25 Vorwahlen, 052 ist die Tatra um Poprad"]]},
+    {v:"2.58", at:"2027-01-01T16:11+01:00", list:[["better", "Falsch eingetippt: Jetzt steht da, was du eingegeben hast, und darunter, welchen Ort du meinst und wo er liegt"]]},
     {v:"2.57", at:"2027-01-01T15:43+01:00", list:[["new", "Straßenbuchstaben in Chile: Der Buchstabe auf einer kleinen Straße nennt das Gebiet, von A im Norden bis Y im Süden"], ["new", "Mastbuchstaben in Taiwan: Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte, B ist Taipeh"], ["new", "Vorwahlen in Rumänien: Zwei Ziffern nennen den Kreis, und die Vorwahlen laufen einmal rund um das Land"], ["new", "Straßennummern in Bulgarien: Alle Nummern wachsen aus neun Hauptstraßen, also nennt die erste Ziffer das Gebiet"], ["new", "Straßennummern in Ungarn: Hauptstraßen gehen wie ein Stern von Budapest ab, und die erste Ziffer ist der Sektor, im Uhrzeigersinn"]]},
     {v:"2.56", at:"2027-01-01T15:31+01:00", list:[["fixed", "iPhone mit iOS 26: Das Menü geht wieder ganz auf, vorher war nur ein schmaler Streifen zu sehen"]]},
     {v:"2.55", at:"2027-01-01T15:21+01:00", list:[["new", "Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“"]]},
@@ -164,7 +166,7 @@
     {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: Karte der Provinzen mit Suche"]]}
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
-  const COUNTRIES = [41, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
+  const COUNTRIES = [43, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
   const PLAN = {goal:"Ein Quiz für jedes Land", done:COUNTRIES, side:[], next:`Alle ${ALL} Länder und Gebiete erkennen, sogar die Weihnachtsinsel`};
   const KINDS = [["new", "M8 2v12M2 8h12", "Neu"], ["better", "M8 14V3M3 8l5-5 5 5", "Besser"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Behoben"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
