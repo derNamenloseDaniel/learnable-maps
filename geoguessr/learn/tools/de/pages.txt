@@ -15726,6 +15726,141 @@ libphonenumber
 = libphonenumber
 Tbilisi
 = Tiflis
+## road-numbers-israel
+Road numbers of Israel
+= Straßennummern in Israel
+The numbers climb from south to north: Road 12 is at Eilat, 75 at Haifa. The first digit gives you one of {n} strips.
+= Die Nummern steigen nach Norden: 12 ist bei Eilat, 75 bei Haifa. Die erste Ziffer verrät dir einen von {n} Streifen.
+Israel
+= Israel
+e.g. 75 or Haifa
+= z. B. 75 oder Haifa
+Digit map
+= Ziffernkarte
+First digit
+= Erste Ziffer
+With two, three or four digits, the first one decides.
+= Bei zwei, drei oder vier Ziffern entscheidet die erste.
+Eilat and the far south
+= Eilat und der äußerste Süden
+The middle of the Negev
+= Die Mitte des Negev
+Beersheba to Jerusalem
+= Be'er Scheva bis Jerusalem
+Tel Aviv to Jerusalem
+= Tel Aviv bis Jerusalem
+Netanya and Nablus
+= Netanja und Nablus
+Hadera to Beit She'an
+= Hadera bis Bet Sche'an
+Haifa, Nazareth, Tiberias
+= Haifa, Nazareth, Tiberias
+Akko and Safed
+= Akko und Safed
+Kiryat Shmona and the Golan
+= Kirjat Schmona und der Golan
+The desert at the southern tip.
+= Die Wüste an der Südspitze.
+The desert around Dimona, and the land along Gaza.
+= Die Wüste rund um Dimona, und das Land entlang von Gaza.
+From Beersheba and Ashkelon up to the hills south of Jerusalem.
+= Von Be'er Scheva und Aschkelon bis zu den Hügeln südlich von Jerusalem.
+The strip with Tel Aviv, the airport and Jerusalem.
+= Der Streifen mit Tel Aviv, dem Flughafen und Jerusalem.
+North of Tel Aviv, from the coast to the Jordan River.
+= Nördlich von Tel Aviv, von der Küste bis zum Fluss Jordan.
+From Hadera on the coast through the plain at Afula.
+= Von Hadera an der Küste durch die Ebene bei Afula.
+Haifa and the south of Galilee.
+= Haifa und der Süden von Galiläa.
+The north of Galilee, from Akko to the Sea of Galilee.
+= Der Norden von Galiläa, von Akko bis zum See Genezareth.
+The northeast corner, up to Mount Hermon.
+= Die Ecke im Nordosten, bis zum Berg Hermon.
+How to read a road number
+= So liest du eine Straßennummer
+The numbers climb from
+= Die Nummern steigen von
+south to north
+= Süd nach Nord
+. So the first digit is a strip of the country:
+= . Die erste Ziffer ist also ein Streifen des Landes:
+2 is at Eilat,
+= 2 ist bei Eilat,
+4 at Tel Aviv,
+= 4 bei Tel Aviv,
+5 at Haifa,
+= 5 bei Haifa,
+9 at Mount Hermon.
+= 9 am Berg Hermon.
+It works with
+= Das gilt bei
+two, three and four digits
+= zwei, drei und vier Ziffern
+84 and
+= 84 und
+513 are all in the same strip.
+= 513 liegen alle im selben Streifen.
+One digit
+= Eine Ziffer
+is different. These are the long roads: 1 goes from Tel Aviv to Jerusalem, 2 from Tel Aviv to Haifa.
+= ist anders. Das sind die langen Straßen: Die 1 führt von Tel Aviv nach Jerusalem, die 2 von Tel Aviv nach Haifa.
+The last digit gives the direction: most
+= Die letzte Ziffer verrät die Richtung: Die meisten
+even
+= geraden
+numbers go from south to north, most
+= Nummern führen von Süd nach Nord, die meisten
+odd
+= ungeraden
+ones from west to east.
+= von West nach Ost.
+Wikipedia: list of highways
+= Wikipedia: Liste der Straßen
+Where every road starts and ends.
+= Wo jede Straße anfängt und aufhört.
+The rule:
+= Die Regel:
+(CC BY-SA 4.0), and counted again in January 2027 over the 218 roads that have a place in
+= (CC BY-SA 4.0), im Januar 2027 nachgezählt über die 218 Straßen, für die es einen Ort in
+or in the
+= oder in der
+list of Wikipedia
+= Liste der Wikipedia
+. 9 of 10 are in the strip of their first digit. Not in the quiz: roads that are not (16, 20, 22, 23 and 80) and roads through many strips (10, 40, 50, 60, 90, 92). The direction holds for 46 of 55 roads. The borders of the strips are not official: every place has the digit that most roads around it have. The colors show road numbers, they say nothing about the borders of countries: the same numbers are used in the West Bank and on the Golan Heights. After an answer you see the line of the road if we have it, otherwise a place on it. Lines, borders and road map:
+= gibt. 9 von 10 liegen im Streifen ihrer ersten Ziffer. Nicht im Quiz: Straßen, bei denen das nicht stimmt (16, 20, 22, 23 und 80), und Straßen durch viele Streifen (10, 40, 50, 60, 90, 92). Die Richtung stimmt bei 46 von 55 Straßen. Die Grenzen der Streifen sind nicht amtlich: Jeder Punkt hat die Ziffer, die die meisten Straßen darum herum haben. Die Farben zeigen Straßennummern und sagen nichts über Staatsgrenzen: Dieselben Nummern gelten im Westjordanland und auf den Golanhöhen. Nach einer Antwort siehst du die Linie der Straße, wenn wir sie haben, sonst einen Punkt auf ihr. Linien, Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+The south: 1 to 3
+= Der Süden: 1 bis 3
+1 to 3
+= 1 bis 3
+12 starts in Eilat, 204 ends in Dimona, 31 ends at the Dead Sea. 40 and 90 break the rule: they run through the whole south.
+= Die 12 beginnt in Eilat, die 204 endet in Dimona, die 31 am Toten Meer. 40 und 90 brechen die Regel: Sie führen durch den ganzen Süden.
+The middle: 4 to 6
+= Die Mitte: 4 bis 6
+4 to 6
+= 4 bis 6
+44 starts next to Tel Aviv, 417 in Jerusalem, the capital. 57 starts in Netanya, 65 in Hadera.
+= Die 44 beginnt bei Tel Aviv, die 417 in Jerusalem, der Hauptstadt. Die 57 beginnt in Netanja, die 65 in Hadera.
+The north: 7 to 9
+= Der Norden: 7 bis 9
+7 to 9
+= 7 bis 9
+75 and 77 cross the south of Galilee, 85 starts in Akko. 99 goes from Kiryat Shmona to the Golan.
+= 75 und 77 queren den Süden von Galiläa, die 85 beginnt in Akko. Die 99 führt von Kirjat Schmona auf den Golan.
+The whole country
+= Das ganze Land
+all
+= alle
+1 is the south, 9 the north, and 5 is just north of Tel Aviv.
+= 1 ist der Süden, 9 der Norden, und 5 liegt direkt nördlich von Tel Aviv.
+Ready for the quiz
+= Bereit fürs Quiz
+Wikipedia
+= Wikipedia
+Jerusalem
+= Jerusalem
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer

@@ -45,6 +45,7 @@
     kazakhstan:"Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Semey|Atyrau|Kostanay|Petropavl|Kokshetau|Aktau|Taldykorgan|Zhezkazgan|Balkhash|Turkistan",
     kyrgyzstan:"Bishkek|Osh|Karakol|Naryn|Talas|Batken|Tokmok|Kara-Balta|Balykchy|Cholpon-Ata|Uzgen|Toktogul|Kyzyl-Kiya|Tash-Kumyr|Kara-Kul|At-Bashy",
     georgia:"Tbilisi|Batumi|Kutaisi|Rustavi|Gori|Poti|Zugdidi|Telavi|Akhaltsikhe|Chiatura|Ozurgeti|Zestaponi|Mestia|Borjomi|Marneuli|Mtskheta|Kobuleti|Gardabani|Oni|Tsageri",
+    israel:"Jerusalem|Tel Aviv|Haifa|Beersheba|Ashdod|Netanya|Eilat|Nazareth|Tiberias|Akko|Hadera|Afula|Dimona|Ashkelon|Nablus|Hebron|Kiryat Shmona|Safed|Holon",
     "south-korea":"Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheon|Daejeon|Sejong|Daegu|Ulsan|Busan|Gwangju",
     japan:"Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha"
   };

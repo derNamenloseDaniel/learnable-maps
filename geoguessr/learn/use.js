@@ -30,6 +30,7 @@ window.LEARN_USE = {
   "kazakhstan-phone":{"1":[3, "18 codes in order, and shops show them in every town"]},
   "kyrgyzstan-phone":{"1":[2, "Only seven codes, each one is a province"]},
   "georgia-phone":{"1":[3, "One digit halves the country, ten areas with the second"]},
+  "israel-roads":{"1":[3, "One rule from south to north, on most road signs"]},
   "south-korea-phone":{"1":[2, "Five zones, quick to learn"], "2":[3, "17 codes, each one is a province or a big city"]},
   "russia-phone":{"2":[2, "Nothing else splits the biggest country so fast"], "3":[1, "87 codes, a lot of work"]},
   "south-africa-phone":{"1":[2, "Five digits split the country"], "2":[1, "36 areas, numbers are rare outside towns"]},

@@ -5339,6 +5339,35 @@ Chiatura and Oni
 = Tschiatura und Oni
 Poti, Ozurgeti, Zestaponi
 = Poti, Osurgeti, Sestaponi
+## road-numbers-israel
+Eilat and the far south
+= Eilat und der äußerste Süden
+The middle of the Negev
+= Die Mitte des Negev
+Beersheba to Jerusalem
+= Be'er Scheva bis Jerusalem
+Tel Aviv to Jerusalem
+= Tel Aviv bis Jerusalem
+Netanya and Nablus
+= Netanja und Nablus
+Hadera to Beit She'an
+= Hadera bis Bet Sche'an
+Haifa, Nazareth, Tiberias
+= Haifa, Nazareth, Tiberias
+Akko and Safed
+= Akko und Safed
+Kiryat Shmona and the Golan
+= Kirjat Schmona und der Golan
+Tel Aviv
+= Tel Aviv
+Beersheba
+= Be'er Scheva
+Kiryat Shmona
+= Kirjat Schmona
+Netanya
+= Netanja
+Akko
+= Akko
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
