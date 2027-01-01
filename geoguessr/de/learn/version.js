@@ -155,8 +155,9 @@
     {v:"1.1", at:"2026-12-22T18:43+01:00", list:[["new", "Vorwahlen von Argentinien und Vietnam"], ["new", "Lektionen, die eine Karte Schritt für Schritt beibringen"], ["new", "Übersicht aller Karten"], ["new", "Straßenkarte zum Umschalten"]]},
     {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: Karte der Provinzen mit Suche"]]}
   ];
-  /* The roadmap: one goal for each week, counted from the first week of work. A week goes from Friday, 1 am, to the next Friday. Only what is decided stands here, true: reached. German: tools/de/ui.txt */
-  const WEEKS = [["Die ersten Karten, Lektionen und Quizze", true], ["Lernen wie im Spiel: Duelle, Party und Abzeichen", true], ["Mindestens 1 Quiz für jedes Land in GeoGuessr"], ["Jede bekannte GeoGuessr-Meta in einem Quiz"]], weekAt = i => new Date(2026, 11, 18 + 7 * i, 1);
+  /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
+  const COUNTRIES = [32, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
+  const PLAN = {goal:"Ein Quiz für jedes Land", done:COUNTRIES, side:["Deine letzten Runden ansehen", "Learnable maps als App auf dem Handy"], next:`Alle ${ALL} Länder und Gebiete erkennen, sogar die Weihnachtsinsel`};
   const KINDS = [["new", "M8 2v12M2 8h12", "Neu"], ["better", "M8 14V3M3 8l5-5 5 5", "Besser"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Behoben"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
   const bars = list => `<span class="nbars">${KINDS.map(([k, , t]) => [k, t, list.filter(q => q[0] === k).length]).filter(q => q[2]).map(([k, t, n]) => `<span class="${k}" style="flex-grow:${n}">${icon(k)}<b>${n}</b> ${t}</span>`).join("")}</span>`;
@@ -166,20 +167,20 @@
     return `<b>Version ${NOTES[0].v}</b><span class="nday">Letztes Update: ${day(NOTES[0].at)}</span>${list.length ? `<span class="nday">Die letzten 24 Stunden:</span>${bars(list)}${rows(top)}${list.length > top.length ? `<span class="nday">und ${list.length - top.length} weitere, zum Lesen klicken</span>` : ""}` : `<span class="nday">Nichts Neues in den letzten 24 Stunden</span>`}`;
   }
   const every = () => NOTES.map((n, i) => `<section><h2>${`Version ${n.v}`}${i ? "" : ` <em>aktuell</em>`}</h2><time datetime="${n.at}">${day(n.at)}</time>${bars(n.list)}${rows(n.list)}</section>`).join("");
-  const roadmap = () => { const now = Date.now(), span = new Intl.DateTimeFormat(lang, {day:"numeric", month:"short"}); return `<ol class="weeks">${WEEKS.map(([goal, done], i) => { const a = weekAt(i), b = weekAt(i + 1), on = now >= a && now < b; return `<li class="${on ? "on" : done ? "ok" : ""}"${on ? ' aria-current="true"' : ""}><i aria-hidden="true">${done && !on ? icon("fixed") : i + 1}</i><div><b>Woche ${i + 1}</b>${on ? " <em>jetzt</em>" : ""}<time>${span.format(a)} – ${span.format(b)}</time><p>${goal}</p></div></li>`; }).join("")}</ol>`; };
-  const ROAD = `<button type="button" class="btn" data-road aria-label="Roadmap"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V3M4 4h11l-2.500 3.500L15 11H4"/></svg><span>Roadmap</span></button>`;
+  const plan = () => { const [n, of] = PLAN.done, r = Math.min(100, n / of * 100); return `<div class="plan" tabindex="0"><p>Unser Ziel gerade</p><h3>${PLAN.goal}</h3><div class="ring" role="img" aria-label="${n} von ${of} Ländern"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${r.toFixed(1)} 100"/></svg><span aria-hidden="true"><b>${n}</b>von ${of}</span></div>${PLAN.side.length ? `<section><h4>Nebenbei</h4><ul>${PLAN.side.map(t => `<li>${t}</li>`).join("")}</ul></section>` : ""}<section><h4>Danach</h4><p>${PLAN.next}</p></section></div>`; };
+  const AIM = `<button type="button" class="btn" data-plan aria-label="Unser Plan"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V3M4 4h11l-2.500 3.500L15 11H4"/></svg><span>Unser Plan</span></button>`;
   function box(id, title, body, more = "") { // a window. Closes with the cross, Escape or a click beside it
     const x = document.createElement("dialog"); x.id = id; x.className = "notebox"; x.setAttribute("aria-label", title); x.innerHTML = `<header><h2>${title}</h2>${more}<button type="button" class="x" aria-label="Schließen" title="Schließen">×</button></header>${body}`;
-    x.onclose = () => x.remove(); x.onclick = e => { if (e.target === x || e.target.closest(".x")) x.close(); else if (e.target.closest("[data-road]")) weeks(); }; x.addEventListener("keydown", e => e.stopPropagation()); /* the arrow keys scroll here and answer no quiz */ document.body.append(x); x.showModal();
+    x.onclose = () => x.remove(); x.onclick = e => { if (e.target === x || e.target.closest(".x")) x.close(); else if (e.target.closest("[data-plan]")) aim(); }; x.addEventListener("keydown", e => e.stopPropagation()); /* the arrow keys scroll here and answer no quiz */ document.body.append(x); x.showModal();
   }
-  const weeks = () => box("vroad", "Roadmap", roadmap());
-  const open = () => { LEARN_TIP.hide(); read(); box("vnotes", "Versionshinweise", `<div class="patches" tabindex="0">${every()}</div>`, ROAD); };
+  const aim = () => box("vplan", "Unser Plan", plan());
+  const open = () => { LEARN_TIP.hide(); read(); box("vnotes", "Versionshinweise", `<div class="patches" tabindex="0">${every()}</div>`, AIM); };
   /* the corner glows from a new version on until the notes were opened. Who is here for the first time has missed nothing */
   const READ = "learn.notes", glow = () => { const a = document.querySelector("#ver"); if (!a) return; let on = false; try { const v = localStorage.getItem(READ); on = v ? v !== NOTES[0].v : !!localStorage.getItem("learn.log"); if (!v && !on) localStorage.setItem(READ, NOTES[0].v); } catch {} a.classList.toggle("new", on); a.setAttribute("aria-label", on ? `Neu: Version ${NOTES[0].v}, Versionshinweise` : `Version ${NOTES[0].v}, Versionshinweise`); };
   function read() { try { localStorage.setItem(READ, NOTES[0].v); } catch {} glow(); }
   addEventListener("storage", e => { if (e.key === READ) glow(); }); // read in another tab, or on a page in the frame
   function start() {
-    const page = document.querySelector("#patches"); if (page) { page.innerHTML = ROAD + every(); page.querySelector("[data-road]").onclick = weeks; read(); return; }
+    const page = document.querySelector("#patches"); if (page) { page.innerHTML = AIM + every(); page.querySelector("[data-plan]").onclick = aim; read(); return; }
     const a = document.createElement("a"); a.id = "ver"; a.href = all; a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); clearTimeout(wait); open(); };
     a.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 11.800 8.200 17.500 10l-5.700 1.800L10 17.500 8.200 11.800 2.500 10l5.700-1.800z"/></svg>`; document.body.append(a); glow();
     let wait = 0; const show = () => { clearTimeout(wait); wait = setTimeout(() => LEARN_TIP.show(a.getBoundingClientRect(), short(), "notes"), 150); }, hide = () => { clearTimeout(wait); LEARN_TIP.hide(); };

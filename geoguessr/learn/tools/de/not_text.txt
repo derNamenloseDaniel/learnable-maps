@@ -1457,12 +1457,12 @@ fixed
 icon
 new
 notes
-3x numeric
-2x short
+2x numeric
+short
 small
 two
 vnotes
-vroad
+vplan
 
 ## chevrons-world
 AU JP NP BD

@@ -55,6 +55,24 @@ slower
 written
 = geschrieben
 ## *
+{0} of {1} countries
+= {0} von {1} Ländern
+Recognize all {0} countries and territories, even Christmas Island
+= Alle {0} Länder und Gebiete erkennen, sogar die Weihnachtsinsel
+Learnable maps as an app on your phone
+= Learnable maps als App auf dem Handy
+Look at your last rounds
+= Deine letzten Runden ansehen
+A quiz for every country
+= Ein Quiz für jedes Land
+After that
+= Danach
+On the side
+= Nebenbei
+Our goal right now
+= Unser Ziel gerade
+Our plan
+= Unser Plan
 Quiz of the day: a calendar with your medal for every day and your streak.
 = Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.
 Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця.
@@ -1381,8 +1399,6 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
-now
-= jetzt
 Difficulty: {0} {1} of {2}
 = Schwierigkeit: {0} {1} von {2}
 Difficulty
@@ -4073,18 +4089,6 @@ Which song plays …
 = Welcher Song läuft …
 Patch notes
 = Versionshinweise
-The first maps, lessons and quizzes
-= Die ersten Karten, Lektionen und Quizze
-Learning like a game: duels, party and badges
-= Lernen wie im Spiel: Duelle, Party und Abzeichen
-At least 1 quiz for every country in GeoGuessr
-= Mindestens 1 Quiz für jedes Land in GeoGuessr
-Every known GeoGuessr meta in a quiz
-= Jede bekannte GeoGuessr-Meta in einem Quiz
-Week {0}
-= Woche {0}
-Roadmap
-= Roadmap
 Founder
 = Gründer
 Chief designer
