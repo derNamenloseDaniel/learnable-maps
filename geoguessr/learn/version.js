@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.53", at:"2027-01-01T14:55+01:00", list:[["new", "New quizzes say New until you open them for the first time. The country, the topic and the menu that lead there say so, too"], ["better", "The recommended quiz on the start page is short now, with a picture for new, repeat or continue"]]},
     {v:"2.52", at:"2027-01-01T14:32+01:00", list:[["new", "Your rounds: every quiz keeps your last 5 rounds and two best times, one without mistakes and one with. Click the clock beside your progress."], ["new", "Your rounds show what still gets stuck, and you can practice just that."]]},
     {v:"2.51", at:"2027-01-01T14:23+01:00", list:[["new", "Our plan in the patch notes shows the one big goal we work on and how far we are"]]},
     {v:"2.50", at:"2027-01-01T14:12+01:00", list:[["new", "New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself."], ["new", "Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east."]]},
