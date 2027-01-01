@@ -1,6 +1,6 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
-ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, new-zealand-roads (roads and towns: new_zealand_roads.py),
+ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, new-zealand-roads and iceland-roads (roads and towns: new_zealand_roads.py, iceland_roads.py),
 netherlands-roads, belgium-roads, sweden-phone,
 turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
 australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
@@ -34,6 +34,7 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "peru-provinces": (q.Proj(-81.4, 0.1, 50), "PER", "PE", 5, .35, 45, (-92, -28, -58, 10)),
        "japan-prefectures": (q.Proj(122.6, 45.8, 42), "JPN", "JP", 5, .35, 60, (105, 15, 165, 58)),
        "new-zealand-roads": (q.Proj(166.2, -34.2, 50), "NZL", "NZ", 5, .3, 30, (164, -49, 180, -33)),
+       "iceland-roads": (q.Proj(-24.6, 66.6, 60), "ISL", "IS", 5, .3, 30, (-27, 62, -11, 68)),
        "ireland-roads": (q.Proj(-10.7, 55.45, 100), "IRL", "IE", 5, .35, 45, (-20, 48, 4, 59)),
        "britain-roads": (q.Proj(-8.8, 60.95, 40), "GBR", "GB", 5, .35, 45, (-30, 44, 24, 65)),
        "poland-roads": (q.Proj(14.0, 54.95, 75), "POL", "PL", 5, .35, 45, (1, 43, 37, 60)),
@@ -178,10 +179,10 @@ for n, v in R.items():
     if ls: s = MultiLineString(ls); roads.append([n, q.line_path(s), round(s.length)])
 roads = [r for r in roads if r[1]]; roads.sort(key=lambda r: (not r[0].startswith(("I-", "A")), -r[2])) # the numbers of freeways are written first
 
-# ---- rivers, lakes, neighbors
+# ---- rivers, lakes, neighbors. The only river of Iceland there has two names, one of them wrong
 RV = collections.defaultdict(list)
 for f in rd(os.path.join(G, "rivers.geojson"))["features"]:
-    if f["geometry"] and f["geometry"]["coordinates"] and shape(f["geometry"]).intersects(world): RV[f["properties"]["name"] or ""] += on_map(shape(f["geometry"]).intersection(world))
+    if f["geometry"] and f["geometry"]["coordinates"] and shape(f["geometry"]).intersects(world): RV["Þjórsá" if A3 == "ISL" else f["properties"]["name"] or ""] += on_map(shape(f["geometry"]).intersection(world))
 rivers = [r for r in ([n, q.line_path(thin(MultiLineString(v), TOL + .1))] for n, v in RV.items() if v) if r[1]]
 lk = []
 for f in rd(os.path.join(G, "ne_10m_lakes.geojson"))["features"]:

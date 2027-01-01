@@ -8163,6 +8163,105 @@ on a slanted black band
 = auf schrägem schwarzem Band
 Sebastian Rittau
 = Sebastian Rittau
+## road-numbers-iceland
+Road numbers of Iceland
+= Straßennummern in Island
+Road 54 is in the west. The first digit goes clockwise around the island and gives you one of {n} parts of Iceland.
+= Die 54 liegt im Westen. Die erste Ziffer läuft im Uhrzeigersinn um die Insel und verrät dir einen von {n} Teilen Islands.
+Iceland
+= Island
+e.g. 54 or Akureyri
+= z. B. 54 oder Akureyri
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+area
+= Gebiet
+areas
+= Gebiete
+How to read a road number
+= So liest du eine Straßennummer
+The south, east of the Þjórsá
+= Der Süden, östlich der Þjórsá
+Selfoss, Þingvellir, Gullfoss
+= Selfoss, Þingvellir, Gullfoss
+Reykjavík and Reykjanes
+= Reykjavík und Reykjanes
+The west, with Snæfellsnes
+= Der Westen mit Snæfellsnes
+The Westfjords
+= Die Westfjorde
+From Hvammstangi to Siglufjörður
+= Von Hvammstangi bis Siglufjörður
+Akureyri and the northeast
+= Akureyri und der Nordosten
+The east, down to Höfn
+= Der Osten, bis Höfn
+60 already starts in the west, north of Borgarnes.
+= Die 60 beginnt schon im Westen, nördlich von Borgarnes.
+76 goes to Siglufjörður. 82 to Dalvík is already in the area of 8.
+= Die 76 führt nach Siglufjörður. Die 82 nach Dalvík gehört schon zur 8.
+Yellow direction signs show the road number. The first digit gives you the part of the country:
+= Gelbe Wegweiser zeigen die Straßennummer. Die erste Ziffer verrät den Landesteil: Die
+is in the west.
+= liegt im Westen.
+The digits go
+= Die Ziffern laufen
+clockwise around the island
+= im Uhrzeigersinn um die Insel
+, from
+= , von der
+in the south to
+= im Süden bis zur
+in the east.
+= im Osten.
+is the ring road around the whole island. No other number starts with 1.
+= ist die Ringstraße um die ganze Insel. Keine andere Nummer beginnt mit 1.
+Two digits are main roads, three digits smaller ones. An
+= Zwei Ziffern sind Hauptstraßen, drei Ziffern kleinere. Ein
+in front is a mountain road, only for four-wheel drive.
+= davor steht für eine Bergstraße, nur mit Allradantrieb erlaubt.
+Reykjavík
+= Reykjavík
+Akureyri
+= Akureyri
+Plonk It guide: Iceland
+= Plonk-It-Guide: Island
+All other clues for the country.
+= Alle anderen Hinweise zum Land.
+The digits: Wikipedia in
+= Die Ziffern: Wikipedia auf
+English
+= Englisch
+and
+= und
+Icelandic
+= Isländisch
+(CC BY-SA 4.0), December 2026, in the English one also where every road starts and ends. Lines of the roads, coast, towns and the river Þjórsá:
+= (CC BY-SA 4.0), Dezember 2026, in der englischen auch Anfang und Ende jeder Straße. Verlauf der Straßen, Küste, Orte und der Fluss Þjórsá:
+. The areas are no official borders: every place has the digit that most roads around it have. 25, 26, 208 and 261 are asked without their line, because our map does not have it.
+= . Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen um ihn herum haben. 25, 26, 208 und 261 werden ohne ihre Linie abgefragt, weil sie auf unserer Karte fehlt.
+From the south to the west
+= Vom Süden in den Westen
+2 to 5
+= 2 bis 5
+Clockwise: 2, 3, 4, 5. Reykjavík, the capital, is in the area of 4. The river Þjórsá is the border between 2 and 3.
+= Im Uhrzeigersinn: 2, 3, 4, 5. Reykjavík, die Hauptstadt, liegt im Gebiet der 4. Der Fluss Þjórsá ist die Grenze zwischen 2 und 3.
+From the Westfjords to the east
+= Von den Westfjorden in den Osten
+6 to 9
+= 6 bis 9
+The circle goes on: 6, 7, 8, 9. Akureyri, the biggest town in the north, is in the area of 8.
+= Der Kreis geht weiter: 6, 7, 8, 9. Akureyri, die größte Stadt im Norden, liegt im Gebiet der 8.
+All digits
+= Alle Ziffern
+all
+= alle
+Ready for the quiz
+= Bereit für das Quiz
 ## road-numbers-ireland
 R roads of Ireland
 = R-Straßen in Irland

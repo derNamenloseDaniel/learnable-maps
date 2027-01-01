@@ -29,6 +29,7 @@ window.LEARN_USE = {
   "usa-highways":{"is":[2, "A number and its direction place you in the huge USA"], "us":[1, "81 roads that cross many states"]},
   "south-africa-highways":{"n":[2, "Fifteen roads carry much of the coverage"], "r":[1, "57 roads without a clear pattern"], "r3":[1, "229 roads, the first digit is enough"]},
   "ireland-roads":{"1":[2, "Seven digits, road signs are frequent in Ireland"]},
+  "iceland-roads":{"1":[2, "Eight digits in a circle, on yellow signs"]},
   "britain-roads":{"1":[2, "Nine digits fit on every A and B road"]},
   "poland-roads":{"1":[2, "Nine digits on yellow signs, close to the province"]},
   "finland-roads":{"1":[2, "Nine digits in a country with few other clues"]},

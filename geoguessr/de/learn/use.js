@@ -30,6 +30,7 @@ window.LEARN_USE = {
   "usa-highways":{"is":[2, "Nummer und Richtung sagen dir, wo du in den riesigen USA bist"], "us":[1, "81 Straßen, die durch viele Bundesstaaten führen"]},
   "south-africa-highways":{"n":[2, "Auf fünfzehn Straßen liegt ein großer Teil der Aufnahmen"], "r":[1, "57 Straßen ohne klares Muster"], "r3":[1, "229 Straßen, die erste Ziffer genügt"]},
   "ireland-roads":{"1":[2, "Sieben Ziffern, Straßenschilder sind in Irland häufig"]},
+  "iceland-roads":{"1":[2, "Acht Ziffern im Kreis, auf gelben Schildern"]},
   "britain-roads":{"1":[2, "Neun Ziffern passen zu jeder A- und B-Straße"]},
   "poland-roads":{"1":[2, "Neun Ziffern auf gelben Schildern, nah an der Provinz"]},
   "finland-roads":{"1":[2, "Neun Ziffern in einem Land mit wenig anderen Hinweisen"]},

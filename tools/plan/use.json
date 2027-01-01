@@ -58,6 +58,7 @@
   "south-africa-highways/r": { "use": 1, "why": "57 roads without a clear pattern" },
   "south-africa-highways/r3": { "use": 1, "why": "229 roads, the first digit is enough" },
   "ireland-roads/1": { "use": 2, "why": "Seven digits, road signs are frequent in Ireland" },
+  "iceland-roads/1": { "use": 2, "why": "Eight digits in a circle, on yellow signs" },
   "britain-roads/1": { "use": 2, "why": "Nine digits fit on every A and B road" },
   "poland-roads/1": { "use": 2, "why": "Nine digits on yellow signs, close to the province" },
   "finland-roads/1": { "use": 2, "why": "Nine digits in a country with few other clues" },
