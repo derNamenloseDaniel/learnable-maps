@@ -10,6 +10,10 @@ Sweden
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
 Greece
 = Griechenland
+Kazakhstan
+= Kasachstan
+Kyrgyzstan
+= Kirgisistan
 Croatia
 = Kroatien
 8 zones: the first two digits give you the part of the country.
@@ -30,8 +34,22 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
-4 areas: the first of three digits gives you the part of the country.
-= 4 Gebiete: Die erste von drei Ziffern verrät dir den Landesteil.
+One code for each province, only seven.
+= Eine Vorwahl pro Provinz, nur sieben.
+The digit after 03 gives the province away: Where is 0392?
+= Die Ziffer nach der 03 verrät die Provinz: Wo ist 0392?
+18 area codes that run around the country.
+= 18 Vorwahlen, die rund ums Land laufen.
+The first three digits give the region away: Where is 8 (7232)?
+= Die ersten drei Ziffern verraten die Region: Wo ist 8 (7232)?
+4 areas by the first of three digits. After a 1, the second one decides.
+= 4 Gebiete nach der ersten von drei Ziffern. Nach einer 1 entscheidet die zweite.
+201 to 597
+= 201 bis 597
+150 to 195
+= 150 bis 195
+After a 1, the second digit decides: Where is road 184?
+= Nach einer 1 entscheidet die zweite Ziffer: Wo ist Straße 184?
 Denmark
 = Dänemark
 The first of three digits gives the region away: Where is road 329?
@@ -6051,6 +6069,12 @@ The exact province, but on fewer signs
 = Die genaue Provinz, aber auf weniger Schildern
 Four areas, and the number is on most white signs
 = Vier Gebiete, und die Nummer steht auf den meisten weißen Schildern
+Three areas, on the longer roads
+= Drei Gebiete, an den längeren Straßen
+18 codes in order, and shops show them in every town
+= 18 Vorwahlen der Reihe nach, und Läden zeigen sie in jeder Stadt
+Only seven codes, each one is a province
+= Nur sieben Vorwahlen, jede ist eine Provinz
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map

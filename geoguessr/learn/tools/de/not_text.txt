@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-142x all
+145x all
 asia
 7x continents
 2x country
@@ -1449,9 +1449,11 @@ title
 ## towns.js
 /learn/
 Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
+Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Se...#269df4
 Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip...#5cb01e
 Belgrade|Novi Sad|Niš|Kragujevac|Subotica|Pančevo|Čačak|Novi Pazar|Zrenjanin|Kra...#fa6933
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
+Bishkek|Osh|Karakol|Naryn|Talas|Batken|Tokmok|Kara-Balta|Balykchy|Cholpon-Ata|Uz...#eaadf3
 Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia
 Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
 Bratislava|Trnava|Trenčín|Nitra|Žilina|Banská Bystrica|Prešov|Košice

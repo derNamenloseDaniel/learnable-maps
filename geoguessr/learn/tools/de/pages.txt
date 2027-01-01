@@ -14761,8 +14761,6 @@ e.g. 207 or Odense
 = z. B. 207 oder Odense
 Digit map
 = Ziffernkarte
-1st digit
-= 1. Ziffer
 The first of three digits decides.
 = Die erste von drei Ziffern entscheidet.
 Zealand, Lolland, Falster, Møn
@@ -14799,14 +14797,6 @@ are the islands,
 = sind die Inseln,
 are Jutland.
 = sind Jütland.
-Numbers that start with
-= Nummern mit
-do not belong to this:
-= gehören nicht dazu:
-is on Funen,
-= ist auf Fünen,
-in Jutland. They are not asked here.
-= in Jütland. Sie werden hier nicht gefragt.
 On
 = Auf
 yellow
@@ -14825,8 +14815,12 @@ in Danish (CC BY-SA 4.0), January 2027. 149 of the 157 numbers could be placed b
 = auf Dänisch (CC BY-SA 4.0), Januar 2027. 149 der 157 Nummern ließen sich über ihre Orte einordnen, und alle passen. Dieselben Ziffern stehen in
 Marcel Monterie's list
 = der Liste von Marcel Monterie
-. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no road from 201 on. Towns:
-= . Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine Straße ab 201. Orte:
+. That the second digit decides after a 1 was counted in the same way (31 of 32 numbers), the
+= . Dass nach einer 1 die zweite Ziffer entscheidet, ist genauso nachgezählt (31 von 32 Nummern), der
+Plonk It guide
+= Guide von Plonk It
+says it as well. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no such road. Towns:
+= sagt es auch. Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine solche Straße. Orte:
 ). Coast and road map:
 = ). Küste und Straßenkarte:
 , simplified.
@@ -14853,6 +14847,266 @@ Copenhagen
 = Kopenhagen
 How to read a road number
 = So liest du eine Straßennummer
+Denmark road numbers: 150 to 195
+= Dänemarks Straßen 150 bis 195
+With a 1 in front, the second digit decides: 167 is on Funen, 184 in Jutland. {n} parts of Denmark, quick to learn.
+= Steht vorn eine 1, entscheidet die zweite Ziffer: 167 ist auf Fünen, 184 in Jütland. {n} Teile Dänemarks, schnell gelernt.
+201 to 597
+= 201 bis 597
+150 to 195
+= 150 bis 195
+After a 1, the second digit decides.
+= Nach einer 1 entscheidet die zweite Ziffer.
+Zealand and Lolland
+= Seeland und Lolland
+Funen
+= Fünen
+Jutland
+= Jütland
+The island in the middle, with Odense. Only 161 starts a little west of it, in Jutland.
+= Die Insel in der Mitte, mit Odense. Nur die 161 beginnt etwas westlich davon, in Jütland.
+Everything that is not an island.
+= Alles, was keine Insel ist.
+After a
+= Nach einer
+the second digit decides, in the same order: 1
+= entscheidet die zweite Ziffer, in derselben Reihenfolge: 1
+7 is on Funen, 1
+= 7 ist auf Fünen, 1
+4 in Jutland.
+= 4 in Jütland.
+the numbers that start with 1 are left
+= es fehlen noch die Nummern mit 1 am Anfang
+Numbers that start with 1
+= Nummern mit 1 am Anfang
+Now the second digit decides: 153 is on Lolland, 167 on Funen, 184 and 195 in Jutland. Two exceptions: 158 and 159 are on Bornholm, an island far in the east.
+= Jetzt entscheidet die zweite Ziffer: 153 ist auf Lolland, 167 auf Fünen, 184 und 195 in Jütland. Zwei Ausnahmen: 158 und 159 sind auf Bornholm, einer Insel weit im Osten.
+## phone-codes-kazakhstan
+Phone codes of Kazakhstan
+= Vorwahlen in Kasachstan
+8 (7172) on a shop is Astana, 8 (727) is Almaty. The first three digits give you one of {n} parts of Kazakhstan.
+= 8 (7172) ist Astana, 8 (727) ist Almaty. Die ersten drei Ziffern verraten dir einen von {n} Teilen Kasachstans.
+Kazakhstan
+= Kasachstan
+e.g. 8 (7232) 12 34 56 or Almaty
+= z. B. 8 (7232) 12 34 56 oder Almaty
+Area codes
+= Vorwahlen
+The west
+= Der Westen
+From the northwest to the Caspian Sea and back: Oral, Atyrau, Aktobe.
+= Vom Nordwesten ans Kaspische Meer und zurück: Oral, Atyrau, Aktobe.
+The last number is in the far southwest: Aktau.
+= Die letzte Nummer ist ganz im Südwesten: Aktau.
+The north
+= Der Norden
+From west to east: Kostanay, Petropavl, Kokshetau, Astana, Pavlodar.
+= Von West nach Ost: Kostanai, Petropawl, Kokschetau, Astana, Pawlodar.
+The middle and the east
+= Die Mitte und der Osten
+From the middle to the east: Karaganda, Semey, Oskemen.
+= Von der Mitte nach Osten: Karaganda, Semei, Öskemen.
+The steppe south of Karaganda: Zhezkazgan and Balkhash.
+= Die Steppe südlich von Karaganda: Scheskasgan und Balchasch.
+The south
+= Der Süden
+From west to east: Kyzylorda, Shymkent, Taraz, Almaty, Taldykorgan.
+= Von West nach Ost: Kysylorda, Schymkent, Taras, Almaty, Taldykorgan.
+The northwest corner, with Oral.
+= Die Ecke im Nordwesten, mit Oral.
+The north coast of the Caspian Sea.
+= Die Nordküste des Kaspischen Meeres.
+The big one between Oral and Kostanay.
+= Das große Gebiet zwischen Oral und Kostanai.
+The southwest corner at the Caspian Sea, with Aktau.
+= Die Ecke im Südwesten am Kaspischen Meer, mit Aktau.
+West of Petropavl, on the border with Russia.
+= Westlich von Petropawl, an der Grenze zu Russland.
+At the very top, with Petropavl.
+= Ganz oben, mit Petropawl.
+All around Astana, with Kokshetau.
+= Rund um Astana, mit Kokschetau.
+The capital, a small spot.
+= Die Hauptstadt, ein kleiner Fleck.
+The northeast, on the border with Russia.
+= Der Nordosten, an der Grenze zu Russland.
+The middle of the country, with few people.
+= Die Mitte des Landes, mit wenigen Menschen.
+The big city south of Astana.
+= Die große Stadt südlich von Astana.
+Between Pavlodar and Oskemen, down to the border with China.
+= Zwischen Pawlodar und Öskemen, bis zur Grenze mit China.
+The eastern tip, with Oskemen.
+= Die Spitze im Osten, mit Öskemen.
+Along the river Syr Darya, with Baikonur.
+= Entlang des Flusses Syrdarja, mit Baikonur.
+The third biggest city, close to Uzbekistan.
+= Die drittgrößte Stadt, nahe an Usbekistan.
+Between Shymkent and Almaty, with Taraz.
+= Zwischen Schymkent und Almaty, mit Taras.
+The biggest city, in the southeast.
+= Die größte Stadt, im Südosten.
+Northeast of Almaty, on the border with China.
+= Nordöstlich von Almaty, an der Grenze zu China.
+How to read a number
+= So liest du eine Nummer
+Signs show
+= Auf Schildern steht
+or
+= oder
+, then the code: 8 (
+= , dann die Vorwahl: 8 (
+2) 50 12 34 is Astana. Three digits are enough, a fourth is the town.
+= 2) 50 12 34 ist Astana. Drei Ziffern genügen, eine vierte ist der Ort.
+The codes run around the country:
+= Die Vorwahlen laufen um das Land:
+starts in the west and goes along the north,
+= beginnt im Westen und geht durch den Norden,
+starts in the middle and goes east, then along the south.
+= beginnt in der Mitte und geht nach Osten, dann durch den Süden.
+Russia has +7 and 8 as well, but there no code starts with a 7.
+= Russland hat auch +7 und 8, aber dort beginnt keine Vorwahl mit einer 7.
+and
+= und
+are cell phones: no place.
+= sind Handys: kein Ort.
+Wikipedia: phone numbers in Kazakhstan
+= Wikipedia: Telefonnummern in Kasachstan
+All codes and what the other numbers are for.
+= Alle Vorwahlen und wofür die anderen Nummern sind.
+Codes:
+= Vorwahlen:
+, the same as in the list of Google's
+= , dieselben wie in der Liste von Googles
+, which has every town. The codes follow the provinces as they were until 2022. Where a province has two codes, every place has the code of the nearest town, so these borders are not exact. Towns:
+= , die jeden Ort enthält. Die Vorwahlen folgen den Provinzen, wie sie bis 2022 waren. Wo eine Provinz zwei Vorwahlen hat, gilt überall die der nächsten Stadt, diese Grenzen sind also nicht genau. Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The biggest cities
+= Die größten Städte
+big cities
+= große Städte
+The capital Astana has 717. But Almaty with 727 is the biggest city, and Shymkent with 725 is third. Their numbers are on the most signs.
+= Die Hauptstadt Astana hat 717. Die größte Stadt ist aber Almaty mit 727, die drittgrößte Schymkent mit 725. Ihre Nummern stehen auf den meisten Schildern.
+west
+= Westen
+north
+= Norden
+middle
+= Mitte
+south
+= Süden
+All area codes
+= Alle Vorwahlen
+all
+= alle
+71 is the west and the north, 72 the middle, the east and the south. Two break the rule: 710 is in the middle, 729 in the west.
+= 71 ist der Westen und der Norden, 72 die Mitte, der Osten und der Süden. Zwei brechen die Regel: 710 ist in der Mitte, 729 im Westen.
+Ready for the quiz
+= Bereit fürs Quiz
+Astana
+= Astana
+libphonenumber
+= libphonenumber
+71x: The west
+= 71x: Der Westen
+71x: The north
+= 71x: Der Norden
+72x: The middle and the east
+= 72x: Die Mitte und der Osten
+72x: The south
+= 72x: Der Süden
+## phone-codes-kyrgyzstan
+Phone codes of Kyrgyzstan
+= Vorwahlen in Kirgisistan
+0312 on a shop is Bishkek, 03222 is Osh. The digit after 03 gives you one of {n} provinces.
+= 0312 an einem Laden ist Bischkek, 03222 ist Osch. Die Ziffer nach der 03 verrät dir eine von {n} Provinzen.
+Kyrgyzstan
+= Kirgisistan
+e.g. 03922 5 12 34 or Osh
+= z. B. 03922 5 12 34 oder Osch
+Area codes
+= Vorwahlen
+The north and the middle
+= Der Norden und die Mitte
+The south
+= Der Süden
+The capital and the flat land around it, on the border with Kazakhstan.
+= Die Hauptstadt und das flache Land darum, an der Grenze zu Kasachstan.
+The northwest corner.
+= Die Ecke im Nordwesten.
+The high mountains in the middle, on the border with China.
+= Das Hochgebirge in der Mitte, an der Grenze zu China.
+The big lake in the east, with Karakol.
+= Der große See im Osten, mit Karakol.
+The second biggest city, in the south.
+= Die zweitgrößte Stadt, im Süden.
+The southwest tip, between Uzbekistan and Tajikistan.
+= Die Spitze im Südwesten, zwischen Usbekistan und Tadschikistan.
+North of Osh. The town is called Manas since 2025, older signs say Jalal-Abad.
+= Nördlich von Osch. Die Stadt heißt seit 2025 Manas, auf älteren Schildern steht Dschalal-Abad.
+How to read a number
+= So liest du eine Nummer
+Every code of a town starts with
+= Jede Vorwahl einer Stadt beginnt mit
+. The next digit is the province: 0
+= . Die nächste Ziffer ist die Provinz: 0
+2 is Bishkek, 0
+= 2 ist Bischkek, 0
+22 is Osh, 0
+= 22 ist Osch, 0
+22 is Karakol.
+= 22 ist Karakol.
+If a 2 comes next, it is the main town. Other digits are smaller places: 0
+= Folgt eine 2, ist es der Hauptort. Andere Ziffern sind kleinere Orte: 0
+43 is Cholpon-Ata.
+= 43 ist Tscholponata.
+The digits follow no order on the map, but there are only seven.
+= Die Ziffern folgen keiner Ordnung auf der Karte, aber es sind nur sieben.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+and
+= und
+are cell phones: no place.
+= sind Handys: kein Ort.
+Wikipedia: phone numbers in Kyrgyzstan
+= Wikipedia: Telefonnummern in Kirgisistan
+The code of every town.
+= Die Vorwahl jeder Stadt.
+Codes:
+= Vorwahlen:
+, town by town the same as in the list of Google's
+= , Ort für Ort dieselben wie in der Liste von Googles
+. New name of Jalal-Abad:
+= . Neuer Name von Dschalal-Abad:
+. Towns:
+= . Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+north
+= Norden
+south
+= Süden
+All area codes
+= Alle Vorwahlen
+all
+= alle
+31 is both Bishkek and the province of Chüy around it. Every other province has its own digit, and 33 and 38 do not exist.
+= 31 ist Bischkek und auch die Provinz Tschüi darum herum. Jede andere Provinz hat ihre eigene Ziffer, 33 und 38 gibt es nicht.
+Ready for the quiz
+= Bereit fürs Quiz
+Bishkek
+= Bischkek
+libphonenumber
+= libphonenumber
+24.kg
+= 24.kg
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
