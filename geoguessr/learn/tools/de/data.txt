@@ -5234,6 +5234,19 @@ Karaganda
 = Karaganda
 Shymkent and Turkistan
 = Schymkent und Turkistan
+## phone-codes-kyrgyzstan
+Bishkek and Chüy
+= Bischkek und Tschüi
+Talas
+= Talas
+Naryn
+= Naryn
+Batken
+= Batken
+Karakol
+= Karakol
+Issyk-Kul
+= Yssykköl
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund

@@ -32,6 +32,7 @@
   "croatia-phone/1": { "use": 2, "why": "Five zones, quick to learn" },
   "croatia-phone/2": { "use": 2, "why": "20 codes, each one is a county" },
   "kazakhstan-phone/1": { "use": 3, "why": "18 codes in order, and shops show them in every town" },
+  "kyrgyzstan-phone/1": { "use": 2, "why": "Only seven codes, each one is a province" },
   "south-korea-phone/1": { "use": 2, "why": "Five zones, quick to learn" },
   "south-korea-phone/2": { "use": 3, "why": "17 codes, each one is a province or a big city" },
   "romania-phone/1": { "use": 2, "why": "Five zones, quick to learn" },

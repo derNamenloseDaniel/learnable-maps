@@ -42,6 +42,7 @@ const PLACES = { // towns and regions with a name of their own in German
   croatia:{"Dalmatia":"Dalmatien", "Slavonia":"Slawonien", "Istria":"Istrien", "Split-Dalmatia":"Split-Dalmatien", "Požega-Slavonia":"Požega-Slawonien", "Vukovar-Srijem":"Vukovar-Syrmien", "Hungary":"Ungarn", "Slovenia":"Slowenien", "Serbia":"Serbien", "Italy":"Italien", "Bosnia and Herzegovina":"Bosnien und Herzegowina", "Bosnia":"Bosnien"},
   slovakia:{"Danube":"Donau", "High Tatras":"Hohe Tatra", "Tatras":"Tatra"},
   kazakhstan:{"Shymkent":"Schymkent", "Pavlodar":"Pawlodar", "Petropavl":"Petropawl", "Kokshetau":"Kokschetau", "Kostanay":"Kostanai", "Semey":"Semei", "Oskemen":"Öskemen", "Taraz":"Taras", "Kyzylorda":"Kysylorda", "Zhezkazgan":"Scheskasgan", "Balkhash":"Balchasch", "Syr Darya":"Syrdarja", "Caspian Sea":"Kaspischen Meer", "Uzbekistan":"Usbekistan", "Russia":"Russland"},
+  kyrgyzstan:{"Bishkek":"Bischkek", "Osh":"Osch", "Chüy":"Tschüi", "Jalal-Abad":"Dschalal-Abad", "Cholpon-Ata":"Tscholponata", "Kazakhstan":"Kasachstan", "Uzbekistan":"Usbekistan", "Tajikistan":"Tadschikistan"},
   portugal:{"Lisbon":"Lissabon", "Azores":"Azoren", "Spain":"Spanien", "Tagus":"Tejo"},
   germany:{"Saxony":"Sachsen", "Saxony-Anhalt":"Sachsen-Anhalt", "Thuringia":"Thüringen", "Hesse":"Hessen", "North Rhine-Westphalia":"Nordrhein-Westfalen", "Rhineland-Palatinate":"Rheinland-Pfalz", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "Lower Saxony":"Niedersachsen", "Bavaria":"Bayern"}
 };

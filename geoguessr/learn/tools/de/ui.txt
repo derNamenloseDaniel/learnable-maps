@@ -12,6 +12,8 @@ Greece
 = Griechenland
 Kazakhstan
 = Kasachstan
+Kyrgyzstan
+= Kirgisistan
 Croatia
 = Kroatien
 8 zones: the first two digits give you the part of the country.
@@ -32,6 +34,10 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+One code for each province, only seven.
+= Eine Vorwahl pro Provinz, nur sieben.
+The digit after 03 gives the province away: Where is 0392?
+= Die Ziffer nach der 03 verrät die Provinz: Wo ist 0392?
 18 area codes that run around the country.
 = 18 Vorwahlen, die rund ums Land laufen.
 The first three digits give the region away: Where is 8 (7232)?
@@ -6047,6 +6053,8 @@ Three areas, on the longer roads
 = Drei Gebiete, an den längeren Straßen
 18 codes in order, and shops show them in every town
 = 18 Vorwahlen der Reihe nach, und Läden zeigen sie in jeder Stadt
+Only seven codes, each one is a province
+= Nur sieben Vorwahlen, jede ist eine Provinz
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map

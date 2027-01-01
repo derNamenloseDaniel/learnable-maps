@@ -33,6 +33,7 @@
     malaysia:"Kuala Lumpur|George Town|Alor Setar|Kangar|Ipoh|Shah Alam|Seremban|Malacca City|Johor Bahru|Kuantan|Kuala Terengganu|Kota Bharu|Kuching|Kota Kinabalu",
     taiwan:"Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chiayi|Tainan|Kaohsiung|Pingtung|Hengchun|Taitung|Hualien|Magong",
     kazakhstan:"Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Semey|Atyrau|Kostanay|Petropavl|Kokshetau|Aktau|Taldykorgan|Zhezkazgan|Balkhash|Turkistan",
+    kyrgyzstan:"Bishkek|Osh|Karakol|Naryn|Talas|Batken|Tokmok|Kara-Balta|Balykchy|Cholpon-Ata|Uzgen|Toktogul|Kyzyl-Kiya|Tash-Kumyr|Kara-Kul|At-Bashy",
     "south-korea":"Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheon|Daejeon|Sejong|Daegu|Ulsan|Busan|Gwangju",
     japan:"Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha"
   };

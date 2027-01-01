@@ -15018,6 +15018,95 @@ libphonenumber
 = 72x: Die Mitte und der Osten
 72x: The south
 = 72x: Der Süden
+## phone-codes-kyrgyzstan
+Phone codes of Kyrgyzstan
+= Vorwahlen in Kirgisistan
+0312 on a shop is Bishkek, 03222 is Osh. The digit after 03 gives you one of {n} provinces.
+= 0312 an einem Laden ist Bischkek, 03222 ist Osch. Die Ziffer nach der 03 verrät dir eine von {n} Provinzen.
+Kyrgyzstan
+= Kirgisistan
+e.g. 03922 5 12 34 or Osh
+= z. B. 03922 5 12 34 oder Osch
+Area codes
+= Vorwahlen
+The north and the middle
+= Der Norden und die Mitte
+The south
+= Der Süden
+The capital and the flat land around it, on the border with Kazakhstan.
+= Die Hauptstadt und das flache Land darum, an der Grenze zu Kasachstan.
+The northwest corner.
+= Die Ecke im Nordwesten.
+The high mountains in the middle, on the border with China.
+= Das Hochgebirge in der Mitte, an der Grenze zu China.
+The big lake in the east, with Karakol.
+= Der große See im Osten, mit Karakol.
+The second biggest city, in the south.
+= Die zweitgrößte Stadt, im Süden.
+The southwest tip, between Uzbekistan and Tajikistan.
+= Die Spitze im Südwesten, zwischen Usbekistan und Tadschikistan.
+North of Osh. The town is called Manas since 2025, older signs say Jalal-Abad.
+= Nördlich von Osch. Die Stadt heißt seit 2025 Manas, auf älteren Schildern steht Dschalal-Abad.
+How to read a number
+= So liest du eine Nummer
+Every code of a town starts with
+= Jede Vorwahl einer Stadt beginnt mit
+. The next digit is the province: 0
+= . Die nächste Ziffer ist die Provinz: 0
+2 is Bishkek, 0
+= 2 ist Bischkek, 0
+22 is Osh, 0
+= 22 ist Osch, 0
+22 is Karakol.
+= 22 ist Karakol.
+If a 2 comes next, it is the main town. Other digits are smaller places: 0
+= Folgt eine 2, ist es der Hauptort. Andere Ziffern sind kleinere Orte: 0
+43 is Cholpon-Ata.
+= 43 ist Tscholponata.
+The digits follow no order on the map, but there are only seven.
+= Die Ziffern folgen keiner Ordnung auf der Karte, aber es sind nur sieben.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+and
+= und
+are cell phones: no place.
+= sind Handys: kein Ort.
+Wikipedia: phone numbers in Kyrgyzstan
+= Wikipedia: Telefonnummern in Kirgisistan
+The code of every town.
+= Die Vorwahl jeder Stadt.
+Codes:
+= Vorwahlen:
+, town by town the same as in the list of Google's
+= , Ort für Ort dieselben wie in der Liste von Googles
+. New name of Jalal-Abad:
+= . Neuer Name von Dschalal-Abad:
+. Towns:
+= . Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+north
+= Norden
+south
+= Süden
+All area codes
+= Alle Vorwahlen
+all
+= alle
+31 is both Bishkek and the province of Chüy around it. Every other province has its own digit, and 33 and 38 do not exist.
+= 31 ist Bischkek und auch die Provinz Tschüi darum herum. Jede andere Provinz hat ihre eigene Ziffer, 33 und 38 gibt es nicht.
+Ready for the quiz
+= Bereit fürs Quiz
+Bishkek
+= Bischkek
+libphonenumber
+= libphonenumber
+24.kg
+= 24.kg
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
