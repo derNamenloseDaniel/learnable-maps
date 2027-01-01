@@ -8,6 +8,12 @@ Sweden
 = Schweden
 8 zones: one digit gives you the part of the country.
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
+Greece
+= Griechenland
+8 zones: the first two digits give you the part of the country.
+= 8 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+The first two digits give the region away: Where is 2410?
+= Die ersten zwei Ziffern verraten die Region: Wo ist 2410?
 The first digit after the 0 gives the region away: Where is 0480?
 = Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
 Road numbers
@@ -5857,6 +5863,8 @@ Malaysia. The letter on a small road gives the state away: learn all 12.
 South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
 = Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
 ## use.js
+Eight zones, and every landline number shows one
+= Acht Zonen, und jede Festnetznummer zeigt eine
 Eight zones in a country that looks the same everywhere
 = Acht Zonen in einem Land, das überall gleich aussieht
 Four blocks, and the number is on most signs

@@ -8163,6 +8163,97 @@ on a slanted black band
 = auf schrägem schwarzem Band
 Sebastian Rittau
 = Sebastian Rittau
+## phone-codes-greece
+Greece phone codes: 2 digits
+= Vorwahlen Griechenland: 2 Ziffern
+21 is Athens, 28 is Crete. The first two digits of a phone number split Greece into {n} zones.
+= 21 ist Athen, 28 ist Kreta. Die ersten zwei Ziffern einer Telefonnummer teilen Griechenland in {n} Zonen.
+Greece
+= Griechenland
+e.g. 22410 12345 or Patras
+= z. B. 22410 12345 oder Patras
+Athens
+= Athen
+Athens and Piraeus
+= Athen und Piräus
+Central Greece and the Aegean Islands
+= Mittelgriechenland und die Ägäischen Inseln
+Thessaloniki and central Macedonia
+= Thessaloniki und Zentralmakedonien
+Thessaly and western Macedonia
+= Thessalien und Westmakedonien
+The northeast, with Kavala
+= Der Nordosten mit Kavala
+The west, with Corfu and Patras
+= Der Westen mit Korfu und Patras
+The Peloponnese
+= Die Peloponnes
+Crete
+= Kreta
+Only Athens, its suburbs and Piraeus.
+= Nur Athen, seine Vororte und Piräus.
+Lamia, Chalkida, Rhodes, Lesbos: nearly all islands in the Aegean Sea.
+= Lamia, Chalkida, Rhodos, Lesbos: fast alle Inseln in der Ägäis.
+From Florina to Serres, and down to Katerini.
+= Von Florina bis Serres und hinunter bis Katerini.
+Larissa, Volos and Kozani, and the islands of Skiathos and Skopelos.
+= Larissa, Volos und Kozani, dazu die Inseln Skiathos und Skopelos.
+Xanthi, Alexandroupoli, and the island of Thasos.
+= Xanthi, Alexandroupoli und die Insel Thasos.
+Ioannina, Patras and Pyrgos, and the islands along the coast.
+= Ioannina, Patras und Pyrgos, dazu die Inseln vor der Küste.
+Corinth, Tripoli and Kalamata, but not Patras.
+= Korinth, Tripoli und Kalamata, aber nicht Patras.
+Heraklion, Chania and Rethymno.
+= Heraklion, Chania und Rethymno.
+A number has ten digits. The first two give you the part of the country:
+= Eine Nummer hat zehn Ziffern. Die ersten zwei verraten den Teil des Landes:
+10 is Thessaloniki,
+= 10 ist Thessaloniki,
+10 is Heraklion.
+= 10 ist Heraklion.
+often follows after the area code:
+= folgt oft nach der Vorwahl:
+0 is Athens,
+= 0 ist Athen,
+410 is Rhodes.
+= 410 ist Rhodos.
+is mobile,
+= ist Mobilfunk,
+is for the whole country: no place.
+= gilt im ganzen Land: kein Ort.
+Wikipedia: Greek area codes
+= Wikipedia: Vorwahlen in Griechenland
+All codes with their towns.
+= Alle Vorwahlen mit ihren Orten.
+, compared with the list of Google's
+= , verglichen mit der Liste von Googles
+libphonenumber
+= libphonenumber
+. The areas are not official: every place has the digits of the nearest town with a code, and every small island has only one zone. Towns:
+= . Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Ortes mit Vorwahl, jede kleine Insel nur eine Zone. Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 23, 24, 25
+= Der Norden: 23, 24, 25
+2310 is Thessaloniki, 2410 is Larissa, 2510 is Kavala. 25 is the northeast, 24 lies south of 23.
+= 2310 ist Thessaloniki, 2410 ist Larissa, 2510 ist Kavala. 25 ist der Nordosten, 24 liegt südlich von 23.
+The west and the south: 26, 27, 28
+= Der Westen und der Süden: 26, 27, 28
+2610 is Patras, 2710 is Tripoli, 2810 is Heraklion. 26 is the west coast, 27 the Peloponnese, 28 Crete.
+= 2610 ist Patras, 2710 ist Tripoli, 2810 ist Heraklion. 26 ist die Westküste, 27 die Peloponnes, 28 Kreta.
+Athens and the islands: 21, 22
+= Athen und die Inseln: 21, 22
+210 is only Athens. 22 begins right outside and goes far: 22310 is Lamia, 22410 is Rhodes, 22860 is Santorini.
+= 210 ist nur Athen. 22 beginnt gleich dahinter und reicht weit: 22310 ist Lamia, 22410 ist Rhodos, 22860 ist Santorin.
+All zones
+= Alle Zonen
+Easy to get wrong: Patras lies on the Peloponnese, but has 26. Skiathos has 24 and Thasos 25, most other islands in the Aegean Sea have 22.
+= Leicht zu verwechseln: Patras liegt auf der Peloponnes, hat aber 26. Skiathos hat 24 und Thasos 25, die meisten anderen Inseln in der Ägäis haben 22.
+First 2 digits
+= Erste 2 Ziffern
 ## road-numbers-iceland
 Road numbers of Iceland
 = Straßennummern in Island

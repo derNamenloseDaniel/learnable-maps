@@ -3569,6 +3569,27 @@ Geomastr: bollards
 = Geomastr: Leitpfosten
 Signlore: bollards
 = Signlore: Leitpfosten
+## phone-codes-greece
+Athens and Piraeus
+= Athen und Piräus
+Central Greece and the Aegean Islands
+= Mittelgriechenland und die Ägäischen Inseln
+Thessaloniki and central Macedonia
+= Thessaloniki und Zentralmakedonien
+Thessaly and western Macedonia
+= Thessalien und Westmakedonien
+The northeast
+= Der Nordosten
+with Kavala
+= mit Kavala
+The west
+= Der Westen
+with Corfu and Patras
+= mit Korfu und Patras
+The Peloponnese
+= Die Peloponnes
+Crete
+= Kreta
 ## road-numbers-iceland
 The south
 = Der Süden

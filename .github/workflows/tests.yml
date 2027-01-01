@@ -48,7 +48,7 @@ jobs:
           - {group: digits, suites: address digits roads_zealand roads_iceland letters_malaysia codes_korea numbers_netherlands numbers_belgium lessons_7 towntips version fresh preview}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}
           - {group: usa, suites: quiz_codes_usa quiz_codes_usa_city quiz_codes_usa_all quiz_plates_usa lessons_usa}
-          - {group: codes, suites: codes_spain codes_sweden codes_world lessons_codes}
+          - {group: codes, suites: codes_spain codes_sweden codes_greece codes_world lessons_codes}
           - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
           - {group: still, suites: still_1 still_2 still_3 lessons_green}
           - {group: result, suites: result_1 result_2 result_3 result_4}

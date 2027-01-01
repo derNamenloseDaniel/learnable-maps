@@ -16,6 +16,7 @@
     austria:"Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt",
     switzerland:"Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Basel|Liestal|Schaffhausen|Herisau|Appenzell|St. Gallen|Chur|Aarau|Frauenfeld|Bellinzona|Lausanne|Sion|Neuchâtel|Genève|Delémont",
     sweden:"Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Malmö|Halmstad|Göteborg|Karlstad|Örebro|Västerås|Falun|Gävle|Härnösand|Östersund|Umeå|Luleå",
+    greece:"Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Tripoli|Corfu|Ermoupoli|Mytilene",
     netherlands:"Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem|Zwolle|Lelystad|Leeuwarden|Assen|Groningen",
     belgium:"Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre",
     india:"Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|Shillong|Itanagar|Aizawl|Panaji|Gandhinagar|Amaravati|Hyderabad|Gangtok|Thiruvananthapuram|Shimla|Dehradun|Chennai|Patna|Port Blair",
@@ -31,7 +32,7 @@
     "Hannover|Dresden|Magdeburg|Erfurt|Kiel|Wiesbaden|Mainz|Aachen|Freiburg im Breisgau|Graz|Linz|Zürich|Genève|Toyama|Takamatsu|Naha|Halifax|Quebec|Regina|Agartala|Gandhinagar|Shimla|Imphal|Aizawl|Tanjung Pinang|Mataram|Kupang|Manado|Palu|Pangkal Pinang|Palangka Raya|Banda Aceh|Bengkulu|Kendari|Atlanta|Sacramento|Honolulu|Boise|Des Moines|Baton Rouge|St. Paul|Lincoln|Raleigh|Richmond|Madison|Little Rock|Salt Lake City"].map(t => new Set(t.split("|")));
   const key = window.LEARN?.key || "", of = Object.keys(CAPS).filter(k => key.startsWith(k)).sort((a, b) => b.length - a.length)[0], caps = new Set((CAPS[of] || "").split("|"));
   window.townDot = (name, n, twin) => {
-    if (!n) n = [1500, 600, 200, 60][BIG.findIndex(s => s.has(name))] || 60; const r = n >= 1500 ? 5.2 : n >= 600 ? 4.4 : n >= 200 ? 3.6 : n >= 60 ? 2.9 : 2.2, cap = !twin && caps.has(name);
+    if (!n) n = [1500, 600, 200, 60][BIG.findIndex(s => s.has(name))] || 60; const r = n >= 1500 ? 5.2 : n >= 600 ? 4.4 : n >= 200 ? 3.6 : n >= 60 ? 2.9 : 2.2, cap = !twin && (caps.has(name) || typeof _de !== "undefined" && caps.has(_de.was[name])); // Athen is Athens
     return {r, cap, out:r + (cap ? 2.6 : 0)};
   };
 }
