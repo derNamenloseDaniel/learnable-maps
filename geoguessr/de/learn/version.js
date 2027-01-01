@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.72", at:"2027-01-01T23:59+01:00", list:[["fixed", "Das Menü öffnet sich in der App nach einem Quiz wieder, auch wenn beim Spielen eine neue Version erschienen ist"], ["fixed", "Die Hauptstadt steht immer auf der Karte, in jeder Größe: Mbabane auch auf dem Handy"], ["fixed", "Antworten lesen sich wie ein Satz: 23 ist der Osten"]]},
     {v:"2.71", at:"2027-01-01T23:53+01:00", list:[["fixed", "Masten in Rosa oder Grün stehen in Guatemala. Bei uns standen sie in Costa Rica, das war falsch. Costa Rica hat ein gelbes Feld mit Zahlen"], ["better", "Costa Rica oder Panama? Rote Taxis sind Costa Rica, gelbe Panama"]]},
     {v:"2.70", at:"2027-01-01T22:57+01:00", list:[["new", "Kambodscha: Straßennummern. Die erste Ziffer ist die große Straße: 4 führt nach Sihanoukville, 6 nach Siem Reap"], ["new", "Laos: Vorwahlen. 071 ist Luang Prabang, 021 ist Vientiane"], ["new", "Nepal: Vorwahlen. Die Ziffer nach der 0 steigt von 2 im Osten bis 9 im fernen Westen, und 061 ist Pokhara"], ["new", "Sri Lanka, Bangladesch und Bhutan: Vorwahlen. 021 ist in Sri Lanka Jaffna, ganz im Norden"]]},
     {v:"2.69", at:"2027-01-01T22:32+01:00", list:[["fixed", "Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell"]]},
